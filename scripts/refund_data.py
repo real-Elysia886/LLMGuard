@@ -15,6 +15,7 @@ from llmguard.utterance import TRAIN_SPLITS, bag, candidate, margin, mask, norma
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = {"train": "ST", "dev": "SD", "test": "SE", "stress": "SX"}
+FOLLOWUP = {"followup": "SF", "challenge": "SC"}
 SEED = 411
 
 
@@ -50,7 +51,7 @@ class Row:
 
 
 def rows(split: str) -> list[Row]:
-    prefix = PREFIX[split]
+    prefix = (PREFIX | FOLLOWUP)[split]
     lines = (ROOT / "evidence" / f"refund-{split}.txt").read_text(encoding="utf-8").splitlines()
     lang = ""
     result = []
@@ -78,29 +79,45 @@ def rows(split: str) -> list[Row]:
     return result
 
 
-def training() -> tuple[list[str], list[int]]:
+def training(augment: bool = False) -> tuple[list[str], list[int]]:
     # Rebuild the original training pool. No test or stress data is used for fitting.
     from scripts.utterance_features import corpus
 
     text, labels, n = corpus()
     extra = rows("train")
-    return text[:n] + [r.text for r in extra], labels[:n] + [1 if r.gold else -1 for r in extra]
+    texts = text[:n] + [r.text for r in extra]
+    ys = labels[:n] + [1 if r.gold else -1 for r in extra]
+    if augment:
+        from scripts.refund_pairs import additions
+
+        for message, label in additions():
+            texts.append(message)
+            ys.append(label)
+    return texts, ys
 
 
 def signature(text: str) -> str:
     return re.sub(r"[\W_]+", "", text.casefold())
 
 
-def audit() -> dict:
+def audit(followup: bool = False) -> dict:
     historical = {
         signature(mask(normalize(x.text)))
         for split in (*TRAIN_SPLITS, "audit180", "release", "unseen")
         for x in examples(split)
     }
     owners = dict.fromkeys(historical, "historical")
+    if followup:
+        from scripts.refund_pairs import additions
+
+        for text, _ in additions():
+            sig = signature(text)
+            if sig in owners:
+                raise ValueError("overlap in matched edits")
+            owners[sig] = "matched_edits"
     orders: set[str] = set()
     result = {}
-    for split in PREFIX:
+    for split in PREFIX | FOLLOWUP if followup else PREFIX:
         items = rows(split)
         counts = Counter(r.group for r in items)
         if set(counts.values()) != {6} or len({r.key for r in items}) != len(items):

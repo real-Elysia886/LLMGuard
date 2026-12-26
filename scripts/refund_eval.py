@@ -37,7 +37,7 @@ def manifest(root):
     ):
         if report[key] != sha(root / name):
             raise ValueError(f"artifact mismatch: {name}")
-    texts, labels = training()
+    texts, labels = training(report.get("augmentation") == "matched_edits")
     if report["train_sha256"] != fingerprint(texts, labels, len(texts)):
         raise ValueError("fit data changed")
     cal = read(root / "calibration.json")
@@ -54,7 +54,8 @@ def install(encoder, path):
     import torch
     from safetensors import safe_open
 
-    encoder.adapt()
+    if not encoder.adapters:
+        encoder.adapt()
     variables = encoder.trainable()
     with safe_open(path, framework="pt", device="cpu") as stored, torch.no_grad():
         if stored.metadata() != {"base": REVISION} or set(stored.keys()) != set(variables):

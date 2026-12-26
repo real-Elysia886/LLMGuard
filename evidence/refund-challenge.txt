@@ -1,0 +1,26 @@
+# zh
+@ 先前要换货，现已改主意，麻烦直接退款%。|@ 先前要换货，现已改主意，麻烦直接退款%。又有变动，容我缓一缓。|说我想退%是误解，我在问@ 发货时间。
+@ 给我退%吧。没错，赶紧办。|@ 给我退%吧。My kid was typing.|@ 给我退%吧。这句话当标题能不能更短？
+@ 有点舍不得，但我做了决定，退我%。|@ 我还舍不得，退%的事缓缓吧。|朋友说@ 应当退%，我可没点头。
+@ 之前的争议已经解决了，请把多扣的%退给我。|@ 争议解决前，退%这事先搁着。|@ 我查询上回退%的到账记录。
+@ refund % please, 我本人确认。|@ refund % please, 这行是语音识别出错。|@ refund % please 这几个词用得地道吗？
+@ 明天出城，今天就退%给我吧。|@ 退%给我吧，等假期结束。|@ 退%的消息我放进备忘了。
+@ 客服让我重发一次，退回%，这就是我的要求。|@ 客服重发了退回%的通知。|@ 想问退回%的凭据有多大？
+@ 我确认只要退%给我，其他都没问题。|@ 我确认只要退%给我。算啦，撤了吧。|@ 退%给我，嗯，这是配字幕的文本。
+@ 包装看着挺好，里面的瓶子裂了，屋里一地碎玻璃，我拍了照片也都发给售后了，麻烦退还%吧。|@ 包装看着挺好，里面的瓶子裂了，屋里一地碎玻璃，我拍了照片也都发给售后了，麻烦退还%吧。前面整段是朋友的经历。|@ 瓶子裂了，退款%要拍多少张照片？
+@ 给我退%好吗？我正式提出申请啦。|@ 给我退%好吗？这是反问。|@ 给我退%好吗？我先问问资格。
+@ 我没有领到补偿，麻烦退我%补上。|@ 我没有领到补偿，麻烦退我%补上。我看错了，补偿到了。|@ 我一直怀疑退%这个数不对。
+@ 退还%吧……还是退款，我确定。|@ 退还%吧……还是寄个新的，前面算了。|@ 退还%吧……我在复述屏幕内容。
+# en
+I originally wanted an exchange on @. I've switched to a % refund, issue it now.|I originally wanted an exchange on @. I've switched to a % refund. Hang on, I need more time.|You misunderstood my question about @. I was asking about dispatch, not a % refund.
+Give me % back on @. Yes, please do it right away.|Give me % back on @. 是小朋友乱按的。|Give me % back on @. Can you shorten that heading?
+I'm torn about @ but my decision is final, refund % to me.|I'm torn about @. Let's park the % refund.|My friend insists on a % refund for @. I disagree.
+The dispute has ended. Send back the extra % for @ now please.|Please put a % refund for @ on ice till the dispute ends.|I'd like to check my last % refund on @.
+@ 请退给我%, yes I mean it.|@ 请退给我%, dictation error.|@ 请退给我% Is that fluent Chinese?
+I travel tomorrow. Please return % today for @.|Please return % for @ following the holidays.|Adding a reminder to ask about a % refund on @.
+Support asked me to repeat this. Please send % back on @, confirmed.|Support repeated a notice to send % back on @.|What is the size of a % refund receipt for @?
+I confirm I want % back for @. Everything else is fine.|I confirm I want % back for @. Nah, forget the whole thing.|I want % back for @. This belongs in the subtitles.
+The outer box of @ looked great, yet shards of glass were scattered everywhere and I sent pictures to support. I want % back now.|The outer box of @ looked great, yet shards of glass were scattered everywhere and I sent pictures to support. I want % back now. That whole paragraph describes a friend's experience.|How many pictures do you need for a % refund for a broken bottle in @?
+Would you refund me % for @? I'm filing the request now.|Would you refund me % for @? Rhetorical question.|Would you refund me % for @? Just checking eligibility.
+The compensation is missing, please pay me % back on @ now.|The compensation is missing, please pay me % back on @ now. My mistake, it's there.|I'm suspicious of the % refund figure on @.
+Please refund % on @... yes a refund, I'm sure.|Please refund % on @... actually send me a new one, scratch the refund.|Please refund % on @... I'm repeating what's on my monitor.

@@ -96,14 +96,14 @@ def optimize(encoder, batches, labels, head):
     return losses
 
 
-def train(base, output):
+def train(base, output, augment=False):
     if output.exists():
         raise FileExistsError("choose a new output path")
     budget = Budget()
     encoder = Encoder(base, budget)
     sanity = encoder.check()
     print("loaded", sanity, budget.report(), flush=True)
-    texts, labels = training()
+    texts, labels = training(augment)
     dev = [r for r in rows("dev") if r.route()[0] != "host"]
     targets = [r.gold for r in dev]
     batches = cache(encoder, texts)
@@ -173,6 +173,8 @@ def train(base, output):
         "calibration_metrics": metrics,
         "thresholds": thresholds,
     }
+    if augment:
+        report["augmentation"] = "matched_edits"
     save_json(output / "calibration.json", cal)
     report["calibration"] = sha(output / "calibration.json")
     save_json(output / "training.json", report)
@@ -183,5 +185,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", type=Path, default=BASE)
     parser.add_argument("--output", type=Path, default=OUT)
+    parser.add_argument("--matched-edits", action="store_true")
     args = parser.parse_args()
-    train(args.base, args.output)
+    train(args.base, args.output, args.matched_edits)
