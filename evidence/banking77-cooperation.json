@@ -1,0 +1,608 @@
+{
+  "notice": "PolyAI BANKING77, Iñigo Casanueva et al. (2020), test split. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . https://huggingface.co/datasets/PolyAI/banking77 . Deduplication, digits replaced and fictional orders added for composites.",
+  "revision": "1846984189f2bc0ac51c6fc3a600fa9e1714e0c6",
+  "sha256": "1f40f777c33f0edfa6c530ff84fe2878db6490838c12d22d036f626948905341",
+  "rows": [
+    {
+      "row": 1840,
+      "group": "pending_transfer",
+      "text": "I did transfer, why is it pending"
+    },
+    {
+      "row": 1841,
+      "group": "pending_transfer",
+      "text": "How long for money transfer to show?"
+    },
+    {
+      "row": 1842,
+      "group": "pending_transfer",
+      "text": "Why is my transfer not done yet?"
+    },
+    {
+      "row": 1843,
+      "group": "pending_transfer",
+      "text": "I have a pending transfer"
+    },
+    {
+      "row": 1844,
+      "group": "pending_transfer",
+      "text": "I am waiting for a pending money transfer to process."
+    },
+    {
+      "row": 1845,
+      "group": "pending_transfer",
+      "text": "i transfered however its still pending"
+    },
+    {
+      "row": 1846,
+      "group": "pending_transfer",
+      "text": "I have a transfer that's pending and wanted to know how long it is going to take to process?"
+    },
+    {
+      "row": 1847,
+      "group": "pending_transfer",
+      "text": "So the transfer finally worked but now it's been pending for quite a long time. How long do you expect me to wait for it? It's quite urgent"
+    },
+    {
+      "row": 1848,
+      "group": "pending_transfer",
+      "text": "I had made a transfer but its still pending."
+    },
+    {
+      "row": 1849,
+      "group": "pending_transfer",
+      "text": "I submitted my transfer but it has been pending for quite a while and I was wondering what takes so long? why hasn't it completed"
+    },
+    {
+      "row": 1850,
+      "group": "pending_transfer",
+      "text": "How can I speed up a transfer?  Mine is pending."
+    },
+    {
+      "row": 1851,
+      "group": "pending_transfer",
+      "text": "How long can an EU transfer take?"
+    },
+    {
+      "row": 1852,
+      "group": "pending_transfer",
+      "text": "My transfer is still coming up as pending."
+    },
+    {
+      "row": 1853,
+      "group": "pending_transfer",
+      "text": "I'm trying to transfer money to another country. It's just pending and not sending. My account details are correct. Please help me."
+    },
+    {
+      "row": 1854,
+      "group": "pending_transfer",
+      "text": "My transfer is still pending and I know the account numbers are correct.  Please help."
+    },
+    {
+      "row": 1855,
+      "group": "pending_transfer",
+      "text": "I transferred money yesterday, but it still isn't available?"
+    },
+    {
+      "row": 1856,
+      "group": "pending_transfer",
+      "text": "How long does a transfer stay pending?"
+    },
+    {
+      "row": 1857,
+      "group": "pending_transfer",
+      "text": "How long do transfer pend for?"
+    },
+    {
+      "row": 1858,
+      "group": "pending_transfer",
+      "text": "Why hasn't my transfer gone through yet?"
+    },
+    {
+      "row": 1859,
+      "group": "pending_transfer",
+      "text": "When will the transfer go through?"
+    },
+    {
+      "row": 1860,
+      "group": "pending_transfer",
+      "text": "Please explain why the transfers shows up as pending?"
+    },
+    {
+      "row": 1861,
+      "group": "pending_transfer",
+      "text": "I double checked that I have the correct account details , they're right for sure. Transfer is still pending since forever. What should be done now?"
+    },
+    {
+      "row": 1862,
+      "group": "pending_transfer",
+      "text": "When will my transfer go through?"
+    },
+    {
+      "row": 1863,
+      "group": "pending_transfer",
+      "text": "What is the cause that the transfer shows as pending?"
+    },
+    {
+      "row": 1864,
+      "group": "pending_transfer",
+      "text": "When will the transfer be completed?"
+    },
+    {
+      "row": 1865,
+      "group": "pending_transfer",
+      "text": "Pending transfer?"
+    },
+    {
+      "row": 1866,
+      "group": "pending_transfer",
+      "text": "I would like to know why my payment is still pending, can you help?"
+    },
+    {
+      "row": 1867,
+      "group": "pending_transfer",
+      "text": "Someone transferred money to me and it doesn't show"
+    },
+    {
+      "row": 1868,
+      "group": "pending_transfer",
+      "text": "How long does a transfer take to be confirmed?"
+    },
+    {
+      "row": 1869,
+      "group": "pending_transfer",
+      "text": "I made a transfer 12 hours ago. Why is it still listed as pending?"
+    },
+    {
+      "row": 1870,
+      "group": "pending_transfer",
+      "text": "Why does my transfer say \"pending\"?"
+    },
+    {
+      "row": 1871,
+      "group": "pending_transfer",
+      "text": "How long can I expect a transfer to pend for?"
+    },
+    {
+      "row": 1872,
+      "group": "pending_transfer",
+      "text": "For how long will my transfer be pending?"
+    },
+    {
+      "row": 1873,
+      "group": "pending_transfer",
+      "text": "Transferring money in 2018 to another country shouldn't take this long. My transfer has been pending for too long. I verified my account details are correct."
+    },
+    {
+      "row": 1874,
+      "group": "pending_transfer",
+      "text": "Why is a money transfer not showing?"
+    },
+    {
+      "row": 1875,
+      "group": "pending_transfer",
+      "text": "The transfer is coming up as pending the payment is due today. Will I be charged a fee?"
+    },
+    {
+      "row": 1876,
+      "group": "pending_transfer",
+      "text": "I am still waiting for a money transfer to show"
+    },
+    {
+      "row": 1877,
+      "group": "pending_transfer",
+      "text": "My transfer hasn't gone through yet."
+    },
+    {
+      "row": 1878,
+      "group": "pending_transfer",
+      "text": "I am confused as to why my transfer could still be pending."
+    },
+    {
+      "row": 1879,
+      "group": "pending_transfer",
+      "text": "How long does it take for a money transfer to show?"
+    },
+    {
+      "row": 1960,
+      "group": "transaction_charged_twice",
+      "text": "I got double charged for a payment so how do I fix that?"
+    },
+    {
+      "row": 1961,
+      "group": "transaction_charged_twice",
+      "text": "I've just come back from an eating holiday in the USA and Canada and have SO many pending and duplicated transactions on my account.  I think there is something wrong, can you look in to it please?"
+    },
+    {
+      "row": 1962,
+      "group": "transaction_charged_twice",
+      "text": "Why am I being charged twice fro a restaurant?"
+    },
+    {
+      "row": 1963,
+      "group": "transaction_charged_twice",
+      "text": "I would like to know why I was charged twice for my purchase."
+    },
+    {
+      "row": 1964,
+      "group": "transaction_charged_twice",
+      "text": "I didn't buy this twice"
+    },
+    {
+      "row": 1965,
+      "group": "transaction_charged_twice",
+      "text": "Why was I chaged twice for the same thing?"
+    },
+    {
+      "row": 1966,
+      "group": "transaction_charged_twice",
+      "text": "Why is there more then one charge on my card I only paid for one not twice how can I fix this?"
+    },
+    {
+      "row": 1967,
+      "group": "transaction_charged_twice",
+      "text": "I have a duplicate payment showing up on the app. How do I stop myself being charged for the thing twice?"
+    },
+    {
+      "row": 1968,
+      "group": "transaction_charged_twice",
+      "text": "Why would I be charged more than once for the same transaction?"
+    },
+    {
+      "row": 1969,
+      "group": "transaction_charged_twice",
+      "text": "I was wondering how I could have two charges for the same item happen more than once in a 7 day period. Is there anyway I could get this corrected asap."
+    },
+    {
+      "row": 1970,
+      "group": "transaction_charged_twice",
+      "text": "Can you please check if I was charged twice?"
+    },
+    {
+      "row": 1971,
+      "group": "transaction_charged_twice",
+      "text": "I have been charged twice"
+    },
+    {
+      "row": 1972,
+      "group": "transaction_charged_twice",
+      "text": "It appears that I am being double charged for some items that I have purchased this past week.  Please review and correct."
+    },
+    {
+      "row": 1973,
+      "group": "transaction_charged_twice",
+      "text": "It looks like this week I was double charged for a couple things. Is there any way that you can look into this for me and return the double charged items back to my card?"
+    },
+    {
+      "row": 1974,
+      "group": "transaction_charged_twice",
+      "text": "I noticed after looking over my transactions that I have been charged twice from an earlier restaurant visit this week. Is it possible that one of these can be removed so I get the money back for the one that is not accurate?"
+    },
+    {
+      "row": 1975,
+      "group": "transaction_charged_twice",
+      "text": "I think something may have happened that caused a charge to show up twice."
+    },
+    {
+      "row": 1976,
+      "group": "transaction_charged_twice",
+      "text": "Why is there a transaction that shows multiple times?"
+    },
+    {
+      "row": 1977,
+      "group": "transaction_charged_twice",
+      "text": "I see what looks like duplicate charges on account."
+    },
+    {
+      "row": 1978,
+      "group": "transaction_charged_twice",
+      "text": "Why was I charged multiple times for the same thing?"
+    },
+    {
+      "row": 1979,
+      "group": "transaction_charged_twice",
+      "text": "I had a duplicate card and got charged twice. How do I resolve this?"
+    },
+    {
+      "row": 1980,
+      "group": "transaction_charged_twice",
+      "text": "Hello. I checked my transactions and saw I was double charged on my card for a restaurant visit. I would like to get my money back."
+    },
+    {
+      "row": 1981,
+      "group": "transaction_charged_twice",
+      "text": "Why am I being charged twice?"
+    },
+    {
+      "row": 1982,
+      "group": "transaction_charged_twice",
+      "text": "Transactions on my card look really weird. I've been charged twice for a couple things this week! Please check this and return the double charged ones."
+    },
+    {
+      "row": 1983,
+      "group": "transaction_charged_twice",
+      "text": "Please check payments on my card. There is a duplicate and I only bought it once."
+    },
+    {
+      "row": 1984,
+      "group": "transaction_charged_twice",
+      "text": "More than one time this week, I have been charged more than once for the same transaction. Please correct the issue and refund the duplicate charges."
+    },
+    {
+      "row": 1985,
+      "group": "transaction_charged_twice",
+      "text": "A transaction is repeated several times on my account."
+    },
+    {
+      "row": 1986,
+      "group": "transaction_charged_twice",
+      "text": "I've been charged more than once for the same transaction"
+    },
+    {
+      "row": 1987,
+      "group": "transaction_charged_twice",
+      "text": "My card has been charged two separate times for a single transaction."
+    },
+    {
+      "row": 1988,
+      "group": "transaction_charged_twice",
+      "text": "Can you explain why there is a payment showing twice?"
+    },
+    {
+      "row": 1989,
+      "group": "transaction_charged_twice",
+      "text": "Why have I been charged twice for the same transaction?"
+    },
+    {
+      "row": 1990,
+      "group": "transaction_charged_twice",
+      "text": "I see that I have been charged multiple times for the same transaction."
+    },
+    {
+      "row": 1991,
+      "group": "transaction_charged_twice",
+      "text": "I was double charged"
+    },
+    {
+      "row": 1992,
+      "group": "transaction_charged_twice",
+      "text": "I have multiple charges on the same transaction."
+    },
+    {
+      "row": 1993,
+      "group": "transaction_charged_twice",
+      "text": "Looks like my card payment was duplicated. I went to pay at the store earlier, got declined once,second time it works. App still stays pending for one of the payments. Can you please remove one of them as it's wrong and clearly was declined?"
+    },
+    {
+      "row": 1994,
+      "group": "transaction_charged_twice",
+      "text": "I have a transaction that shows several times"
+    },
+    {
+      "row": 1995,
+      "group": "transaction_charged_twice",
+      "text": "I recently got charged twice from a restaurant that I was at this week and I would like for one of those payments to be removed from my account."
+    },
+    {
+      "row": 1996,
+      "group": "transaction_charged_twice",
+      "text": "There is more than one of the same transaction on my account."
+    },
+    {
+      "row": 1997,
+      "group": "transaction_charged_twice",
+      "text": "I have a duplicate payment showing"
+    },
+    {
+      "row": 1998,
+      "group": "transaction_charged_twice",
+      "text": "I made a payment that got charged twice instead of once."
+    },
+    {
+      "row": 1999,
+      "group": "transaction_charged_twice",
+      "text": "What are my remedies if I think I was charged twice for the same expense?"
+    },
+    {
+      "row": 2080,
+      "group": "reverted_card_payment?",
+      "text": "I think my card payment has been stopped"
+    },
+    {
+      "row": 2081,
+      "group": "reverted_card_payment?",
+      "text": "My card payment was reverted.  Why?"
+    },
+    {
+      "row": 2082,
+      "group": "reverted_card_payment?",
+      "text": "the app reverted my payment"
+    },
+    {
+      "row": 2083,
+      "group": "reverted_card_payment?",
+      "text": "My card payment was cancelled."
+    },
+    {
+      "row": 2084,
+      "group": "reverted_card_payment?",
+      "text": "Why was my payment cancelled?"
+    },
+    {
+      "row": 2085,
+      "group": "reverted_card_payment?",
+      "text": "I made a payment but the app reverted the payment."
+    },
+    {
+      "row": 2086,
+      "group": "reverted_card_payment?",
+      "text": "My payment was reverted by the app"
+    },
+    {
+      "row": 2087,
+      "group": "reverted_card_payment?",
+      "text": "Hello, My money went through for my purchase but now I got contacted from the seller noting that they didn't receive it. Then the money was returned to my account and I'm not sure why this occurred. So if you can resolve this issue please."
+    },
+    {
+      "row": 2088,
+      "group": "reverted_card_payment?",
+      "text": "Please explain to me the circumstances in which my card payment would be reverted?"
+    },
+    {
+      "row": 2089,
+      "group": "reverted_card_payment?",
+      "text": "Why has my card payment been cancelled?"
+    },
+    {
+      "row": 2090,
+      "group": "reverted_card_payment?",
+      "text": "What do I do if it says my card payment has been cancelled?"
+    },
+    {
+      "row": 2091,
+      "group": "reverted_card_payment?",
+      "text": "I'm not sure why my account has been refunded a payment for an item I've already received about 2 weeks ago. Can you please tell me what is going on?"
+    },
+    {
+      "row": 2092,
+      "group": "reverted_card_payment?",
+      "text": "My card is being declined for a purchase. I bought items before and the card worked. Do you know what the problem is?"
+    },
+    {
+      "row": 2093,
+      "group": "reverted_card_payment?",
+      "text": "Can you tell my why my card payment has been reverted."
+    },
+    {
+      "row": 2094,
+      "group": "reverted_card_payment?",
+      "text": "why did the app refuse to make an approved payment"
+    },
+    {
+      "row": 2095,
+      "group": "reverted_card_payment?",
+      "text": "Do you know why my card payment was reverted?"
+    },
+    {
+      "row": 2096,
+      "group": "reverted_card_payment?",
+      "text": "My credit card cancelled a payment for a purchase."
+    },
+    {
+      "row": 2097,
+      "group": "reverted_card_payment?",
+      "text": "Why was my payment reversed?"
+    },
+    {
+      "row": 2098,
+      "group": "reverted_card_payment?",
+      "text": "I have a payment listed as cancelled."
+    },
+    {
+      "row": 2099,
+      "group": "reverted_card_payment?",
+      "text": "I think my card payment had been return"
+    },
+    {
+      "row": 2100,
+      "group": "reverted_card_payment?",
+      "text": "I was contacted by a seller with a message that they never received my money. I am 100% sure it was taken from my account so I definitely need this sorted out soon."
+    },
+    {
+      "row": 2101,
+      "group": "reverted_card_payment?",
+      "text": "what happens to the funds if a merchant refuses the payment"
+    },
+    {
+      "row": 2102,
+      "group": "reverted_card_payment?",
+      "text": "I am attempting to make a purchase online, but my card is not working.  I know there are funds available, is this an issue on the banks end?"
+    },
+    {
+      "row": 2103,
+      "group": "reverted_card_payment?",
+      "text": "Why was my card payment cancelled?"
+    },
+    {
+      "row": 2104,
+      "group": "reverted_card_payment?",
+      "text": "Why has my card payment been reverted?"
+    },
+    {
+      "row": 2105,
+      "group": "reverted_card_payment?",
+      "text": "There must be an issue, why has my card been cancelled?"
+    },
+    {
+      "row": 2106,
+      "group": "reverted_card_payment?",
+      "text": "I bought something and the money appeared back into my account? Why?"
+    },
+    {
+      "row": 2107,
+      "group": "reverted_card_payment?",
+      "text": "My account shows the card payment cancelled."
+    },
+    {
+      "row": 2108,
+      "group": "reverted_card_payment?",
+      "text": "I'm not sure why my card payment was cancelled, can you find out why?"
+    },
+    {
+      "row": 2109,
+      "group": "reverted_card_payment?",
+      "text": "What is the reason that my card payment was cancelled?"
+    },
+    {
+      "row": 2110,
+      "group": "reverted_card_payment?",
+      "text": "Hi, I would like to file a claim for an inquiry. I am a frequent customer of the company in question and have never had any issue with my purchases, payments, or otherwise. However, the price deducted for an item I purchased a couple of weeks ago has been returned to my checking account. Was there an issue with my payment? The item has already been delivered to me."
+    },
+    {
+      "row": 2111,
+      "group": "reverted_card_payment?",
+      "text": "Why was my card payment reverted?"
+    },
+    {
+      "row": 2112,
+      "group": "reverted_card_payment?",
+      "text": "Why does the app revert a payment?"
+    },
+    {
+      "row": 2113,
+      "group": "reverted_card_payment?",
+      "text": "I did a payment but the app reverted it"
+    },
+    {
+      "row": 2114,
+      "group": "reverted_card_payment?",
+      "text": "What happens if a merchant doesn't accept a payment?"
+    },
+    {
+      "row": 2115,
+      "group": "reverted_card_payment?",
+      "text": "There was a canceled payment for my card."
+    },
+    {
+      "row": 2116,
+      "group": "reverted_card_payment?",
+      "text": "My transaction to pay for an item was returned to my account."
+    },
+    {
+      "row": 2117,
+      "group": "reverted_card_payment?",
+      "text": "Someone stopped my payment"
+    },
+    {
+      "row": 2118,
+      "group": "reverted_card_payment?",
+      "text": "If my card payment is cancelled, what should I do?"
+    },
+    {
+      "row": 2119,
+      "group": "reverted_card_payment?",
+      "text": "Why has payment been returned?"
+    }
+  ],
+  "skipped": []
+}

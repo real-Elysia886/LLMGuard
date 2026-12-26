@@ -1,0 +1,46 @@
+# train
+保鲜袋尺寸标错了，我想退钱|保鲜袋退回的钱迟迟没见着|保鲜袋退款的流程请写给我|我不打算退保鲜袋的钱
+I want my money back for the sandwich bags|Where is the refund for the sandwich bags|My example is a request for a refund on bags|I've changed my mind about the sandwich bags refund
+我申请给课程录像退款|课程录像的退款人间蒸发了吗|客服教我这样申请课程录像退款|录像退款的事暂停
+I need a refund on the class recording|I've been looking for the refund for the class recording|The tutor suggested I write a refund request like this|Ignore my refund request for the recording
+我要求退清洁包的费用|清洁包的退费办得也太慢了|清洁包发票的名字写错了|清洁包的退款停下吧
+I want the cleaning kit refunded|The refund for my cleaning kit is taking ages|I need a new invoice for the cleaning kit|The return of the cleaning kit can wait
+积木少件要求退款|积木的退款去哪个账号了|别人要给积木退款|积木先不退款
+I need a refund because pieces of my brick set are missing|I am missing the refund for some building blocks|A friend sent me a refund request for some blocks|Please don't refund my set of bricks
+我想把舞台灯的租金退回来|舞台灯的租金退款到哪了|请换个灯，顺便退款|这次租灯的钱暂时不退
+Can you refund me for the stage lighting rental|The return of the stage lighting fee is overdue|Please fix another light as well as giving me a refund|The stage light refund needs to be put on hold
+新装的窗帘太短，我想要退款|窗帘的退款等了很久|我想弄清楚窗帘退钱的政策|窗帘退款我撤回了
+I want to get a refund for these short curtains|I still can't see my curtain refund|I am considering asking for a refund for some curtains|Stop that refund for the curtains
+我决定要退掉年历的钱|退年历的那笔没进来|照抄了以下年历退款说明|我不要给年历退款了
+Please arrange a refund for the calendar|Why is my calendar refund so late|The calendar refund template says the following|Drop the calendar refund request
+我要申请将风扇费用退还|风扇退的钱不见了|我是想问风扇能退款吗|别给风扇退款
+I'd like the price of the fan refunded|The money from the fan refund has disappeared|Is the fan eligible for a return under warranty|I no longer want a refund for the fan
+店家送错耳机，我需要退款|耳机的退款钱没来|我还要修改耳机的收货地址|耳机的退款先等下
+I'd like a refund for the wrong headphones|My headphones refund has not reached my account|I want to edit the delivery of my headphones|Wait before you refund the headphones
+车膜的费用我要退回|车膜退款怎么还不动|这是车膜店让我填的退款示例|先别处理车膜退款
+I would like a refund on the window tint|My tint refund is stuck|A vendor gave this window tint refund example|Let's put off the tint refund
+花瓶运输中碎了，我要退款|花瓶退款已经发了几天我没看见|我要查询花瓶的物流进度|花瓶退钱我改主意了
+I am asking to be refunded for the broken vase|The vase refund hasn't turned up|I'm trying to track the location of the vase|Never mind the refund on the vase
+我想给球拍申请退钱|我的球拍退款没显示|我要换个球拍顺便退钱|球拍退费作罢
+I request a refund for my racket|No sign of the racket refund|I also want to exchange a racket|I take back what I said about a racket refund
+我要退掉画册印刷费|画册印刷钱退得太久了|帮我抄一下画册的退款申请|画册的退款算了
+I need the printing fee for the art book back|The refund on my art book is delayed|Here is an example of an art book refund|Cancel the refund on the art book
+酸奶破了，麻烦给我退款|酸奶退款的金额没在余额里|帮我开一张酸奶的发票|我又不想给酸奶退款了
+Could I get a refund for the split yoghurt carton|The yoghurt refund isn't on my statement|I also need a receipt for yoghurt|I decided against a refund for yoghurt
+我现在想退谜题包的钱|谜题包的钱没按说好的退回|退款是朋友给谜题包提的要求|谜题包的退钱先不办
+Please give me my money back for the puzzle pack|I'm chasing up my puzzle pack refund|My friend sent a puzzle pack refund request|I withdraw my puzzle pack refund
+我需要把机柜安装费退回|机柜安装费退款失踪了|怎么给机柜安装申请退款，请演示一下|机柜安装退款作废
+I'm looking for a refund on the cabinet installation|My installation refund is nowhere to be seen|An installer sent this sample of a refund application|Disregard my cabinet installation refund
+# dev
+我想给门锁换芯退钱|门锁的钱退到哪里去了|我的换锁工人给了个退款模板|换芯不退钱了
+I'm requesting a refund for the lock cylinder|My refund for the lock never arrived|The locksmith suggested this wording for refunds|Forget the refund for my lock
+我要求退掉电子琴的费用|电子琴那笔退钱没找到|我要先给电子琴报修|电子琴退款取消
+Can you issue a refund on the keyboard|My keyboard refund seems to be missing|Please help me report a broken keyboard|Drop my keyboard refund
+眼镜盒坏了，我需要退款|眼镜盒退款的速度太慢|我还要调整眼镜的度数|眼镜盒退钱先放一放
+Please get me a refund for a glasses case|The glasses case refund is taking forever|I would also like to change my prescription|Hold up on my glasses case refund
+我想退回艺术展的票钱|艺术展退款看不见了|我照着网站写了一句艺术展退款样例|艺术展的退款不用办了
+I'm seeking a refund for the art exhibition ticket|My exhibition ticket refund hasn't come through|An exhibition visitor showed me a refund example|Do not issue my exhibition refund
+羽毛枕味道太大，我要退款|羽毛枕退款还没进账|我想知道枕头退款的条件|把枕头退款停掉
+I need you to refund my feather pillow|I can't find my pillow refund|Explain the conditions for a refund on a pillow|The pillow refund is off
+给蜂蜜退款是我的要求|蜂蜜退费迟迟没有下文|帮我查一下蜂蜜产地|不用给我的蜂蜜退款
+I'm asking for my honey purchase to be refunded|The refund from the honey supplier is late|I also need to check where this honey came from|Skip the refund for my honey
