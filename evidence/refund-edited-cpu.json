@@ -1,0 +1,27 @@
+{
+  "heads_sha256": "e9d178de2f6fc1aeeef95a0fcd92a8879855c10f94391a58b6f4f8eb046e995c",
+  "cpu": {
+    "hard": {
+      "serialized_bytes": 11022,
+      "messages": 132,
+      "calls": 3960,
+      "cycles": 30,
+      "accepted": 240,
+      "parse_and_first_ms": 0.2948,
+      "p50_ms": 0.1124,
+      "p95_ms": 0.2092,
+      "passes": true
+    },
+    "distilled": {
+      "serialized_bytes": 11021,
+      "messages": 132,
+      "calls": 3960,
+      "cycles": 30,
+      "accepted": 180,
+      "parse_and_first_ms": 0.3487,
+      "p50_ms": 0.12285,
+      "p95_ms": 0.2388,
+      "passes": true
+    }
+  }
+}
