@@ -1,0 +1,34 @@
+# train
+网球场预订|tennis court booking|教练|coach|场馆|venue
+窗框密封|window sealing|房主|homeowner|工长|foreman
+陶瓷碗|ceramic bowl|陶工|potter|信封|envelope
+内存条|memory module|程序员|programmer|群公告|bulletin
+保冷袋|cooler bag|送货员|courier|联络簿|logbook
+皮鞋养护|shoe polish|皮匠|cobbler|账单|bill
+网店装修|store design|商户|vendor|材料|brief
+赛马门票|race ticket|骑师|jockey|小册子|booklet
+直播灯架|streaming stand|主播|streamer|群里|group chat
+班车接送|minibus ride|学生|student|墙上|wall
+板栗采摘|chestnut picking|农场主|farmer|台本|screenplay
+衣物烘干|clothes drying|室友|flatmate|回执|receipt
+车顶箱|roof box|车主|driver|会议纪要|minutes
+杂志预售|magazine preorder|编辑|editor|广播|broadcast
+吊床|hammock|营员|camper|录音笔|recorder
+家教课|tutoring|家长|parent|登记表|form
+搬家纸箱|moving box|搬运工|mover|快递单|parcel slip
+丝网印花|screen printing|设计师|designer|通知|notice
+钥匙扣|keychain|邻居|neighbor|档案|archive
+摊位出租|stall rental|摊主|stallholder|清单|list
+俱乐部年卡|club membership|会员|member|手册|handbook
+补光镜|makeup mirror|化妆师|makeup artist|剧本|play
+无线鼠标|wireless mouse|工程师|engineer|通讯录|directory
+甜点盒|dessert box|厨师|chef|微信|chat
+# dev
+手持风扇|portable fan|导游|guide|便笺|memo
+棋盘|chessboard|参赛者|competitor|影印件|printout
+包车服务|charter ride|领班|supervisor|传单|flyer
+篮球鞋|basketball shoes|队长|captain|简讯|newsletter
+橄榄油|olive oil|餐馆老板|restaurateur|收件箱|inbox
+浴巾|bath towel|健身教练|trainer|公告栏|board
+布艺沙发|fabric sofa|租客|tenant|招贴|poster
+合唱团席位|choir place|团长|director|杂志|magazine
