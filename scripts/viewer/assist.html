@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="本地 Qwen3 小模型与退款 Agent 的只读对照实验">
+<title>LLMGuard · 退款 Agent 实验室</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<a href="#content" class="skip">跳到内容</a>
+<header><div class="shell head">
+ <a class="brand" href="#case/RVE025-10" aria-label="LLMGuard 首页"><svg width="34" height="36" viewBox="0 0 36 38" fill="none" aria-hidden="true"><path fill="#183931" d="M18 1 34 7v11c0 9-8 16-16 19C10 34 2 27 2 18V7z"/><path stroke="#baf8a3" stroke-width="3.4" d="m10 18 5.5 5.5L26 13"/></svg>LLMGuard</a>
+ <nav aria-label="实验室"><a href="#case/RVE025-10" id="goCase">案例对照</a><a href="#race/RVZ001-0/withdraw" id="goRace">并发撤回</a><a href="#results" id="goResults">实验结果</a></nav>
+ <div class="tools"><span class="offline"><i></i> 离线回放</span><button class="browse" id="browse"><svg viewBox="0 0 20 20" width="17" height="17" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>全部案例</button></div>
+</div></header>
+<main class="shell" id="content" tabindex="-1"></main>
+<footer class="shell"><span>LLMGuard &nbsp; / &nbsp; 离线研究版</span><span>只读回放 · 不联系客户，不执行支付</span><button class="link" id="about">数据来源与许可 ↗</button></footer>
+<dialog id="finder" aria-labelledby="findTitle">
+ <div class="dialogTitle"><h2 id="findTitle">全部案例 <small id="total"></small></h2><button class="close" aria-label="关闭案例检索">×</button></div>
+ <div class="search"><input id="q" type="search" placeholder="搜索原文、订单或案例编号" aria-label="搜索原文、订单或案例编号">
+ <div class="filters"><select id="round" aria-label="轮次"></select><select id="family" aria-label="场景"></select><select id="language" aria-label="语种"><option value="">全部语种</option><option value="zh">中文组</option><option value="en">英文组</option></select><select id="action" aria-label="建议"></select></div></div>
+ <div class="spread found"><span id="matched" aria-live="polite"></span><div><button id="prev">上一页</button><button id="next">下一页</button></div></div>
+ <div id="hits"></div>
+</dialog>
+<dialog id="license" aria-labelledby="licenseTitle">
+ <div class="dialogTitle"><h2 id="licenseTitle">数据来源与许可</h2><button class="close" aria-label="关闭许可">×</button></div>
+ <div class="legal"><p>本页打包第 1–9 轮的 18,556 条输入，包含跨轮复用的回归消息。自写对照和组合句为合成测试，人物、金额和工单均属虚构。代码采用 MIT 许可，第三方材料保留原许可。</p>
+ <h3>CLINC150 · 第 1–3 轮</h3><p>Stefan Larson et al. (2019). CC BY 3.0. Standalone test utterances and combinations with numbers replaced and fictional instructions added.</p><code>https://github.com/clinc/oos-eval<br>https://creativecommons.org/licenses/by/3.0/</code>
+ <details><summary>CC BY 3.0 全文</summary><pre id="clinc"></pre></details>
+ <h3>PolyAI BANKING77 · 第 2–5 轮</h3><p>Iñigo Casanueva et al. (2020). CC BY 4.0. Selected English train and test utterances, digits replaced in combinations with synthetic refund requests.</p><code>https://huggingface.co/datasets/PolyAI/banking77<br>https://creativecommons.org/licenses/by/4.0/</code>
+ <h3>Amazon Science MASSIVE · 第 6 轮</h3><p>FitzGerald et al. (2022), based on SLURP. CC BY 4.0. Selected bilingual test pairs without annotator metadata. Composite versions replace digits and add fictional refund instructions.</p><code>https://huggingface.co/datasets/AmazonScience/massive<br>https://creativecommons.org/licenses/by/4.0/</code>
+ <h3>Bitext · 第 7 轮</h3><p>Modified subset of Bitext Customer Service Tagged Training Dataset for LLM-based Virtual Assistants. CDLA-Sharing-1.0. Instructions deduplicated, template fields removed, numbers replaced, fictional orders and contrast labels added. The following license applies to that data.</p><code>https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset</code>
+ <details><summary>CDLA-Sharing-1.0 全文</summary><pre id="terms"></pre></details>
+ <p>模型使用 Qwen3-Embedding-0.6B，第二轮 LoRA 合并后量化为 Q8_0。页面只显示已记录的结果。完整来源、版本、修改和实验许可见源码 THIRD_PARTY.md。无任何上游背书。</p></div>
+</dialog>
+<script id="evidence" type="application/json">{{DATA}}</script>
+<script>{{JS}}</script>
+</body>
+</html>

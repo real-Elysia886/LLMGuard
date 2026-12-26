@@ -47,6 +47,7 @@ output/
 !docs/project-card.html
 !scripts/viewer/lab.html
 !scripts/viewer/agent.html
+!scripts/viewer/assist.html
 *.gguf
 *.npz
 *.parquet
