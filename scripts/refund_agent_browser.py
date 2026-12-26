@@ -8,12 +8,77 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
-from scripts.refund_agent_data import batches
+from scripts.refund_agent_data import batches, fresh
 from scripts.refund_agent_dialogues import DIALOGUES
 from scripts.refund_agent_eval import ARMS, RESULT
 from scripts.refund_agent_isolation import ISOLATION
 from scripts.refund_eval import read
+from scripts.refund_inquiries import OUTPUT, holdout
+from scripts.refund_intent_data import stress
 from scripts.refund_scenarios import SPLITS
+
+
+def check_queue(page):
+    page.click("#reviews")
+    source = read(OUTPUT)["result"]["groups"]
+    count = 0
+    for name, items in (("inquiry", holdout()), ("test", stress()), ("previous", fresh())):
+        page.select_option("#cohort", name)
+        data = source[name]
+        selected = data["queues"]["revised"]
+        assert (
+            page.locator("#item option").evaluate_all("opts=>opts.map(o=>o.text.split(' ')[0])")
+            == selected["ids"]
+        )
+        expect(page.locator("#queueMetrics b")).to_have_text(
+            [f"{a['covered']} / {data['budget']}" for a in data["queues"].values()]
+        )
+        page.click("#prevItem")
+        expect(page.locator("#queuePosition")).to_have_text(f"{data['budget']} / {data['budget']}")
+        page.click("#nextItem")
+        if selected["negative_ids"]:
+            page.click("[data-queue=false]")
+            expect(page.locator("#queueStory")).to_contain_text("负例")
+        else:
+            expect(page.locator("[data-queue=false]")).to_be_disabled()
+        page.click("[data-queue=error]")
+        expect(page.locator("#classification")).to_contain_text("误判")
+        page.click("[data-queue=outside]")
+        expect(page.locator("#item option")).to_have_count(selected["missed_outside"])
+        page.click("[data-queue=all]")
+        rendered = page.evaluate("""() => {
+            const sel=document.querySelector('#item');
+            const read=id=>document.getElementById(id).textContent;
+            return Array.from(sel.options,(opt,i)=>{
+                sel.selectedIndex=i;
+                sel.dispatchEvent(new Event('change'));
+                return [opt.text.split(' ')[0],read('original'),read('highlighted'),
+                        document.querySelector('mark')?.textContent??null,
+                        Array.from(document.querySelectorAll('#scores b'),e=>parseFloat(e.textContent)),
+                        Array.from(document.querySelectorAll('#ranks dd'),e=>e.textContent)];
+            })}""")
+        for r, obs in zip(items, rendered, strict=True):
+            pred = data["predictions"][r.key]
+            advisory = pred["advisory"]
+            evidence = advisory["evidence"]
+            assert obs[:4] == [r.key, r.message, r.text, evidence["quote"] if evidence else None], (
+                r.key
+            )
+            assert all(
+                abs(100 * v - x) <= 0.05001
+                for v, x in zip(pred["revised"]["scores"], obs[4], strict=True)
+            )
+            for q, display in zip(data["queues"].values(), obs[5], strict=True):
+                expected = (
+                    f"第 {q['ids'].index(r.key) + 1} 位"
+                    if r.key in q["ids"]
+                    else "未进队列"
+                    if advisory["review_pool"]
+                    else "不参与"
+                )
+                assert display == expected, r.key
+            count += 1
+    return count
 
 
 def check(page, path, out):
@@ -31,7 +96,7 @@ def check(page, path, out):
     page.click("#audit summary")
     for width in (1366, 1024, 900, 768, 375, 320):
         page.set_viewport_size(dict(width=width, height=960))
-        for mode in ("tickets", "routes"):
+        for mode in ("tickets", "routes", "reviews"):
             page.click("#" + mode)
             if width in (1366, 375):
                 page.screenshot(path=out / f"{mode}-{width}.png", full_page=True)
@@ -133,6 +198,7 @@ def check(page, path, out):
                     else:
                         assert score == "未调用"
             count += 1
+    reviews = check_queue(page)
     assert not issues, issues
     print(
         "Verified",
@@ -141,7 +207,9 @@ def check(page, path, out):
         count,
         "messages,",
         2 * count,
-        "decisions, 192 isolated scores, 6 widths, no network",
+        "decisions, 192 isolated scores,",
+        reviews,
+        "review rows, 6 widths, no network",
     )
 
 

@@ -26,6 +26,7 @@ def run(
     *,
     phase="new",
     follow_up=False,
+    explain_intent=False,
 ):
     ref = read(experiment / FROZEN)
     lock = read(experiment / LOCK)
@@ -55,6 +56,7 @@ def run(
         with runtime(cpu, base, server, ref["build"]["gguf"]) as encoder:
             return predict(encoder.embed(ids), read(fit)["head"])
 
+    extra = {}
     if mode == "agent-v3":
         from scripts.refund_agent import AgentContext, Router
         from scripts.refund_agent_eval import MANIFEST, RESULT
@@ -71,8 +73,14 @@ def run(
             message, AgentContext(phase, follow_up), tokenize, infer if use_model else None
         )
         chosen = router.model
+        if explain_intent:
+            from scripts.refund_advice import explain, reviewer
+
+            if experiment.resolve() != Path(".").resolve():
+                raise ValueError("review classifier is bound to the local v3 experiment")
+            extra["triage"] = explain(reviewer(), message, result, chosen["screen"])
     else:
-        if phase != "new" or follow_up:
+        if phase != "new" or follow_up or explain_intent:
             raise ValueError("state requires agent-v3")
         result = route(message, mode, ref, lock["model"], tokenize, infer if use_model else None)
         chosen = lock["model"] if mode in ("student", "combined") else ref
@@ -80,6 +88,7 @@ def run(
         preview_only=True,
         mode=mode,
         **result,
+        **extra,
         cutoffs={k: chosen["screen"][k] for k in ("student", "teacher")},
     )
 
@@ -104,6 +113,11 @@ def main():
         help="use the manifests from a completed replication",
     )
     parser.add_argument("--review", action="store_true", help="allow at most one local Q8 call")
+    parser.add_argument(
+        "--explain",
+        action="store_true",
+        help="attach the optional four-intent review note in agent-v3",
+    )
     args = parser.parse_args()
     try:
         result = run(
@@ -116,6 +130,7 @@ def main():
             args.experiment,
             phase=args.phase,
             follow_up=args.follow_up,
+            explain_intent=args.explain,
         )
     except (
         ValueError,
@@ -128,9 +143,9 @@ def main():
     ) as exc:
         parser.exit(
             2,
-            f"Preview unavailable ({type(exc).__name__}). Check artifacts and resources in docs/refund-lab.md.\n",
+            f"Preview unavailable ({type(exc).__name__}). Check docs/refund-agent.md and docs/refund-lab.md.\n",
         )
-    print(json.dumps(result, indent=2, allow_nan=False))
+    print(json.dumps(result, indent=2, allow_nan=False, ensure_ascii=not args.explain))
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@
 <body>
 <header><div class="wrap top">
   <div class="brand"><svg width="26" height="30" viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M3 4H29V21L16 32L3 21Z" stroke="currentColor" stroke-width="3"/><path d="M10 16L15 21L23 12" stroke="currentColor" stroke-width="3"/></svg>LLMGuard</div>
-  <nav aria-label="切换实验"><button id="tickets" aria-pressed="true">工单回放</button><button id="routes" aria-pressed="false">路由对照</button></nav>
+  <nav aria-label="切换实验"><button id="tickets" aria-pressed="true">工单回放</button><button id="routes" aria-pressed="false">路由对照</button><button id="reviews" aria-pressed="false">复核队列</button></nav>
   <div class="tag">离线只读</div>
 </div></header>
 <main class="wrap">
@@ -83,6 +83,37 @@
     <article class="panel">
       <h2>两版决策记录</h2><div id="arms"></div>
       <p class="caption">分数是分类间隔，不能当作成功概率。保留候选后仍需宿主核验与审批，转人工不计为正确提案。</p>
+    </article>
+  </div>
+</section>
+<section id="queue" hidden>
+  <div class="lead row"><div><small>AGENT &nbsp; / &nbsp; 03 &nbsp; 人工复核优先级</small>
+    <h1>名额有限，哪些漏提值得再看？</h1><p>对被学生或 Q8 否决的消息排序。进入队列只表示建议人工复查，不增加退款提案。</p></div>
+    <select id="cohort" aria-label="选择复核分区"><option value="inquiry">新增咨询测试 · 128</option><option value="test">复杂表达回归 · 160</option><option value="previous">旧样本回归 · 192</option></select>
+  </div>
+  <div class="metrics" id="queueMetrics"></div>
+  <p id="queueCaption" class="caption"></p>
+  <div class="columns">
+    <article class="panel">
+      <div class="row"><h2>逐条复查</h2><span class="muted" id="queuePosition"></span></div>
+      <div class="pills" id="queueFilters"></div>
+      <div class="row browse">
+        <select id="item" aria-label="选择复核消息"></select>
+        <button id="prevItem" aria-label="上一条复核消息">‹</button><button id="nextItem" aria-label="下一条复核消息">›</button>
+      </div>
+      <div class="row slim"><b id="routeLabel"></b><span id="itemGold" class="label"></span></div>
+      <blockquote id="original"></blockquote>
+      <strong>遮盖文本与分数变化</strong>
+      <p id="highlighted"></p><p class="caption" id="sensitivity"></p>
+      <p id="queueStory" class="story"></p>
+    </article>
+    <article class="panel">
+      <h2>四分类学生怎么看？</h2>
+      <div id="scores"></div>
+      <dl id="classification"></dl>
+      <h2>同一条消息，能排进队列吗？</h2>
+      <dl id="ranks"></dl>
+      <p class="caption">用校准后的“申请”和“确认”分数之和排序。模型分数只反映合成语料上的意图判断。高分不能证明客户已授权。</p>
     </article>
   </div>
 </section>

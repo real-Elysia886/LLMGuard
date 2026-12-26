@@ -14,11 +14,56 @@ from scripts.refund_agent_eval import ARMS, MANIFEST, RESULT
 from scripts.refund_agent_isolation import ISOLATION
 from scripts.refund_data import ROOT
 from scripts.refund_eval import read
+from scripts.refund_inquiries import OUTPUT, holdout
+from scripts.refund_inquiries import verify as check_inquiries
+from scripts.refund_intent_data import label, stress
 from scripts.refund_scenarios import SPLITS
 from scripts.refund_trial import LOCK
 
 ASSETS = ROOT / "scripts/viewer"
 DEFAULT = Path("output/LLMGuard-Agent.html")
+
+
+def review_data():
+    """Keep the diagnostic classification separate from the admitted review queue."""
+    from scripts.refund_agent_data import fresh
+
+    groups = check_inquiries()["groups"]
+    reviews = {}
+    for split, items in (("inquiry", holdout()), ("test", stress()), ("previous", fresh())):
+        data = groups[split]
+        messages = []
+        for r in items:
+            p = data["predictions"][r.key]
+            a = p["advisory"]
+            messages.append(
+                dict(
+                    key=r.key,
+                    lang=r.lang,
+                    message=r.message,
+                    masked=r.text,
+                    gold=label(r),
+                    path=a["source"],
+                    action=a["action"],
+                    reason=a["reason"],
+                    evidence=a["evidence"],
+                    before=p["original"]["ending"],
+                    after=p["revised"],
+                )
+            )
+        metrics = {
+            k: dict(f1=v["all"]["macro_f1"], other=v["all"]["matrix"][3][3])
+            for k, v in data["classification"].items()
+        }
+        reviews[split] = dict(
+            items=messages,
+            stats=metrics,
+            budget=data["budget"],
+            pool=data["pool"],
+            queues=data["queues"],
+            missed=data["v3"]["missed"],
+        )
+    return dict(groups=reviews, digest=sha(OUTPUT))
 
 
 def payload():
@@ -47,6 +92,7 @@ def payload():
         summary=report["summary"]["results"],
         isolated=read(ISOLATION)["scores"],
         diagnosis=verified["isolated"],
+        review=review_data(),
         cuts=dict(combined=read(LOCK)["model"]["screen"], v3=read(MANIFEST)["screen"]),
     )
 

@@ -204,12 +204,90 @@ get("language").onchange=redraw;
 get("split").onchange=()=>{filter="gain";get("language").value="";redraw();};
 get("prevRow").onclick=()=>{pos=(pos+pool.length-1)%pool.length;specimen();};
 get("nextRow").onclick=()=>{pos=(pos+1)%pool.length;specimen();};
-function view(compare){
-  get("dialogues").hidden=compare;get("comparison").hidden=!compare;
-  pressed(get("tickets"),!compare);pressed(get("routes"),compare);
+const intents={direct:"申请",confirm:"确认",withdraw:"撤回",other:"其他"};
+const methods={margin:"原分数",full:"仅全文",ending:"加入末句",revised:"补充咨询后"};
+const isPositive=r=>["direct","confirm"].includes(r.gold);
+const isMissed=r=>isPositive(r)&&r.action!=="require_approval";
+let group,subset,index=0;
+function reviewItems(filter="selected"){
+  group=data.review.groups[get("cohort").value];
+  const {queues,items,budget,missed,stats}=group, revised=queues.revised;
+  const metrics=get("queueMetrics");metrics.replaceChildren();
+  for(const [key,label] of Object.entries(methods)){
+    const summary=queues[key],box=make("div",label+" · 覆盖漏提");
+    box.append(make("b",summary.covered+" / "+budget),make("small","含撤回 "+summary.withdrawals+" 条"));
+    metrics.append(box);
+  }
+  put("queueCaption","v3 漏提 "+missed+" 笔，可供额外复核的正负例共 "+group.pool+" 条。补入 48 条训练样本后，四分类宏 F1 从 "+stats.ending.f1.toFixed(3)+" 变为 "+stats.revised.f1.toFixed(3)+"。上方分母是每种方法的复核名额。");
+  const lookup=new Map(items.map(r=>[r.key,r]));
+  const picked=revised.ids.map(id=>lookup.get(id));
+  const options={
+    selected:["排入队列",picked],
+    false:["排入的负例",picked.filter(r=>!isPositive(r))],
+    outside:["仍在队外",items.filter(r=>isMissed(r)&&!picked.includes(r))],
+    error:["分类错误",items.filter(r=>r.gold!==r.after.intent).sort((a,b)=>b.after.confidence-a.after.confidence)],
+    all:["全部",items]
+  };
+  const bar=get("queueFilters");bar.replaceChildren();
+  for(const [id,[name,batch]] of Object.entries(options)){
+    const btn=make("button",name+" "+batch.length);
+    btn.dataset.queue=id;btn.disabled=!batch.length;pressed(btn,id===filter);
+    btn.onclick=()=>{reviewItems(id);bar.querySelector("[aria-pressed=true]").focus();};
+    bar.append(btn);
+  }
+  subset=options[filter][1];index=0;
+  const input=get("item");input.replaceChildren();
+  subset.forEach((r,i)=>input.add(new Option(r.key+" · "+(r.lang==="zh"?"中文":"英文"),i)));
+  showItem();
 }
-get("tickets").onclick=()=>view(false);
-get("routes").onclick=()=>view(true);
-put("digest",data.digest.slice(0,16));
-get("digest").title=data.digest;
-showCase();redraw();
+function showItem(){
+  const r=subset[index],ev=r.evidence, scores=get("scores");
+  const included=group.queues.revised.ids.includes(r.key);
+  put("queuePosition",(index+1)+" / "+subset.length);
+  get("item").selectedIndex=index;
+  put("routeLabel",r.key+" · "+pathNames[r.path]);
+  put("itemGold","标注 · "+intents[r.gold]);put("original",r.message);
+  const text=get("highlighted");
+  if(ev){
+    text.replaceChildren(r.masked.slice(0,ev.start),make("mark",ev.quote),r.masked.slice(ev.end));
+    put("sensitivity","移除高亮部分后，预测类别的原始分数"+(ev.margin_drop>=0?"下降 ":"上升 ")+Math.abs(ev.margin_drop).toFixed(3)+"。这是删句对照，不能证明客户意愿。");
+  }else{
+    text.textContent=r.masked;
+    put("sensitivity","宿主已停止处理。右侧分数来自单独的分类评测，未用于这条消息的路由。");
+  }
+  const story=included ? (isPositive(r)?"队列覆盖了这笔漏提。仍需人工判断，未生成新提案。":"这是进入额外队列的负例，占用一次人工复核名额。")
+    : r.action==="rank_for_review" ? (isPositive(r)?"这笔漏提没有排进复核名额。":"这条负例没有排进复核名额。")
+    : r.action==="require_approval" ? "原路由已保留这笔请求，仍需独立审批。"
+    : r.action==="existing_review" ? "原流程已经转交人工，不占用额外复核名额。":"宿主处理的消息不参与额外排序。";
+  put("queueStory",story);
+  scores.replaceChildren();
+  Object.values(intents).forEach((name,j)=>{
+    const pct=r.after.scores[j]*100;
+    const row=make("div","","lane"),track=make("div",""),fill=make("i","");
+    fill.style.width=pct+"%";track.append(fill);
+    row.append(make("span",name),track,make("b",pct.toFixed(1)+"%"));scores.append(row);
+  });
+  const cls=get("classification");cls.replaceChildren();
+  term(cls,"补样前 → 补样后",intents[r.before.intent]+" → "+intents[r.after.intent]);
+  term(cls,"分类结果",r.after.intent===r.gold?"符合标注":"误判");
+  term(cls,"复核排序分",(r.after.priority*100).toFixed(2)+"%");
+  const ranks=get("ranks");ranks.replaceChildren();
+  for(const [key,label] of Object.entries(methods)){
+    const i=group.queues[key].ids.indexOf(r.key);
+    term(ranks,label,i>=0?"第 "+(i+1)+" 位":r.action==="rank_for_review"?"未进队列":"不参与");
+  }
+}
+get("cohort").onchange=()=>reviewItems();
+get("item").onchange=e=>{index=e.target.selectedIndex;showItem();};
+get("prevItem").onclick=()=>{index=(index+subset.length-1)%subset.length;showItem();};
+get("nextItem").onclick=()=>{index=(index+1)%subset.length;showItem();};
+const views={tickets:"dialogues",routes:"comparison",reviews:"queue"};
+function view(active){
+  for(const [btn,area] of Object.entries(views)){
+    get(area).hidden=active!==btn;pressed(get(btn),active===btn);
+  }
+  const hash=active==="reviews"?data.review.digest:data.digest;
+  put("digest",hash.slice(0,16));get("digest").title=hash;
+}
+for(const btn of Object.keys(views))get(btn).onclick=()=>view(btn);
+showCase();redraw();reviewItems();view("tickets");

@@ -73,7 +73,13 @@ footer{border-top:1px solid var(--line);margin:26px 0 24px;padding-top:16px;flex
 .metrics div:first-child{border:0}
 .metrics b{display:block;font-size:25px;line-height:1.5}
 .metrics small{display:block;letter-spacing:0;font-weight:400;color:#cedeD7}
-#filters{margin:16px 0}
+#filters,#queueFilters{margin:16px 0}
+#item{flex:1}
+#highlighted{margin-top:10px;padding:12px 14px;line-height:1.75;border-radius:8px;background:var(--paper);overflow-wrap:anywhere}
+mark{color:#164738;background:#d5efab;border-radius:3px}
+#queue .lane{grid-template-columns:60px 1fr 66px}
+#ranks{font-size:13px}
+#classification{margin:12px 0 18px;border-block:1px solid var(--line)}
 .browse{gap:6px}
 .browse select{min-width:0;padding:6px}
 #key{flex:1}
@@ -96,3 +102,10 @@ footer{border-top:1px solid var(--line);margin:26px 0 24px;padding-top:16px;flex
   .toolbar select,.lead select{width:100%}button,select{min-height:42px}blockquote{font-size:16px}
 }
 @media(max-width:375px){.top{gap:7px}.brand{font-size:15px}nav button{font-size:13px}.metrics div{padding:0 9px}.metrics b{font-size:18px}.metrics small{font-size:11px}#order{font-size:12px}#steps small{max-width:70px}.browse button{padding:5px 8px}}
+@media(max-width:420px){
+  .top{height:auto;flex-wrap:wrap;justify-content:space-between;padding:10px 0 0;gap:4px}
+  .top nav{width:100%;order:3;justify-content:space-between}
+  .tag{display:block;font-size:12px}nav button{flex:1}
+  .metrics div{padding-inline:10px}.metrics b{font-size:18px}
+  #queue h2{font-size:16px}#queue .label{font-size:12px}
+}
