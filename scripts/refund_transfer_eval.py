@@ -186,7 +186,14 @@ def measure(args):
                         flush=True,
                     )
                     raise RuntimeError(f"stopped at {r.key}, retained journal")
-                require(len(calls) == row["calls"] <= 1 and "plan" in row, "unexpected calls")
+                require(len(calls) == row["calls"] <= 1, "unexpected calls")
+                if "plan" not in row:
+                    require(
+                        row["action"] == "discard"
+                        and not calls
+                        and row["reason"] in ("amount", "scope", "balance"),
+                        "host decision",
+                    )
                 if calls:
                     row["vector"] = base64.b64encode(PACK.pack(*calls[0])).decode("ascii")
                 records[r.key] = row
