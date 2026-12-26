@@ -10,7 +10,7 @@ from scripts.refund_agent import (
     LOCK,
     PHASES,
     AgentContext,
-    route_request,
+    Router,
     select_v3_screen,
     v3_model,
     validate_decision,
@@ -47,8 +47,8 @@ def test_host_lifecycle_states_skip_inference(lock, phase):
         calls.append(ids)
         raise AssertionError("state gate called Q8")
 
-    result = route_request(
-        "SNZ001 请退我 15 元。", AgentContext(phase), lock, lambda _: [151643], infer
+    result = Router(lock).route(
+        "SNZ001 请退我 15 元。", AgentContext(phase), lambda _: [151643], infer
     )
     assert result["path"] == "state" and result["calls"] == 0 and not result["keep"]
     assert not calls
@@ -56,10 +56,9 @@ def test_host_lifecycle_states_skip_inference(lock, phase):
 
 
 def test_followup_is_host_owned_even_before_model_scoring(lock):
-    result = route_request(
+    result = Router(lock).route(
         "SNZ001 请退我 15 元。",
         AgentContext("new", follow_up=True),
-        lock,
         lambda _: [151643],
         lambda _: pytest.fail("follow-up reached Q8"),
     )
@@ -75,10 +74,9 @@ def test_new_request_masks_identifiers_and_can_reach_q8(lock):
         seen.append(text)
         return tokens
 
-    result = route_request(
+    result = Router(lock).route(
         "SNZ001 这袋猫粮破了个小口，给我退15元吧。",
         AgentContext(),
-        lock,
         tokenize,
         lambda ids: 1.0,
     )

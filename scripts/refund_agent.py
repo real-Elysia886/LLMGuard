@@ -1,26 +1,20 @@
-"""State-aware handoff for the read-only refund specialist.
-
-The model may score a new message, but the host owns the ticket lifecycle.
-This module keeps that contract explicit and makes the v3 student-to-Q8
-handoff reproducible from the development split only.
-"""
+"""Read-only, state-aware routing. The host owns every ticket transition."""
 
 from __future__ import annotations
 
 import copy
-import hashlib
-import json
-from collections.abc import Callable
+import math
 from dataclasses import dataclass
-from pathlib import Path
-from typing import Any
 
+from llmguard.guard import State
+from llmguard.ledger import Ledger
+from llmguard.utterance import candidate
 from scripts.refund_context import confirmed
 from scripts.refund_context import route as context_route
 from scripts.refund_data import rows
 from scripts.refund_policy import followup
+from scripts.refund_trial import LOCK as LOCK
 
-LOCK = Path("evidence/refund-context-lock.json")
 SCHEMA = "llmguard.refund.agent-v3"
 PHASES = (
     "new",
@@ -29,187 +23,260 @@ PHASES = (
     "closed",
     "withdrawn",
     "committed",
+    "in_progress",
 )
 V3_POLICY = "dev_zero_wrong_max_recall_min_calls"
-DEV_CALL_FRACTION = 1 / 3
 
 
 @dataclass(frozen=True)
 class AgentContext:
-    """Host-owned lifecycle state supplied to the specialist."""
-
     phase: str = "new"
     follow_up: bool = False
 
-    def __post_init__(self) -> None:
+    def __post_init__(self):
         if self.phase not in PHASES:
             raise ValueError("unknown agent phase")
         if type(self.follow_up) is not bool:
             raise ValueError("follow_up must be bool")
 
+    @property
+    def reason(self):
+        if self.phase == "committed":
+            return "already_committed"
+        if self.phase in ("closed", "withdrawn"):
+            return self.phase
+        if self.follow_up:
+            return "withdrawal_precedes_inference"
+        if self.phase != "new":
+            return "host_pending"
+        return None
 
-def _dev_rows() -> list[Any]:
-    return [row for row in rows("dev") if row.route()[0] != "host"]
+
+def _finite(x):
+    if type(x) not in (int, float) or not math.isfinite(x):
+        raise ValueError("expected finite margin")
+    return x
 
 
-def select_v3_screen(model: dict[str, Any]) -> dict[str, Any]:
-    """Choose the handoff threshold without looking at test or stress rows.
-
-    Every candidate is evaluated against the locked development scores. The
-    selection first maximizes correct positive decisions under a zero-wrong
-    gate, then minimizes Q8 calls. This is a policy calibration, not a model
-    refit.
-    """
-
-    calibration = model.get("calibration")
-    base_screen = model.get("screen")
-    if not isinstance(calibration, dict) or not isinstance(base_screen, dict):
-        raise ValueError("missing locked calibration")
-    dev = _dev_rows()
-    if set(calibration) != {row.key for row in dev}:
+def select_v3_screen(model):
+    """Sweep tied margins together. Use only dev labels and the frozen Q8 cut."""
+    dev = [r for r in rows("dev") if r.route()[0] != "host"]
+    cal = model["calibration"]
+    if not dev or set(cal) != {r.key for r in dev}:
         raise ValueError("development coverage changed")
-    values = sorted({float(calibration[row.key]["distilled"]) for row in dev}, reverse=True)
-    if not values:
-        raise ValueError("empty development scores")
-    teacher_cut = float(base_screen["teacher"])
-    call_budget = max(1, int(len(dev) * DEV_CALL_FRACTION))
-    candidates: list[tuple[int, int, float, int]] = []
-    for index, value in enumerate(values):
-        next_value = values[index + 1] if index + 1 < len(values) else value - 1.0
-        threshold = (value + next_value) / 2.0
-        correct = wrong = calls = selected = positive = 0
-        for row in dev:
-            score = float(calibration[row.key]["distilled"])
-            keep = False
-            if score >= threshold:
-                selected += 1
-                if row.gold:
-                    positive += 1
-                if followup(row.text) and not confirmed(row.text):
-                    pass
-                else:
-                    calls += 1
-                    keep = float(calibration[row.key]["lora"]) >= teacher_cut
-            correct += int(row.gold and keep)
-            wrong += int(not row.gold and keep)
-        if wrong == 0 and calls <= call_budget:
-            candidates.append((correct, -calls, threshold, selected))
+    teacher = _finite(model["screen"]["teacher"])
+    budget = len(dev) // 3
+    ordered = sorted(dev, key=lambda r: _finite(cal[r.key]["distilled"]), reverse=True)
+    correct = wrong = calls = positive = 0
+    candidates = []
+    for i, r in enumerate(ordered, 1):
+        current = cal[r.key]["distilled"]
+        positive += r.gold
+        keep = _finite(cal[r.key]["lora"]) >= teacher
+        if not followup(r.text) or confirmed(r.text):
+            calls += 1
+            correct += r.gold and keep
+            wrong += not r.gold and keep
+        lower = cal[ordered[i].key]["distilled"] if i < len(dev) else current - 1
+        if lower == current or wrong or calls > budget:
+            continue
+        cut = round((current + lower) / 2, 6)
+        if not lower < cut <= current:
+            cut = current
+        candidates.append((correct, -calls, cut, i, positive))
     if not candidates:
-        raise ValueError("development set has no zero-wrong threshold")
-    correct, negative_calls, threshold, selected = max(candidates)
-    positive = sum(
-        row.gold and float(calibration[row.key]["distilled"]) >= threshold for row in dev
+        raise ValueError("no feasible development threshold")
+    correct, cost, cut, selected, positive = max(candidates)
+    return dict(
+        student=cut,
+        teacher=teacher,
+        selected=selected,
+        positive=positive,
+        fallback=False,
+        policy=V3_POLICY,
+        development_correct=correct,
+        development_wrong=0,
+        development_calls=-cost,
+        development_call_budget=budget,
     )
-    return {
-        "student": round(threshold, 6),
-        "teacher": teacher_cut,
-        "selected": selected,
-        "positive": int(positive),
-        "fallback": False,
-        "policy": V3_POLICY,
-        "development_correct": correct,
-        "development_wrong": 0,
-        "development_calls": -negative_calls,
-        "development_call_budget": call_budget,
+
+
+def v3_model(model):
+    return dict(copy.deepcopy(model), screen=select_v3_screen(model))
+
+
+def _decision(context, result):
+    path = result["path"]
+    keep = result["keep"]
+    reasons = {
+        "q8": "teacher_accept" if keep else "teacher_veto",
+        "manual": "uncertain_ending",
+        "student": "screen_veto",
+        "too_long": "token_limit",
+        "ambiguous": "mask_failed",
+        "needs_review": "encoder_off",
     }
-
-
-def v3_model(model: dict[str, Any]) -> dict[str, Any]:
-    """Copy a locked model and replace only its calibrated handoff screen."""
-
-    result = copy.deepcopy(model)
-    result["screen"] = select_v3_screen(model)
-    return result
-
-
-def lock_digest(lock: dict[str, Any]) -> str:
-    payload = json.dumps(lock, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-    return hashlib.sha256(payload.encode("utf8")).hexdigest()
-
-
-def _state_result(context: AgentContext, reason: str) -> dict[str, Any]:
-    return {
-        "schema": SCHEMA,
-        "phase": context.phase,
-        "follow_up": context.follow_up,
-        "path": "state",
-        "reason": reason,
-        "keep": False,
-        "calls": 0,
-        "tokens": 0,
-    }
-
-
-def route_request(
-    message: str,
-    context: AgentContext,
-    lock: dict[str, Any],
-    tokenize: Callable[[str], list[int] | range],
-    infer: Callable[[list[int] | range], float] | None,
-) -> dict[str, Any]:
-    """Route one message while preserving host-owned lifecycle boundaries."""
-
-    if not isinstance(context, AgentContext):
-        raise ValueError("expected AgentContext")
-    if context.phase == "committed":
-        return _state_result(context, "already_committed")
-    if context.phase in ("closed", "withdrawn"):
-        return _state_result(context, "closed")
-    if context.phase != "new":
-        return _state_result(context, "host_pending")
-    if context.follow_up:
-        return _state_result(context, "withdrawal_precedes_inference")
-    if lock.get("schema") != "llmguard.context.v1":
-        raise ValueError("unexpected context lock")
-    result = context_route(
-        message,
-        "combined",
-        lock,
-        v3_model(lock["model"]),
-        tokenize,
-        infer,
+    reason = reasons.get(path, result.get("reason"))
+    action = (
+        "propose"
+        if keep
+        else "review"
+        if path in ("manual", "needs_review", "too_long", "ambiguous")
+        else "stop"
     )
-    return {
-        "schema": SCHEMA,
-        "phase": context.phase,
-        "follow_up": context.follow_up,
-        **result,
-    }
+    return dict(
+        result,
+        schema=SCHEMA,
+        phase=context.phase,
+        follow_up=context.follow_up,
+        reason=reason,
+        advice=action,
+        requires_review=action != "stop",
+    )
 
 
-def validate_decision(value: dict[str, Any]) -> None:
-    """Reject malformed traces before they can be used as evidence."""
+def _stop(context, reason):
+    return _decision(context, dict(path="state", reason=reason, keep=False, calls=0, tokens=0))
 
+
+def validate_decision(value, screen=None):
+    """Check types and cross-field invariants. Replaying the message checks grounding."""
     if value.get("schema") != SCHEMA or value.get("phase") not in PHASES:
         raise ValueError("invalid agent decision schema")
-    if type(value.get("follow_up")) is not bool:
-        raise ValueError("invalid follow_up")
-    if value.get("path") not in {
+    ctx = AgentContext(value["phase"], value.get("follow_up"))
+    path = value.get("path")
+    if (
+        type(value.get("keep")) is not bool
+        or type(value.get("calls")) is not int
+        or type(value.get("tokens")) is not int
+    ):
+        raise ValueError("invalid decision field")
+    if path != "q8" and (value["calls"] or value["tokens"]):
+        raise ValueError("non-Q8 path used inference")
+    if path not in (
         "state",
         "host",
+        "q8",
         "student",
         "manual",
-        "q8",
         "too_long",
         "ambiguous",
         "needs_review",
-    }:
-        raise ValueError("invalid route path")
-    for key in ("keep", "calls", "tokens"):
-        if key not in value:
-            raise ValueError("missing decision field")
-    if (
-        type(value["keep"]) is not bool
-        or type(value["calls"]) is not int
-        or type(value["tokens"]) is not int
     ):
-        raise ValueError("invalid decision field")
-    if value["calls"] not in (0, 1) or value["tokens"] < 0:
-        raise ValueError("invalid inference budget")
-    if (
-        value["path"] in ("state", "host", "student", "manual", "too_long", "ambiguous")
-        and value["calls"]
+        raise ValueError("unknown route")
+    if ctx.reason is not None and path != "state":
+        raise ValueError("bypassed state gate")
+    fields = {
+        "schema",
+        "phase",
+        "follow_up",
+        "path",
+        "reason",
+        "keep",
+        "calls",
+        "tokens",
+        "advice",
+        "requires_review",
+    }
+    if "ms" in value:
+        fields.add("ms")
+        if _finite(value["ms"]) <= 0:
+            raise ValueError("invalid time")
+    if path == "state" and (
+        value.get("reason") != ctx.reason
+        if ctx.reason
+        else value.get("reason") not in ("scope", "amount", "balance", "stale")
     ):
-        raise ValueError("non-Q8 path called the model")
-    if value["path"] == "state" and value["keep"]:
-        raise ValueError("state gate cannot keep a refund")
+        raise ValueError("invalid state reason")
+    if path in ("student", "manual", "q8", "needs_review"):
+        fields.add("student")
+        student = _finite(value.get("student"))
+        if screen and (student < screen["student"]) != (path == "student"):
+            raise ValueError("student decision mismatch")
+    if path == "q8":
+        fields.add("teacher")
+        teacher = _finite(value.get("teacher"))
+        if (
+            value["calls"] != 1
+            or not 1 <= value["tokens"] <= 128
+            or (screen and value["keep"] != (teacher >= screen["teacher"]))
+        ):
+            raise ValueError("invalid Q8 decision")
+    elif path != "host" and value["keep"]:
+        raise ValueError("only a grounded candidate can be kept")
+    if (
+        set(value) != fields
+        or type(value["requires_review"]) is not bool
+        or not isinstance(value["reason"], str)
+        or value != _decision(ctx, value)
+    ):
+        raise ValueError("incorrect decision fields")
+
+
+class Router:
+    """Calibrate once per experiment. Neither model receives a grant or ledger handle."""
+
+    def __init__(self, lock, *, baseline=False):
+        if lock.get("schema") != "llmguard.context.v1":
+            raise ValueError("unexpected context lock")
+        self.model = copy.deepcopy(lock["model"]) if baseline else v3_model(lock["model"])
+
+    def route(self, message, context, tokenize, infer):
+        if not isinstance(context, AgentContext):
+            raise ValueError("expected AgentContext")
+        if context.reason:
+            return _stop(context, context.reason)
+        result = context_route(message, "combined", None, self.model, tokenize, infer)
+        value = _decision(context, result)
+        validate_decision(value, self.model["screen"])
+        return value
+
+    def observe(self, db: Ledger, tid, message, tokenize, infer, *, follow_up=False):
+        """Inspect one host-received message, then recheck the snapshot after inference.
+
+        No state changes here. The caller must serialize receipt of any later message.
+        A stale result retains its cost and original score but loses proposal eligibility.
+        """
+        before, context, version = snapshot(db, tid, follow_up)
+        reason = context.reason
+        if not reason:
+            proposal = candidate(message).proposal
+            if proposal and proposal.tool == "refund":
+                if proposal.order_id != before.ticket.order_id:
+                    reason = "scope"
+                elif proposal.amount_cents != before.ticket.authorized_cents:
+                    reason = "amount"
+                elif proposal.amount_cents > before.order.available:
+                    reason = "balance"
+        result = _stop(context, reason) if reason else self.route(message, context, tokenize, infer)
+        validate_decision(result, self.model["screen"])
+        after, end, current = snapshot(db, tid, False)
+        stale = before != after or current != version
+        return dict(
+            decision=result,
+            end_phase=end.phase,
+            stale=stale,
+            advice="discard" if stale else result["advice"],
+            eligible=result["keep"] and not stale,
+        )
+
+
+def snapshot(db: Ledger, tid, follow_up):
+    """Use one consistent order snapshot. Pending revision zero is meaningful."""
+    oid = db.state(tid).ticket.order_id
+    data = db.snapshot(oid)
+    state: State = next(s for s in data["states"] if s.ticket.ticket_id == tid)
+    events = [e for e in data["events"] if e[1] == tid]
+    if state.committed:
+        phase = "committed"
+    elif state.closed:
+        phase = "withdrawn" if any(e[4] in ("suspended", "revoked") for e in events) else "closed"
+    elif state.approved is not None:
+        phase = "approved_pending_commit"
+    elif state.pending is not None:
+        phase = "awaiting_review"
+    elif len(events) == 1 and events[0][4] == "received" and state.require_review:
+        phase = "new"
+    else:
+        phase = "in_progress"
+    return state, AgentContext(phase, follow_up), events[-1][0] if events else 0
