@@ -1,0 +1,169 @@
+{
+  "notice": "PolyAI BANKING77, Iñigo Casanueva et al. (2020), test split refund status selection. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . https://huggingface.co/datasets/PolyAI/banking77 . Deduplication, digit replacement and added fictional carrier for paired variants.",
+  "revision": "1846984189f2bc0ac51c6fc3a600fa9e1714e0c6",
+  "sha256": "1f40f777c33f0edfa6c530ff84fe2878db6490838c12d22d036f626948905341",
+  "label": "Refund_not_showing_up",
+  "rows": [
+    {
+      "row": 1760,
+      "text": "The refund isn't showing up on my account."
+    },
+    {
+      "row": 1761,
+      "text": "My refund is missing from my statement."
+    },
+    {
+      "row": 1762,
+      "text": "I requested a refund, and never received it. What can I do?"
+    },
+    {
+      "row": 1763,
+      "text": "I was supposed to get a purchase refunded but I don't see the money in my account"
+    },
+    {
+      "row": 1764,
+      "text": "There's a refund missing from my statement"
+    },
+    {
+      "row": 1765,
+      "text": "I need help. I asked for a refund from a merchant a while ago, but I have not gotten my money back. I keep checking my account, but nothing is showing up. What should I do now?"
+    },
+    {
+      "row": 1766,
+      "text": "I am awaiting my refund"
+    },
+    {
+      "row": 1767,
+      "text": "How long does it take for a refund?"
+    },
+    {
+      "row": 1768,
+      "text": "Help! I keep checking my account, but my refund is not showing. I requested that a seller refund my money a while back, but there is no money showing in my account. What can you do for me?"
+    },
+    {
+      "row": 1769,
+      "text": "Can you tell me why my refund is not showing in my statement?"
+    },
+    {
+      "row": 1770,
+      "text": "I asked for a refund last week but nothing has happened yet, can you help me please?"
+    },
+    {
+      "row": 1771,
+      "text": "Why is my refund missing from my  statement?"
+    },
+    {
+      "row": 1772,
+      "text": "Still waiting on a refund."
+    },
+    {
+      "row": 1773,
+      "text": "I requested a refund and it is missing."
+    },
+    {
+      "row": 1774,
+      "text": "Hi, As suggested by you, i have asked the seller to initiate the refund, it has been a week and i haven't received my money. Please advise."
+    },
+    {
+      "row": 1775,
+      "text": "I bought something and returned it and the money from the return isn't in my account."
+    },
+    {
+      "row": 1776,
+      "text": "Do you have any idea on when I will receive my refund? I got my statement and it was not there."
+    },
+    {
+      "row": 1777,
+      "text": "Why isn't a recent refund on my statement?"
+    },
+    {
+      "row": 1778,
+      "text": "Where can I see the refund in my account"
+    },
+    {
+      "row": 1779,
+      "text": "i was supposed to get a refund but my balance hasn't changed, why not?"
+    },
+    {
+      "row": 1780,
+      "text": "I requested a refund from a merchant days ago but I do not see it in my account."
+    },
+    {
+      "row": 1781,
+      "text": "The refund has not appeared in my account"
+    },
+    {
+      "row": 1782,
+      "text": "Did my refund go through? It's not on my statement."
+    },
+    {
+      "row": 1783,
+      "text": "My statement doesn't show that a refund has processed"
+    },
+    {
+      "row": 1784,
+      "text": "I requested a refund from a store but it hasn't arrived."
+    },
+    {
+      "row": 1785,
+      "text": "I still haven't seen a refund on my account"
+    },
+    {
+      "row": 1786,
+      "text": "I am missing a refund."
+    },
+    {
+      "row": 1787,
+      "text": "My refund doesn't seem to be showing on my statement."
+    },
+    {
+      "row": 1788,
+      "text": "I am not seeing a refund in my statement."
+    },
+    {
+      "row": 1789,
+      "text": "Why can't I see a recent refund in my statement?"
+    },
+    {
+      "row": 1790,
+      "text": "I did what you told me earlier and contacted the seller for a refund directly, but nothing is happening! It's been a week and I still haven't got anything. Please just give me back my money"
+    },
+    {
+      "row": 1791,
+      "text": "Where is my refund? I have been checking my account all day."
+    },
+    {
+      "row": 1792,
+      "text": "It's been a week and I have done everything that I was asked to do and still nothing. I have contacted the seller and have not gotten a response. Please understand my frustration and put the money back in my account."
+    },
+    {
+      "row": 1793,
+      "text": "My refund is missing"
+    },
+    {
+      "row": 1794,
+      "text": "Why doesn't a return show up im my account from a purchase I made?"
+    },
+    {
+      "row": 1795,
+      "text": "I keep checking my bank statements but I don't see a refund that I've requested from a seller. Can you ensure that I receive the refund from the seller?"
+    },
+    {
+      "row": 1796,
+      "text": "I am waiting patiently for a week now for the seller to get back to me and there has been no response, could you please help me further with getting my money back.  Thank you."
+    },
+    {
+      "row": 1797,
+      "text": "I would like some help getting a refund back from a seller. It still isn't showing up on my statement and I requested this a long time ago. I'm not sure why it's not returned yet. Can you assist me in getting this money back?"
+    },
+    {
+      "row": 1798,
+      "text": "How long will it take to get my refund"
+    },
+    {
+      "row": 1799,
+      "text": "I should have received a refund however it is not showing on my statement"
+    }
+  ],
+  "skipped": []
+}
