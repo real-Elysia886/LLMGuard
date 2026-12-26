@@ -26,3 +26,9 @@ The [CLINC150 dataset](https://github.com/clinc/oos-eval) by Stefan Larson and c
 ## Independent support transfer
 
 The transfer ablation uses a balanced subset of the [Bitext customer support dataset](https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset), revision `430d1a89bd93bd1fa23c16f29dd53e73f0087443`, released under [CDLA-Sharing-1.0](https://cdla.dev/sharing-1-0/). `evidence/bitext-refund.json` retains only selected instructions, intents and deterministic fictional carrier fields. The source file digest and split are recorded in that manifest. The complete license text is in `evidence/bitext-LICENSE.txt`. The corpus fits a read-only semantic head and does not grant the model order, approval or ledger access.
+
+## Bilingual context evaluation
+
+The later BANKING77 evidence also includes selected English utterances in their original splits. We deduplicate the text, substitute numbers when composing messages, append fictional instructions and add routing labels. The original sentences and label names remain subject to CC BY 4.0.
+
+[MASSIVE](https://huggingface.co/datasets/AmazonScience/massive), Amazon Science, FitzGerald et al. (2022), based on SLURP, is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [paired subset](evidence/massive-dialogue.json) preserves selected Chinese and English test utterances, IDs, intents and scenarios, with the source revision and file hashes. We omit annotator metadata, replace digits in composite variants and add synthetic refund messages. Derived evaluation labels are ours. These examples do not establish an actual refund intention or imply endorsement.
