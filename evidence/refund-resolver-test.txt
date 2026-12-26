@@ -1,0 +1,33 @@
+# topic|fault|third party|source, paired Chinese and English
+手铃抛光|handbell polishing|手铃还有锈斑|The bell is rusty|报时人|bell ringer|值班日志|duty log
+苔藓画框|moss frame|苔藓全黄了|The moss went yellow|花艺助教|floral assistant|讲义页脚|course footer
+竖井参观证|mineshaft pass|竖井关闭|The shaft was closed|矿区测绘员|mine surveyor|安全通报|safety circular
+帆布床绷带|cot webbing|绷带压根不够长|The webbing fell short|救护站长|aid post chief|器材本|equipment ledger
+马头琴弓|horsehead fiddle bow|弓毛快掉完了|The bow hair fell out|乐队首席|concertmaster|排练白板|rehearsal board
+墨斗线|chalk reel|墨线拉不出来|The line jammed|木作师傅|woodworker|墨迹拓本|ink rubbing
+航拍图拼接|aerial mosaic|拼接接缝太大|The images have gaps|航测领航人|flight navigator|飞行日志|flight log
+香砖压模|incense die|模具压出来都是碎的|The bricks crumble|制香匠|incense maker|配料卡|recipe card
+调色盘刮刀|palette scraper|刮刀有毛刺|The edge is jagged|壁画师|muralist|颜料盒盖|paint tin lid
+风筝轴承|kite bearing|风筝轴转不动|The bearing seized|放飞手|kite flyer|器材登记页|gear register
+藤球缝补|rattan ball repair|藤球又裂了|The ball split again|主裁判|match official|赛后记录|match notes
+环幕厅包场|panorama screening|环幕只有半边亮|Half the screen was dark|放映技师|projectionist|放映单|screening sheet
+手摇磨豆盘|burr grinder plate|豆子磨不碎|It leaves whole beans|咖啡学徒|barista apprentice|豆袋贴签|sack tag
+漆器推光|lacquer burnishing|漆面全是划痕|There are scratches everywhere|漆艺导师|lacquer tutor|修补报告|restoration report
+沙盘刻字|diorama engraving|地名刻错啦|The place name is wrong|布展人|display builder|布展指引|display guide
+车辐校正|spoke alignment|轮子还是晃|My wheel wobbles|修车铺掌柜|bike shop proprietor|保养条|service docket
+羽管笔套装|quill set|羽管漏墨|The nib leaks|誊写员|manuscript copyist|手抄本边角|manuscript margin
+砂轮整形|grinding wheel dressing|砂轮歪得厉害|The wheel is crooked|磨刀工|grinder operator|检修记录|inspection log
+木偶牵线|marionette strings|牵线都打结了|The strings are tangled|操偶人|puppeteer|舞台提示板|stage cue sheet
+锣鼓架租金|gong stand rental|锣架少了螺丝|The stand came without screws|敲锣人|gong player|戏班点名册|troupe roster
+干冰烟雾机|fog machine hire|烟雾机根本没烟|It made no fog|舞美总监|stage director|彩排消息|dress rehearsal note
+石版拓印|lithograph transfer|石印图案不全|The image is incomplete|版画家|printmaker|展览折页|exhibition leaflet
+缆车观景套票|gondola package|缆车停运|The gondola broke down|索道巡检员|lift inspector|山顶告示板|summit board
+硬币分格册|coin binder|硬币格全破了|All the pockets ripped|钱币鉴定人|numismatist|鉴定证明|appraisal slip
+鼓皮张紧|drum tuning|鼓皮还松着|The skin is loose|鼓手|drummer|节拍讲义|rhythm handout
+水下相机壳|dive housing|相机壳进水啦|The housing flooded|潜水领潜|divemaster|下水登记簿|dive log
+驯鹰展示票|falconry ticket|展示没开场|The display was called off|驯鹰人|falconer|表演节目单|show programme
+砚台开锋|inkstone finishing|砚台根本不下墨|It produces no ink|研墨童|ink maker|书房对联|study scroll
+树脂封存|resin encapsulation|封层全是气泡|The resin is full of bubbles|标本制作人|specimen preparer|标本柜贴纸|case sticker
+火漆铜印|wax seal stamp|印面缺角|The seal has a chipped corner|信使|messenger|封蜡压痕|wax imprint
+驼铃编绳|camel bell cord|编绳开了|The cord unravelled|驼队向导|caravan scout|行程备忘|itinerary note
+皮影雕刻|shadow puppet cutting|影人少了半边脸|Half the face is missing|皮影戏班主|puppet master|幕布背面|screen backing

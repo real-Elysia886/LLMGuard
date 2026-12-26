@@ -1,0 +1,38 @@
+# train
+护照相片|passport photo|太暗了|came out dark|办证员|registrar|申请单|application
+海鲜锅|seafood pot|有股怪味|smells odd|餐厅经理|manager|餐牌|menu
+车窗膜|window film|起了泡|has bubbles|技工|mechanic|工作群|work chat
+订花服务|bouquet|缺了一枝|was incomplete|收花人|recipient|卡片|greeting card
+羊绒围巾|cashmere scarf|掉毛|sheds|采购员|purchaser|便条|note
+柜子安装|cabinet assembly|没完成|was unfinished|邻铺老板|shopkeeper|函件|letter
+跳舞体验课|dance lesson|临时停了|closed early|舞者|dancer|小黑板|blackboard
+棚拍|studio shoot|对焦不准|was out of focus|模特|model|拍摄计划|shot list
+干洗|dry cleaning|还留着污渍|left a stain|店员|clerk|标签|label
+收纳箱|storage bin|开裂|has cracked|仓管员|storekeeper|运货单|consignment
+耳塞|ear plugs|不隔音|let noise in|听众|listener|海报|poster
+羊皮纸|parchment|受潮|got damp|书法家|calligrapher|草稿|draft
+菜刀|kitchen knife|有缺口|is chipped|学厨|trainee cook|警示牌|sign
+雨棚|awning|渗水|leaks|管理员|caretaker|告示|signboard
+农用喷壶|water sprayer|漏液|drips|园艺师|horticulturist|说明|manual
+运动水杯|sports cup|盖子坏了|has a broken lid|跑者|runner|标签纸|sticker
+玩具火车|toy train|无法启动|would not start|小孩|child|许愿单|wish list
+睡袋|sleeping bag|不保暖|is too cold|露营者|hiker|营地规章|rules
+书柜|bookcase|少了层板|has a shelf missing|读者|reader|书签|bookmark
+蔬果汁|fruit juice|过期了|has expired|买菜人|shopper|包装|wrapper
+果树苗|fruit sapling|枯萎了|has wilted|农户|grower|信件|mail
+二手钢琴|used piano|踏板断了|lost its pedal|演奏者|musician|谱子|score
+水族箱|aquarium tank|冷光灯不亮|will not light up|饲养员|keeper|标牌|placard
+定制校服|school uniform|尺码偏大|is too large|班长|class monitor|校园网|portal
+# dev
+保温餐盒|lunch box|扣不紧|does not latch|送餐员|food deliverer|收货条|delivery slip
+烧烤炉|grill|火力太小|is underpowered|烧烤师傅|grill master|清点表|checklist
+壁纸施工|wallpaper job|起边了|is peeling|房东|landlord|楼道通知|circular
+彩泥|modelling clay|干了|has dried|手工艺人|crafter|课堂板书|board
+轮滑鞋|roller skates|轴歪了|have a bent axle|滑手|skater|赛程|schedule
+玩偶|plush doll|开线|has torn seams|收藏者|collector|社团报纸|club paper
+葡萄酒|wine|变质了|has spoiled|品酒师|taster|酒标|wine label
+帐篷杆|tent pole|太短了|is too short|领队|group leader|露营手册|camp guide
+船票|ferry pass|失效|is invalid|船长|skipper|码头通知|pier notice
+温度计|thermometer|读数不准|is inaccurate|检验员|inspector|检测单|report card
+玻璃贴纸|glass decal|不粘|will not stick|装潢师|decorator|商品页|product page
+家用搅拌机|blender|冒烟|is smoking|店主|shop owner|维修单|repair form
