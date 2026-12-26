@@ -1,5 +1,11 @@
 # LLMGuard changes
 
+## Unreleased · read-only Qwen3 experiments
+
+- Recorded two LoRA trials, including the failed withdrawal case, with frozen synthetic splits and reproducible CPU-only metric checks.
+- Added a two-thread Q8_0 review path and a five-policy comparison. The offline viewer replays 352 messages. See [results and reproduction](docs/refund-lab.md).
+- Kept the workbench, default planner, approval rules and ledger behavior at 0.4.0. Training and inference assets stay outside the distribution.
+
 ## 0.4.0 · 2026-12-26 · evaluation release
 
 - Added a synthetic refund workbench with durable proposals, ticket-scoped approval, revision checks, clarification and bounded reissue. Follow-ups are serialized with commits.

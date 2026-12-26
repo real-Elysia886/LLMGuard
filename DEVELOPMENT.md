@@ -4,6 +4,12 @@
 
 以下命令从解压后的源码根目录运行。Python 3.10 至 3.13 在 Windows 上实际跑过测试。控制台示例采用 PowerShell。输出目录请使用新名字，避免覆盖历史实验。安装依赖可能需要网络。已有环境可直接运行离线命令。
 
+## Qwen3 专项实验
+
+从源码根目录执行 `python -m scripts.refund_trial` 核验 CPU 记录，执行 `python -m scripts.refund_report` 生成离线回放。两条命令仅需基本运行依赖。新数据、分区锁定、只读预览、依赖版本、量化和独立重跑见 [专项实验指南](docs/refund-lab.md)。完整包另含 `LLMGuard-Q8.html`。工作台的 wheel 不包含研究脚本。
+
+本机专项回归在 Python 3.10.20、3.11.15、3.12.13 和 3.13.2 上均通过 168 项测试。在源码目录运行 `python -m scripts.refund_recheck` 还可校验同机第二次独立构建的 2,984 条决定。时间指标因设备及负载而异。
+
 ## 快速验收
 
 ```powershell

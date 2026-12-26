@@ -21,7 +21,9 @@
 
 在源码根目录运行 `python -m scripts.adaptation` 可从已校验的内置轨迹重算上表与上限。脚本不下载模型，也不训练模型。实现见 [adaptation.py](../scripts/adaptation.py)。
 
-## 下一阶段实验计划 · 尚未实施
+## 最初的实验计划
+
+以下保留 v0.4.0 的路线。后续实际选择 Qwen3-Embedding-0.6B 和 int8 字词学生，完成两轮合成数据实验及 CPU 验证。[结果与命令](refund-lab.md) 逐项列出偏差。独立标注及更小的双语神经编码器仍待评估。
 
 ### 1. 先建立新的独立评测集
 

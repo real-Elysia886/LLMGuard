@@ -4,6 +4,18 @@
 
 **Goal** — Make small language models useful for local agents under tight CPU and memory budgets. The first task is bilingual refund intake. The model can keep or veto one proposed refund. The host controls the order, amount, approval and transaction.
 
+## What happens when the customer changes their mind?
+
+The [read-only Qwen3 experiment](docs/refund-lab.md) fine-tunes 81,920 LoRA parameters in Qwen3-Embedding-0.6B, merges them into a 639 MB Q8_0 model and runs it on two CPU threads. A small int8 classifier screens each message. The host masks the order and amount before inference.
+
+On 32 new bilingual synthetic scenarios, the combined policy recovered **61/128** refund requests, up from **40/128** with the cautious policy. Across the test and stress sets it made **108 calls** versus 78, with **0 false proposals on 176 negatives** and **94 missed requests**. The original Q8 route made 152 calls and five false proposals. No production risk estimate follows from this sample. This path has no transaction interface.
+
+From a source checkout with the project installed, run `python -m scripts.refund_report` and open `output/LLMGuard-Q8.html`. It verifies and replays 1,760 recorded decisions offline. No weights or GPU required. The v0.4.0 download covers the earlier workbench below.
+
+![Compare five policies on the same customer message](docs/refund-lab.png)
+
+## The v0.4.0 workbench
+
 **Which requests are worth a 0.5B model call?** On 180 synthetic Chinese and English messages, a CPU cascade made 45 embedding requests, proposed 27 of 60 intended refunds correctly and made zero wrong refund proposals. It missed **33** intended refunds. Each proposed refund still needs independent approval in the interactive workbench.
 
 Selective inference cut calls from **88 to 45** (−48.9%) and raised exact actions from **133 to 141** compared with encoding every eligible candidate. The base model is frozen. Only the lexical and embedding classifiers were trained.
@@ -41,7 +53,7 @@ On the separate BANKING77 English routing task, a 36.8 MB BGE-small encoder plus
 
 Of the 33 missed refunds, **20** reached the embedding classifier, **7** stopped at the lexical classifier and **6** stopped before classification. With routing fixed, even perfect embedding decisions could recover at most 20 of those misses. Run `python -m scripts.adaptation` to reproduce this analysis.
 
-The [small-model adaptation plan](docs/small-model-adaptation.md) starts with new, independently labeled bilingual data and a stronger frozen-encoder baseline. We then plan to compare task-specific LoRA tuning of the 0.5B encoder and distillation into a smaller bilingual encoder. These are future experiments. The deciding question is whether refund recall improves on fresh data at the same false-proposal and CPU budgets. Tool permissions stay with the host.
+The [original plan](docs/small-model-adaptation.md) led to two [Qwen3 LoRA runs and a CPU comparison](docs/refund-lab.md). These used new synthetic partitions. Independent human labeling and evaluation on authorized messages remain open. The Qwen2.5 and Qwen3 cohorts differ, so their raw recall figures cannot establish an improvement between model families.
 
 ## Check the evidence
 

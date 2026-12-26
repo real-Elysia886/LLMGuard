@@ -1,21 +1,22 @@
-# LLMGuard 0.4.0 交接手册
+# LLMGuard 交接手册
 
-2026-12-26 · GitHub 演示与复现版 · 适用于 Agent 工程面试与实验复现
+Qwen3 只读实验版 · 内含 0.4.0 工作台 · 适用于 Agent 工程面试与实验复现
 
-**演示时先打开交付目录中的 `LLMGuard.html`，再用工作台完成一笔带审批的合成退款。** [小模型专项训练计划](docs/small-model-adaptation.md) · [投递文案与 90 秒操作](INTERVIEW.md) · [实验数据及失败样本](RESULTS.md) · [完整复现命令](DEVELOPMENT.md) · [模型和数据许可](THIRD_PARTY.md)
+**演示时先打开 `LLMGuard-Q8.html`，再用独立工作台完成一笔带审批的合成退款。** [专项实验与逐条证据](docs/refund-lab.md) · [投递文案与 90 秒操作](INTERVIEW.md) · [历史实验](RESULTS.md) · [完整复现命令](DEVELOPMENT.md) · [模型和数据许可](THIRD_PARTY.md)
 
 ## 交付了什么
 
 | 位置 | 内容与使用方式 |
 | --- | --- |
-| `LLMGuard-0.4.0.zip` | 完整包。先整体解压，打开 `START_HERE.md`。下列路径相对解压后的交付目录。 |
+| `LLMGuard-Q8.zip` | 完整包。先整体解压，打开 `START_HERE.md`。下列路径相对解压后的交付目录。 |
+| `LLMGuard-Q8.html` | 双语只读回放，切换 352 条合成消息和五种策略。无网络、无权重、无工具调用。 |
 | `LLMGuard.pdf` 和 `LLMGuard.html` | 一页中文项目卡和单文件离线实验室。后者支持预算、同题比较、并发退款、审批和故障演练。输入新消息和中途撤回请用工作台。 |
 | `llmguard-0.4.0-py3-none-any.whl` | Python 安装包，内含分类头、前端和回放材料。运行依赖为 Click 与 Requests。 |
 | `acceptance/` | 本次构建的验收汇总 `acceptance.json` 和可核账的合成订单 `audit.json`。 |
 | `source/` | 完整的交付源码、测试、脚本、文档和精选证据。本手册在此处。可编辑的项目卡在 [docs/project-card.html](docs/project-card.html)。 |
 | `SHA256SUMS.txt` | 包内各文件的相对路径和 SHA-256，清单自身除外。 |
 
-开发机的 `output/` 还保留同名展开目录、单独的 `LLMGuard-0.4.0-source.zip` 和两个 ZIP 共用的 `LLMGuard-0.4.0.sha256`。纯源码包与完整包内的 `source/` 等价。检查副本时，请先从可信来源取得摘要。文件校验只能说明内容一致，不能证明操作者身份或实验发生时间。
+开发机的 `output/` 还保留同名展开目录、单独的 `LLMGuard-Q8-source.zip` 和两个 ZIP 共用的 `LLMGuard-Q8.sha256`。纯源码包与完整包内的 `source/` 等价。检查副本时，请先从可信来源取得摘要。文件校验只能说明内容一致，不能证明操作者身份或实验发生时间。
 
 ## 五分钟接手
 
@@ -44,6 +45,10 @@ $py = '.venv/Scripts/python.exe'
 ```powershell
 python -m pip install -e ".[dev]"
 python -m pytest -q
+python -m scripts.refund_metrics
+python -m scripts.refund_review
+python -m scripts.refund_trial
+python -m scripts.refund_recheck
 python -m scripts.acceptance --stress -o reports/handoff-01
 python -m llmguard verify reports/handoff-01/audit.json
 python -m scripts.clarifications
@@ -71,6 +76,9 @@ python -m scripts.clarifications
 
 ## 哪些数字可复核
 
+- Qwen3 两轮的原始实验和 CPU 对照在 `source/evidence/refund-*`。第二轮验收结果应为 False，原 Q8 也保留一次旧误提。五路主比较通过。新测试与压力合计 82/176 笔正确提议，176 条负例未观察到误提。剩余主要瓶颈是学生拦截的 51 笔。只能用新分区检验后续改动。
+- [独立重建记录](evidence/refund-rebuild.json.gz) 只含两轮 CPU 评测的第二份输出与对照。解压后的源码中用 `python -m scripts.refund_recheck` 验证 2,984 个决定。在本地开发仓库可按 `946b775 → f8c462a → 7356805` 和 `ca08f05 → 34ca96a → 9e67007` 查阅两次目标、锁定与结果。登记文件中的提交链接需对应提交在远端可用，离线核对不依赖这些链接。
+
 - 冻结的 60 组三联请求共 180 条。字词、全向量、按需分别答对 136、133、141 条，模型调用 0、88、45 次。按需识别 27/60 笔有效退款，漏掉 33 笔。本组零误提，不能外推为线上零错误。报告中的预算滑块、旧授权金额模拟和脚本化理想回复均为事后分析。
 - [并发记录](evidence/stress.json) 为同一工单提交 800 次，1 张收据、799 次重复。提交前后终止测试进程均可恢复。只覆盖单 SQLite 账本，未对接外部支付、身份系统、跨库事务或真实客户。
 - [拟合特征](evidence/utterance-features.json.gz) 支持离线复训两个分类头和[未采用的方案](evidence/routed-rejected.json)。公开分流可由内置排名重算指标，重新提取向量需要另备数据与模型。新进程耗时见 [原始计时](evidence/startup.json)，不同设备会变化。
@@ -79,5 +87,5 @@ python -m scripts.clarifications
 
 1. 优先补齐低召回评估。另收集经过授权、去标识化且有独立标注的自然请求与回复。按订单和模板组隔离训练、校准和测试，预先锁定误提、漏提、误打扰、调用预算及失败计数。禁止把已读过的 `unseen` 再当新盲测。
 2. 保留 [冻结清单](evidence/unseen-freeze.json)、原始材料和历史权重。若改动冻结逻辑，另建版本与对照，记录数据和实现摘要、模型版本、阈值和评价协议。新增功能须覆盖旧草案、并发、撤回和恢复路径。
-3. [GitHub 仓库](https://github.com/real-Elysia886/LLMGuard) 保存当前源码，[v0.4.0 下载页](https://github.com/real-Elysia886/LLMGuard/releases/tag/v0.4.0) 提供含训练计划的完整包。最初的本地交付包仍保留为收尾记录。请从 GitHub 版源码运行 `python -m scripts.adaptation` 复核 33 笔漏提的路径分布。使用 [构建说明](DEVELOPMENT.md) 生成新目录，脚本会拒绝覆盖已有包。
+3. [v0.4.0 下载页](https://github.com/real-Elysia886/LLMGuard/releases/tag/v0.4.0) 保存早期工作台。新研究包与旧发布分开，保留 0.4.0 的程序版本。用 [构建说明](DEVELOPMENT.md) 生成新目录，脚本会拒绝覆盖已有包。
 4. [归档脚本](scripts/bundle.py) 从指定目录选取 Python 文件，按清单选入文档、前端和实验材料。新增资源时同步修改清单。`reports/`、历史 `output/`、私有配置、凭据、日志、数据库、环境目录、模型、原始数据缓存和可执行文件均不得随包发送。演练只用虚构数据。详见 [信任边界](SECURITY.md)。

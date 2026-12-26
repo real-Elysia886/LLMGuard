@@ -8,6 +8,8 @@ Iñigo Casanueva, Tadas Temčinas, Daniela Gerz, Matthew Henderson and Ivan Vuli
 
 ## Optional local inference
 
+The separate read-only experiment uses [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) from Qwen. [Pinned inputs](scripts/qwen_base.py) list the exact revision, sizes and digests. [CPU manifest](evidence/refund-deploy-lock.json) records the locally merged Q8_0 digest and the runtime digest. This source distribution includes synthetic messages, our lexical heads and evaluation traces. It excludes the base model, tokenizer, LoRA adapters and merged weights. Use the upstream model terms when obtaining those files.
+
 | Upstream | File used | SHA-256 |
 | --- | --- | --- |
 | [Qwen2.5-0.5B-Instruct GGUF](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) · Apache-2.0 | `qwen2.5-0.5b-instruct-q4_k_m.gguf` | `74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db` |
