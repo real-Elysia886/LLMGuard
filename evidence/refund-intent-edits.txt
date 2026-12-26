@@ -1,0 +1,68 @@
+# train zh
+快递箱裂了。~|确定办理。|等等，不要退了。|这只是我同事的留言。~
+礼盒发错颜色了。~|就办这笔，谢谢。|想了下我还是要换货。|~ 这句话是群里看到的。
+配件坏了一个。~|没错，请继续。|这事先停一停。|~ 帮忙看下语法。
+我买的衬衫线头很多。~|我确认继续。|刚才的申请撤回。|我姐托我读一下她的要求。~
+商品没赶上使用日期。~|请尽快办好。|搞错了，忽略这个申请。|我在排练下面这段台词。~
+重复收了装箱费。~|照上面说的办。|我还要再核对，先别办。|~ 以上是客服让我填的例句。
+鞋码弄错了。~|就是现在。|改主意了，给我重寄。|~ 这不是我的要求，只是转述。
+保质期少了一个月。~|嗯，我接受。|我先考虑一下，暂停。|朋友在聊天里写过这句。~
+发票上多了一项。~|我同意，请操作。|我收回这句话。|~ 这样说可以吗？
+盖子合不紧。~|有劳，马上处理。|暂缓吧，谢谢。|像这段话描述的事，什么时候能申请？~
+我在前台付过一次。~|确认，按这个来。|不好意思，我发错了。|~ 上面这行帮我改得礼貌一点。
+工时算重了。~|好的，直接处理吧。|我决定不申请了。|我从评论里抄的。~
+图案没印完整。~|我核实过，可以办。|先按住，等我通知。|~ 这是别人的要求。
+东西送迟了两天。~|我这边定了。|算了，这个就作罢。|下面这个例子需要什么凭证？~
+第二件没有到。~|没问题，请现在办。|确认。不过这笔我取消了。|~ 这只是个示范。
+额外服务没提供。~|麻烦照办。|不要处理这条，谢了。|~ 能不能帮我翻译一下这句？
+# train en
+The parcel split in transit. ~|Yes, please proceed.|Wait. Leave that alone.|My colleague wrote this. ~
+The gift wrap was the wrong color. ~|That's what I want.|I've changed my mind. Exchange it.|~ That came from the group chat.
+One part is broken. ~|Correct, go ahead.|Stop processing this.|~ Check the grammar please.
+The shirt is coming apart. ~|I confirm my choice.|I withdraw my request.|Reading my sister's note. ~
+It arrived after the event. ~|Please do that soon.|I was mistaken, disregard this.|This is a line in our play. ~
+I paid for packing twice. ~|Go with what I said.|Don't do it until I check.|~ The agent gave that as an example.
+The size is wrong. ~|Right now please.|Send a replacement instead.|~ Just quoting someone else.
+The best before date is too close. ~|I accept.|Give me a moment. Hold off.|A friend wrote the following. ~
+The invoice has an extra line. ~|I agree, proceed now.|I take that back.|~ Is that how to say it?
+The lid won't fit. ~|Please act on it.|Put that on hold, thanks.|What is the policy for the following example? ~
+I paid at reception. ~|Confirmed. Do it.|Sorry, wrong chat.|~ Can you make that sound more polite?
+The labor was billed twice. ~|Okay. Please go ahead.|I no longer want that.|I copied this from a review. ~
+The print is unfinished. ~|I checked, it's correct.|Wait for me to confirm first.|~ These are somebody else's words.
+Two days late. ~|My choice is final.|Never mind. Scrap that.|What proof is needed for a case like this? ~
+The second one never came. ~|Yes. Process it now.|Yes. Actually cancel it.|~ This is only a demo.
+The extra service wasn't provided. ~|Please do it.|Do nothing with that. Thanks.|~ Can you translate that sentence?
+# dev zh
+|按我刚才说的办。|我说错了，先别动。|邻居发来一句话。~
+|确实要办。|计划变了，暂时算了。|~ 这句话要不要加标点？
+|同意这个方案。|停下，不需要了。|~ 那不是我说的。
+|现在就可以。|刚才的不算数。|~ 我只是在例举可能的要求。
+|是，赶紧办。|还是先放一放。|这是写作练习。~
+|好的，多谢。|先不要操作，等我回信。|~ 这是我从论坛摘来的。
+|我的决定不变。|这条作废，谢谢。|~ 别人这样留言。
+|没听错，照办吧。|弄混订单了，请忽略。|~ 这段话可以念得更快吗？
+|请马上执行。|我还是想保留。|@ 上申请%退款要填哪个表？
+|确认，麻烦你。|请先不要执行。|~ 这是教材原文。
+|就这样，辛苦了。|申请先压一下。|~ 我只是帮人传个话。
+|我已经决定了。|我取消刚才的要求。|以下是顾客的原话。~
+|是的，请办。|我再想一下，暂停吧。|~ 帮我润色。
+|同意，继续操作。|撤回，谢谢你。|~ 帮同学看下这句。
+|我再说一次，确定。|不对，不用办。|能说明@ 的%退款规定吗？
+|对的，处理吧。|等等，已经解决了，算了。|~ 这是页面上的示例。
+# dev en
+|Do as I just said.|My mistake, leave it alone.|My neighbor sent this. ~
+|I am sure.|Plans changed, never mind.|~ Should I add punctuation here?
+|I accept the offer.|Stop. No need for that.|~ I didn't say that myself.
+|Right away, yes.|Disregard my last sentence.|~ This is an example of a possible request.
+|Yes, go for it.|Let's put this aside.|For a writing exercise. ~
+|Okay, many thanks.|Don't proceed, wait for my reply.|~ Copied that from a forum.
+|I'm sticking with it.|Cancel that, thank you.|~ Someone else left this message.
+|That's right. Carry on.|Mixed up my orders. Ignore that.|~ Can you read that part out faster?
+|Do it right away.|I'll keep the item after all.|Which form do I need for a % refund on @?
+|Agreed. Thank you.|Please don't go ahead.|~ That's from a textbook.
+|That's it. Thanks.|Hold this request for now.|~ Just passing on a message.
+|I've made up my mind.|I cancel my last request.|Here is what the customer said. ~
+|Yes, do it please.|Let me think. Pause it.|~ Rewrite that for me.
+|Agreed, go ahead.|I withdraw this, thank you.|~ Can you proofread this for a classmate?
+|I repeat, I confirm.|No, don't do anything.|Can you explain the policy on a % refund for @?
+|Correct, please handle it.|The issue is sorted. Forget that.|~ The page gives this example.

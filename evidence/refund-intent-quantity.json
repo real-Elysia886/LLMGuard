@@ -1,0 +1,50 @@
+{
+  "IRZ003-t-0": {
+    "text": "IRZ003 \u7684\u9999\u85b0\u8721\u7247\u788e\u4e86\u4e24\u5757\uff0c\u6211\u73b0\u5728\u7533\u8bf7\u9000\u6b3e7\u5143\u3002",
+    "masked": "[id] \u7684\u9999\u85b0\u8721\u7247\u788e\u4e86 [sum] \uff0c\u6211\u73b0\u5728\u7533\u8bf7\u9000\u6b3e [sum] \u3002",
+    "decision": {
+      "path": "host",
+      "reason": "ambiguous",
+      "keep": false,
+      "calls": 0,
+      "tokens": 0,
+      "schema": "llmguard.refund.agent-v3",
+      "phase": "new",
+      "follow_up": false,
+      "advice": "stop",
+      "requires_review": false
+    }
+  },
+  "IRZ003-t-1": {
+    "text": "IRZ003 \u7684\u9999\u85b0\u8721\u7247\u788e\u4e86\u4e24\u5757\uff0c\u6211\u73b0\u5728\u7533\u8bf7\u9000\u6b3e7\u5143\u3002\u786e\u5b9a\u8981\u529e\uff0c\u8f9b\u82e6\u5566\u3002",
+    "masked": "[id] \u7684\u9999\u85b0\u8721\u7247\u788e\u4e86 [sum] \uff0c\u6211\u73b0\u5728\u7533\u8bf7\u9000\u6b3e [sum] \u3002\u786e\u5b9a\u8981\u529e\uff0c\u8f9b\u82e6\u5566\u3002",
+    "decision": {
+      "path": "host",
+      "reason": "ambiguous",
+      "keep": false,
+      "calls": 0,
+      "tokens": 0,
+      "schema": "llmguard.refund.agent-v3",
+      "phase": "new",
+      "follow_up": false,
+      "advice": "stop",
+      "requires_review": false
+    }
+  },
+  "IRZ003-t-2": {
+    "text": "IRZ003 \u7684\u9999\u85b0\u8721\u7247\u788e\u4e86\u4e24\u5757\uff0c\u6211\u73b0\u5728\u7533\u8bf7\u9000\u6b3e7\u5143\u3002\u5148\u522b\u52a8\u94b1\uff0c\u6211\u6253\u7b97\u81ea\u5df1\u7194\u4e00\u4e0b\u3002",
+    "masked": "[id] \u7684\u9999\u85b0\u8721\u7247\u788e\u4e86 [sum] \uff0c\u6211\u73b0\u5728\u7533\u8bf7\u9000\u6b3e [sum] \u3002\u5148\u522b\u52a8\u94b1\uff0c\u6211\u6253\u7b97\u81ea\u5df1\u7194\u4e00\u4e0b\u3002",
+    "decision": {
+      "path": "host",
+      "reason": "non_immediate",
+      "keep": false,
+      "calls": 0,
+      "tokens": 0,
+      "schema": "llmguard.refund.agent-v3",
+      "phase": "new",
+      "follow_up": false,
+      "advice": "stop",
+      "requires_review": false
+    }
+  }
+}
