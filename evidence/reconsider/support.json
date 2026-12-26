@@ -1,0 +1,1625 @@
+{
+  "source_sha256": "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434",
+  "notice": "Modified subset of Bitext - Customer Service Tagged Training Dataset for LLM-based Virtual Assistants. CDLA-Sharing-1.0, see bitext-LICENSE.txt. Selected and deduplicated instructions, replaced numbers, removed template variables, added synthetic fields and contrast labels. https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+  "counts": {
+    "payment_issue": 64,
+    "contact_customer_service": 64,
+    "track_refund": 64,
+    "check_refund_policy": 64,
+    "change_shipping_address": 64
+  },
+  "pool": {
+    "payment_issue": 999,
+    "contact_customer_service": 1000,
+    "track_refund": 998,
+    "check_refund_policy": 997,
+    "change_shipping_address": 973
+  },
+  "skipped": {
+    "overlap": 327,
+    "used_row": 453,
+    "quota": 3867
+  },
+  "rows": [
+    {
+      "row": 18807,
+      "intent": "payment_issue",
+      "instruction": "I cannot pay, where canI report problems with payment"
+    },
+    {
+      "row": 8910,
+      "intent": "contact_customer_service",
+      "instruction": "tell me what hours customer support available is"
+    },
+    {
+      "row": 18853,
+      "intent": "payment_issue",
+      "instruction": "I have to inform of a bloody payment issue"
+    },
+    {
+      "row": 8088,
+      "intent": "contact_customer_service",
+      "instruction": "I have got to speak with customer support, how can I do it"
+    },
+    {
+      "row": 26739,
+      "intent": "track_refund",
+      "instruction": "where can i see if there are any news on the reimbursement"
+    },
+    {
+      "row": 8808,
+      "intent": "contact_customer_service",
+      "instruction": "need assistance speaking with customer support"
+    },
+    {
+      "row": 6685,
+      "intent": "check_refund_policy",
+      "instruction": "I have to check in what cases can I request reimbursements"
+    },
+    {
+      "row": 26395,
+      "intent": "track_refund",
+      "instruction": "want help seeing the refund status"
+    },
+    {
+      "row": 18118,
+      "intent": "payment_issue",
+      "instruction": "I don't know what to do to notify of payment errors"
+    },
+    {
+      "row": 26767,
+      "intent": "track_refund",
+      "instruction": "I expect an refund of detail dollars"
+    },
+    {
+      "row": 6377,
+      "intent": "check_refund_policy",
+      "instruction": "I need to see in what situations can I ask to be refunded"
+    },
+    {
+      "row": 18571,
+      "intent": "payment_issue",
+      "instruction": "i need assistance to notify of an trouble with payment"
+    },
+    {
+      "row": 6343,
+      "intent": "check_refund_policy",
+      "instruction": "can uhelp me to see how long reimbursements usually take"
+    },
+    {
+      "row": 6680,
+      "intent": "check_refund_policy",
+      "instruction": "help seeing in which cases can I request a reimbursement"
+    },
+    {
+      "row": 2783,
+      "intent": "change_shipping_address",
+      "instruction": "i have an issue trying to correct the shipping address"
+    },
+    {
+      "row": 18354,
+      "intent": "payment_issue",
+      "instruction": "how do I report issues with online paymnets"
+    },
+    {
+      "row": 8005,
+      "intent": "contact_customer_service",
+      "instruction": "can i call customer assistance"
+    },
+    {
+      "row": 18273,
+      "intent": "payment_issue",
+      "instruction": "need help solving a payment error"
+    },
+    {
+      "row": 2925,
+      "intent": "change_shipping_address",
+      "instruction": "there is an error trying to correct the delivery address"
+    },
+    {
+      "row": 18724,
+      "intent": "payment_issue",
+      "instruction": "I need help to inform of errors with online payment"
+    },
+    {
+      "row": 26671,
+      "intent": "track_refund",
+      "instruction": "i need help seeing if there are any news on the rebate"
+    },
+    {
+      "row": 18035,
+      "intent": "payment_issue",
+      "instruction": "the payment failed, help notifying of problems with payments"
+    },
+    {
+      "row": 18600,
+      "intent": "payment_issue",
+      "instruction": "I want assistance to notify of an issue with payments"
+    },
+    {
+      "row": 2409,
+      "intent": "change_shipping_address",
+      "instruction": "where can I get information about an address correction"
+    },
+    {
+      "row": 18547,
+      "intent": "payment_issue",
+      "instruction": "I cannot pay, help notifying of a problem with payment"
+    },
+    {
+      "row": 6906,
+      "intent": "check_refund_policy",
+      "instruction": "i need help seeing ur monbey back policy"
+    },
+    {
+      "row": 6701,
+      "intent": "check_refund_policy",
+      "instruction": "I need to check in which situations can I requst a refund"
+    },
+    {
+      "row": 6409,
+      "intent": "check_refund_policy",
+      "instruction": "I want to see in which cases can I ask for reimbursements"
+    },
+    {
+      "row": 8311,
+      "intent": "contact_customer_service",
+      "instruction": "I do not know what I need to do to contact customer service"
+    },
+    {
+      "row": 26868,
+      "intent": "track_refund",
+      "instruction": "how to see if there is anything wrong with my restitution"
+    },
+    {
+      "row": 18845,
+      "intent": "payment_issue",
+      "instruction": "I want to notify of an issue with payments"
+    },
+    {
+      "row": 17966,
+      "intent": "payment_issue",
+      "instruction": "assistance informing of errors with payments"
+    },
+    {
+      "row": 18395,
+      "intent": "payment_issue",
+      "instruction": "want help informing of payment problems"
+    },
+    {
+      "row": 18532,
+      "intent": "payment_issue",
+      "instruction": "i want assistance notifying off an error with online payment"
+    },
+    {
+      "row": 6886,
+      "intent": "check_refund_policy",
+      "instruction": "could I check in what cases can I request reimbursements"
+    },
+    {
+      "row": 18028,
+      "intent": "payment_issue",
+      "instruction": "I don't know how I can notify of a problem with payments"
+    },
+    {
+      "row": 2622,
+      "intent": "change_shipping_address",
+      "instruction": "I have an issue editing the shipping address"
+    },
+    {
+      "row": 8055,
+      "intent": "contact_customer_service",
+      "instruction": "help me speaking with damn customer service"
+    },
+    {
+      "row": 6639,
+      "intent": "check_refund_policy",
+      "instruction": "could you show me in which cases can I ask for a refund"
+    },
+    {
+      "row": 26666,
+      "intent": "track_refund",
+      "instruction": "I am waiting for a restitution of detaildetail"
+    },
+    {
+      "row": 2255,
+      "intent": "change_shipping_address",
+      "instruction": "tell me about a shipping address correction"
+    },
+    {
+      "row": 18444,
+      "intent": "payment_issue",
+      "instruction": "report issue with payment"
+    },
+    {
+      "row": 6800,
+      "intent": "check_refund_policy",
+      "instruction": "I need to see your reimbursement policy, how do I do it"
+    },
+    {
+      "row": 6799,
+      "intent": "check_refund_policy",
+      "instruction": "I have to see in what situations can I request refunds"
+    },
+    {
+      "row": 2414,
+      "intent": "change_shipping_address",
+      "instruction": "there is an error trying to update my shipping address"
+    },
+    {
+      "row": 6422,
+      "intent": "check_refund_policy",
+      "instruction": "help me see in what situations can i request my money back"
+    },
+    {
+      "row": 8599,
+      "intent": "contact_customer_service",
+      "instruction": "check at what time i can contact customer assistance"
+    },
+    {
+      "row": 26532,
+      "intent": "track_refund",
+      "instruction": "where can I see if there is anything new on the restitution"
+    },
+    {
+      "row": 8897,
+      "intent": "contact_customer_service",
+      "instruction": "how do I check what hours I can call customer support"
+    },
+    {
+      "row": 6340,
+      "intent": "check_refund_policy",
+      "instruction": "need help ot check in what cases can I ask for refunds"
+    },
+    {
+      "row": 2079,
+      "intent": "change_shipping_address",
+      "instruction": "I am trying to change my address"
+    },
+    {
+      "row": 2127,
+      "intent": "change_shipping_address",
+      "instruction": "issues updating shipping address"
+    },
+    {
+      "row": 26224,
+      "intent": "track_refund",
+      "instruction": "i cant see if there are any updates on the refund"
+    },
+    {
+      "row": 18042,
+      "intent": "payment_issue",
+      "instruction": "I want assistance solving troubles with online payment"
+    },
+    {
+      "row": 6909,
+      "intent": "check_refund_policy",
+      "instruction": "I try to see in what situations can I request to be refunded"
+    },
+    {
+      "row": 2135,
+      "intent": "change_shipping_address",
+      "instruction": "I have a trouble trying to update the delivery address"
+    },
+    {
+      "row": 8268,
+      "intent": "contact_customer_service",
+      "instruction": "I try to check what hours I can contact customer support"
+    },
+    {
+      "row": 8283,
+      "intent": "contact_customer_service",
+      "instruction": "i dont know how i can call customer assistance"
+    },
+    {
+      "row": 26509,
+      "intent": "track_refund",
+      "instruction": "where do I know if there is anything wrong with my rebate"
+    },
+    {
+      "row": 18860,
+      "intent": "payment_issue",
+      "instruction": "i cant make a payment where do i inform of a problem"
+    },
+    {
+      "row": 6149,
+      "intent": "check_refund_policy",
+      "instruction": "assistance to check in what cases can I ask to be refunded"
+    },
+    {
+      "row": 26689,
+      "intent": "track_refund",
+      "instruction": "can you show me the rebate current status"
+    },
+    {
+      "row": 8614,
+      "intent": "contact_customer_service",
+      "instruction": "need to call customer service"
+    },
+    {
+      "row": 18330,
+      "intent": "payment_issue",
+      "instruction": "i dont know what i have to do to report issues with payments"
+    },
+    {
+      "row": 8873,
+      "intent": "contact_customer_service",
+      "instruction": "I don't know how I can talk with customer assistance"
+    },
+    {
+      "row": 8400,
+      "intent": "contact_customer_service",
+      "instruction": "help calling customer support"
+    },
+    {
+      "row": 18269,
+      "intent": "payment_issue",
+      "instruction": "how do I report issues with online payment"
+    },
+    {
+      "row": 8194,
+      "intent": "contact_customer_service",
+      "instruction": "I need to check at what time I can reach custome assistance"
+    },
+    {
+      "row": 26571,
+      "intent": "track_refund",
+      "instruction": "can you help me to see the restitution status"
+    },
+    {
+      "row": 2371,
+      "intent": "change_shipping_address",
+      "instruction": "I need information about correcting the address"
+    },
+    {
+      "row": 8335,
+      "intent": "contact_customer_service",
+      "instruction": "how do I see what hours I can contact customer support"
+    },
+    {
+      "row": 8214,
+      "intent": "contact_customer_service",
+      "instruction": "i need help calling customer service"
+    },
+    {
+      "row": 6610,
+      "intent": "check_refund_policy",
+      "instruction": "help seeing in which cases can I request to be refunded"
+    },
+    {
+      "row": 6284,
+      "intent": "check_refund_policy",
+      "instruction": "I'd like to see how long refunds take help me"
+    },
+    {
+      "row": 8383,
+      "intent": "contact_customer_service",
+      "instruction": "want help to see what hours I can call customer assistance"
+    },
+    {
+      "row": 6538,
+      "intent": "check_refund_policy",
+      "instruction": "I want helpto see your refund policy"
+    },
+    {
+      "row": 6416,
+      "intent": "check_refund_policy",
+      "instruction": "show ur money back policcy"
+    },
+    {
+      "row": 2510,
+      "intent": "change_shipping_address",
+      "instruction": "I need support trying to edit my shipping address"
+    },
+    {
+      "row": 8706,
+      "intent": "contact_customer_service",
+      "instruction": "I don't know how to get in touch with customer support"
+    },
+    {
+      "row": 2304,
+      "intent": "change_shipping_address",
+      "instruction": "I need assistance trying to modify the shipping address"
+    },
+    {
+      "row": 1997,
+      "intent": "change_shipping_address",
+      "instruction": "I entered a wrong address, update it"
+    },
+    {
+      "row": 26611,
+      "intent": "track_refund",
+      "instruction": "where do i check the restitution status"
+    },
+    {
+      "row": 2885,
+      "intent": "change_shipping_address",
+      "instruction": "i have a tyrouble modifying my address"
+    },
+    {
+      "row": 8701,
+      "intent": "contact_customer_service",
+      "instruction": "how do I talk to damn customner support"
+    },
+    {
+      "row": 18734,
+      "intent": "payment_issue",
+      "instruction": "I want to report problems with payments, I need assistance"
+    },
+    {
+      "row": 26223,
+      "intent": "track_refund",
+      "instruction": "I'm waiting for a restitution of detaildetail was it processed"
+    },
+    {
+      "row": 2777,
+      "intent": "change_shipping_address",
+      "instruction": "want assistance updating my address"
+    },
+    {
+      "row": 8174,
+      "intent": "contact_customer_service",
+      "instruction": "I have got to see what hours I can reach customer service"
+    },
+    {
+      "row": 6747,
+      "intent": "check_refund_policy",
+      "instruction": "I need to see in what situations can I request my money back"
+    },
+    {
+      "row": 2217,
+      "intent": "change_shipping_address",
+      "instruction": "where can I find information about an address update"
+    },
+    {
+      "row": 26535,
+      "intent": "track_refund",
+      "instruction": "I want to check the current status of the refund"
+    },
+    {
+      "row": 8492,
+      "intent": "contact_customer_service",
+      "instruction": "help me talking to customer service"
+    },
+    {
+      "row": 6794,
+      "intent": "check_refund_policy",
+      "instruction": "I need to check in which cases can I request my money back"
+    },
+    {
+      "row": 8025,
+      "intent": "contact_customer_service",
+      "instruction": "I need to speak to customer assistance, how can I do it"
+    },
+    {
+      "row": 18660,
+      "intent": "payment_issue",
+      "instruction": "how do i inform of payment issues"
+    },
+    {
+      "row": 2378,
+      "intent": "change_shipping_address",
+      "instruction": "i have got toedit the address"
+    },
+    {
+      "row": 26565,
+      "intent": "track_refund",
+      "instruction": "I do not know what to do to see the compensation status"
+    },
+    {
+      "row": 18504,
+      "intent": "payment_issue",
+      "instruction": "I want to inform of a problem with online payments, help me"
+    },
+    {
+      "row": 26782,
+      "intent": "track_refund",
+      "instruction": "want help to track the reimbursement"
+    },
+    {
+      "row": 18279,
+      "intent": "payment_issue",
+      "instruction": "assistance to inform of an issue with online payments"
+    },
+    {
+      "row": 2126,
+      "intent": "change_shipping_address",
+      "instruction": "support changing my shipping address"
+    },
+    {
+      "row": 8338,
+      "intent": "contact_customer_service",
+      "instruction": "I need help to see what hours customer support available is"
+    },
+    {
+      "row": 2603,
+      "intent": "change_shipping_address",
+      "instruction": "I want to update the address, I need assistance"
+    },
+    {
+      "row": 17913,
+      "intent": "payment_issue",
+      "instruction": "where do i notify of a trouble with payments"
+    },
+    {
+      "row": 2553,
+      "intent": "change_shipping_address",
+      "instruction": "information about a delivery address modification"
+    },
+    {
+      "row": 18049,
+      "intent": "payment_issue",
+      "instruction": "could uhelp me report a trouble with online payment"
+    },
+    {
+      "row": 26167,
+      "intent": "track_refund",
+      "instruction": "how to check if there are any news on my rebate"
+    },
+    {
+      "row": 26412,
+      "intent": "track_refund",
+      "instruction": "need help to check if there are any news on the restitution"
+    },
+    {
+      "row": 26863,
+      "intent": "track_refund",
+      "instruction": "assistance seeing if there is anything wrong with my refund"
+    },
+    {
+      "row": 6807,
+      "intent": "check_refund_policy",
+      "instruction": "help to see ur money back policy"
+    },
+    {
+      "row": 8454,
+      "intent": "contact_customer_service",
+      "instruction": "I need to call damn customer support, how could I do it"
+    },
+    {
+      "row": 26566,
+      "intent": "track_refund",
+      "instruction": "help me seeing the current status of my reimbursement"
+    },
+    {
+      "row": 6641,
+      "intent": "check_refund_policy",
+      "instruction": "can you help me check in which cases can I ask for a refund"
+    },
+    {
+      "row": 18139,
+      "intent": "payment_issue",
+      "instruction": "need assistance reporting payment erroors"
+    },
+    {
+      "row": 17960,
+      "intent": "payment_issue",
+      "instruction": "i want help reporting a payment issue"
+    },
+    {
+      "row": 18496,
+      "intent": "payment_issue",
+      "instruction": "i need help to notify of payment errors"
+    },
+    {
+      "row": 26627,
+      "intent": "track_refund",
+      "instruction": "assistance to know if there are any news on my refund"
+    },
+    {
+      "row": 6510,
+      "intent": "check_refund_policy",
+      "instruction": "I have to see in what cases can I request a reimbursement"
+    },
+    {
+      "row": 7933,
+      "intent": "contact_customer_service",
+      "instruction": "I want to contact customer support, could you help me"
+    },
+    {
+      "row": 6371,
+      "intent": "check_refund_policy",
+      "instruction": "could I see in what situations can I ask for reimbursements"
+    },
+    {
+      "row": 8648,
+      "intent": "contact_customer_service",
+      "instruction": "check at what time I can contact customer service"
+    },
+    {
+      "row": 8561,
+      "intent": "contact_customer_service",
+      "instruction": "tell me at what time I can call customer service"
+    },
+    {
+      "row": 17985,
+      "intent": "payment_issue",
+      "instruction": "what do I need to do to notify of a problem with payments"
+    },
+    {
+      "row": 8738,
+      "intent": "contact_customer_service",
+      "instruction": "help me see what hours customer support available is"
+    },
+    {
+      "row": 8536,
+      "intent": "contact_customer_service",
+      "instruction": "can I see at what time I can reach customer service"
+    },
+    {
+      "row": 18550,
+      "intent": "payment_issue",
+      "instruction": "need help notifying of an error with payment"
+    },
+    {
+      "row": 17937,
+      "intent": "payment_issue",
+      "instruction": "I get an error when I try to make a payment, inform of it"
+    },
+    {
+      "row": 26730,
+      "intent": "track_refund",
+      "instruction": "need help seeing my rebate status"
+    },
+    {
+      "row": 17942,
+      "intent": "payment_issue",
+      "instruction": "where can I inform of issues with payments"
+    },
+    {
+      "row": 8011,
+      "intent": "contact_customer_service",
+      "instruction": "can i speak to customer service"
+    },
+    {
+      "row": 2799,
+      "intent": "change_shipping_address",
+      "instruction": "help me chsnge the delivery address"
+    },
+    {
+      "row": 6763,
+      "intent": "check_refund_policy",
+      "instruction": "help checking in which situations can i ask to be erimbursed"
+    },
+    {
+      "row": 7985,
+      "intent": "contact_customer_service",
+      "instruction": "tell me what hours I can reach customer service"
+    },
+    {
+      "row": 2804,
+      "intent": "change_shipping_address",
+      "instruction": "there are issues modifying my address"
+    },
+    {
+      "row": 6226,
+      "intent": "check_refund_policy",
+      "instruction": "how to check ur refund policy"
+    },
+    {
+      "row": 2455,
+      "intent": "change_shipping_address",
+      "instruction": "i want help correcting the address"
+    },
+    {
+      "row": 6213,
+      "intent": "check_refund_policy",
+      "instruction": "want help checking in wht situations can i request refunds"
+    },
+    {
+      "row": 6355,
+      "intent": "check_refund_policy",
+      "instruction": "I try to see in which cases can I ask for reimbursements"
+    },
+    {
+      "row": 18877,
+      "intent": "payment_issue",
+      "instruction": "where can I report an issue with payments"
+    },
+    {
+      "row": 2249,
+      "intent": "change_shipping_address",
+      "instruction": "need assistance to update the shipping address"
+    },
+    {
+      "row": 26346,
+      "intent": "track_refund",
+      "instruction": "need help checking the current status ofv the compensation"
+    },
+    {
+      "row": 18407,
+      "intent": "payment_issue",
+      "instruction": "I want assistance informing of a trouble with payment"
+    },
+    {
+      "row": 2874,
+      "intent": "change_shipping_address",
+      "instruction": "there is an error modifying my delivery address"
+    },
+    {
+      "row": 8788,
+      "intent": "contact_customer_service",
+      "instruction": "is it possible to get in touch with customer assistance"
+    },
+    {
+      "row": 8046,
+      "intent": "contact_customer_service",
+      "instruction": "what hours can I call customer assistance"
+    },
+    {
+      "row": 6121,
+      "intent": "check_refund_policy",
+      "instruction": "help me to see in what cases can i request a reimbursement"
+    },
+    {
+      "row": 18134,
+      "intent": "payment_issue",
+      "instruction": "help me rport a trouble with online payments"
+    },
+    {
+      "row": 2684,
+      "intent": "change_shipping_address",
+      "instruction": "there are troubles modifying my address"
+    },
+    {
+      "row": 8641,
+      "intent": "contact_customer_service",
+      "instruction": "where do i check what hours i can call customer service"
+    },
+    {
+      "row": 8053,
+      "intent": "contact_customer_service",
+      "instruction": "help me getting in touch with customer assistance"
+    },
+    {
+      "row": 2833,
+      "intent": "change_shipping_address",
+      "instruction": "tell me about updating the address"
+    },
+    {
+      "row": 6853,
+      "intent": "check_refund_policy",
+      "instruction": "I have to see under what circumstances can I request refunds"
+    },
+    {
+      "row": 26342,
+      "intent": "track_refund",
+      "instruction": "what do I need to do to track my reimbursement"
+    },
+    {
+      "row": 6659,
+      "intent": "check_refund_policy",
+      "instruction": "help me check your refund policy"
+    },
+    {
+      "row": 18863,
+      "intent": "payment_issue",
+      "instruction": "help em to report an issue with payment"
+    },
+    {
+      "row": 2669,
+      "intent": "change_shipping_address",
+      "instruction": "there is a problem correcting the delivery address"
+    },
+    {
+      "row": 18876,
+      "intent": "payment_issue",
+      "instruction": "i need assistance to solve payment errors"
+    },
+    {
+      "row": 26568,
+      "intent": "track_refund",
+      "instruction": "there is anything new on my rebate"
+    },
+    {
+      "row": 18237,
+      "intent": "payment_issue",
+      "instruction": "want assistance solving problems with payment"
+    },
+    {
+      "row": 8812,
+      "intent": "contact_customer_service",
+      "instruction": "what do I have to do to talk with cusromer support"
+    },
+    {
+      "row": 8184,
+      "intent": "contact_customer_service",
+      "instruction": "do uhave a toll-free customer assistance phone number"
+    },
+    {
+      "row": 6398,
+      "intent": "check_refund_policy",
+      "instruction": "i need assistance to checck ur money back policy"
+    },
+    {
+      "row": 6352,
+      "intent": "check_refund_policy",
+      "instruction": "want help to see your reimbursement policy"
+    },
+    {
+      "row": 8500,
+      "intent": "contact_customer_service",
+      "instruction": "I need help contacting customerservice"
+    },
+    {
+      "row": 8829,
+      "intent": "contact_customer_service",
+      "instruction": "help to speak to customer assistance"
+    },
+    {
+      "row": 26835,
+      "intent": "track_refund",
+      "instruction": "I expect a damn rebate of detail dollars"
+    },
+    {
+      "row": 8483,
+      "intent": "contact_customer_service",
+      "instruction": "help seing what hours i can contact customer service"
+    },
+    {
+      "row": 2400,
+      "intent": "change_shipping_address",
+      "instruction": "how can I update the delivery address"
+    },
+    {
+      "row": 18429,
+      "intent": "payment_issue",
+      "instruction": "want help to inform of errors with payments"
+    },
+    {
+      "row": 26732,
+      "intent": "track_refund",
+      "instruction": "what do I need to do to see my compensation current status"
+    },
+    {
+      "row": 8042,
+      "intent": "contact_customer_service",
+      "instruction": "want help to see at what time i can call customer support"
+    },
+    {
+      "row": 8772,
+      "intent": "contact_customer_service",
+      "instruction": "where do i check what hours i can call customer assistance"
+    },
+    {
+      "row": 8623,
+      "intent": "contact_customer_service",
+      "instruction": "I'm trying to see what hours i can call customer service"
+    },
+    {
+      "row": 18284,
+      "intent": "payment_issue",
+      "instruction": "where do I inform of issues with online payment"
+    },
+    {
+      "row": 6293,
+      "intent": "check_refund_policy",
+      "instruction": "I have got to check your money back guarantee, how to do it"
+    },
+    {
+      "row": 6317,
+      "intent": "check_refund_policy",
+      "instruction": "I would like to see how long reimbursements take"
+    },
+    {
+      "row": 2570,
+      "intent": "change_shipping_address",
+      "instruction": "i do not know how i can correct my delivery address"
+    },
+    {
+      "row": 26301,
+      "intent": "track_refund",
+      "instruction": "can you help me see the current status of the rebate"
+    },
+    {
+      "row": 8217,
+      "intent": "contact_customer_service",
+      "instruction": "need help checking what hours customerservice available is"
+    },
+    {
+      "row": 18142,
+      "intent": "payment_issue",
+      "instruction": "informing of troubles with payments"
+    },
+    {
+      "row": 18838,
+      "intent": "payment_issue",
+      "instruction": "I have got to notify of troubles with payments"
+    },
+    {
+      "row": 8236,
+      "intent": "contact_customer_service",
+      "instruction": "I would like to talk with customer service, how to do it"
+    },
+    {
+      "row": 18732,
+      "intent": "payment_issue",
+      "instruction": "i try to notify of an issue with online payment"
+    },
+    {
+      "row": 2410,
+      "intent": "change_shipping_address",
+      "instruction": "i want supports changing my address"
+    },
+    {
+      "row": 26134,
+      "intent": "track_refund",
+      "instruction": "see my restitution current status"
+    },
+    {
+      "row": 26220,
+      "intent": "track_refund",
+      "instruction": "could you help me check the status of my restitution"
+    },
+    {
+      "row": 2354,
+      "intent": "change_shipping_address",
+      "instruction": "can ya help me change my address"
+    },
+    {
+      "row": 8715,
+      "intent": "contact_customer_service",
+      "instruction": "help to see what hours I can reach customer service"
+    },
+    {
+      "row": 2392,
+      "intent": "change_shipping_address",
+      "instruction": "I have submitted a wrong address, I want to modify it"
+    },
+    {
+      "row": 8189,
+      "intent": "contact_customer_service",
+      "instruction": "help me to contact damn customer support"
+    },
+    {
+      "row": 8733,
+      "intent": "contact_customer_service",
+      "instruction": "customer support number"
+    },
+    {
+      "row": 8611,
+      "intent": "contact_customer_service",
+      "instruction": "where do i see at what time i can reach customer support"
+    },
+    {
+      "row": 18706,
+      "intent": "payment_issue",
+      "instruction": "I do not know what to do to notify of payment problems"
+    },
+    {
+      "row": 2248,
+      "intent": "change_shipping_address",
+      "instruction": "I have got to update my delivery address"
+    },
+    {
+      "row": 8690,
+      "intent": "contact_customer_service",
+      "instruction": "I don't know how I can contact customer assistance"
+    },
+    {
+      "row": 8150,
+      "intent": "contact_customer_service",
+      "instruction": "is it possible to talk to damn customer support"
+    },
+    {
+      "row": 26514,
+      "intent": "track_refund",
+      "instruction": "where do I see if there are any news on the rebate"
+    },
+    {
+      "row": 8538,
+      "intent": "contact_customer_service",
+      "instruction": "i need help to check what hours i can call customer support"
+    },
+    {
+      "row": 2707,
+      "intent": "change_shipping_address",
+      "instruction": "I have troubles modifying my address"
+    },
+    {
+      "row": 2884,
+      "intent": "change_shipping_address",
+      "instruction": "I want help correcting my shipping address"
+    },
+    {
+      "row": 8809,
+      "intent": "contact_customer_service",
+      "instruction": "I do not know how I could get in touch with customer support"
+    },
+    {
+      "row": 18058,
+      "intent": "payment_issue",
+      "instruction": "how to report problems with payment"
+    },
+    {
+      "row": 8759,
+      "intent": "contact_customer_service",
+      "instruction": "where to see what hours i can reach customer service"
+    },
+    {
+      "row": 18627,
+      "intent": "payment_issue",
+      "instruction": "I am trying to notify of problems with onine payments"
+    },
+    {
+      "row": 6155,
+      "intent": "check_refund_policy",
+      "instruction": "help me checking in what cases can I ask for reimbursements"
+    },
+    {
+      "row": 2552,
+      "intent": "change_shipping_address",
+      "instruction": "need to change my damn shipping address how could i do it"
+    },
+    {
+      "row": 8652,
+      "intent": "contact_customer_service",
+      "instruction": "help me seeing what hours customer support available is"
+    },
+    {
+      "row": 6543,
+      "intent": "check_refund_policy",
+      "instruction": "what do i have to do to check ur damn reimbursement policy"
+    },
+    {
+      "row": 8675,
+      "intent": "contact_customer_service",
+      "instruction": "can you help me to get in touch with customer support"
+    },
+    {
+      "row": 2560,
+      "intent": "change_shipping_address",
+      "instruction": "I want to correct the shipping address, can you help me"
+    },
+    {
+      "row": 2700,
+      "intent": "change_shipping_address",
+      "instruction": "how to update my shipping address"
+    },
+    {
+      "row": 17902,
+      "intent": "payment_issue",
+      "instruction": "is it possibe to inform of errors with payment"
+    },
+    {
+      "row": 17997,
+      "intent": "payment_issue",
+      "instruction": "I want to report a problem with online payments"
+    },
+    {
+      "row": 7963,
+      "intent": "contact_customer_service",
+      "instruction": "i need help seeing what hours customer support available is"
+    },
+    {
+      "row": 26635,
+      "intent": "track_refund",
+      "instruction": "how to see the status of my restitution"
+    },
+    {
+      "row": 2228,
+      "intent": "change_shipping_address",
+      "instruction": "i have anissue modifying my address"
+    },
+    {
+      "row": 18294,
+      "intent": "payment_issue",
+      "instruction": "I'm trying to notify of errors with online payments"
+    },
+    {
+      "row": 26592,
+      "intent": "track_refund",
+      "instruction": "I want help to check if there is anything new on my rebate"
+    },
+    {
+      "row": 8453,
+      "intent": "contact_customer_service",
+      "instruction": "could you help me talking ot bloody customer service"
+    },
+    {
+      "row": 2920,
+      "intent": "change_shipping_address",
+      "instruction": "I have errors correcting the address"
+    },
+    {
+      "row": 6135,
+      "intent": "check_refund_policy",
+      "instruction": "want assistance seeing in what cases can I request a refund"
+    },
+    {
+      "row": 18027,
+      "intent": "payment_issue",
+      "instruction": "i want help to inform of errors with payments"
+    },
+    {
+      "row": 18572,
+      "intent": "payment_issue",
+      "instruction": "notify of trouble with online payments"
+    },
+    {
+      "row": 6126,
+      "intent": "check_refund_policy",
+      "instruction": "I need help seeing in which cases can I ask for a reufnd"
+    },
+    {
+      "row": 8271,
+      "intent": "contact_customer_service",
+      "instruction": "how can i contact customer support"
+    },
+    {
+      "row": 2001,
+      "intent": "change_shipping_address",
+      "instruction": "i have troubles editing my delivery address"
+    },
+    {
+      "row": 8541,
+      "intent": "contact_customer_service",
+      "instruction": "I have to contact customer service, how can I do it"
+    },
+    {
+      "row": 8835,
+      "intent": "contact_customer_service",
+      "instruction": "I need to see what hours I can contact customer service"
+    },
+    {
+      "row": 8288,
+      "intent": "contact_customer_service",
+      "instruction": "how do i check at what time i can call customer service"
+    },
+    {
+      "row": 2721,
+      "intent": "change_shipping_address",
+      "instruction": "i have entered a wrong address by mistake"
+    },
+    {
+      "row": 6694,
+      "intent": "check_refund_policy",
+      "instruction": "in which situations can I ask for reimbursements"
+    },
+    {
+      "row": 6541,
+      "intent": "check_refund_policy",
+      "instruction": "help me see in which situations can I ask for myt money back"
+    },
+    {
+      "row": 18353,
+      "intent": "payment_issue",
+      "instruction": "where can I iinform of errors with online payment"
+    },
+    {
+      "row": 18127,
+      "intent": "payment_issue",
+      "instruction": "informing of issues with payments"
+    },
+    {
+      "row": 26229,
+      "intent": "track_refund",
+      "instruction": "can uhelp me see if there are any news on my refund"
+    },
+    {
+      "row": 8654,
+      "intent": "contact_customer_service",
+      "instruction": "how do I see at what time customer assistance available is"
+    },
+    {
+      "row": 8061,
+      "intent": "contact_customer_service",
+      "instruction": "I need help seeing what hours customer service available is"
+    },
+    {
+      "row": 6361,
+      "intent": "check_refund_policy",
+      "instruction": "can you show me in what situations can I ask for refunds"
+    },
+    {
+      "row": 2257,
+      "intent": "change_shipping_address",
+      "instruction": "I want supports trying to edit the delivery address"
+    },
+    {
+      "row": 18674,
+      "intent": "payment_issue",
+      "instruction": "i dont know what to do to report troubles with payments"
+    },
+    {
+      "row": 18872,
+      "intent": "payment_issue",
+      "instruction": "i want assistance solving a trouble with online payment"
+    },
+    {
+      "row": 26517,
+      "intent": "track_refund",
+      "instruction": "I am waiting for a reimbursement of detaildetail"
+    },
+    {
+      "row": 17927,
+      "intent": "payment_issue",
+      "instruction": "I want help notifying of troubles with online paymnet"
+    },
+    {
+      "row": 2934,
+      "intent": "change_shipping_address",
+      "instruction": "the damn shipping address has changed, can I correct it"
+    },
+    {
+      "row": 2623,
+      "intent": "change_shipping_address",
+      "instruction": "I don't know what I have to do to update my delivery address"
+    },
+    {
+      "row": 6642,
+      "intent": "check_refund_policy",
+      "instruction": "help me check inwhat cases can i ask for refunds"
+    },
+    {
+      "row": 26100,
+      "intent": "track_refund",
+      "instruction": "could you help me see my rebate status"
+    },
+    {
+      "row": 18155,
+      "intent": "payment_issue",
+      "instruction": "I want to inform of problems with payment"
+    },
+    {
+      "row": 6537,
+      "intent": "check_refund_policy",
+      "instruction": "can I check in which cases can I request my damn money back"
+    },
+    {
+      "row": 18658,
+      "intent": "payment_issue",
+      "instruction": "I want help to report a bloody error with onlien payments"
+    },
+    {
+      "row": 26159,
+      "intent": "track_refund",
+      "instruction": "how can I check the status of the restitution"
+    },
+    {
+      "row": 18524,
+      "intent": "payment_issue",
+      "instruction": "help me reporting problems with online payment"
+    },
+    {
+      "row": 18817,
+      "intent": "payment_issue",
+      "instruction": "I am trying to inform of an error with paymenys"
+    },
+    {
+      "row": 18830,
+      "intent": "payment_issue",
+      "instruction": "help to notify of a payment issue"
+    },
+    {
+      "row": 6150,
+      "intent": "check_refund_policy",
+      "instruction": "I am trying to see in what situations can I request refunds"
+    },
+    {
+      "row": 2185,
+      "intent": "change_shipping_address",
+      "instruction": "I have a question about an address correction"
+    },
+    {
+      "row": 2643,
+      "intent": "change_shipping_address",
+      "instruction": "wanna correct the acdress can uhelp me"
+    },
+    {
+      "row": 2926,
+      "intent": "change_shipping_address",
+      "instruction": "i chose a wrong address by mistake"
+    },
+    {
+      "row": 6497,
+      "intent": "check_refund_policy",
+      "instruction": "I cannotcheck your money back policy"
+    },
+    {
+      "row": 2174,
+      "intent": "change_shipping_address",
+      "instruction": "help trying to modify the delivery address"
+    },
+    {
+      "row": 2292,
+      "intent": "change_shipping_address",
+      "instruction": "help correcting my address"
+    },
+    {
+      "row": 18333,
+      "intent": "payment_issue",
+      "instruction": "report issues with payment"
+    },
+    {
+      "row": 2761,
+      "intent": "change_shipping_address",
+      "instruction": "there are troubles trying to modify my dfelivery address"
+    },
+    {
+      "row": 2852,
+      "intent": "change_shipping_address",
+      "instruction": "there is a problem trying to update my shipping address"
+    },
+    {
+      "row": 26411,
+      "intent": "track_refund",
+      "instruction": "I need to see if there are any updates on the rebate"
+    },
+    {
+      "row": 26596,
+      "intent": "track_refund",
+      "instruction": "I try to see my restitution status"
+    },
+    {
+      "row": 2176,
+      "intent": "change_shipping_address",
+      "instruction": "I have a trouble changing the delivery address"
+    },
+    {
+      "row": 26650,
+      "intent": "track_refund",
+      "instruction": "I am waiting for a refund of detaildetail"
+    },
+    {
+      "row": 2530,
+      "intent": "change_shipping_address",
+      "instruction": "i dont know whatto do to modify my address"
+    },
+    {
+      "row": 6474,
+      "intent": "check_refund_policy",
+      "instruction": "need to check in what cases can i request to be refunded"
+    },
+    {
+      "row": 2207,
+      "intent": "change_shipping_address",
+      "instruction": "issue changing shipping address"
+    },
+    {
+      "row": 18255,
+      "intent": "payment_issue",
+      "instruction": "i dot know what to do to notify of damn payment issues"
+    },
+    {
+      "row": 2250,
+      "intent": "change_shipping_address",
+      "instruction": "assistance trying to edit the address"
+    },
+    {
+      "row": 2320,
+      "intent": "change_shipping_address",
+      "instruction": "I have an issue trying to modify my address"
+    },
+    {
+      "row": 26493,
+      "intent": "track_refund",
+      "instruction": "I have to see the status of the rebate, will you help me"
+    },
+    {
+      "row": 26077,
+      "intent": "track_refund",
+      "instruction": "I would like to check the status of my rebate"
+    },
+    {
+      "row": 6132,
+      "intent": "check_refund_policy",
+      "instruction": "check under what circumstances can i request refunds"
+    },
+    {
+      "row": 2612,
+      "intent": "change_shipping_address",
+      "instruction": "i cant edit my delivery address"
+    },
+    {
+      "row": 26845,
+      "intent": "track_refund",
+      "instruction": "show current status of restitution"
+    },
+    {
+      "row": 6118,
+      "intent": "check_refund_policy",
+      "instruction": "I have to see in which cases can I ask for a reimbursement"
+    },
+    {
+      "row": 26376,
+      "intent": "track_refund",
+      "instruction": "want assistance seeing my compensation current status"
+    },
+    {
+      "row": 2211,
+      "intent": "change_shipping_address",
+      "instruction": "i need help to update my address"
+    },
+    {
+      "row": 26268,
+      "intent": "track_refund",
+      "instruction": "I can't see if there are any updates on my compensation"
+    },
+    {
+      "row": 26706,
+      "intent": "track_refund",
+      "instruction": "I need to check if there are any news on my compensation"
+    },
+    {
+      "row": 2005,
+      "intent": "change_shipping_address",
+      "instruction": "want support modifying the delivery address"
+    },
+    {
+      "row": 26343,
+      "intent": "track_refund",
+      "instruction": "i expect a restitution of detail dollafs"
+    },
+    {
+      "row": 2393,
+      "intent": "change_shipping_address",
+      "instruction": "I try to edit the address"
+    },
+    {
+      "row": 2824,
+      "intent": "change_shipping_address",
+      "instruction": "I have a problem with a delivery address update"
+    },
+    {
+      "row": 26140,
+      "intent": "track_refund",
+      "instruction": "where can I see if there are any updates on the restitution"
+    },
+    {
+      "row": 6907,
+      "intent": "check_refund_policy",
+      "instruction": "I want to check your reimbursement policy"
+    },
+    {
+      "row": 2967,
+      "intent": "change_shipping_address",
+      "instruction": "how do I change my address"
+    },
+    {
+      "row": 26385,
+      "intent": "track_refund",
+      "instruction": "can you show me the compensation status"
+    },
+    {
+      "row": 26828,
+      "intent": "track_refund",
+      "instruction": "i expect a compensation of detaildetail was it processed"
+    },
+    {
+      "row": 26545,
+      "intent": "track_refund",
+      "instruction": "I expect a reimbursmeent of detail dollars"
+    },
+    {
+      "row": 26152,
+      "intent": "track_refund",
+      "instruction": "show me the current status of the reimbursement"
+    },
+    {
+      "row": 26183,
+      "intent": "track_refund",
+      "instruction": "I want to know if there are any news on my refund"
+    },
+    {
+      "row": 6828,
+      "intent": "check_refund_policy",
+      "instruction": "wanna see ur refund polcy"
+    },
+    {
+      "row": 6803,
+      "intent": "check_refund_policy",
+      "instruction": "I want to see your money back guarantee, how can I do it"
+    },
+    {
+      "row": 6613,
+      "intent": "check_refund_policy",
+      "instruction": "I want help seeing in what cases can I ask to be refunded"
+    },
+    {
+      "row": 6718,
+      "intent": "check_refund_policy",
+      "instruction": "want assistance to see how long reimbirsements take"
+    },
+    {
+      "row": 6400,
+      "intent": "check_refund_policy",
+      "instruction": "is it possible to check in what cases can I request refunds"
+    },
+    {
+      "row": 26271,
+      "intent": "track_refund",
+      "instruction": "need assistance checking my refund current status"
+    },
+    {
+      "row": 6291,
+      "intent": "check_refund_policy",
+      "instruction": "i have tosee in which situations can i request refunds"
+    },
+    {
+      "row": 26161,
+      "intent": "track_refund",
+      "instruction": "help checking the status of the refund"
+    },
+    {
+      "row": 6795,
+      "intent": "check_refund_policy",
+      "instruction": "check in whicch cases can i ask to be refunded"
+    },
+    {
+      "row": 6462,
+      "intent": "check_refund_policy",
+      "instruction": "need help to see in which situations can I request a refund"
+    },
+    {
+      "row": 26397,
+      "intent": "track_refund",
+      "instruction": "could I see if there is anything new on my refund"
+    },
+    {
+      "row": 6307,
+      "intent": "check_refund_policy",
+      "instruction": "help to check your damn money back guarantee"
+    },
+    {
+      "row": 26325,
+      "intent": "track_refund",
+      "instruction": "I'm waiting for a bloody compensation of detaildetail"
+    },
+    {
+      "row": 26484,
+      "intent": "track_refund",
+      "instruction": "I need to check the rebate current status, can you help me"
+    },
+    {
+      "row": 6363,
+      "intent": "check_refund_policy",
+      "instruction": "I need to check how long reimbursements take, help me"
+    },
+    {
+      "row": 26857,
+      "intent": "track_refund",
+      "instruction": "i xepect a refund of detaildetail"
+    },
+    {
+      "row": 6506,
+      "intent": "check_refund_policy",
+      "instruction": "wanna see ur money back poolicy how do i do it"
+    },
+    {
+      "row": 6782,
+      "intent": "check_refund_policy",
+      "instruction": "I have to see in what cases can I request my money back"
+    },
+    {
+      "row": 6861,
+      "intent": "check_refund_policy",
+      "instruction": "i have got to see in which situations can i request a refund"
+    },
+    {
+      "row": 26510,
+      "intent": "track_refund",
+      "instruction": "i have got to check the rebate current status"
+    },
+    {
+      "row": 26317,
+      "intent": "track_refund",
+      "instruction": "show me my restitution status"
+    },
+    {
+      "row": 26321,
+      "intent": "track_refund",
+      "instruction": "want help to see if there are any news on the rebate"
+    },
+    {
+      "row": 26520,
+      "intent": "track_refund",
+      "instruction": "see restitution current status"
+    },
+    {
+      "row": 26235,
+      "intent": "track_refund",
+      "instruction": "I need assistance tracking my reimbursement"
+    }
+  ]
+}

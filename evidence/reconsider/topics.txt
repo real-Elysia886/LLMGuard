@@ -1,0 +1,41 @@
+# 业务|service|故障|issue|人物|role|转述载体|source
+毛线染色|skein dyeing|羊毛洗完串色了|The wool bled in the wash|纺线师|spinner|洗护卡|care card
+木桶烘烤|barrel toasting|桶里都烤焦了|The inside is burnt black|制桶匠|cooperage worker|酒窖标签|cellar label
+石膏翻模|plaster casting|拆开就缺了个角|It arrived with one corner missing|翻模工|mould maker|工具箱盖|toolbox lid
+标本装帧|specimen mounting|蝴蝶的触角被压断了|The antennae were crushed flat|昆虫学家|entomologist|馆藏册|collection catalogue
+古籍补页|folio repair|补上的两页颠倒了|Two pages were bound backwards|修书匠|book conservator|借阅条|loan slip
+蜂箱搬迁|hive relocation|蜂箱还在老地方|The hives are in the same place|养蜂户|apiarist|检查卡|inspection card
+干花封存|bouquet preservation|花瓣全变成褐色了|Every petal turned brown|婚礼督导|wedding coordinator|迎宾牌|welcome board
+湿地导览|marsh walk|集合点没人来|Nobody met us at the marsh|巡护员|wildlife warden|路线牌|trail marker
+碳架补强|carbon frame reinforcement|补的地方又裂了|A crack opened up over the patch|车架技工|frame builder|车架标签|frame tag
+钨针打磨|tungsten sharpening|磨出来的针不直|The tip bends to one side|焊接工长|welding foreman|刀具目录|tool catalogue
+溶洞照明|cave illumination|进洞就一片黑|The cavern was pitch dark|洞穴向导|caving guide|矿灯说明|lamp insert
+蚕丝拉被|silk quilt stretching|中间一大块是空的|The middle of the quilt feels empty|蚕农|silkworm farmer|蚕茧箱|cocoon box
+杯测训练|coffee cupping class|报名的班突然没了|My class vanished from the schedule|生豆采购员|green coffee buyer|杯测表|tasting form
+砖窑参观|brick kiln visit|到门口才说不开放|The entrance was sealed when we arrived|制砖工|brickmaker|厂区告示|factory notice
+毛笔开锋|brush conditioning|笔尖散得根本写不了|The brush splays out on the paper|制笔师|brush maker|砚台盒|inkstone case
+星盘雕铣|astrolabe milling|刻盘偏了好大一截|The scale is way off centre|制图师|draftsperson|黄铜铭牌|brass plaque
+盆景攀扎|bonsai wiring|铜线都陷进树皮了|The wire cut into the bark|盆景师|bonsai artist|植株牌|plant tag
+窑温标定|kiln calibration|两支仪表差得太多|The two gauges disagree badly|热工技师|thermal technician|校准单|calibration sheet
+走台彩排|catwalk rehearsal|排练的场地被占了|The venue was booked by another group|秀场调度|runway coordinator|排练表|rehearsal schedule
+冷库除霜|cold room defrosting|门边又冻住了|The door has frozen shut again|冷藏技师|refrigeration mechanic|温控记录|temperature log
+虫草辨识|fungus identification|报告上连品种都不对|The report lists the wrong species|菌物研究员|mycologist|样本袋|specimen bag
+盐田采风|salt pan excursion|车子开错地方了|The shuttle went to the wrong site|晒盐工|salt harvester|接驳车票|shuttle ticket
+剧场字幕|live surtitles|字幕慢了整整一段|The translation was a whole verse behind|提词员|prompter|场刊封底|playbill cover
+月琴调弦|lute setup|高音弦老跑音|The top string won't stay in tune|月琴演奏员|lutenist|琴盒夹层|instrument case
+围栏通电检测|fence voltage test|记录的电压是空白|The voltage field is blank|巡栏工|fence inspector|值守簿|duty roster
+地毯锁边|carpet binding|一踩上去就开线|The stitching unraveled underfoot|铺装工|floor installer|样毯标签|swatch tag
+木船嵌缝|hull caulking|船舱里又进水了|Water is seeping into the cabin again|造船匠|shipwright|船坞日志|dock log
+冰面修整|rink resurfacing|冰面上还有很深的沟|The ice has deep grooves in it|冰场管理员|rink steward|场边手册|rink handbook
+艺术微喷|giclee printing|蓝天印成了紫色|The sky came out purple|画廊经理|gallery director|画框背板|frame backing
+沙棘采摘|sea buckthorn picking|整片园子都采光了|Every bush had been picked bare|果园承包人|orchard operator|果筐侧面|berry crate
+弓箭配重|arrow balancing|三支箭飞的方向都不同|The arrows veer in different directions|制箭师|fletcher|箭袋吊卡|quiver tag
+蒸汽机展演|steam engine demonstration|演示中途机子坏了|The engine broke down during the run|司炉工|boiler operator|机房便条|engine room note
+风筝放飞|kite launch session|整场没能飞起来|Nothing got off the ground|扎鸢师|kite builder|线轮说明|reel insert
+木版套色|woodblock registration|两种颜色没对齐|The colours barely line up|套印工|printing apprentice|纸样边栏|proof margin
+胶片接片|film splicing|镜头连接处有跳帧|Frames jump at every cut|剪辑助理|assistant editor|场记板|clapperboard
+播音降噪|voice denoising|呼吸声反而更响|The breathing is louder now|播音指导|voice coach|监听清单|monitor sheet
+拱棚覆膜|polytunnel sheeting|下雨就有水漏进来|Rain gets in along the edge|育苗员|nursery grower|农事日历|planting calendar
+树龄鉴定|tree dating|给的年轮数完全不符|The ring count makes no sense|树木专家|arborist|林场备忘|forestry memo
+纸伞上油|paper parasol oiling|伞面一直黏手|The canopy stays sticky|扎伞工|parasol maker|伞柄纸带|handle band
+茶砖压制|tea brick pressing|拆包就全碎了|It crumbled as soon as I opened it|制茶师傅|tea processor|茶砖背签|tea wrapper
