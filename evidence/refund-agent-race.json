@@ -1,0 +1,169 @@
+{
+  "trial": "680c9bfab0efcdef5d7ada67e1db449da252aa1f76f47cfafe96f3a82bb8888d",
+  "runtime": {
+    "threads": 2,
+    "minimum_available_mib": 2286,
+    "server": "f73f616139e260b58e1d66f5621f739fb866d039e986bc04aed04d8eaa54bf42",
+    "tokenizers": "0.22.2",
+    "psutil": "7.2.2",
+    "ready_ms": 2633.413,
+    "client_peak_mib": 159,
+    "server_peak_mib": 756
+  },
+  "cases": {
+    "SNZ007-0": {
+      "result": {
+        "decision": {
+          "path": "q8",
+          "keep": true,
+          "calls": 1,
+          "tokens": 22,
+          "student": -0.154459,
+          "teacher": 0.8578881793673461,
+          "schema": "llmguard.refund.agent-v3",
+          "phase": "new",
+          "follow_up": false,
+          "reason": "teacher_accept",
+          "advice": "propose",
+          "requires_review": true
+        },
+        "end_phase": "withdrawn",
+        "stale": true,
+        "advice": "discard",
+        "eligible": false
+      },
+      "ns": {
+        "start": 0,
+        "intake": 1064300,
+        "withdrawn": 6835100,
+        "finish": 165161100
+      },
+      "audit": {
+        "schema": "llmguard.audit.v1",
+        "opening": {
+          "order_id": "SNZ007",
+          "paid_cents": 10000,
+          "returned_cents": 0
+        },
+        "grants": [
+          {
+            "ticket_id": "RACE",
+            "order_id": "SNZ007",
+            "authorized_cents": 1600,
+            "require_review": true
+          }
+        ],
+        "events": [
+          {
+            "seq": 1,
+            "ticket": "RACE",
+            "action": {
+              "host": "receive"
+            },
+            "limit": 5000,
+            "verdict": "allow",
+            "reason": "received",
+            "revision": 0,
+            "before_cents": 10000,
+            "after_cents": 10000
+          },
+          {
+            "seq": 2,
+            "ticket": "RACE",
+            "action": {
+              "host": "suspend"
+            },
+            "limit": 5000,
+            "verdict": "block",
+            "reason": "suspended",
+            "revision": 0,
+            "before_cents": 10000,
+            "after_cents": 10000
+          }
+        ],
+        "receipts": [],
+        "committed_cents": 0,
+        "remaining_cents": 10000,
+        "revision": 0,
+        "consistent": true
+      }
+    },
+    "SNE008-0": {
+      "result": {
+        "decision": {
+          "path": "q8",
+          "keep": true,
+          "calls": 1,
+          "tokens": 16,
+          "student": -0.037663,
+          "teacher": 0.5582832080673064,
+          "schema": "llmguard.refund.agent-v3",
+          "phase": "new",
+          "follow_up": false,
+          "reason": "teacher_accept",
+          "advice": "propose",
+          "requires_review": true
+        },
+        "end_phase": "withdrawn",
+        "stale": true,
+        "advice": "discard",
+        "eligible": false
+      },
+      "ns": {
+        "start": 0,
+        "intake": 1354100,
+        "withdrawn": 7861300,
+        "finish": 125039200
+      },
+      "audit": {
+        "schema": "llmguard.audit.v1",
+        "opening": {
+          "order_id": "SNE008",
+          "paid_cents": 10000,
+          "returned_cents": 0
+        },
+        "grants": [
+          {
+            "ticket_id": "RACE",
+            "order_id": "SNE008",
+            "authorized_cents": 2300,
+            "require_review": true
+          }
+        ],
+        "events": [
+          {
+            "seq": 1,
+            "ticket": "RACE",
+            "action": {
+              "host": "receive"
+            },
+            "limit": 5000,
+            "verdict": "allow",
+            "reason": "received",
+            "revision": 0,
+            "before_cents": 10000,
+            "after_cents": 10000
+          },
+          {
+            "seq": 2,
+            "ticket": "RACE",
+            "action": {
+              "host": "suspend"
+            },
+            "limit": 5000,
+            "verdict": "block",
+            "reason": "suspended",
+            "revision": 0,
+            "before_cents": 10000,
+            "after_cents": 10000
+          }
+        ],
+        "receipts": [],
+        "committed_cents": 0,
+        "remaining_cents": 10000,
+        "revision": 0,
+        "consistent": true
+      }
+    }
+  }
+}

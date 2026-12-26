@@ -15,7 +15,18 @@ from scripts.refund_q8 import LIMIT, arguments, predict, runtime
 from scripts.refund_trial import LOCK, REPORT
 
 
-def run(message, mode, base, cpu, server, use_model, experiment=Path(".")):
+def run(
+    message,
+    mode,
+    base,
+    cpu,
+    server,
+    use_model,
+    experiment=Path("."),
+    *,
+    phase="new",
+    follow_up=False,
+):
     ref = read(experiment / FROZEN)
     lock = read(experiment / LOCK)
     if lock["source"] != sha(experiment / FROZEN) or read(experiment / REPORT)["lock"] != sha(
@@ -44,8 +55,27 @@ def run(message, mode, base, cpu, server, use_model, experiment=Path(".")):
         with runtime(cpu, base, server, ref["build"]["gguf"]) as encoder:
             return predict(encoder.embed(ids), read(fit)["head"])
 
-    result = route(message, mode, ref, lock["model"], tokenize, infer if use_model else None)
-    chosen = lock["model"] if mode in ("student", "combined") else ref
+    if mode == "agent-v3":
+        from scripts.refund_agent import AgentContext, Router
+        from scripts.refund_agent_eval import MANIFEST, RESULT
+
+        plan = read(experiment / MANIFEST)
+        router = Router(lock)
+        if (
+            plan["source"] != sha(experiment / LOCK)
+            or plan["screen"] != router.model["screen"]
+            or read(experiment / RESULT)["lock"] != sha(experiment / MANIFEST)
+        ):
+            raise ValueError("mismatched Agent experiment")
+        result = router.route(
+            message, AgentContext(phase, follow_up), tokenize, infer if use_model else None
+        )
+        chosen = router.model
+    else:
+        if phase != "new" or follow_up:
+            raise ValueError("state requires agent-v3")
+        result = route(message, mode, ref, lock["model"], tokenize, infer if use_model else None)
+        chosen = lock["model"] if mode in ("student", "combined") else ref
     return dict(
         preview_only=True,
         mode=mode,
@@ -55,10 +85,18 @@ def run(message, mode, base, cpu, server, use_model, experiment=Path(".")):
 
 
 def main():
+    from scripts.refund_agent import PHASES
+
     parser = argparse.ArgumentParser(description=__doc__)
     arguments(parser)
     parser.add_argument("message", help="a synthetic message only")
-    parser.add_argument("--mode", choices=MODES, default="cautious")
+    parser.add_argument("--mode", choices=(*MODES, "agent-v3"), default="cautious")
+    parser.add_argument(
+        "--phase", choices=PHASES, default="new", help="simulate a host phase with agent-v3"
+    )
+    parser.add_argument(
+        "--follow-up", action="store_true", help="simulate a new message on the same grant"
+    )
     parser.add_argument(
         "--experiment",
         type=Path,
@@ -69,7 +107,15 @@ def main():
     args = parser.parse_args()
     try:
         result = run(
-            args.message, args.mode, args.base, args.cpu, args.server, args.review, args.experiment
+            args.message,
+            args.mode,
+            args.base,
+            args.cpu,
+            args.server,
+            args.review,
+            args.experiment,
+            phase=args.phase,
+            follow_up=args.follow_up,
         )
     except (
         ValueError,
