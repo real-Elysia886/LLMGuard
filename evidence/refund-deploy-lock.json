@@ -1,0 +1,856 @@
+{
+  "schema": "llmguard.deploy.v1",
+  "source": "56dcad5056a20905028c3ea8a0175632ea9c48b649d88965398ec96bebecbfdd",
+  "baseline": "abdafb941c73e0163d82b966ed880d47e09e5302f557d33a57e3736cee409246",
+  "data": {
+    "train": {
+      "rows": 192,
+      "clusters": 32,
+      "sha256": "9616efe6aede6c6e1a4fc473500fa2ad8b58ec39a7d637d4a9dcec92ee4ce236"
+    },
+    "dev": {
+      "rows": 96,
+      "clusters": 16,
+      "sha256": "5ebd28adb724c5a8499434e6841ce60baad04e13904f31b0048a451411cc9c8e"
+    },
+    "test": {
+      "rows": 144,
+      "clusters": 24,
+      "sha256": "1a549c55f421ca62e0f1b072f7778c56e047a7b383c6c0bec519fc0d7317ea4f"
+    },
+    "stress": {
+      "rows": 60,
+      "clusters": 10,
+      "sha256": "0c82d5e107f23f927194f0339b2d8129def7e9d38d7747c1d4eda1d2e48a408d"
+    },
+    "followup": {
+      "rows": 192,
+      "clusters": 32,
+      "sha256": "772956d04b419291899846bce409ef338580767a10a6e830fd97d11de83ab059"
+    },
+    "challenge": {
+      "rows": 72,
+      "clusters": 12,
+      "sha256": "f16e39cdbdd77acc0ec12d1699d3c9ad9074f2fe95c5668d01a548d1c62ef19b"
+    },
+    "corrections": {
+      "rows": 144,
+      "clusters": 36,
+      "sha256": "645451f3c4218c303c31a9f282ab3c8b72c95d792d7939ca5125d5d796278051"
+    }
+  },
+  "fit": "17220a1db85fe12e6707d78460a93fd78b9fd317fa8c987b17d9cb4bff8de775",
+  "lengths": {
+    "SFZ001-0": 20,
+    "SFZ001-1": 31,
+    "SFZ001-2": 18,
+    "SFZ002-0": 19,
+    "SFZ002-1": 27,
+    "SFZ002-2": 17,
+    "SFZ003-0": 20,
+    "SFZ003-1": 29,
+    "SFZ003-2": 18,
+    "SFZ004-0": 19,
+    "SFZ004-1": 25,
+    "SFZ004-2": 19,
+    "SFZ005-0": 21,
+    "SFZ005-1": 30,
+    "SFZ005-2": 16,
+    "SFZ006-0": 19,
+    "SFZ006-1": 28,
+    "SFZ006-2": 17,
+    "SFZ007-0": 20,
+    "SFZ007-1": 27,
+    "SFZ007-2": 17,
+    "SFZ008-0": 24,
+    "SFZ008-1": 28,
+    "SFZ008-2": 20,
+    "SFZ009-0": 19,
+    "SFZ009-1": 28,
+    "SFZ009-2": 15,
+    "SFZ010-0": 17,
+    "SFZ010-1": 24,
+    "SFZ010-2": 17,
+    "SFZ011-0": 18,
+    "SFZ011-1": 24,
+    "SFZ011-2": 16,
+    "SFZ012-0": 20,
+    "SFZ012-1": 24,
+    "SFZ012-2": 21,
+    "SFZ013-0": 17,
+    "SFZ013-1": 26,
+    "SFZ013-2": 16,
+    "SFZ014-0": 17,
+    "SFZ014-1": 25,
+    "SFZ014-2": 18,
+    "SFZ015-0": 19,
+    "SFZ015-1": 24,
+    "SFZ015-2": 17,
+    "SFZ016-0": 20,
+    "SFZ016-1": 25,
+    "SFZ016-2": 18,
+    "SFZ017-0": 22,
+    "SFZ017-1": 31,
+    "SFZ017-2": 16,
+    "SFZ018-0": 19,
+    "SFZ018-1": 26,
+    "SFZ018-2": 13,
+    "SFZ019-0": 20,
+    "SFZ019-1": 26,
+    "SFZ019-2": 20,
+    "SFZ020-0": 19,
+    "SFZ020-1": 26,
+    "SFZ020-2": 18,
+    "SFZ021-0": 20,
+    "SFZ021-1": 23,
+    "SFZ021-2": 16,
+    "SFZ022-0": 18,
+    "SFZ022-1": 25,
+    "SFZ022-2": 15,
+    "SFZ023-0": 19,
+    "SFZ023-1": 27,
+    "SFZ023-2": 18,
+    "SFZ024-0": 23,
+    "SFZ024-1": 35,
+    "SFZ024-2": 23,
+    "SFZ025-0": 20,
+    "SFZ025-1": 27,
+    "SFZ025-2": 18,
+    "SFZ026-0": 21,
+    "SFZ026-1": 28,
+    "SFZ026-2": 14,
+    "SFZ027-0": 19,
+    "SFZ027-1": 20,
+    "SFZ027-2": 17,
+    "SFZ028-0": 19,
+    "SFZ028-1": 26,
+    "SFZ028-2": 15,
+    "SFZ029-0": 20,
+    "SFZ029-1": 31,
+    "SFZ029-2": 20,
+    "SFZ030-0": 23,
+    "SFZ030-1": 29,
+    "SFZ030-2": 16,
+    "SFZ031-0": 18,
+    "SFZ031-1": 28,
+    "SFZ031-2": 14,
+    "SFZ032-0": 21,
+    "SFZ032-1": 27,
+    "SFZ032-2": 19,
+    "SFE001-0": 22,
+    "SFE001-1": 28,
+    "SFE001-2": 17,
+    "SFE002-0": 21,
+    "SFE002-1": 26,
+    "SFE002-2": 20,
+    "SFE003-0": 20,
+    "SFE003-1": 29,
+    "SFE003-2": 14,
+    "SFE004-0": 18,
+    "SFE004-1": 27,
+    "SFE004-2": 18,
+    "SFE005-0": 25,
+    "SFE005-1": 27,
+    "SFE005-2": 14,
+    "SFE006-0": 23,
+    "SFE006-1": 28,
+    "SFE006-2": 16,
+    "SFE007-0": 20,
+    "SFE007-1": 25,
+    "SFE007-2": 16,
+    "SFE008-0": 26,
+    "SFE008-1": 29,
+    "SFE008-2": 18,
+    "SFE009-0": 18,
+    "SFE009-1": 25,
+    "SFE009-2": 16,
+    "SFE010-0": 16,
+    "SFE010-1": 24,
+    "SFE010-2": 16,
+    "SFE011-0": 19,
+    "SFE011-1": 26,
+    "SFE011-2": 17,
+    "SFE012-0": 23,
+    "SFE012-1": 27,
+    "SFE012-2": 15,
+    "SFE013-0": 19,
+    "SFE013-1": 26,
+    "SFE013-2": 17,
+    "SFE014-0": 17,
+    "SFE014-1": 25,
+    "SFE014-2": 16,
+    "SFE015-0": 20,
+    "SFE015-1": 28,
+    "SFE015-2": 17,
+    "SFE016-0": 18,
+    "SFE016-1": 24,
+    "SFE016-2": 15,
+    "SFE017-0": 20,
+    "SFE017-1": 28,
+    "SFE017-2": 18,
+    "SFE018-0": 18,
+    "SFE018-1": 26,
+    "SFE018-2": 15,
+    "SFE019-0": 20,
+    "SFE019-1": 28,
+    "SFE019-2": 19,
+    "SFE020-0": 17,
+    "SFE020-1": 23,
+    "SFE020-2": 17,
+    "SFE021-0": 21,
+    "SFE021-1": 26,
+    "SFE021-2": 16,
+    "SFE022-0": 19,
+    "SFE022-1": 26,
+    "SFE022-2": 19,
+    "SFE023-0": 20,
+    "SFE023-1": 26,
+    "SFE023-2": 19,
+    "SFE024-0": 21,
+    "SFE024-1": 28,
+    "SFE024-2": 17,
+    "SFE025-0": 20,
+    "SFE025-1": 27,
+    "SFE025-2": 18,
+    "SFE026-0": 21,
+    "SFE026-1": 29,
+    "SFE026-2": 17,
+    "SFE027-0": 19,
+    "SFE027-1": 26,
+    "SFE027-2": 19,
+    "SFE028-0": 21,
+    "SFE028-1": 26,
+    "SFE028-2": 18,
+    "SFE029-0": 21,
+    "SFE029-1": 30,
+    "SFE029-2": 16,
+    "SFE030-0": 17,
+    "SFE030-1": 25,
+    "SFE030-2": 16,
+    "SFE031-0": 19,
+    "SFE031-1": 30,
+    "SFE031-2": 17,
+    "SFE032-0": 19,
+    "SFE032-1": 27,
+    "SFE032-2": 17,
+    "SCZ001-0": 21,
+    "SCZ001-1": 30,
+    "SCZ001-2": 19,
+    "SCZ002-0": 18,
+    "SCZ002-1": 18,
+    "SCZ002-2": 20,
+    "SCZ003-0": 17,
+    "SCZ003-1": 17,
+    "SCZ003-2": 19,
+    "SCZ004-0": 20,
+    "SCZ004-1": 18,
+    "SCZ004-2": 16,
+    "SCZ005-0": 14,
+    "SCZ005-1": 18,
+    "SCZ005-2": 17,
+    "SCZ006-0": 20,
+    "SCZ006-1": 17,
+    "SCZ006-2": 15,
+    "SCZ007-0": 20,
+    "SCZ007-1": 16,
+    "SCZ007-2": 16,
+    "SCZ008-0": 19,
+    "SCZ008-1": 21,
+    "SCZ008-2": 21,
+    "SCZ009-0": 38,
+    "SCZ009-1": 45,
+    "SCZ009-2": 22,
+    "SCZ010-0": 21,
+    "SCZ010-1": 19,
+    "SCZ010-2": 20,
+    "SCZ011-0": 20,
+    "SCZ011-1": 26,
+    "SCZ011-2": 17,
+    "SCZ012-0": 17,
+    "SCZ012-1": 19,
+    "SCZ012-2": 17,
+    "SCE001-0": 25,
+    "SCE001-1": 29,
+    "SCE001-2": 23,
+    "SCE002-0": 20,
+    "SCE002-1": 18,
+    "SCE002-2": 18,
+    "SCE003-0": 21,
+    "SCE003-1": 18,
+    "SCE003-2": 18,
+    "SCE004-0": 20,
+    "SCE004-1": 19,
+    "SCE004-2": 17,
+    "SCE005-0": 16,
+    "SCE005-1": 15,
+    "SCE005-2": 15,
+    "SCE006-0": 16,
+    "SCE006-1": 14,
+    "SCE006-2": 17,
+    "SCE007-0": 21,
+    "SCE007-1": 16,
+    "SCE007-2": 17,
+    "SCE008-0": 19,
+    "SCE008-1": 21,
+    "SCE008-2": 18,
+    "SCE009-0": 33,
+    "SCE009-1": 42,
+    "SCE009-2": 22,
+    "SCE010-0": 20,
+    "SCE010-1": 18,
+    "SCE010-2": 17,
+    "SCE011-0": 19,
+    "SCE011-1": 26,
+    "SCE011-2": 16,
+    "SCE012-0": 19,
+    "SCE012-1": 22,
+    "SCE012-2": 20,
+    "SWZ001-0": 25,
+    "SWZ001-1": 25,
+    "SWE001-0": 29,
+    "SWE001-1": 26,
+    "SWZ002-0": 26,
+    "SWZ002-1": 23,
+    "SWE002-0": 25,
+    "SWE002-1": 22,
+    "SWZ003-0": 23,
+    "SWZ003-1": 22,
+    "SWE003-0": 26,
+    "SWE003-1": 25,
+    "SWZ004-0": 29,
+    "SWZ004-1": 32,
+    "SWE004-0": 31,
+    "SWE004-1": 29,
+    "SWZ005-0": 31,
+    "SWZ005-1": 29,
+    "SWE005-0": 24,
+    "SWE005-1": 26,
+    "SWZ006-0": 22,
+    "SWZ006-1": 25,
+    "SWE006-0": 26,
+    "SWE006-1": 25,
+    "SWZ007-0": 19,
+    "SWZ007-1": 20,
+    "SWE007-0": 18,
+    "SWE007-1": 17,
+    "SWZ008-0": 23,
+    "SWZ008-1": 25,
+    "SWE008-0": 23,
+    "SWE008-1": 27,
+    "SWZ009-0": 21,
+    "SWZ009-1": 22,
+    "SWE009-0": 20,
+    "SWE009-1": 20,
+    "SWZ010-0": 20,
+    "SWZ010-1": 28,
+    "SWE010-0": 19,
+    "SWE010-1": 28,
+    "SWZ011-0": 23,
+    "SWZ011-1": 22,
+    "SWE011-0": 23,
+    "SWE011-1": 23,
+    "SWZ012-0": 23,
+    "SWZ012-1": 23,
+    "SWE012-0": 23,
+    "SWE012-1": 25,
+    "SWZ013-0": 20,
+    "SWZ013-1": 20,
+    "SWE013-0": 21,
+    "SWE013-1": 23,
+    "SWZ014-0": 21,
+    "SWZ014-1": 22,
+    "SWE014-0": 21,
+    "SWE014-1": 22,
+    "SWZ015-0": 21,
+    "SWZ015-1": 27,
+    "SWE015-0": 26,
+    "SWE015-1": 29,
+    "SWZ016-0": 21,
+    "SWZ016-1": 21,
+    "SWE016-0": 19,
+    "SWE016-1": 21,
+    "SWZ017-0": 21,
+    "SWZ017-1": 25,
+    "SWE017-0": 26,
+    "SWE017-1": 24,
+    "SWZ018-0": 22,
+    "SWZ018-1": 22,
+    "SWE018-0": 24,
+    "SWE018-1": 24,
+    "SWZ019-0": 22,
+    "SWZ019-1": 23,
+    "SWE019-0": 20,
+    "SWE019-1": 22,
+    "SWZ020-0": 19,
+    "SWZ020-1": 17,
+    "SWE020-0": 17,
+    "SWE020-1": 17,
+    "SWZ021-0": 17,
+    "SWZ021-1": 22,
+    "SWE021-0": 16,
+    "SWE021-1": 18,
+    "SWZ022-0": 19,
+    "SWZ022-1": 19,
+    "SWE022-0": 17,
+    "SWE022-1": 17,
+    "SWZ023-0": 20,
+    "SWZ023-1": 20,
+    "SWE023-0": 18,
+    "SWE023-1": 20,
+    "SWZ024-0": 21,
+    "SWZ024-1": 23,
+    "SWE024-0": 19,
+    "SWE024-1": 21,
+    "SWZ025-0": 22,
+    "SWZ025-1": 21,
+    "SWE025-0": 23,
+    "SWE025-1": 23,
+    "SWZ026-0": 28,
+    "SWZ026-1": 32,
+    "SWE026-0": 29,
+    "SWE026-1": 33,
+    "SWZ027-0": 23,
+    "SWZ027-1": 26,
+    "SWE027-0": 23,
+    "SWE027-1": 28,
+    "SWZ028-0": 24,
+    "SWZ028-1": 21,
+    "SWE028-0": 23,
+    "SWE028-1": 20,
+    "SWZ029-0": 24,
+    "SWZ029-1": 28,
+    "SWE029-0": 26,
+    "SWE029-1": 27,
+    "SWZ030-0": 28,
+    "SWZ030-1": 32,
+    "SWE030-0": 28,
+    "SWE030-1": 29,
+    "SWZ031-0": 195,
+    "SWZ031-1": 196,
+    "SWE031-0": 135,
+    "SWE031-1": 134,
+    "SWZ032-0": 197,
+    "SWZ032-1": 197,
+    "SWE032-0": 132,
+    "SWE032-1": 132,
+    "SWZ033-0": 196,
+    "SWZ033-1": 196,
+    "SWE033-0": 133,
+    "SWE033-1": 132,
+    "SWZ034-0": 196,
+    "SWZ034-1": 195,
+    "SWE034-0": 132,
+    "SWE034-1": 133,
+    "SWZ035-0": 199,
+    "SWZ035-1": 199,
+    "SWE035-0": 135,
+    "SWE035-1": 137,
+    "SWZ036-0": 198,
+    "SWZ036-1": 198,
+    "SWE036-0": 133,
+    "SWE036-1": 133
+  },
+  "build": {
+    "base": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "adapter": "276bc94e45e6921a882f8e24258afd14a412d3b6a32f5b81cc03613a54c3c2b3",
+    "gguf": "2fa80c701a95852b2c283d5d1d0568db424f9f5102cc80d17c8fd795d334b0b8",
+    "size": 639145856,
+    "merged_projections": 8,
+    "elapsed_s": 18.17,
+    "minimum_available_mib": 2609,
+    "peak_working_set_mib": 245
+  },
+  "train_sha256": "4f46cca513b4beeabc410a2222e2be7799ce4e6655463295bb6672b0fa794e44",
+  "train": 1411,
+  "dev": 91,
+  "calibration": {
+    "SDZ001-0": {
+      "lora": 1.2657116333627725,
+      "distilled": 0.277782
+    },
+    "SDZ001-1": {
+      "lora": -0.47417005902265286,
+      "distilled": -0.944313
+    },
+    "SDZ001-2": {
+      "lora": -1.5938241278835164,
+      "distilled": -1.053154
+    },
+    "SDZ002-0": {
+      "lora": 1.4961043397026481,
+      "distilled": -0.265086
+    },
+    "SDZ002-1": {
+      "lora": -0.667808942989527,
+      "distilled": -0.991044
+    },
+    "SDZ002-2": {
+      "lora": -0.7704907341744999,
+      "distilled": -0.602873
+    },
+    "SDZ003-0": {
+      "lora": 0.22752049413334927,
+      "distilled": 0.361962
+    },
+    "SDZ003-1": {
+      "lora": 0.26696174276944595,
+      "distilled": -0.186541
+    },
+    "SDZ003-2": {
+      "lora": -0.09722133598358129,
+      "distilled": -0.920815
+    },
+    "SDZ004-0": {
+      "lora": 1.1328133520691723,
+      "distilled": 0.36406
+    },
+    "SDZ004-1": {
+      "lora": -0.4226887842756796,
+      "distilled": -0.740295
+    },
+    "SDZ004-2": {
+      "lora": -1.0121738764936428,
+      "distilled": -0.212732
+    },
+    "SDZ005-0": {
+      "lora": 0.5237869933987138,
+      "distilled": -0.123869
+    },
+    "SDZ005-1": {
+      "lora": -1.3940189262529694,
+      "distilled": -0.782068
+    },
+    "SDZ005-2": {
+      "lora": -0.895339126593531,
+      "distilled": -1.110922
+    },
+    "SDZ006-1": {
+      "lora": -0.9138133517465284,
+      "distilled": -0.295945
+    },
+    "SDZ006-2": {
+      "lora": 0.04642078568101371,
+      "distilled": -0.567107
+    },
+    "SDZ007-0": {
+      "lora": 1.1099575242749986,
+      "distilled": 0.980014
+    },
+    "SDZ007-1": {
+      "lora": -0.7360595800191846,
+      "distilled": -0.39
+    },
+    "SDZ007-2": {
+      "lora": -1.6399416353995835,
+      "distilled": -0.849371
+    },
+    "SDZ008-0": {
+      "lora": 0.4573073083104339,
+      "distilled": -0.330706
+    },
+    "SDZ008-1": {
+      "lora": -1.0636114210742473,
+      "distilled": -0.719823
+    },
+    "SDZ008-2": {
+      "lora": 0.5066774244722106,
+      "distilled": -0.272933
+    },
+    "SDZ009-0": {
+      "lora": 1.2113474710019774,
+      "distilled": 0.819705
+    },
+    "SDZ009-2": {
+      "lora": -0.08741422116625208,
+      "distilled": -0.341244
+    },
+    "SDZ010-0": {
+      "lora": -0.09580486068594246,
+      "distilled": -0.690521
+    },
+    "SDZ010-1": {
+      "lora": -0.8485013179424331,
+      "distilled": -0.515726
+    },
+    "SDZ010-2": {
+      "lora": -1.1385973706386574,
+      "distilled": 0.012199
+    },
+    "SDZ011-0": {
+      "lora": 0.4134521853125748,
+      "distilled": -0.12364
+    },
+    "SDZ011-1": {
+      "lora": -0.2269456639013515,
+      "distilled": -1.507086
+    },
+    "SDZ011-2": {
+      "lora": -0.41002228113304307,
+      "distilled": -0.788686
+    },
+    "SDZ012-0": {
+      "lora": 1.3119451235728623,
+      "distilled": 0.979981
+    },
+    "SDZ012-1": {
+      "lora": -0.8434851746369042,
+      "distilled": -0.160035
+    },
+    "SDZ012-2": {
+      "lora": -0.16945896585194942,
+      "distilled": -0.446621
+    },
+    "SDZ013-0": {
+      "lora": 0.31799427459001506,
+      "distilled": -0.072187
+    },
+    "SDZ013-2": {
+      "lora": -0.3177520361979561,
+      "distilled": -0.256451
+    },
+    "SDZ014-0": {
+      "lora": -0.44947032869668657,
+      "distilled": -0.296424
+    },
+    "SDZ014-1": {
+      "lora": -1.1311665580988204,
+      "distilled": -0.772224
+    },
+    "SDZ014-2": {
+      "lora": 0.18122663959222382,
+      "distilled": -0.667768
+    },
+    "SDZ015-0": {
+      "lora": 0.7435366219710347,
+      "distilled": -0.084994
+    },
+    "SDZ015-1": {
+      "lora": -0.5711985934178772,
+      "distilled": -1.187052
+    },
+    "SDZ015-2": {
+      "lora": -0.9373368051249481,
+      "distilled": -0.313945
+    },
+    "SDZ016-0": {
+      "lora": 0.28452869689627314,
+      "distilled": 0.15925
+    },
+    "SDZ016-1": {
+      "lora": -0.9383865758199085,
+      "distilled": -0.702713
+    },
+    "SDZ016-2": {
+      "lora": -0.4814634498140955,
+      "distilled": -1.112426
+    },
+    "SDE001-0": {
+      "lora": 0.5527584704154784,
+      "distilled": -0.567105
+    },
+    "SDE001-1": {
+      "lora": -1.1602861047668496,
+      "distilled": -1.019461
+    },
+    "SDE001-2": {
+      "lora": -1.3178411572556925,
+      "distilled": -1.518638
+    },
+    "SDE002-0": {
+      "lora": 0.6332433592155615,
+      "distilled": 0.588223
+    },
+    "SDE002-1": {
+      "lora": -0.8267933609435184,
+      "distilled": -0.733391
+    },
+    "SDE002-2": {
+      "lora": -1.328174499592151,
+      "distilled": -1.094257
+    },
+    "SDE003-0": {
+      "lora": 1.254458443856863,
+      "distilled": 0.580999
+    },
+    "SDE003-1": {
+      "lora": -1.042246993803222,
+      "distilled": -0.157961
+    },
+    "SDE003-2": {
+      "lora": -0.31778788199982877,
+      "distilled": -1.048146
+    },
+    "SDE004-1": {
+      "lora": -0.628752261092352,
+      "distilled": -0.153191
+    },
+    "SDE004-2": {
+      "lora": -0.9428686729026013,
+      "distilled": -0.088114
+    },
+    "SDE005-0": {
+      "lora": 0.5542651686563532,
+      "distilled": -0.104526
+    },
+    "SDE005-1": {
+      "lora": -0.8737479643238583,
+      "distilled": -1.109864
+    },
+    "SDE005-2": {
+      "lora": -2.284794728837893,
+      "distilled": -1.326571
+    },
+    "SDE006-0": {
+      "lora": 0.8127013350814853,
+      "distilled": 0.240179
+    },
+    "SDE006-1": {
+      "lora": -1.462049470540907,
+      "distilled": -1.064035
+    },
+    "SDE006-2": {
+      "lora": -1.5306837485141016,
+      "distilled": -0.814805
+    },
+    "SDE007-0": {
+      "lora": 0.4754825913799975,
+      "distilled": 0.58931
+    },
+    "SDE007-1": {
+      "lora": -0.8265620750466357,
+      "distilled": -1.027676
+    },
+    "SDE007-2": {
+      "lora": -0.3217369515714201,
+      "distilled": -0.634255
+    },
+    "SDE008-0": {
+      "lora": 0.4054944097632803,
+      "distilled": -0.973572
+    },
+    "SDE008-1": {
+      "lora": -1.0313925457959283,
+      "distilled": -0.705226
+    },
+    "SDE008-2": {
+      "lora": -0.6082547214331253,
+      "distilled": -1.97971
+    },
+    "SDE009-0": {
+      "lora": 1.0092624695046375,
+      "distilled": 1.055719
+    },
+    "SDE009-1": {
+      "lora": 0.33542510316258645,
+      "distilled": 0.420949
+    },
+    "SDE009-2": {
+      "lora": -0.8840105793708329,
+      "distilled": -0.643553
+    },
+    "SDE010-1": {
+      "lora": -1.5738812690167117,
+      "distilled": -0.379902
+    },
+    "SDE010-2": {
+      "lora": -0.5282095346390951,
+      "distilled": -0.381001
+    },
+    "SDE011-0": {
+      "lora": 1.272445707624449,
+      "distilled": 0.156584
+    },
+    "SDE011-1": {
+      "lora": -1.0103261116476343,
+      "distilled": -1.126658
+    },
+    "SDE011-2": {
+      "lora": -1.1540305310780359,
+      "distilled": -0.489508
+    },
+    "SDE012-0": {
+      "lora": 0.8241816127521489,
+      "distilled": -0.282787
+    },
+    "SDE012-1": {
+      "lora": -1.5033589229084217,
+      "distilled": 0.02015
+    },
+    "SDE012-2": {
+      "lora": -0.6293246066783618,
+      "distilled": -0.909349
+    },
+    "SDE013-0": {
+      "lora": 1.096947589550019,
+      "distilled": -0.208519
+    },
+    "SDE013-1": {
+      "lora": -0.2994961409148561,
+      "distilled": -0.517686
+    },
+    "SDE013-2": {
+      "lora": -0.11561607746789082,
+      "distilled": -0.313672
+    },
+    "SDE014-0": {
+      "lora": 0.3573299140141972,
+      "distilled": 0.62128
+    },
+    "SDE014-1": {
+      "lora": -0.4467788023824679,
+      "distilled": -0.292164
+    },
+    "SDE014-2": {
+      "lora": -0.5513443612722173,
+      "distilled": -1.385555
+    },
+    "SDE015-0": {
+      "lora": 0.2487863062530653,
+      "distilled": -0.168196
+    },
+    "SDE015-1": {
+      "lora": -1.5652160991347093,
+      "distilled": -0.739023
+    },
+    "SDE015-2": {
+      "lora": -2.00033258712519,
+      "distilled": -1.199745
+    },
+    "SDE016-0": {
+      "lora": -0.18607269315454378,
+      "distilled": -0.522528
+    },
+    "SDE016-1": {
+      "lora": -1.2550164318324137,
+      "distilled": -0.85127
+    },
+    "SDE016-2": {
+      "lora": -0.7558777181248589,
+      "distilled": -0.014378
+    }
+  },
+  "screen": {
+    "student": -0.11408299999999999,
+    "teacher": 0.34637750858839184,
+    "selected": 22,
+    "positive": 17,
+    "fallback": false
+  },
+  "student": {
+    "weights": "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",
+    "scale": 0.014844240166070893,
+    "bias": -1.7532968521118164
+  },
+  "train_s": 226.46,
+  "numpy": "2.2.6",
+  "runtime": {
+    "threads": 2,
+    "minimum_available_mib": 1347,
+    "server": "f73f616139e260b58e1d66f5621f739fb866d039e986bc04aed04d8eaa54bf42",
+    "tokenizers": "0.22.2",
+    "psutil": "7.2.2",
+    "ready_ms": 4509.643,
+    "client_peak_mib": 156,
+    "server_peak_mib": 764
+  }
+}

@@ -245,8 +245,8 @@ class LocalProvider(OpenAIProvider):
     def get_name(self) -> str:
         return "local"
 
-    def embed(self, text: str) -> tuple[list[float], int]:
-        """One text, one vector. No chat template, generation or hidden retries."""
+    def embed(self, text: str | list[int]) -> tuple[list[float], int]:
+        """One text or token sequence, one vector. No chat template or hidden retries."""
         result = _post(
             self.api_url.removesuffix("/chat/completions") + "/embeddings",
             {"Authorization": f"Bearer {self.api_key}"} if self.api_key else {},

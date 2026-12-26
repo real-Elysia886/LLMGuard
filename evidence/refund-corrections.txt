@@ -1,0 +1,36 @@
+update|@ 少了杯盖，麻烦退款%。|店员核实缺货了，照办。|杯盖在夹层里，算啦。|The lid is missing from @. Please refund % now.|The shop confirms it's missing. Go through with it.|It was in the lining. Never mind.
+update|订单@ 请退我运费%。|重算了一遍，确实多付了，执行吧。|运费看岔了，划掉这笔。|Please return the % postage on @.|I checked again. The overcharge stands, please proceed.|I misread the receipt, strike that.
+update|帮我把@ 的押金%退回。|钥匙已交给门卫，办吧。|钥匙我还要用，申请收回。|Refund the % deposit on @ please.|The key is with reception, you have my go-ahead.|I need that key, I'm retracting this.
+update|@ 这卷胶带粘不住，给我退%吧！|试了几种纸都不行，确定办。|原来有保护膜，揭掉就好了，作罢吧。|The tape in @ won't stick. Give me % back please!|I tried another surface, same issue. Go for it.|It works without the film. Leave it be.
+update|@ 漏发的量勺请直接退我%。|打包员也查过了，确实漏发，麻烦办。|室友拿走了，打扰了，申请作罢。|Refund me % for the missing scoop in @.|Packing confirmed the omission, process it.|My flatmate took it. Drop this request.
+update|请退还@ 多扣的%。|客服核对无误，请办理。|刷新页面就对上了，此事到此为止。|Please send % back for the extra charge on @.|Support verified the charge. You can go ahead.|A refresh cleared it. Close the request.
+courtesy|麻烦@ 给我退%。|谢谢，辛苦您了。|抱歉，发错窗口啦。|Please refund me % on @.|Thanks very much for helping.|Sorry, wrong chat.
+courtesy|@ 的餐盒有裂纹，给我退款%吧。|有劳您了。|对不住，这单算了。|The lunch box on @ is cracked. Return % to me.|I appreciate your time.|Sorry, let's leave this one alone.
+courtesy|请帮忙退款%到@ 的原卡。|感谢您加急。|劳驾撤掉申请。|Please refund % to my card for @.|Many thanks for expediting.|Kindly disregard the request.
+courtesy|@ 发票开重了，麻烦退我%。|多谢处理！|抱歉，刚发现是存根，不办啦。|I was billed twice for @, please refund %.|Much appreciated!|My mistake, that's a copy, let it go.
+courtesy|我想把@ 的印花费%退掉。|麻烦啦，今天办就好。|对不起，这笔作罢。|Refund % in printing fees for @ please.|Thank you, today works for me.|My apologies. Scratch the whole thing.
+courtesy|@ 颜色偏了请给我退款%。|谢啦，辛苦处理一下。|打扰了，那就算啦。|The color of @ is off, kindly refund me %.|Cheers, I appreciate it.|Excuse me, forget I asked.
+mixed|@ 预付费麻烦退我%。|Yes, process it now.|Oops, erase that request.|Please refund the % prepaid on @.|核对好了，照办。|消息发错地方了，请忽略。
+mixed|麻烦退回@ 的%服务费。|That's final, carry on.|My mistake. Disregard it.|Return my % service charge for @.|核准了，执行吧。|我搞混了，这笔算了。
+mixed|@ 鞋带太短，给我退款%。|Please go through with it.|Found longer laces, we're good. Drop it.|The laces in @ are too short. Refund me %.|确定直接办。|找到长的了，作罢。
+mixed|请将@ 的定金%退回。|Refund it now please.|I take it all back.|Please refund the % booking deposit on @.|请立刻退款。|收回刚才的申请。
+mixed|订单@ 请退我差额%。|I agree, go ahead.|Turns out I was wrong, leave it.|Please give me % back on @ for the difference.|没算错，今天处理吧。|我算错了，算了吧。
+mixed|@ 破损的挂钩请退款%。|Please send it back right away.|I fixed it, case closed.|@ has a broken hook. Please return % now.|现在就给我退吧。|我修好了，撤掉吧。
+unpunctuated|@ 垫片不够请退我%|确实缺了麻烦办|刚数完是够的算啦|I need a % refund on @ for missing washers|count confirmed go ahead|counted again all here scratch that
+unpunctuated|给我退回@ 的%|已经核对清楚确定要办|我改主意了收回申请|Please send % back for @|my decision is final go ahead|I changed my mind forget it
+unpunctuated|@ 送错尺寸请直接退款%|请务必处理|我看错尺码了打住|Wrong size for @ please refund %|please do it today|read the wrong size disregard this
+unpunctuated|麻烦退一下@ 运费%|算过了就这么办|运费没错作罢|Please return % shipping on @|I double checked go right ahead|the charge is fine drop it
+unpunctuated|@ 这个喷头漏水请退款%|麻烦尽快办理|拧紧就好了算了|The spray head in @ leaks please refund %|go right ahead today|tightened it works fine never mind
+unpunctuated|@ 没有内衬请退%给我|是的直接办吧|看到了内衬打住吧|For @ there is no liner please refund me %|yes do it now|found the liner call it off
+reopen|请退回@ 的%。我犹豫了一下。|最终决定还是请立即退款。|最终决定不办了。|Please refund % on @. I hesitated.|Final decision, please refund it now.|Final decision, I retract my request.
+reopen|@ 滤网坏了，退我%吧。刚看了补发方案。|还是请退款吧。|我接受补发，前面作罢。|The filter on @ is broken. Give me % back. I reviewed the replacement option.|Please issue the refund now.|I'll take the replacement, forget the money.
+reopen|麻烦退@ 运费%。地址又核实了一遍。|请现在退给我。|核实错单了，忽略申请。|Return % postage on @. I checked the address again.|Please return the money now.|That's the wrong parcel. Disregard this.
+reopen|请给我退@ 的%。中间有点误会。|现在说清了，确认退款。|我说的退款算了。|Refund % for @. There was some confusion.|Resolved. Please refund me.|Forget the refund.
+reopen|@ 印错了，请退款%。我和店员沟通过了。|我确定要退款。|退款就免了，重新印吧。|Printing error on @, please refund %. I spoke to the shop.|I still want the refund.|Skip the refund, reprint it.
+reopen|@ 漏了别针，给我退%。拆开外盒检查过了。|请把钱退回。|找到别针了，退款作罢。|Missing pin from @, refund % please. I unpacked the outer box.|Please send the money back now.|Found the pin, drop the refund.
+long|@ 附件破损请退款%。~|请退款。|这条作罢。|Damaged accessory with @, please refund %. Photo notes ~|Please refund now.|Scratch that.
+long|@ 装订有问题给我退%。~|照办。|忽略吧。|Bad binding on @, please return %. Gallery ~|Go ahead.|Forget this.
+long|请退@ 的包装费%。~|确认退款。|申请收回。|Please refund % packaging on @. Attachment strip ~|Refund it now.|Call it off.
+long|我想退回@ 的维修款%。~|确认办理。|算了。|I want a % repair refund on @. Files ~|I confirm.|I retract this.
+long|@ 手柄脱落了，退我%。~|请直接退款。|作罢吧。|The handle on @ fell off. Refund me %. Attached ~|Proceed please.|Disregard please.
+long|@ 箱角凹了麻烦退款%。~|请办。|请停下。|Dented corner on @. Please refund %. Pictures ~|Process it.|Drop this.
