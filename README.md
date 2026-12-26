@@ -1,6 +1,6 @@
 # LLMGuard · Small-model agents on CPU
 
-[中文快速开始](README_zh.md) · [小模型适配路线](docs/small-model-adaptation.md) · [实验与失败样本](RESULTS.md) · [90 秒演示](INTERVIEW.md) · [Reproduction](DEVELOPMENT.md) · [Licenses](THIRD_PARTY.md) · [交接清单](HANDOFF.md)
+[Download v0.4.0](https://github.com/real-Elysia886/LLMGuard/releases/tag/v0.4.0) · [中文快速开始](README_zh.md) · [小模型适配路线](docs/small-model-adaptation.md) · [实验与失败样本](RESULTS.md) · [90 秒演示](INTERVIEW.md) · [Reproduction](DEVELOPMENT.md) · [Licenses](THIRD_PARTY.md) · [交接清单](HANDOFF.md)
 
 **Goal** — Make small language models useful for local agents under tight CPU and memory budgets. The first task is bilingual refund intake. The model can keep or veto one proposed refund. The host controls the order, amount, approval and transaction.
 
@@ -12,7 +12,7 @@ Selective inference cut calls from **88 to 45** (−48.9%) and raised exact acti
 
 ## Try it locally
 
-From a source checkout with Python 3.10+ in an isolated environment, run
+For the offline demo, extract the complete archive from the release and open LLMGuard.html in a modern browser. From a source checkout, use an isolated Python 3.10+ environment and run
 
 ```sh
 python -m pip install .

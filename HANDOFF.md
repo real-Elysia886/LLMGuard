@@ -1,6 +1,6 @@
 # LLMGuard 0.4.0 交接手册
 
-2026-12-26 · Windows 本地交付候选版 · 适用于 Agent 工程面试与实验复现
+2026-12-26 · GitHub 演示与复现版 · 适用于 Agent 工程面试与实验复现
 
 **演示时先打开交付目录中的 `LLMGuard.html`，再用工作台完成一笔带审批的合成退款。** [小模型专项训练计划](docs/small-model-adaptation.md) · [投递文案与 90 秒操作](INTERVIEW.md) · [实验数据及失败样本](RESULTS.md) · [完整复现命令](DEVELOPMENT.md) · [模型和数据许可](THIRD_PARTY.md)
 
@@ -79,5 +79,5 @@ python -m scripts.clarifications
 
 1. 优先补齐低召回评估。另收集经过授权、去标识化且有独立标注的自然请求与回复。按订单和模板组隔离训练、校准和测试，预先锁定误提、漏提、误打扰、调用预算及失败计数。禁止把已读过的 `unseen` 再当新盲测。
 2. 保留 [冻结清单](evidence/unseen-freeze.json)、原始材料和历史权重。若改动冻结逻辑，另建版本与对照，记录数据和实现摘要、模型版本、阈值和评价协议。新增功能须覆盖旧草案、并发、撤回和恢复路径。
-3. [GitHub 仓库](https://github.com/real-Elysia886/LLMGuard) 保存当前源码。最初的本地 0.4.0 交付包早于专项训练路线和诊断脚本，请从当前源码运行 `python -m scripts.adaptation` 复核 33 笔漏提的路径分布。使用 [构建说明](DEVELOPMENT.md) 生成新目录，脚本会拒绝覆盖已有包。
+3. [GitHub 仓库](https://github.com/real-Elysia886/LLMGuard) 保存当前源码，[v0.4.0 下载页](https://github.com/real-Elysia886/LLMGuard/releases/tag/v0.4.0) 提供含训练计划的完整包。最初的本地交付包仍保留为收尾记录。请从 GitHub 版源码运行 `python -m scripts.adaptation` 复核 33 笔漏提的路径分布。使用 [构建说明](DEVELOPMENT.md) 生成新目录，脚本会拒绝覆盖已有包。
 4. [归档脚本](scripts/bundle.py) 从指定目录选取 Python 文件，按清单选入文档、前端和实验材料。新增资源时同步修改清单。`reports/`、历史 `output/`、私有配置、凭据、日志、数据库、环境目录、模型、原始数据缓存和可执行文件均不得随包发送。演练只用虚构数据。详见 [信任边界](SECURITY.md)。
