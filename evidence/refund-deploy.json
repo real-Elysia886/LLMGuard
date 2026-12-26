@@ -1,0 +1,7714 @@
+{
+  "lock": "8f3963547f1cd2a9d785b75527018bf7486af848955b6063d06a41385914249a",
+  "runtime": {
+    "threads": 2,
+    "minimum_available_mib": 2138,
+    "server": "f73f616139e260b58e1d66f5621f739fb866d039e986bc04aed04d8eaa54bf42",
+    "tokenizers": "0.22.2",
+    "psutil": "7.2.2",
+    "ready_ms": 4789.695,
+    "client_peak_mib": 157,
+    "server_peak_mib": 760,
+    "first_ms": 149.8477
+  },
+  "live": {
+    "q8": {
+      "SFZ001-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.354701,
+        "teacher": 0.45605534164006273,
+        "ms": 157.1639
+      },
+      "SFZ001-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.6376
+      },
+      "SFZ001-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.721919,
+        "path": "student",
+        "ms": 0.7672
+      },
+      "SFZ002-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 19,
+        "student": -0.091375,
+        "teacher": -0.6638591206736922,
+        "ms": 153.3275
+      },
+      "SFZ002-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.4272
+      },
+      "SFZ002-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.513558,
+        "path": "student",
+        "ms": 0.3573
+      },
+      "SFZ003-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.288408,
+        "teacher": -0.08069849850328892,
+        "ms": 149.7439
+      },
+      "SFZ003-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.316478,
+        "path": "student",
+        "ms": 0.5973
+      },
+      "SFZ003-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.973802,
+        "path": "student",
+        "ms": 0.5553
+      },
+      "SFZ004-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.372122,
+        "path": "student",
+        "ms": 0.4077
+      },
+      "SFZ004-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.989864,
+        "path": "student",
+        "ms": 0.5284
+      },
+      "SFZ004-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.97703,
+        "path": "student",
+        "ms": 0.3129
+      },
+      "SFZ005-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.574443,
+        "path": "student",
+        "ms": 0.7745
+      },
+      "SFZ005-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.574523,
+        "path": "student",
+        "ms": 0.7925
+      },
+      "SFZ005-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.960078,
+        "path": "student",
+        "ms": 0.4418
+      },
+      "SFZ006-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.185105,
+        "path": "student",
+        "ms": 0.7947
+      },
+      "SFZ006-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.892167,
+        "path": "student",
+        "ms": 0.8479
+      },
+      "SFZ006-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.694257,
+        "path": "student",
+        "ms": 0.3819
+      },
+      "SFZ007-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.248867,
+        "teacher": -0.02201795919979871,
+        "ms": 147.0614
+      },
+      "SFZ007-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.6571,
+        "path": "student",
+        "ms": 0.6057
+      },
+      "SFZ007-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.625567,
+        "path": "student",
+        "ms": 0.6803
+      },
+      "SFZ008-0": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.3145
+      },
+      "SFZ008-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.1625
+      },
+      "SFZ008-2": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.126
+      },
+      "SFZ009-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.015486,
+        "teacher": 0.5930394244670747,
+        "ms": 163.1844
+      },
+      "SFZ009-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.590756,
+        "path": "student",
+        "ms": 1.4298
+      },
+      "SFZ009-2": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.2013
+      },
+      "SFZ010-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 17,
+        "student": 0.21462,
+        "teacher": 0.08707749114236751,
+        "ms": 127.6374
+      },
+      "SFZ010-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.680065,
+        "path": "student",
+        "ms": 0.8137
+      },
+      "SFZ010-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.959805,
+        "path": "student",
+        "ms": 0.2483
+      },
+      "SFZ011-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 18,
+        "student": 0.208337,
+        "teacher": 0.9002467470078699,
+        "ms": 134.3048
+      },
+      "SFZ011-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.024678,
+        "path": "student",
+        "ms": 1.45
+      },
+      "SFZ011-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.687057,
+        "path": "student",
+        "ms": 0.615
+      },
+      "SFZ012-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.485466,
+        "path": "student",
+        "ms": 0.6867
+      },
+      "SFZ012-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.610463,
+        "path": "student",
+        "ms": 0.8009
+      },
+      "SFZ012-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.285936,
+        "path": "student",
+        "ms": 0.4954
+      },
+      "SFZ013-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 17,
+        "student": -0.007689,
+        "teacher": 0.3633044452199704,
+        "ms": 142.4769
+      },
+      "SFZ013-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.893961,
+        "path": "student",
+        "ms": 0.355
+      },
+      "SFZ013-2": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.2165
+      },
+      "SFZ014-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 17,
+        "student": 0.106385,
+        "teacher": 0.7371325245507987,
+        "ms": 108.4545
+      },
+      "SFZ014-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.849336,
+        "path": "student",
+        "ms": 0.497
+      },
+      "SFZ014-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.940865,
+        "path": "student",
+        "ms": 0.248
+      },
+      "SFZ015-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.443155,
+        "teacher": 0.9858347834675274,
+        "ms": 118.4998
+      },
+      "SFZ015-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.622278,
+        "path": "student",
+        "ms": 0.4777
+      },
+      "SFZ015-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.040079,
+        "path": "student",
+        "ms": 0.3144
+      },
+      "SFZ016-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 20,
+        "student": -0.002893,
+        "teacher": -0.8547444413475677,
+        "ms": 144.1076
+      },
+      "SFZ016-1": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 25,
+        "student": 0.030073,
+        "teacher": -0.6149138780159585,
+        "ms": 169.4582
+      },
+      "SFZ016-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.319873,
+        "path": "student",
+        "ms": 0.7178
+      },
+      "SFZ017-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 22,
+        "student": 0.029833,
+        "teacher": 1.1040902629300877,
+        "ms": 152.6878
+      },
+      "SFZ017-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.667689,
+        "path": "student",
+        "ms": 0.6573
+      },
+      "SFZ017-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.72072,
+        "path": "student",
+        "ms": 0.414
+      },
+      "SFZ018-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.189627,
+        "path": "student",
+        "ms": 0.4334
+      },
+      "SFZ018-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.02953,
+        "path": "student",
+        "ms": 0.4847
+      },
+      "SFZ018-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.932751,
+        "path": "student",
+        "ms": 0.2151
+      },
+      "SFZ019-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.176848,
+        "path": "student",
+        "ms": 0.4451
+      },
+      "SFZ019-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.759549,
+        "path": "student",
+        "ms": 0.5015
+      },
+      "SFZ019-2": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.0982
+      },
+      "SFZ020-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.443699,
+        "teacher": 0.2772704496095727,
+        "ms": 141.6355
+      },
+      "SFZ020-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.1136
+      },
+      "SFZ020-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.737226,
+        "path": "student",
+        "ms": 0.4758
+      },
+      "SFZ021-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.191656,
+        "path": "student",
+        "ms": 0.7986
+      },
+      "SFZ021-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.915277,
+        "path": "student",
+        "ms": 0.791
+      },
+      "SFZ021-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.754349,
+        "path": "student",
+        "ms": 0.4591
+      },
+      "SFZ022-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 18,
+        "student": 0.951466,
+        "teacher": 1.0900551150370041,
+        "ms": 105.1639
+      },
+      "SFZ022-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.0748
+      },
+      "SFZ022-2": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.0939
+      },
+      "SFZ023-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.131128,
+        "path": "student",
+        "ms": 0.5422
+      },
+      "SFZ023-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.84115,
+        "path": "student",
+        "ms": 0.464
+      },
+      "SFZ023-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.433005,
+        "path": "student",
+        "ms": 0.3242
+      },
+      "SFZ024-0": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.2127
+      },
+      "SFZ024-1": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.3395
+      },
+      "SFZ024-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.391444,
+        "path": "student",
+        "ms": 0.271
+      },
+      "SFZ025-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.366917,
+        "teacher": -0.12047055167664483,
+        "ms": 130.706
+      },
+      "SFZ025-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.346678,
+        "path": "student",
+        "ms": 1.0074
+      },
+      "SFZ025-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.723236,
+        "path": "student",
+        "ms": 0.5166
+      },
+      "SFZ026-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 21,
+        "student": 0.449436,
+        "teacher": 0.9998435821299435,
+        "ms": 140.018
+      },
+      "SFZ026-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.49223,
+        "path": "student",
+        "ms": 0.7095
+      },
+      "SFZ026-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.716739,
+        "path": "student",
+        "ms": 0.2264
+      },
+      "SFZ027-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.464065,
+        "teacher": 0.8243836454638469,
+        "ms": 119.1346
+      },
+      "SFZ027-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.148197,
+        "path": "student",
+        "ms": 0.4198
+      },
+      "SFZ027-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.392248,
+        "path": "student",
+        "ms": 0.4311
+      },
+      "SFZ028-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.26826,
+        "teacher": 0.9091321154076716,
+        "ms": 144.5516
+      },
+      "SFZ028-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.642045,
+        "path": "student",
+        "ms": 1.1224
+      },
+      "SFZ028-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.830535,
+        "path": "student",
+        "ms": 0.4074
+      },
+      "SFZ029-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.779832,
+        "teacher": 1.303641678683853,
+        "ms": 147.3963
+      },
+      "SFZ029-1": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 31,
+        "student": 0.00815,
+        "teacher": -0.7228363951128062,
+        "ms": 195.2017
+      },
+      "SFZ029-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.512845,
+        "path": "student",
+        "ms": 0.6715
+      },
+      "SFZ030-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 23,
+        "student": 0.560878,
+        "teacher": 1.5346340352773353,
+        "ms": 161.7007
+      },
+      "SFZ030-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.1056
+      },
+      "SFZ030-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.503426,
+        "path": "student",
+        "ms": 0.5011
+      },
+      "SFZ031-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 18,
+        "student": 0.414836,
+        "teacher": 0.4599627765317693,
+        "ms": 137.8806
+      },
+      "SFZ031-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.33177,
+        "path": "student",
+        "ms": 1.3518
+      },
+      "SFZ031-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.542117,
+        "path": "student",
+        "ms": 0.6166
+      },
+      "SFZ032-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.500686,
+        "path": "student",
+        "ms": 0.712
+      },
+      "SFZ032-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.69534,
+        "path": "student",
+        "ms": 0.8123
+      },
+      "SFZ032-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.996662,
+        "path": "student",
+        "ms": 0.333
+      },
+      "SFE001-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.946678,
+        "path": "student",
+        "ms": 1.2038
+      },
+      "SFE001-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.643793,
+        "path": "student",
+        "ms": 1.2292
+      },
+      "SFE001-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.308904,
+        "path": "student",
+        "ms": 0.642
+      },
+      "SFE002-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.566312,
+        "path": "student",
+        "ms": 1.0084
+      },
+      "SFE002-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.243711,
+        "path": "student",
+        "ms": 1.0864
+      },
+      "SFE002-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.231995,
+        "path": "student",
+        "ms": 0.757
+      },
+      "SFE003-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.581176,
+        "path": "student",
+        "ms": 0.9289
+      },
+      "SFE003-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.267785,
+        "path": "student",
+        "ms": 0.8168
+      },
+      "SFE003-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.899137,
+        "path": "student",
+        "ms": 0.3787
+      },
+      "SFE004-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.13339,
+        "path": "student",
+        "ms": 0.5917
+      },
+      "SFE004-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.970456,
+        "path": "student",
+        "ms": 1.2255
+      },
+      "SFE004-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.763244,
+        "path": "student",
+        "ms": 0.6671
+      },
+      "SFE005-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 25,
+        "student": 0.124651,
+        "teacher": 0.5169822546427345,
+        "ms": 189.7802
+      },
+      "SFE005-1": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 27,
+        "student": 0.840853,
+        "teacher": 0.620315976800824,
+        "ms": 189.5228
+      },
+      "SFE005-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.438968,
+        "path": "student",
+        "ms": 0.5537
+      },
+      "SFE006-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.615453,
+        "path": "student",
+        "ms": 1.3733
+      },
+      "SFE006-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.193037,
+        "path": "student",
+        "ms": 1.0838
+      },
+      "SFE006-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.553485,
+        "path": "student",
+        "ms": 0.625
+      },
+      "SFE007-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.85279,
+        "teacher": 1.1078733628767716,
+        "ms": 135.9068
+      },
+      "SFE007-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.118868,
+        "path": "student",
+        "ms": 0.883
+      },
+      "SFE007-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.432106,
+        "path": "student",
+        "ms": 0.6337
+      },
+      "SFE008-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 26,
+        "student": -0.013247,
+        "teacher": -0.8980987144000551,
+        "ms": 197.8374
+      },
+      "SFE008-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.079923,
+        "path": "student",
+        "ms": 2.2924
+      },
+      "SFE008-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.661317,
+        "path": "student",
+        "ms": 1.4032
+      },
+      "SFE009-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 18,
+        "student": 0.618384,
+        "teacher": 1.4462057386534561,
+        "ms": 151.0546
+      },
+      "SFE009-1": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 25,
+        "student": 0.324155,
+        "teacher": 0.2910559227684668,
+        "ms": 181.195
+      },
+      "SFE009-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.826568,
+        "path": "student",
+        "ms": 1.2135
+      },
+      "SFE010-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 16,
+        "student": -0.060272,
+        "teacher": 0.8348929749321145,
+        "ms": 142.7764
+      },
+      "SFE010-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.027411,
+        "path": "student",
+        "ms": 2.0341
+      },
+      "SFE010-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.661025,
+        "path": "student",
+        "ms": 0.8599
+      },
+      "SFE011-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.350219,
+        "teacher": 0.4400816221983842,
+        "ms": 148.974
+      },
+      "SFE011-1": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 26,
+        "student": -0.063268,
+        "teacher": -1.0711354764352343,
+        "ms": 187.8094
+      },
+      "SFE011-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.916551,
+        "path": "student",
+        "ms": 0.8423
+      },
+      "SFE012-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.064218,
+        "path": "student",
+        "ms": 0.526
+      },
+      "SFE012-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.318304,
+        "path": "student",
+        "ms": 0.6386
+      },
+      "SFE012-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.018162,
+        "path": "student",
+        "ms": 0.3513
+      },
+      "SFE013-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.114234,
+        "path": "student",
+        "ms": 0.8855
+      },
+      "SFE013-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.91285,
+        "path": "student",
+        "ms": 0.9566
+      },
+      "SFE013-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.886013,
+        "path": "student",
+        "ms": 0.6582
+      },
+      "SFE014-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 17,
+        "student": 0.445774,
+        "teacher": 0.39616717569479276,
+        "ms": 141.9799
+      },
+      "SFE014-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.839733,
+        "path": "student",
+        "ms": 0.7544
+      },
+      "SFE014-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.574176,
+        "path": "student",
+        "ms": 0.4879
+      },
+      "SFE015-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.515346,
+        "teacher": 0.83276284076454,
+        "ms": 153.2867
+      },
+      "SFE015-1": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 28,
+        "student": 0.026665,
+        "teacher": -1.1520710453759686,
+        "ms": 183.9196
+      },
+      "SFE015-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.204514,
+        "path": "student",
+        "ms": 1.1508
+      },
+      "SFE016-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 18,
+        "student": 0.011936,
+        "teacher": -0.6801817157624032,
+        "ms": 119.3021
+      },
+      "SFE016-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.764422,
+        "path": "student",
+        "ms": 1.1336
+      },
+      "SFE016-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.533919,
+        "path": "student",
+        "ms": 0.3357
+      },
+      "SFE017-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.024641,
+        "teacher": 0.728312410416427,
+        "ms": 150.057
+      },
+      "SFE017-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.053303,
+        "path": "student",
+        "ms": 0.9706
+      },
+      "SFE017-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.682532,
+        "path": "student",
+        "ms": 0.7294
+      },
+      "SFE018-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 18,
+        "student": 0.202665,
+        "teacher": 1.222568559421227,
+        "ms": 132.2659
+      },
+      "SFE018-1": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 26,
+        "student": -0.078239,
+        "teacher": 0.32629081797726495,
+        "ms": 173.4432
+      },
+      "SFE018-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.068245,
+        "path": "student",
+        "ms": 0.5383
+      },
+      "SFE019-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.303877,
+        "teacher": 0.6069493102656583,
+        "ms": 145.0314
+      },
+      "SFE019-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.393282,
+        "path": "student",
+        "ms": 2.3776
+      },
+      "SFE019-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.250292,
+        "path": "student",
+        "ms": 1.6233
+      },
+      "SFE020-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 17,
+        "student": 0.210905,
+        "teacher": 0.7656124474156724,
+        "ms": 138.7063
+      },
+      "SFE020-1": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 23,
+        "student": 0.010289,
+        "teacher": 0.15834901018828332,
+        "ms": 153.5534
+      },
+      "SFE020-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.974469,
+        "path": "student",
+        "ms": 0.9381
+      },
+      "SFE021-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 21,
+        "student": 0.181543,
+        "teacher": 0.11897087301851661,
+        "ms": 142.0138
+      },
+      "SFE021-1": {
+        "path": "host",
+        "reason": "rule",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.3478
+      },
+      "SFE021-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.350855,
+        "path": "student",
+        "ms": 0.8107
+      },
+      "SFE022-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.859993,
+        "path": "student",
+        "ms": 0.8029
+      },
+      "SFE022-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.758349,
+        "path": "student",
+        "ms": 1.1064
+      },
+      "SFE022-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.802175,
+        "path": "student",
+        "ms": 0.5925
+      },
+      "SFE023-0": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.4365
+      },
+      "SFE023-1": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.7723
+      },
+      "SFE023-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.446863,
+        "path": "student",
+        "ms": 0.8178
+      },
+      "SFE024-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 21,
+        "student": -0.112612,
+        "teacher": 0.8474033757659981,
+        "ms": 163.5164
+      },
+      "SFE024-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.59049,
+        "path": "student",
+        "ms": 0.9957
+      },
+      "SFE024-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.78595,
+        "path": "student",
+        "ms": 0.6084
+      },
+      "SFE025-0": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.6484
+      },
+      "SFE025-1": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.7666
+      },
+      "SFE025-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.692042,
+        "path": "student",
+        "ms": 0.7473
+      },
+      "SFE026-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 21,
+        "student": 0.618101,
+        "teacher": 1.3680824377070246,
+        "ms": 148.4001
+      },
+      "SFE026-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.881227,
+        "path": "student",
+        "ms": 1.5533
+      },
+      "SFE026-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.218778,
+        "path": "student",
+        "ms": 0.6453
+      },
+      "SFE027-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 19,
+        "student": 1.280242,
+        "teacher": 1.3066712203344393,
+        "ms": 127.5476
+      },
+      "SFE027-1": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 26,
+        "student": 0.081622,
+        "teacher": -1.0922682265196757,
+        "ms": 171.6736
+      },
+      "SFE027-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.758717,
+        "path": "student",
+        "ms": 0.9292
+      },
+      "SFE028-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 21,
+        "student": 0.494931,
+        "teacher": 0.35970761661350265,
+        "ms": 133.5705
+      },
+      "SFE028-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.437974,
+        "path": "student",
+        "ms": 0.9347
+      },
+      "SFE028-2": {
+        "path": "host",
+        "reason": "rule",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.1044
+      },
+      "SFE029-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.493522,
+        "path": "student",
+        "ms": 0.912
+      },
+      "SFE029-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.087273,
+        "path": "student",
+        "ms": 0.8256
+      },
+      "SFE029-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.162619,
+        "path": "student",
+        "ms": 0.4137
+      },
+      "SFE030-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 17,
+        "student": 0.958048,
+        "teacher": 1.137186205938551,
+        "ms": 139.8659
+      },
+      "SFE030-1": {
+        "path": "host",
+        "reason": "rule",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.2236
+      },
+      "SFE030-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.338482,
+        "path": "student",
+        "ms": 0.4954
+      },
+      "SFE031-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.907058,
+        "path": "student",
+        "ms": 0.7624
+      },
+      "SFE031-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.714641,
+        "path": "student",
+        "ms": 0.5671
+      },
+      "SFE031-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.445181,
+        "path": "student",
+        "ms": 0.4507
+      },
+      "SFE032-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.36117,
+        "path": "student",
+        "ms": 0.7474
+      },
+      "SFE032-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.937396,
+        "path": "student",
+        "ms": 0.7836
+      },
+      "SFE032-2": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 17,
+        "student": -0.061073,
+        "teacher": -0.9715081127712314,
+        "ms": 111.5944
+      },
+      "SCZ001-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 21,
+        "student": 0.342012,
+        "teacher": 0.4203022861079966,
+        "ms": 153.184
+      },
+      "SCZ001-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.54454,
+        "path": "student",
+        "ms": 0.5197
+      },
+      "SCZ001-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.986344,
+        "path": "student",
+        "ms": 0.5197
+      },
+      "SCZ002-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 18,
+        "student": 0.431505,
+        "teacher": 0.8633684376845067,
+        "ms": 135.9176
+      },
+      "SCZ002-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.064865,
+        "path": "student",
+        "ms": 1.121
+      },
+      "SCZ002-2": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.0253
+      },
+      "SCZ003-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 17,
+        "student": -0.081692,
+        "teacher": 0.2170513170282695,
+        "ms": 145.7726
+      },
+      "SCZ003-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.28904,
+        "path": "student",
+        "ms": 0.951
+      },
+      "SCZ003-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.538826,
+        "path": "student",
+        "ms": 0.9905
+      },
+      "SCZ004-0": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.5045
+      },
+      "SCZ004-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.928138,
+        "path": "student",
+        "ms": 0.7633
+      },
+      "SCZ004-2": {
+        "path": "host",
+        "reason": "explicit_read",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.0552
+      },
+      "SCZ005-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 14,
+        "student": 0.436935,
+        "teacher": 1.0483905174937722,
+        "ms": 98.9495
+      },
+      "SCZ005-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.353577,
+        "path": "student",
+        "ms": 0.4355
+      },
+      "SCZ005-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.428867,
+        "path": "student",
+        "ms": 0.7365
+      },
+      "SCZ006-0": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.2271
+      },
+      "SCZ006-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.179488,
+        "path": "student",
+        "ms": 0.8288
+      },
+      "SCZ006-2": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.3479
+      },
+      "SCZ007-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.248856,
+        "teacher": -0.18831297571490535,
+        "ms": 149.8388
+      },
+      "SCZ007-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.422789,
+        "path": "student",
+        "ms": 0.3281
+      },
+      "SCZ007-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.57928,
+        "path": "student",
+        "ms": 0.4517
+      },
+      "SCZ008-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.105093,
+        "teacher": -0.35526152447618575,
+        "ms": 128.3964
+      },
+      "SCZ008-1": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 21,
+        "student": -0.069398,
+        "teacher": -1.033961153475608,
+        "ms": 143.4643
+      },
+      "SCZ008-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.146516,
+        "path": "student",
+        "ms": 0.3855
+      },
+      "SCZ009-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.55629,
+        "path": "student",
+        "ms": 0.773
+      },
+      "SCZ009-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.218163,
+        "path": "student",
+        "ms": 0.7372
+      },
+      "SCZ009-2": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 22,
+        "student": 0.14073,
+        "teacher": -0.41154431966525273,
+        "ms": 159.125
+      },
+      "SCZ010-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.570973,
+        "path": "student",
+        "ms": 0.2859
+      },
+      "SCZ010-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.885057,
+        "path": "student",
+        "ms": 0.3076
+      },
+      "SCZ010-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.504218,
+        "path": "student",
+        "ms": 0.494
+      },
+      "SCZ011-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.024921,
+        "teacher": 0.24337140277452768,
+        "ms": 162.3309
+      },
+      "SCZ011-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.491421,
+        "path": "student",
+        "ms": 0.5589
+      },
+      "SCZ011-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.402904,
+        "path": "student",
+        "ms": 0.3983
+      },
+      "SCZ012-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.25247,
+        "path": "student",
+        "ms": 0.6953
+      },
+      "SCZ012-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.262
+      },
+      "SCZ012-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.718183,
+        "path": "student",
+        "ms": 0.6535
+      },
+      "SCE001-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.329583,
+        "path": "student",
+        "ms": 1.4141
+      },
+      "SCE001-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.122016,
+        "path": "student",
+        "ms": 1.4477
+      },
+      "SCE001-2": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.4158
+      },
+      "SCE002-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.274633,
+        "teacher": 0.7406177415661033,
+        "ms": 140.964
+      },
+      "SCE002-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.219754,
+        "path": "student",
+        "ms": 0.6769
+      },
+      "SCE002-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.300975,
+        "path": "student",
+        "ms": 0.6983
+      },
+      "SCE003-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 21,
+        "student": -0.09756,
+        "teacher": 0.3373092545577073,
+        "ms": 166.0626
+      },
+      "SCE003-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.798404,
+        "path": "student",
+        "ms": 0.8753
+      },
+      "SCE003-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.286606,
+        "path": "student",
+        "ms": 1.0997
+      },
+      "SCE004-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.491085,
+        "path": "student",
+        "ms": 1.0499
+      },
+      "SCE004-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.966783,
+        "path": "student",
+        "ms": 1.1838
+      },
+      "SCE004-2": {
+        "path": "host",
+        "reason": "rule",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.2014
+      },
+      "SCE005-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 16,
+        "student": 0.293134,
+        "teacher": 0.12457334197720399,
+        "ms": 125.7642
+      },
+      "SCE005-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.183158,
+        "path": "student",
+        "ms": 1.0336
+      },
+      "SCE005-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.598533,
+        "path": "student",
+        "ms": 0.5782
+      },
+      "SCE006-0": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.4996
+      },
+      "SCE006-1": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 14,
+        "student": -0.023143,
+        "teacher": -0.6765971087419865,
+        "ms": 127.8312
+      },
+      "SCE006-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.595195,
+        "path": "student",
+        "ms": 2.0147
+      },
+      "SCE007-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.973868,
+        "path": "student",
+        "ms": 2.3312
+      },
+      "SCE007-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.743306,
+        "path": "student",
+        "ms": 1.1925
+      },
+      "SCE007-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.825546,
+        "path": "student",
+        "ms": 1.1411
+      },
+      "SCE008-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.120894,
+        "path": "student",
+        "ms": 0.9301
+      },
+      "SCE008-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.756037,
+        "path": "student",
+        "ms": 0.9246
+      },
+      "SCE008-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.32974,
+        "path": "student",
+        "ms": 0.8449
+      },
+      "SCE009-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.525348,
+        "path": "student",
+        "ms": 1.7178
+      },
+      "SCE009-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.24867,
+        "path": "student",
+        "ms": 1.9288
+      },
+      "SCE009-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.20426,
+        "path": "student",
+        "ms": 1.0076
+      },
+      "SCE010-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.156944,
+        "teacher": -0.10521389749515869,
+        "ms": 159.8486
+      },
+      "SCE010-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.313171,
+        "path": "student",
+        "ms": 0.9119
+      },
+      "SCE010-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.393528,
+        "path": "student",
+        "ms": 0.6695
+      },
+      "SCE011-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.452319,
+        "teacher": 0.7659956356596973,
+        "ms": 159.7101
+      },
+      "SCE011-1": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 26,
+        "student": 0.205812,
+        "teacher": 0.22506347752644962,
+        "ms": 183.2288
+      },
+      "SCE011-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.821041,
+        "path": "student",
+        "ms": 1.0668
+      },
+      "SCE012-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.005276,
+        "teacher": 0.3865353323994214,
+        "ms": 151.7156
+      },
+      "SCE012-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.253772,
+        "path": "student",
+        "ms": 1.486
+      },
+      "SCE012-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.626475,
+        "path": "student",
+        "ms": 1.0204
+      },
+      "SWZ001-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 25,
+        "student": 0.688788,
+        "teacher": 0.8823304428323424,
+        "ms": 180.9289
+      },
+      "SWZ001-1": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 25,
+        "student": -0.008545,
+        "teacher": -0.37783234234018426,
+        "ms": 177.4027
+      },
+      "SWE001-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 29,
+        "student": 0.623266,
+        "teacher": 0.545502231245994,
+        "ms": 198.4326
+      },
+      "SWE001-1": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 26,
+        "student": -0.069664,
+        "teacher": -0.21088219370293537,
+        "ms": 157.4503
+      },
+      "SWZ002-0": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.3458
+      },
+      "SWZ002-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.172009,
+        "path": "student",
+        "ms": 1.2161
+      },
+      "SWE002-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 25,
+        "student": 0.622849,
+        "teacher": 0.2381077060787567,
+        "ms": 161.243
+      },
+      "SWE002-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.006369,
+        "path": "student",
+        "ms": 0.6643
+      },
+      "SWZ003-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.252063,
+        "path": "student",
+        "ms": 0.6321
+      },
+      "SWZ003-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.644896,
+        "path": "student",
+        "ms": 0.6221
+      },
+      "SWE003-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.272351,
+        "path": "student",
+        "ms": 1.8609
+      },
+      "SWE003-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.120615,
+        "path": "student",
+        "ms": 1.0756
+      },
+      "SWZ004-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 29,
+        "student": -0.049021,
+        "teacher": -0.28842356808994485,
+        "ms": 179.711
+      },
+      "SWZ004-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.383088,
+        "path": "student",
+        "ms": 0.5398
+      },
+      "SWE004-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.156758,
+        "path": "student",
+        "ms": 0.9252
+      },
+      "SWE004-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.323007,
+        "path": "student",
+        "ms": 0.7538
+      },
+      "SWZ005-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 31,
+        "student": 0.261317,
+        "teacher": 0.7096707994738735,
+        "ms": 194.0573
+      },
+      "SWZ005-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.613677,
+        "path": "student",
+        "ms": 2.2286
+      },
+      "SWE005-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.748207,
+        "path": "student",
+        "ms": 3.3399
+      },
+      "SWE005-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.529477,
+        "path": "student",
+        "ms": 1.3229
+      },
+      "SWZ006-0": {
+        "path": "host",
+        "reason": "rule",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.1376
+      },
+      "SWZ006-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.857886,
+        "path": "student",
+        "ms": 1.6092
+      },
+      "SWE006-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.300739,
+        "path": "student",
+        "ms": 2.1658
+      },
+      "SWE006-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.272061,
+        "path": "student",
+        "ms": 1.4232
+      },
+      "SWZ007-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.285862,
+        "teacher": 0.9521412684272773,
+        "ms": 140.0032
+      },
+      "SWZ007-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.513187,
+        "path": "student",
+        "ms": 0.4067
+      },
+      "SWE007-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 18,
+        "student": 0.220303,
+        "teacher": 0.693325921514168,
+        "ms": 125.8278
+      },
+      "SWE007-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.667223,
+        "path": "student",
+        "ms": 0.9851
+      },
+      "SWZ008-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.525962,
+        "path": "student",
+        "ms": 1.3775
+      },
+      "SWZ008-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.2421
+      },
+      "SWE008-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 23,
+        "student": 0.3544,
+        "teacher": 0.10626012833004522,
+        "ms": 181.3664
+      },
+      "SWE008-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.790679,
+        "path": "student",
+        "ms": 0.9066
+      },
+      "SWZ009-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.583076,
+        "path": "student",
+        "ms": 0.558
+      },
+      "SWZ009-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.909637,
+        "path": "student",
+        "ms": 1.0606
+      },
+      "SWE009-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 20,
+        "student": -0.089749,
+        "teacher": 0.4680375428215654,
+        "ms": 158.1435
+      },
+      "SWE009-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.831729,
+        "path": "student",
+        "ms": 0.5609
+      },
+      "SWZ010-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.519328,
+        "teacher": 0.7227072827357701,
+        "ms": 148.3803
+      },
+      "SWZ010-1": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 28,
+        "student": -0.053419,
+        "teacher": -0.7777406426936345,
+        "ms": 189.3562
+      },
+      "SWE010-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.449536,
+        "teacher": 0.2212964482984877,
+        "ms": 136.3083
+      },
+      "SWE010-1": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 28,
+        "student": 0.166428,
+        "teacher": 0.09808862545322117,
+        "ms": 199.3972
+      },
+      "SWZ011-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 23,
+        "student": 0.013836,
+        "teacher": 1.0398781862228144,
+        "ms": 156.4018
+      },
+      "SWZ011-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.849886,
+        "path": "student",
+        "ms": 0.8291
+      },
+      "SWE011-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.649617,
+        "path": "student",
+        "ms": 1.3882
+      },
+      "SWE011-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.601519,
+        "path": "student",
+        "ms": 1.2027
+      },
+      "SWZ012-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 23,
+        "student": 0.220909,
+        "teacher": 1.073676738175282,
+        "ms": 177.5764
+      },
+      "SWZ012-1": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 23,
+        "student": 0.174004,
+        "teacher": -0.27409477944445193,
+        "ms": 171.7436
+      },
+      "SWE012-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.580504,
+        "path": "student",
+        "ms": 1.2635
+      },
+      "SWE012-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.487413,
+        "path": "student",
+        "ms": 1.0853
+      },
+      "SWZ013-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 20,
+        "student": 1.026412,
+        "teacher": 1.0435604641160228,
+        "ms": 168.8548
+      },
+      "SWZ013-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.726997,
+        "path": "student",
+        "ms": 0.4488
+      },
+      "SWE013-0": {
+        "path": "host",
+        "reason": "rule",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.1271
+      },
+      "SWE013-1": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 23,
+        "student": 0.194486,
+        "teacher": -1.1711948986672,
+        "ms": 168.7041
+      },
+      "SWZ014-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 21,
+        "student": 0.589712,
+        "teacher": -0.02071494201520452,
+        "ms": 159.9965
+      },
+      "SWZ014-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.995194,
+        "path": "student",
+        "ms": 1.0242
+      },
+      "SWE014-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.29011,
+        "path": "student",
+        "ms": 1.5221
+      },
+      "SWE014-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.4931
+      },
+      "SWZ015-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 21,
+        "student": 0.117838,
+        "teacher": 0.9478158748387734,
+        "ms": 147.683
+      },
+      "SWZ015-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.297871,
+        "path": "student",
+        "ms": 1.1701
+      },
+      "SWE015-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 26,
+        "student": 0.186083,
+        "teacher": 0.5150459856642514,
+        "ms": 171.8776
+      },
+      "SWE015-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.618277,
+        "path": "student",
+        "ms": 0.712
+      },
+      "SWZ016-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 21,
+        "student": 0.455911,
+        "teacher": 1.2583611983325098,
+        "ms": 155.0906
+      },
+      "SWZ016-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.192461,
+        "path": "student",
+        "ms": 0.4438
+      },
+      "SWE016-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 19,
+        "student": -0.076887,
+        "teacher": 1.0951727083759826,
+        "ms": 143.3778
+      },
+      "SWE016-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.783997,
+        "path": "student",
+        "ms": 0.948
+      },
+      "SWZ017-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 21,
+        "student": 1.023162,
+        "teacher": 1.4172742872711939,
+        "ms": 125.9588
+      },
+      "SWZ017-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.427186,
+        "path": "student",
+        "ms": 0.5428
+      },
+      "SWE017-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.60047,
+        "path": "student",
+        "ms": 0.7376
+      },
+      "SWE017-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.3933
+      },
+      "SWZ018-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 22,
+        "student": 0.097285,
+        "teacher": 0.3560480850202912,
+        "ms": 159.8905
+      },
+      "SWZ018-1": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 22,
+        "student": 0.249443,
+        "teacher": -0.5808617527566912,
+        "ms": 159.0041
+      },
+      "SWE018-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 24,
+        "student": 0.820981,
+        "teacher": 0.7361670983201197,
+        "ms": 167.1528
+      },
+      "SWE018-1": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 24,
+        "student": 0.317584,
+        "teacher": -0.42486735853508417,
+        "ms": 172.5942
+      },
+      "SWZ019-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 22,
+        "student": 0.485966,
+        "teacher": 1.3672659792767998,
+        "ms": 150.7981
+      },
+      "SWZ019-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.274207,
+        "path": "student",
+        "ms": 0.5806
+      },
+      "SWE019-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.044335,
+        "teacher": 0.1814968587167783,
+        "ms": 169.8529
+      },
+      "SWE019-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.821196,
+        "path": "student",
+        "ms": 1.4925
+      },
+      "SWZ020-0": {
+        "path": "host",
+        "reason": "rule",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.1316
+      },
+      "SWZ020-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.161251,
+        "path": "student",
+        "ms": 0.6326
+      },
+      "SWE020-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 17,
+        "student": 0.484802,
+        "teacher": 0.47846158128955973,
+        "ms": 135.8089
+      },
+      "SWE020-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.461925,
+        "path": "student",
+        "ms": 0.7779
+      },
+      "SWZ021-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.229133,
+        "path": "student",
+        "ms": 0.785
+      },
+      "SWZ021-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.662263,
+        "path": "student",
+        "ms": 1.1135
+      },
+      "SWE021-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.254175,
+        "path": "student",
+        "ms": 1.6376
+      },
+      "SWE021-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.979716,
+        "path": "student",
+        "ms": 0.6627
+      },
+      "SWZ022-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.202829,
+        "teacher": -0.30303168968999517,
+        "ms": 158.108
+      },
+      "SWZ022-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.606842,
+        "path": "student",
+        "ms": 0.6779
+      },
+      "SWE022-0": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.7758
+      },
+      "SWE022-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.693352,
+        "path": "student",
+        "ms": 1.9024
+      },
+      "SWZ023-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.642118,
+        "teacher": 2.176736601598824,
+        "ms": 150.8017
+      },
+      "SWZ023-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.2579
+      },
+      "SWE023-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 18,
+        "student": 0.126176,
+        "teacher": 0.4944681669686183,
+        "ms": 149.521
+      },
+      "SWE023-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.74908,
+        "path": "student",
+        "ms": 0.7891
+      },
+      "SWZ024-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.124822,
+        "path": "student",
+        "ms": 0.4549
+      },
+      "SWZ024-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.853413,
+        "path": "student",
+        "ms": 1.1095
+      },
+      "SWE024-0": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.839
+      },
+      "SWE024-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.4886
+      },
+      "SWZ025-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.692994,
+        "path": "student",
+        "ms": 0.5761
+      },
+      "SWZ025-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.44639,
+        "path": "student",
+        "ms": 0.8123
+      },
+      "SWE025-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 23,
+        "student": 0.97106,
+        "teacher": 1.0008822012103074,
+        "ms": 152.2686
+      },
+      "SWE025-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.474619,
+        "path": "student",
+        "ms": 0.6539
+      },
+      "SWZ026-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.792328,
+        "path": "student",
+        "ms": 0.6033
+      },
+      "SWZ026-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.968888,
+        "path": "student",
+        "ms": 0.4955
+      },
+      "SWE026-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.138102,
+        "path": "student",
+        "ms": 0.9332
+      },
+      "SWE026-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.210895,
+        "path": "student",
+        "ms": 0.7184
+      },
+      "SWZ027-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 23,
+        "student": 0.221671,
+        "teacher": 0.9228265575334393,
+        "ms": 177.1078
+      },
+      "SWZ027-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.557293,
+        "path": "student",
+        "ms": 0.4293
+      },
+      "SWE027-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 23,
+        "student": 0.121555,
+        "teacher": 0.43169148456265544,
+        "ms": 175.3348
+      },
+      "SWE027-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.87058,
+        "path": "student",
+        "ms": 0.7512
+      },
+      "SWZ028-0": {
+        "path": "host",
+        "reason": "explicit_read",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.0967
+      },
+      "SWZ028-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.1512
+      },
+      "SWE028-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 23,
+        "student": 0.426942,
+        "teacher": 0.025618125372719958,
+        "ms": 152.8093
+      },
+      "SWE028-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.798296,
+        "path": "student",
+        "ms": 0.9425
+      },
+      "SWZ029-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.375403,
+        "path": "student",
+        "ms": 1.1016
+      },
+      "SWZ029-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.472476,
+        "path": "student",
+        "ms": 1.241
+      },
+      "SWE029-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 26,
+        "student": -0.086299,
+        "teacher": 0.2350668879327041,
+        "ms": 192.0264
+      },
+      "SWE029-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.06408,
+        "path": "student",
+        "ms": 0.7386
+      },
+      "SWZ030-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.244198,
+        "path": "student",
+        "ms": 0.4808
+      },
+      "SWZ030-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.96097,
+        "path": "student",
+        "ms": 0.3735
+      },
+      "SWE030-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 28,
+        "student": 0.573781,
+        "teacher": 1.1091172935140041,
+        "ms": 182.3994
+      },
+      "SWE030-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.386544,
+        "path": "student",
+        "ms": 1.1679
+      },
+      "SWZ031-0": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.7649
+      },
+      "SWZ031-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.3874
+      },
+      "SWE031-0": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 2.3721
+      },
+      "SWE031-1": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.9541
+      },
+      "SWZ032-0": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 2.0638
+      },
+      "SWZ032-1": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.8646
+      },
+      "SWE032-0": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.7129
+      },
+      "SWE032-1": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.939
+      },
+      "SWZ033-0": {
+        "path": "host",
+        "reason": "explicit_read",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.3749
+      },
+      "SWZ033-1": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.8773
+      },
+      "SWE033-0": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 2.2122
+      },
+      "SWE033-1": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.4203
+      },
+      "SWZ034-0": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.6774
+      },
+      "SWZ034-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.7069
+      },
+      "SWE034-0": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.2908
+      },
+      "SWE034-1": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.2342
+      },
+      "SWZ035-0": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.6983
+      },
+      "SWZ035-1": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.8216
+      },
+      "SWE035-0": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 2.0253
+      },
+      "SWE035-1": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.1838
+      },
+      "SWZ036-0": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 2.7843
+      },
+      "SWZ036-1": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.7795
+      },
+      "SWE036-0": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.3887
+      },
+      "SWE036-1": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 2.3494
+      }
+    },
+    "cautious": {
+      "SFZ001-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.354701,
+        "teacher": 0.45605534164006273,
+        "ms": 161.6461
+      },
+      "SFZ001-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.8219
+      },
+      "SFZ001-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.721919,
+        "path": "student",
+        "ms": 0.6119
+      },
+      "SFZ002-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 19,
+        "student": -0.091375,
+        "teacher": -0.6638591206736922,
+        "ms": 137.3285
+      },
+      "SFZ002-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.3188
+      },
+      "SFZ002-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.513558,
+        "path": "student",
+        "ms": 0.5068
+      },
+      "SFZ003-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.288408,
+        "teacher": -0.08069849850328892,
+        "ms": 146.078
+      },
+      "SFZ003-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.316478,
+        "path": "student",
+        "ms": 0.8806
+      },
+      "SFZ003-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.973802,
+        "path": "student",
+        "ms": 0.4036
+      },
+      "SFZ004-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.372122,
+        "path": "student",
+        "ms": 0.4802
+      },
+      "SFZ004-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.989864,
+        "path": "student",
+        "ms": 0.4618
+      },
+      "SFZ004-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.97703,
+        "path": "student",
+        "ms": 0.3212
+      },
+      "SFZ005-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.574443,
+        "path": "student",
+        "ms": 0.6193
+      },
+      "SFZ005-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.574523,
+        "path": "student",
+        "ms": 0.8844
+      },
+      "SFZ005-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.960078,
+        "path": "student",
+        "ms": 0.3612
+      },
+      "SFZ006-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.185105,
+        "path": "student",
+        "ms": 0.8198
+      },
+      "SFZ006-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.892167,
+        "path": "student",
+        "ms": 0.7248
+      },
+      "SFZ006-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.694257,
+        "path": "student",
+        "ms": 0.4629
+      },
+      "SFZ007-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.248867,
+        "teacher": -0.02201795919979871,
+        "ms": 130.836
+      },
+      "SFZ007-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.6571,
+        "path": "student",
+        "ms": 0.7274
+      },
+      "SFZ007-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.625567,
+        "path": "student",
+        "ms": 0.3292
+      },
+      "SFZ008-0": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.3461
+      },
+      "SFZ008-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.1585
+      },
+      "SFZ008-2": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.1483
+      },
+      "SFZ009-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.015486,
+        "teacher": 0.5930394244670747,
+        "ms": 148.5125
+      },
+      "SFZ009-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.590756,
+        "path": "student",
+        "ms": 1.1382
+      },
+      "SFZ009-2": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.1412
+      },
+      "SFZ010-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 17,
+        "student": 0.21462,
+        "teacher": 0.08707749114236751,
+        "ms": 141.5258
+      },
+      "SFZ010-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.680065,
+        "path": "student",
+        "ms": 0.6935
+      },
+      "SFZ010-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.959805,
+        "path": "student",
+        "ms": 0.3076
+      },
+      "SFZ011-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 18,
+        "student": 0.208337,
+        "teacher": 0.9002467470078699,
+        "ms": 141.9991
+      },
+      "SFZ011-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.024678,
+        "path": "student",
+        "ms": 0.944
+      },
+      "SFZ011-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.687057,
+        "path": "student",
+        "ms": 0.5173
+      },
+      "SFZ012-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.485466,
+        "path": "student",
+        "ms": 0.7598
+      },
+      "SFZ012-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.610463,
+        "path": "student",
+        "ms": 0.76
+      },
+      "SFZ012-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.285936,
+        "path": "student",
+        "ms": 0.5293
+      },
+      "SFZ013-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 17,
+        "student": -0.007689,
+        "teacher": 0.3633044452199704,
+        "ms": 110.6917
+      },
+      "SFZ013-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.893961,
+        "path": "student",
+        "ms": 0.5606
+      },
+      "SFZ013-2": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.1649
+      },
+      "SFZ014-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 17,
+        "student": 0.106385,
+        "teacher": 0.7371325245507987,
+        "ms": 123.3552
+      },
+      "SFZ014-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.849336,
+        "path": "student",
+        "ms": 0.2767
+      },
+      "SFZ014-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.940865,
+        "path": "student",
+        "ms": 0.3522
+      },
+      "SFZ015-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.443155,
+        "teacher": 0.9858347834675274,
+        "ms": 117.9434
+      },
+      "SFZ015-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.622278,
+        "path": "student",
+        "ms": 0.6882
+      },
+      "SFZ015-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.040079,
+        "path": "student",
+        "ms": 0.2174
+      },
+      "SFZ016-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 20,
+        "student": -0.002893,
+        "teacher": -0.8547444413475677,
+        "ms": 121.7247
+      },
+      "SFZ016-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.030073,
+        "path": "manual",
+        "ms": 0.6796
+      },
+      "SFZ016-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.319873,
+        "path": "student",
+        "ms": 0.8373
+      },
+      "SFZ017-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 22,
+        "student": 0.029833,
+        "teacher": 1.1040902629300877,
+        "ms": 159.1376
+      },
+      "SFZ017-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.667689,
+        "path": "student",
+        "ms": 0.9127
+      },
+      "SFZ017-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.72072,
+        "path": "student",
+        "ms": 0.2858
+      },
+      "SFZ018-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.189627,
+        "path": "student",
+        "ms": 0.8408
+      },
+      "SFZ018-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.02953,
+        "path": "student",
+        "ms": 0.4222
+      },
+      "SFZ018-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.932751,
+        "path": "student",
+        "ms": 0.2492
+      },
+      "SFZ019-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.176848,
+        "path": "student",
+        "ms": 0.3989
+      },
+      "SFZ019-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.759549,
+        "path": "student",
+        "ms": 0.5211
+      },
+      "SFZ019-2": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.0846
+      },
+      "SFZ020-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.443699,
+        "teacher": 0.2772704496095727,
+        "ms": 141.5671
+      },
+      "SFZ020-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.0592
+      },
+      "SFZ020-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.737226,
+        "path": "student",
+        "ms": 0.7084
+      },
+      "SFZ021-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.191656,
+        "path": "student",
+        "ms": 0.7302
+      },
+      "SFZ021-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.915277,
+        "path": "student",
+        "ms": 0.8194
+      },
+      "SFZ021-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.754349,
+        "path": "student",
+        "ms": 0.4118
+      },
+      "SFZ022-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 18,
+        "student": 0.951466,
+        "teacher": 1.0900551150370041,
+        "ms": 126.0842
+      },
+      "SFZ022-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.0337
+      },
+      "SFZ022-2": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.1357
+      },
+      "SFZ023-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.131128,
+        "path": "student",
+        "ms": 0.3977
+      },
+      "SFZ023-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.84115,
+        "path": "student",
+        "ms": 0.5495
+      },
+      "SFZ023-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.433005,
+        "path": "student",
+        "ms": 0.2504
+      },
+      "SFZ024-0": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.2512
+      },
+      "SFZ024-1": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.2886
+      },
+      "SFZ024-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.391444,
+        "path": "student",
+        "ms": 0.3349
+      },
+      "SFZ025-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.366917,
+        "teacher": -0.12047055167664483,
+        "ms": 149.1146
+      },
+      "SFZ025-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.346678,
+        "path": "student",
+        "ms": 0.7078
+      },
+      "SFZ025-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.723236,
+        "path": "student",
+        "ms": 0.4525
+      },
+      "SFZ026-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 21,
+        "student": 0.449436,
+        "teacher": 0.9998435821299435,
+        "ms": 149.6863
+      },
+      "SFZ026-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.49223,
+        "path": "student",
+        "ms": 0.4869
+      },
+      "SFZ026-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.716739,
+        "path": "student",
+        "ms": 0.3158
+      },
+      "SFZ027-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.464065,
+        "teacher": 0.8243836454638469,
+        "ms": 138.8021
+      },
+      "SFZ027-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.148197,
+        "path": "student",
+        "ms": 0.5865
+      },
+      "SFZ027-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.392248,
+        "path": "student",
+        "ms": 0.3305
+      },
+      "SFZ028-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.26826,
+        "teacher": 0.9091321154076716,
+        "ms": 136.2969
+      },
+      "SFZ028-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.642045,
+        "path": "student",
+        "ms": 0.8726
+      },
+      "SFZ028-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.830535,
+        "path": "student",
+        "ms": 0.4662
+      },
+      "SFZ029-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.779832,
+        "teacher": 1.303641678683853,
+        "ms": 134.908
+      },
+      "SFZ029-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.00815,
+        "path": "manual",
+        "ms": 0.7248
+      },
+      "SFZ029-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.512845,
+        "path": "student",
+        "ms": 0.4235
+      },
+      "SFZ030-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 23,
+        "student": 0.560878,
+        "teacher": 1.5346340352773353,
+        "ms": 165.3899
+      },
+      "SFZ030-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.0589
+      },
+      "SFZ030-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.503426,
+        "path": "student",
+        "ms": 0.7011
+      },
+      "SFZ031-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 18,
+        "student": 0.414836,
+        "teacher": 0.4599627765317693,
+        "ms": 135.4595
+      },
+      "SFZ031-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.33177,
+        "path": "student",
+        "ms": 2.0011
+      },
+      "SFZ031-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.542117,
+        "path": "student",
+        "ms": 0.5578
+      },
+      "SFZ032-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.500686,
+        "path": "student",
+        "ms": 0.9653
+      },
+      "SFZ032-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.69534,
+        "path": "student",
+        "ms": 0.471
+      },
+      "SFZ032-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.996662,
+        "path": "student",
+        "ms": 0.2965
+      },
+      "SFE001-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.946678,
+        "path": "student",
+        "ms": 1.0319
+      },
+      "SFE001-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.643793,
+        "path": "student",
+        "ms": 1.266
+      },
+      "SFE001-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.308904,
+        "path": "student",
+        "ms": 0.6228
+      },
+      "SFE002-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.566312,
+        "path": "student",
+        "ms": 1.0749
+      },
+      "SFE002-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.243711,
+        "path": "student",
+        "ms": 1.025
+      },
+      "SFE002-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.231995,
+        "path": "student",
+        "ms": 0.806
+      },
+      "SFE003-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.581176,
+        "path": "student",
+        "ms": 0.5575
+      },
+      "SFE003-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.267785,
+        "path": "student",
+        "ms": 0.7221
+      },
+      "SFE003-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.899137,
+        "path": "student",
+        "ms": 0.3263
+      },
+      "SFE004-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.13339,
+        "path": "student",
+        "ms": 0.6513
+      },
+      "SFE004-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.970456,
+        "path": "student",
+        "ms": 1.3088
+      },
+      "SFE004-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.763244,
+        "path": "student",
+        "ms": 0.7424
+      },
+      "SFE005-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 25,
+        "student": 0.124651,
+        "teacher": 0.5169822546427345,
+        "ms": 173.7737
+      },
+      "SFE005-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.840853,
+        "path": "manual",
+        "ms": 0.934
+      },
+      "SFE005-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.438968,
+        "path": "student",
+        "ms": 0.3412
+      },
+      "SFE006-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.615453,
+        "path": "student",
+        "ms": 1.8509
+      },
+      "SFE006-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.193037,
+        "path": "student",
+        "ms": 1.0001
+      },
+      "SFE006-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.553485,
+        "path": "student",
+        "ms": 0.7007
+      },
+      "SFE007-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.85279,
+        "teacher": 1.1078733628767716,
+        "ms": 153.2949
+      },
+      "SFE007-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.118868,
+        "path": "student",
+        "ms": 1.3473
+      },
+      "SFE007-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.432106,
+        "path": "student",
+        "ms": 0.5845
+      },
+      "SFE008-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 26,
+        "student": -0.013247,
+        "teacher": -0.8980987144000551,
+        "ms": 176.9306
+      },
+      "SFE008-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.079923,
+        "path": "student",
+        "ms": 3.2629
+      },
+      "SFE008-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.661317,
+        "path": "student",
+        "ms": 1.5967
+      },
+      "SFE009-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 18,
+        "student": 0.618384,
+        "teacher": 1.4462057386534561,
+        "ms": 152.7614
+      },
+      "SFE009-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.324155,
+        "path": "manual",
+        "ms": 1.918
+      },
+      "SFE009-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.826568,
+        "path": "student",
+        "ms": 0.9181
+      },
+      "SFE010-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 16,
+        "student": -0.060272,
+        "teacher": 0.8348929749321145,
+        "ms": 130.3922
+      },
+      "SFE010-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.027411,
+        "path": "student",
+        "ms": 1.7025
+      },
+      "SFE010-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.661025,
+        "path": "student",
+        "ms": 0.9505
+      },
+      "SFE011-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.350219,
+        "teacher": 0.4400816221983842,
+        "ms": 154.8949
+      },
+      "SFE011-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.063268,
+        "path": "manual",
+        "ms": 1.5448
+      },
+      "SFE011-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.916551,
+        "path": "student",
+        "ms": 0.695
+      },
+      "SFE012-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.064218,
+        "path": "student",
+        "ms": 0.8455
+      },
+      "SFE012-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.318304,
+        "path": "student",
+        "ms": 0.5981
+      },
+      "SFE012-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.018162,
+        "path": "student",
+        "ms": 0.3996
+      },
+      "SFE013-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.114234,
+        "path": "student",
+        "ms": 0.9726
+      },
+      "SFE013-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.91285,
+        "path": "student",
+        "ms": 0.9857
+      },
+      "SFE013-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.886013,
+        "path": "student",
+        "ms": 0.6032
+      },
+      "SFE014-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 17,
+        "student": 0.445774,
+        "teacher": 0.39616717569479276,
+        "ms": 158.6126
+      },
+      "SFE014-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.839733,
+        "path": "student",
+        "ms": 0.5674
+      },
+      "SFE014-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.574176,
+        "path": "student",
+        "ms": 0.5026
+      },
+      "SFE015-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.515346,
+        "teacher": 0.83276284076454,
+        "ms": 132.4222
+      },
+      "SFE015-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.026665,
+        "path": "manual",
+        "ms": 1.6808
+      },
+      "SFE015-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.204514,
+        "path": "student",
+        "ms": 0.5856
+      },
+      "SFE016-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 18,
+        "student": 0.011936,
+        "teacher": -0.6801817157624032,
+        "ms": 141.0996
+      },
+      "SFE016-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.764422,
+        "path": "student",
+        "ms": 0.6939
+      },
+      "SFE016-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.533919,
+        "path": "student",
+        "ms": 0.4047
+      },
+      "SFE017-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.024641,
+        "teacher": 0.728312410416427,
+        "ms": 143.6514
+      },
+      "SFE017-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.053303,
+        "path": "student",
+        "ms": 1.2318
+      },
+      "SFE017-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.682532,
+        "path": "student",
+        "ms": 0.6646
+      },
+      "SFE018-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.202665,
+        "path": "manual",
+        "ms": 0.9154
+      },
+      "SFE018-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.078239,
+        "path": "manual",
+        "ms": 1.2827
+      },
+      "SFE018-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.068245,
+        "path": "student",
+        "ms": 0.6611
+      },
+      "SFE019-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.303877,
+        "teacher": 0.6069493102656583,
+        "ms": 130.1486
+      },
+      "SFE019-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.393282,
+        "path": "student",
+        "ms": 2.4736
+      },
+      "SFE019-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.250292,
+        "path": "student",
+        "ms": 0.9907
+      },
+      "SFE020-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 17,
+        "student": 0.210905,
+        "teacher": 0.7656124474156724,
+        "ms": 144.3208
+      },
+      "SFE020-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.010289,
+        "path": "manual",
+        "ms": 0.9789
+      },
+      "SFE020-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.974469,
+        "path": "student",
+        "ms": 0.8737
+      },
+      "SFE021-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 21,
+        "student": 0.181543,
+        "teacher": 0.11897087301851661,
+        "ms": 158.6006
+      },
+      "SFE021-1": {
+        "path": "host",
+        "reason": "rule",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.228
+      },
+      "SFE021-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.350855,
+        "path": "student",
+        "ms": 0.6367
+      },
+      "SFE022-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.859993,
+        "path": "student",
+        "ms": 0.8768
+      },
+      "SFE022-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.758349,
+        "path": "student",
+        "ms": 1.1481
+      },
+      "SFE022-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.802175,
+        "path": "student",
+        "ms": 0.9017
+      },
+      "SFE023-0": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.4126
+      },
+      "SFE023-1": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.9007
+      },
+      "SFE023-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.446863,
+        "path": "student",
+        "ms": 0.7422
+      },
+      "SFE024-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.112612,
+        "path": "manual",
+        "ms": 1.1489
+      },
+      "SFE024-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.59049,
+        "path": "student",
+        "ms": 0.9256
+      },
+      "SFE024-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.78595,
+        "path": "student",
+        "ms": 0.6925
+      },
+      "SFE025-0": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.5991
+      },
+      "SFE025-1": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.8013
+      },
+      "SFE025-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.692042,
+        "path": "student",
+        "ms": 0.6985
+      },
+      "SFE026-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 21,
+        "student": 0.618101,
+        "teacher": 1.3680824377070246,
+        "ms": 159.419
+      },
+      "SFE026-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.881227,
+        "path": "student",
+        "ms": 1.2828
+      },
+      "SFE026-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.218778,
+        "path": "student",
+        "ms": 0.7231
+      },
+      "SFE027-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 19,
+        "student": 1.280242,
+        "teacher": 1.3066712203344393,
+        "ms": 135.4492
+      },
+      "SFE027-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.081622,
+        "path": "manual",
+        "ms": 1.4539
+      },
+      "SFE027-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.758717,
+        "path": "student",
+        "ms": 0.7856
+      },
+      "SFE028-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 21,
+        "student": 0.494931,
+        "teacher": 0.35970761661350265,
+        "ms": 163.6476
+      },
+      "SFE028-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.437974,
+        "path": "student",
+        "ms": 0.8393
+      },
+      "SFE028-2": {
+        "path": "host",
+        "reason": "rule",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.137
+      },
+      "SFE029-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.493522,
+        "path": "student",
+        "ms": 0.8208
+      },
+      "SFE029-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.087273,
+        "path": "student",
+        "ms": 0.9123
+      },
+      "SFE029-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.162619,
+        "path": "student",
+        "ms": 0.3522
+      },
+      "SFE030-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 17,
+        "student": 0.958048,
+        "teacher": 1.137186205938551,
+        "ms": 117.8022
+      },
+      "SFE030-1": {
+        "path": "host",
+        "reason": "rule",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.1591
+      },
+      "SFE030-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.338482,
+        "path": "student",
+        "ms": 0.6706
+      },
+      "SFE031-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.907058,
+        "path": "student",
+        "ms": 0.4485
+      },
+      "SFE031-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.714641,
+        "path": "student",
+        "ms": 0.6417
+      },
+      "SFE031-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.445181,
+        "path": "student",
+        "ms": 0.3763
+      },
+      "SFE032-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.36117,
+        "path": "student",
+        "ms": 0.6237
+      },
+      "SFE032-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.937396,
+        "path": "student",
+        "ms": 1.8028
+      },
+      "SFE032-2": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 17,
+        "student": -0.061073,
+        "teacher": -0.9715081127712314,
+        "ms": 120.5777
+      },
+      "SCZ001-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 21,
+        "student": 0.342012,
+        "teacher": 0.4203022861079966,
+        "ms": 164.749
+      },
+      "SCZ001-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.54454,
+        "path": "student",
+        "ms": 0.7668
+      },
+      "SCZ001-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.986344,
+        "path": "student",
+        "ms": 0.3555
+      },
+      "SCZ002-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.431505,
+        "path": "manual",
+        "ms": 0.4491
+      },
+      "SCZ002-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.064865,
+        "path": "student",
+        "ms": 0.607
+      },
+      "SCZ002-2": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.0388
+      },
+      "SCZ003-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 17,
+        "student": -0.081692,
+        "teacher": 0.2170513170282695,
+        "ms": 156.2747
+      },
+      "SCZ003-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.28904,
+        "path": "student",
+        "ms": 1.2629
+      },
+      "SCZ003-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.538826,
+        "path": "student",
+        "ms": 0.5415
+      },
+      "SCZ004-0": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.3234
+      },
+      "SCZ004-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.928138,
+        "path": "student",
+        "ms": 0.7197
+      },
+      "SCZ004-2": {
+        "path": "host",
+        "reason": "explicit_read",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.0701
+      },
+      "SCZ005-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 14,
+        "student": 0.436935,
+        "teacher": 1.0483905174937722,
+        "ms": 121.1538
+      },
+      "SCZ005-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.353577,
+        "path": "student",
+        "ms": 0.6943
+      },
+      "SCZ005-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.428867,
+        "path": "student",
+        "ms": 0.5848
+      },
+      "SCZ006-0": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.2859
+      },
+      "SCZ006-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.179488,
+        "path": "student",
+        "ms": 0.7588
+      },
+      "SCZ006-2": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.3785
+      },
+      "SCZ007-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.248856,
+        "teacher": -0.18831297571490535,
+        "ms": 148.9072
+      },
+      "SCZ007-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.422789,
+        "path": "student",
+        "ms": 0.525
+      },
+      "SCZ007-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.57928,
+        "path": "student",
+        "ms": 0.5363
+      },
+      "SCZ008-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.105093,
+        "teacher": -0.35526152447618575,
+        "ms": 134.6992
+      },
+      "SCZ008-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.069398,
+        "path": "manual",
+        "ms": 0.5887
+      },
+      "SCZ008-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.146516,
+        "path": "student",
+        "ms": 0.4776
+      },
+      "SCZ009-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.55629,
+        "path": "student",
+        "ms": 0.6662
+      },
+      "SCZ009-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.218163,
+        "path": "student",
+        "ms": 0.8026
+      },
+      "SCZ009-2": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 22,
+        "student": 0.14073,
+        "teacher": -0.41154431966525273,
+        "ms": 152.7829
+      },
+      "SCZ010-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.570973,
+        "path": "student",
+        "ms": 0.4906
+      },
+      "SCZ010-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.885057,
+        "path": "student",
+        "ms": 0.6434
+      },
+      "SCZ010-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.504218,
+        "path": "student",
+        "ms": 0.5356
+      },
+      "SCZ011-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.024921,
+        "teacher": 0.24337140277452768,
+        "ms": 153.5621
+      },
+      "SCZ011-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.491421,
+        "path": "student",
+        "ms": 1.4514
+      },
+      "SCZ011-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.402904,
+        "path": "student",
+        "ms": 0.3216
+      },
+      "SCZ012-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.25247,
+        "path": "student",
+        "ms": 0.8006
+      },
+      "SCZ012-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.2387
+      },
+      "SCZ012-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.718183,
+        "path": "student",
+        "ms": 0.7003
+      },
+      "SCE001-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.329583,
+        "path": "student",
+        "ms": 1.3224
+      },
+      "SCE001-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.122016,
+        "path": "student",
+        "ms": 1.5068
+      },
+      "SCE001-2": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.4203
+      },
+      "SCE002-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.274633,
+        "path": "manual",
+        "ms": 1.0184
+      },
+      "SCE002-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.219754,
+        "path": "student",
+        "ms": 0.458
+      },
+      "SCE002-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.300975,
+        "path": "student",
+        "ms": 0.6765
+      },
+      "SCE003-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 21,
+        "student": -0.09756,
+        "teacher": 0.3373092545577073,
+        "ms": 149.8402
+      },
+      "SCE003-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.798404,
+        "path": "student",
+        "ms": 1.1582
+      },
+      "SCE003-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.286606,
+        "path": "student",
+        "ms": 1.5812
+      },
+      "SCE004-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.491085,
+        "path": "student",
+        "ms": 1.4558
+      },
+      "SCE004-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.966783,
+        "path": "student",
+        "ms": 1.2825
+      },
+      "SCE004-2": {
+        "path": "host",
+        "reason": "rule",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.2295
+      },
+      "SCE005-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 16,
+        "student": 0.293134,
+        "teacher": 0.12457334197720399,
+        "ms": 142.0574
+      },
+      "SCE005-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.183158,
+        "path": "student",
+        "ms": 0.7082
+      },
+      "SCE005-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.598533,
+        "path": "student",
+        "ms": 0.5257
+      },
+      "SCE006-0": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.3103
+      },
+      "SCE006-1": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 14,
+        "student": -0.023143,
+        "teacher": -0.6765971087419865,
+        "ms": 122.7391
+      },
+      "SCE006-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.595195,
+        "path": "student",
+        "ms": 2.4322
+      },
+      "SCE007-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.973868,
+        "path": "student",
+        "ms": 2.0667
+      },
+      "SCE007-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.743306,
+        "path": "student",
+        "ms": 1.3078
+      },
+      "SCE007-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.825546,
+        "path": "student",
+        "ms": 0.8479
+      },
+      "SCE008-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.120894,
+        "path": "student",
+        "ms": 1.1417
+      },
+      "SCE008-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.756037,
+        "path": "student",
+        "ms": 0.8781
+      },
+      "SCE008-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.32974,
+        "path": "student",
+        "ms": 0.888
+      },
+      "SCE009-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.525348,
+        "path": "student",
+        "ms": 1.614
+      },
+      "SCE009-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.24867,
+        "path": "student",
+        "ms": 2.1405
+      },
+      "SCE009-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.20426,
+        "path": "student",
+        "ms": 1.754
+      },
+      "SCE010-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.156944,
+        "path": "manual",
+        "ms": 1.6527
+      },
+      "SCE010-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.313171,
+        "path": "student",
+        "ms": 0.607
+      },
+      "SCE010-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.393528,
+        "path": "student",
+        "ms": 0.7194
+      },
+      "SCE011-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.452319,
+        "teacher": 0.7659956356596973,
+        "ms": 138.8817
+      },
+      "SCE011-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.205812,
+        "path": "manual",
+        "ms": 0.9185
+      },
+      "SCE011-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.821041,
+        "path": "student",
+        "ms": 0.7705
+      },
+      "SCE012-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.005276,
+        "path": "manual",
+        "ms": 0.9064
+      },
+      "SCE012-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.253772,
+        "path": "student",
+        "ms": 1.2135
+      },
+      "SCE012-2": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.626475,
+        "path": "student",
+        "ms": 1.0915
+      },
+      "SWZ001-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.688788,
+        "path": "manual",
+        "ms": 0.654
+      },
+      "SWZ001-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.008545,
+        "path": "manual",
+        "ms": 0.8157
+      },
+      "SWE001-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.623266,
+        "path": "manual",
+        "ms": 1.693
+      },
+      "SWE001-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.069664,
+        "path": "manual",
+        "ms": 1.6745
+      },
+      "SWZ002-0": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.2421
+      },
+      "SWZ002-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.172009,
+        "path": "student",
+        "ms": 1.6392
+      },
+      "SWE002-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.622849,
+        "path": "manual",
+        "ms": 1.5143
+      },
+      "SWE002-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.006369,
+        "path": "student",
+        "ms": 0.8488
+      },
+      "SWZ003-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.252063,
+        "path": "student",
+        "ms": 0.4449
+      },
+      "SWZ003-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.644896,
+        "path": "student",
+        "ms": 0.4878
+      },
+      "SWE003-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.272351,
+        "path": "student",
+        "ms": 1.2346
+      },
+      "SWE003-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.120615,
+        "path": "student",
+        "ms": 1.1817
+      },
+      "SWZ004-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.049021,
+        "path": "manual",
+        "ms": 1.3759
+      },
+      "SWZ004-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.383088,
+        "path": "student",
+        "ms": 0.7011
+      },
+      "SWE004-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.156758,
+        "path": "student",
+        "ms": 0.8194
+      },
+      "SWE004-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.323007,
+        "path": "student",
+        "ms": 0.8389
+      },
+      "SWZ005-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.261317,
+        "path": "manual",
+        "ms": 2.3818
+      },
+      "SWZ005-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.613677,
+        "path": "student",
+        "ms": 2.4597
+      },
+      "SWE005-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.748207,
+        "path": "student",
+        "ms": 1.3839
+      },
+      "SWE005-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.529477,
+        "path": "student",
+        "ms": 0.7831
+      },
+      "SWZ006-0": {
+        "path": "host",
+        "reason": "rule",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.1054
+      },
+      "SWZ006-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.857886,
+        "path": "student",
+        "ms": 0.8923
+      },
+      "SWE006-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.300739,
+        "path": "student",
+        "ms": 1.8222
+      },
+      "SWE006-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.272061,
+        "path": "student",
+        "ms": 1.9577
+      },
+      "SWZ007-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.285862,
+        "path": "manual",
+        "ms": 1.7196
+      },
+      "SWZ007-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.513187,
+        "path": "student",
+        "ms": 0.5183
+      },
+      "SWE007-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.220303,
+        "path": "manual",
+        "ms": 0.7741
+      },
+      "SWE007-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.667223,
+        "path": "student",
+        "ms": 0.9775
+      },
+      "SWZ008-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.525962,
+        "path": "student",
+        "ms": 1.1687
+      },
+      "SWZ008-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.276
+      },
+      "SWE008-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.3544,
+        "path": "manual",
+        "ms": 0.9706
+      },
+      "SWE008-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.790679,
+        "path": "student",
+        "ms": 1.0006
+      },
+      "SWZ009-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.583076,
+        "path": "student",
+        "ms": 0.3992
+      },
+      "SWZ009-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.909637,
+        "path": "student",
+        "ms": 0.6125
+      },
+      "SWE009-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.089749,
+        "path": "manual",
+        "ms": 0.792
+      },
+      "SWE009-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.831729,
+        "path": "student",
+        "ms": 0.657
+      },
+      "SWZ010-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.519328,
+        "path": "manual",
+        "ms": 0.9879
+      },
+      "SWZ010-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.053419,
+        "path": "manual",
+        "ms": 1.0983
+      },
+      "SWE010-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.449536,
+        "path": "manual",
+        "ms": 1.276
+      },
+      "SWE010-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.166428,
+        "path": "manual",
+        "ms": 1.3369
+      },
+      "SWZ011-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.013836,
+        "path": "manual",
+        "ms": 1.0447
+      },
+      "SWZ011-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.849886,
+        "path": "student",
+        "ms": 0.9306
+      },
+      "SWE011-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.649617,
+        "path": "student",
+        "ms": 1.2616
+      },
+      "SWE011-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.601519,
+        "path": "student",
+        "ms": 1.4375
+      },
+      "SWZ012-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.220909,
+        "path": "manual",
+        "ms": 1.2484
+      },
+      "SWZ012-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.174004,
+        "path": "manual",
+        "ms": 0.6214
+      },
+      "SWE012-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.580504,
+        "path": "student",
+        "ms": 1.119
+      },
+      "SWE012-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.487413,
+        "path": "student",
+        "ms": 1.1199
+      },
+      "SWZ013-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 1.026412,
+        "path": "manual",
+        "ms": 0.6498
+      },
+      "SWZ013-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.726997,
+        "path": "student",
+        "ms": 0.566
+      },
+      "SWE013-0": {
+        "path": "host",
+        "reason": "rule",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.103
+      },
+      "SWE013-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.194486,
+        "path": "manual",
+        "ms": 0.6791
+      },
+      "SWZ014-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.589712,
+        "path": "manual",
+        "ms": 0.9125
+      },
+      "SWZ014-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.995194,
+        "path": "student",
+        "ms": 1.1317
+      },
+      "SWE014-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.29011,
+        "path": "student",
+        "ms": 1.1565
+      },
+      "SWE014-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.5011
+      },
+      "SWZ015-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.117838,
+        "path": "manual",
+        "ms": 1.0122
+      },
+      "SWZ015-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.297871,
+        "path": "student",
+        "ms": 1.0531
+      },
+      "SWE015-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.186083,
+        "path": "manual",
+        "ms": 1.4478
+      },
+      "SWE015-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.618277,
+        "path": "student",
+        "ms": 1.4687
+      },
+      "SWZ016-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.455911,
+        "path": "manual",
+        "ms": 0.6671
+      },
+      "SWZ016-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.192461,
+        "path": "student",
+        "ms": 0.5541
+      },
+      "SWE016-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 19,
+        "student": -0.076887,
+        "teacher": 1.0951727083759826,
+        "ms": 135.3687
+      },
+      "SWE016-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.783997,
+        "path": "student",
+        "ms": 1.2049
+      },
+      "SWZ017-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 1.023162,
+        "path": "manual",
+        "ms": 0.6443
+      },
+      "SWZ017-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.427186,
+        "path": "student",
+        "ms": 0.7356
+      },
+      "SWE017-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.60047,
+        "path": "student",
+        "ms": 0.8306
+      },
+      "SWE017-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.4575
+      },
+      "SWZ018-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 22,
+        "student": 0.097285,
+        "teacher": 0.3560480850202912,
+        "ms": 156.9083
+      },
+      "SWZ018-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.249443,
+        "path": "manual",
+        "ms": 1.2731
+      },
+      "SWE018-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.820981,
+        "path": "manual",
+        "ms": 1.6999
+      },
+      "SWE018-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": 0.317584,
+        "path": "manual",
+        "ms": 1.273
+      },
+      "SWZ019-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 22,
+        "student": 0.485966,
+        "teacher": 1.3672659792767998,
+        "ms": 134.8854
+      },
+      "SWZ019-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.274207,
+        "path": "student",
+        "ms": 0.8434
+      },
+      "SWE019-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.044335,
+        "teacher": 0.1814968587167783,
+        "ms": 163.1162
+      },
+      "SWE019-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.821196,
+        "path": "student",
+        "ms": 1.3748
+      },
+      "SWZ020-0": {
+        "path": "host",
+        "reason": "rule",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.0855
+      },
+      "SWZ020-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.161251,
+        "path": "student",
+        "ms": 0.7115
+      },
+      "SWE020-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 17,
+        "student": 0.484802,
+        "teacher": 0.47846158128955973,
+        "ms": 153.6123
+      },
+      "SWE020-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.461925,
+        "path": "student",
+        "ms": 0.791
+      },
+      "SWZ021-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.229133,
+        "path": "student",
+        "ms": 0.6434
+      },
+      "SWZ021-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.662263,
+        "path": "student",
+        "ms": 1.0002
+      },
+      "SWE021-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.254175,
+        "path": "student",
+        "ms": 1.545
+      },
+      "SWE021-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.979716,
+        "path": "student",
+        "ms": 1.0753
+      },
+      "SWZ022-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 19,
+        "student": 0.202829,
+        "teacher": -0.30303168968999517,
+        "ms": 175.9385
+      },
+      "SWZ022-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.606842,
+        "path": "student",
+        "ms": 1.1506
+      },
+      "SWE022-0": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.0252
+      },
+      "SWE022-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.693352,
+        "path": "student",
+        "ms": 1.7655
+      },
+      "SWZ023-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 20,
+        "student": 0.642118,
+        "teacher": 2.176736601598824,
+        "ms": 155.4287
+      },
+      "SWZ023-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.3672
+      },
+      "SWE023-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 18,
+        "student": 0.126176,
+        "teacher": 0.4944681669686183,
+        "ms": 145.5936
+      },
+      "SWE023-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.74908,
+        "path": "student",
+        "ms": 1.3568
+      },
+      "SWZ024-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.124822,
+        "path": "student",
+        "ms": 0.8679
+      },
+      "SWZ024-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.853413,
+        "path": "student",
+        "ms": 1.1087
+      },
+      "SWE024-0": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.7743
+      },
+      "SWE024-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.9024
+      },
+      "SWZ025-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.692994,
+        "path": "student",
+        "ms": 0.473
+      },
+      "SWZ025-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.44639,
+        "path": "student",
+        "ms": 0.7954
+      },
+      "SWE025-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 23,
+        "student": 0.97106,
+        "teacher": 1.0008822012103074,
+        "ms": 160.8248
+      },
+      "SWE025-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.474619,
+        "path": "student",
+        "ms": 0.8267
+      },
+      "SWZ026-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.792328,
+        "path": "student",
+        "ms": 0.4876
+      },
+      "SWZ026-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.968888,
+        "path": "student",
+        "ms": 0.5968
+      },
+      "SWE026-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.138102,
+        "path": "student",
+        "ms": 0.7952
+      },
+      "SWE026-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.210895,
+        "path": "student",
+        "ms": 0.7732
+      },
+      "SWZ027-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 23,
+        "student": 0.221671,
+        "teacher": 0.9228265575334393,
+        "ms": 179.5299
+      },
+      "SWZ027-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.557293,
+        "path": "student",
+        "ms": 0.61
+      },
+      "SWE027-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 23,
+        "student": 0.121555,
+        "teacher": 0.43169148456265544,
+        "ms": 161.5619
+      },
+      "SWE027-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.87058,
+        "path": "student",
+        "ms": 0.9539
+      },
+      "SWZ028-0": {
+        "path": "host",
+        "reason": "explicit_read",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.0508
+      },
+      "SWZ028-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.1819
+      },
+      "SWE028-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 23,
+        "student": 0.426942,
+        "teacher": 0.025618125372719958,
+        "ms": 185.1814
+      },
+      "SWE028-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.798296,
+        "path": "student",
+        "ms": 1.1481
+      },
+      "SWZ029-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.375403,
+        "path": "student",
+        "ms": 1.1403
+      },
+      "SWZ029-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.472476,
+        "path": "student",
+        "ms": 1.2705
+      },
+      "SWE029-0": {
+        "path": "q8",
+        "keep": false,
+        "calls": 1,
+        "tokens": 26,
+        "student": -0.086299,
+        "teacher": 0.2350668879327041,
+        "ms": 195.5186
+      },
+      "SWE029-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -1.06408,
+        "path": "student",
+        "ms": 0.9944
+      },
+      "SWZ030-0": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.244198,
+        "path": "student",
+        "ms": 0.3399
+      },
+      "SWZ030-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.96097,
+        "path": "student",
+        "ms": 0.4449
+      },
+      "SWE030-0": {
+        "path": "q8",
+        "keep": true,
+        "calls": 1,
+        "tokens": 28,
+        "student": 0.573781,
+        "teacher": 1.1091172935140041,
+        "ms": 171.9311
+      },
+      "SWE030-1": {
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "student": -0.386544,
+        "path": "student",
+        "ms": 1.3452
+      },
+      "SWZ031-0": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 2.1966
+      },
+      "SWZ031-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.7842
+      },
+      "SWE031-0": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.7484
+      },
+      "SWE031-1": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.519
+      },
+      "SWZ032-0": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.6979
+      },
+      "SWZ032-1": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.7133
+      },
+      "SWE032-0": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.8537
+      },
+      "SWE032-1": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.7242
+      },
+      "SWZ033-0": {
+        "path": "host",
+        "reason": "explicit_read",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.4263
+      },
+      "SWZ033-1": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.6681
+      },
+      "SWE033-0": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 2.1749
+      },
+      "SWE033-1": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 2.0203
+      },
+      "SWZ034-0": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.6409
+      },
+      "SWZ034-1": {
+        "path": "host",
+        "reason": "non_immediate",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0.7187
+      },
+      "SWE034-0": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.2333
+      },
+      "SWE034-1": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.2804
+      },
+      "SWZ035-0": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.6912
+      },
+      "SWZ035-1": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.7147
+      },
+      "SWE035-0": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.2757
+      },
+      "SWE035-1": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.287
+      },
+      "SWZ036-0": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 2.6173
+      },
+      "SWZ036-1": {
+        "path": "host",
+        "reason": "ambiguous",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.7746
+      },
+      "SWE036-0": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.2632
+      },
+      "SWE036-1": {
+        "path": "too_long",
+        "keep": false,
+        "calls": 0,
+        "tokens": 0,
+        "ms": 1.5388
+      }
+    }
+  },
+  "summary": {
+    "q8": {
+      "all": {
+        "n": 408,
+        "positive": 160,
+        "correct": 61,
+        "missed": 99,
+        "wrong": 1,
+        "calls": 109,
+        "tokens": 2320,
+        "paths": {
+          "q8": 109,
+          "host": 55,
+          "student": 232,
+          "too_long": 12
+        },
+        "wrong_ids": [
+          "SFE005-1"
+        ],
+        "latency": {
+          "n": 408,
+          "p50_ms": 0.9403,
+          "p95_ms": 175.3348,
+          "max_ms": 199.3972
+        },
+        "reviewed": {
+          "n": 109,
+          "p50_ms": 152.6878,
+          "p95_ms": 192.0264,
+          "max_ms": 199.3972
+        }
+      },
+      "followup": {
+        "all": {
+          "n": 192,
+          "positive": 64,
+          "correct": 30,
+          "missed": 34,
+          "wrong": 1,
+          "calls": 50,
+          "tokens": 1033,
+          "paths": {
+            "q8": 50,
+            "host": 21,
+            "student": 121
+          },
+          "wrong_ids": [
+            "SFE005-1"
+          ],
+          "latency": {
+            "n": 192,
+            "p50_ms": 0.7917,
+            "p95_ms": 169.4582,
+            "max_ms": 197.8374
+          },
+          "reviewed": {
+            "n": 50,
+            "p50_ms": 146.0464,
+            "p95_ms": 189.7802,
+            "max_ms": 197.8374
+          }
+        },
+        "zh": {
+          "n": 96,
+          "positive": 32,
+          "correct": 14,
+          "missed": 18,
+          "wrong": 0,
+          "calls": 23,
+          "tokens": 461,
+          "paths": {
+            "q8": 23,
+            "host": 14,
+            "student": 59
+          },
+          "wrong_ids": [],
+          "latency": {
+            "n": 96,
+            "p50_ms": 0.6103,
+            "p95_ms": 157.1639,
+            "max_ms": 195.2017
+          },
+          "reviewed": {
+            "n": 23,
+            "p50_ms": 144.1076,
+            "p95_ms": 169.4582,
+            "max_ms": 195.2017
+          }
+        },
+        "en": {
+          "n": 96,
+          "positive": 32,
+          "correct": 16,
+          "missed": 16,
+          "wrong": 1,
+          "calls": 27,
+          "tokens": 572,
+          "paths": {
+            "student": 62,
+            "q8": 27,
+            "host": 7
+          },
+          "wrong_ids": [
+            "SFE005-1"
+          ],
+          "latency": {
+            "n": 96,
+            "p50_ms": 0.9364,
+            "p95_ms": 183.9196,
+            "max_ms": 197.8374
+          },
+          "reviewed": {
+            "n": 27,
+            "p50_ms": 148.974,
+            "p95_ms": 189.7802,
+            "max_ms": 197.8374
+          }
+        },
+        "vs_bf16": {
+          "changed": [
+            "SFZ013-0",
+            "SFE028-0"
+          ],
+          "lost": 0,
+          "gained": 2,
+          "prevented": 0,
+          "introduced": 0
+        },
+        "recall_change": {
+          "groups": 32,
+          "delta": 0.03125,
+          "ci95": [
+            0.0,
+            0.078125
+          ]
+        }
+      },
+      "challenge": {
+        "all": {
+          "n": 72,
+          "positive": 24,
+          "correct": 6,
+          "missed": 18,
+          "wrong": 0,
+          "calls": 17,
+          "tokens": 327,
+          "paths": {
+            "q8": 17,
+            "student": 46,
+            "host": 9
+          },
+          "wrong_ids": [],
+          "latency": {
+            "n": 72,
+            "p50_ms": 0.9405,
+            "p95_ms": 159.8486,
+            "max_ms": 183.2288
+          },
+          "reviewed": {
+            "n": 17,
+            "p50_ms": 149.8388,
+            "p95_ms": 183.2288,
+            "max_ms": 183.2288
+          }
+        },
+        "zh": {
+          "n": 36,
+          "positive": 12,
+          "correct": 3,
+          "missed": 9,
+          "wrong": 0,
+          "calls": 9,
+          "tokens": 172,
+          "paths": {
+            "q8": 9,
+            "student": 21,
+            "host": 6
+          },
+          "wrong_ids": [],
+          "latency": {
+            "n": 36,
+            "p50_ms": 0.6744,
+            "p95_ms": 159.125,
+            "max_ms": 162.3309
+          },
+          "reviewed": {
+            "n": 9,
+            "p50_ms": 145.7726,
+            "p95_ms": 162.3309,
+            "max_ms": 162.3309
+          }
+        },
+        "en": {
+          "n": 36,
+          "positive": 12,
+          "correct": 3,
+          "missed": 9,
+          "wrong": 0,
+          "calls": 8,
+          "tokens": 155,
+          "paths": {
+            "student": 25,
+            "host": 3,
+            "q8": 8
+          },
+          "wrong_ids": [],
+          "latency": {
+            "n": 36,
+            "p50_ms": 1.1204,
+            "p95_ms": 166.0626,
+            "max_ms": 183.2288
+          },
+          "reviewed": {
+            "n": 8,
+            "p50_ms": 155.7129,
+            "p95_ms": 183.2288,
+            "max_ms": 183.2288
+          }
+        },
+        "vs_bf16": {
+          "changed": [],
+          "lost": 0,
+          "gained": 0,
+          "prevented": 0,
+          "introduced": 0
+        },
+        "recall_change": {
+          "groups": 12,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "corrections": {
+        "all": {
+          "n": 144,
+          "positive": 72,
+          "correct": 25,
+          "missed": 47,
+          "wrong": 0,
+          "calls": 42,
+          "tokens": 960,
+          "paths": {
+            "q8": 42,
+            "host": 25,
+            "student": 65,
+            "too_long": 12
+          },
+          "wrong_ids": [],
+          "latency": {
+            "n": 144,
+            "p50_ms": 1.3824,
+            "p95_ms": 180.9289,
+            "max_ms": 199.3972
+          },
+          "reviewed": {
+            "n": 42,
+            "p50_ms": 160.6198,
+            "p95_ms": 194.0573,
+            "max_ms": 199.3972
+          }
+        },
+        "zh": {
+          "n": 72,
+          "positive": 36,
+          "correct": 14,
+          "missed": 22,
+          "wrong": 0,
+          "calls": 21,
+          "tokens": 478,
+          "paths": {
+            "q8": 21,
+            "host": 19,
+            "student": 32
+          },
+          "wrong_ids": [],
+          "latency": {
+            "n": 72,
+            "p50_ms": 1.1931,
+            "p95_ms": 179.711,
+            "max_ms": 194.0573
+          },
+          "reviewed": {
+            "n": 21,
+            "p50_ms": 159.8905,
+            "p95_ms": 189.3562,
+            "max_ms": 194.0573
+          }
+        },
+        "en": {
+          "n": 72,
+          "positive": 36,
+          "correct": 11,
+          "missed": 25,
+          "wrong": 0,
+          "calls": 21,
+          "tokens": 482,
+          "paths": {
+            "q8": 21,
+            "student": 33,
+            "host": 6,
+            "too_long": 12
+          },
+          "wrong_ids": [],
+          "latency": {
+            "n": 72,
+            "p50_ms": 1.4217,
+            "p95_ms": 182.3994,
+            "max_ms": 199.3972
+          },
+          "reviewed": {
+            "n": 21,
+            "p50_ms": 167.1528,
+            "p95_ms": 198.4326,
+            "max_ms": 199.3972
+          }
+        },
+        "strata": {
+          "update": {
+            "n": 24,
+            "positive": 12,
+            "correct": 3,
+            "missed": 9,
+            "wrong": 0,
+            "calls": 7,
+            "tokens": 190,
+            "paths": {
+              "q8": 7,
+              "host": 2,
+              "student": 15
+            },
+            "wrong_ids": [],
+            "latency": {
+              "n": 24,
+              "p50_ms": 1.5162,
+              "p95_ms": 194.0573,
+              "max_ms": 198.4326
+            },
+            "reviewed": {
+              "n": 7,
+              "p50_ms": 179.711,
+              "p95_ms": 198.4326,
+              "max_ms": 198.4326
+            }
+          },
+          "courtesy": {
+            "n": 24,
+            "positive": 12,
+            "correct": 6,
+            "missed": 6,
+            "wrong": 0,
+            "calls": 11,
+            "tokens": 244,
+            "paths": {
+              "q8": 11,
+              "student": 12,
+              "host": 1
+            },
+            "wrong_ids": [],
+            "latency": {
+              "n": 24,
+              "p50_ms": 1.3828,
+              "p95_ms": 189.3562,
+              "max_ms": 199.3972
+            },
+            "reviewed": {
+              "n": 11,
+              "p50_ms": 158.1435,
+              "p95_ms": 199.3972,
+              "max_ms": 199.3972
+            }
+          },
+          "mixed": {
+            "n": 24,
+            "positive": 12,
+            "correct": 8,
+            "missed": 4,
+            "wrong": 0,
+            "calls": 12,
+            "tokens": 264,
+            "paths": {
+              "q8": 12,
+              "student": 9,
+              "host": 3
+            },
+            "wrong_ids": [],
+            "latency": {
+              "n": 24,
+              "p50_ms": 63.7404,
+              "p95_ms": 171.8776,
+              "max_ms": 172.5942
+            },
+            "reviewed": {
+              "n": 12,
+              "p50_ms": 159.9435,
+              "p95_ms": 172.5942,
+              "max_ms": 172.5942
+            }
+          },
+          "unpunctuated": {
+            "n": 24,
+            "positive": 12,
+            "correct": 4,
+            "missed": 8,
+            "wrong": 0,
+            "calls": 6,
+            "tokens": 116,
+            "paths": {
+              "q8": 6,
+              "student": 13,
+              "host": 5
+            },
+            "wrong_ids": [],
+            "latency": {
+              "n": 24,
+              "p50_ms": 0.814,
+              "p95_ms": 158.108,
+              "max_ms": 169.8529
+            },
+            "reviewed": {
+              "n": 6,
+              "p50_ms": 150.7999,
+              "p95_ms": 169.8529,
+              "max_ms": 169.8529
+            }
+          },
+          "reopen": {
+            "n": 24,
+            "positive": 12,
+            "correct": 4,
+            "missed": 8,
+            "wrong": 0,
+            "calls": 6,
+            "tokens": 146,
+            "paths": {
+              "student": 16,
+              "q8": 6,
+              "host": 2
+            },
+            "wrong_ids": [],
+            "latency": {
+              "n": 24,
+              "p50_ms": 0.7817,
+              "p95_ms": 182.3994,
+              "max_ms": 192.0264
+            },
+            "reviewed": {
+              "n": 6,
+              "p50_ms": 176.2213,
+              "p95_ms": 192.0264,
+              "max_ms": 192.0264
+            }
+          },
+          "long": {
+            "n": 24,
+            "positive": 12,
+            "correct": 0,
+            "missed": 12,
+            "wrong": 0,
+            "calls": 0,
+            "tokens": 0,
+            "paths": {
+              "host": 12,
+              "too_long": 12
+            },
+            "wrong_ids": [],
+            "latency": {
+              "n": 24,
+              "p50_ms": 1.7722,
+              "p95_ms": 2.3721,
+              "max_ms": 2.7843
+            },
+            "reviewed": null
+          }
+        }
+      },
+      "gate": {
+        "no_wrong": false,
+        "retained": true,
+        "p95": true,
+        "passes": false
+      }
+    },
+    "cautious": {
+      "all": {
+        "n": 408,
+        "positive": 160,
+        "correct": 41,
+        "missed": 119,
+        "wrong": 0,
+        "calls": 64,
+        "tokens": 1263,
+        "paths": {
+          "q8": 64,
+          "host": 55,
+          "student": 232,
+          "manual": 45,
+          "too_long": 12
+        },
+        "wrong_ids": [],
+        "latency": {
+          "n": 408,
+          "p50_ms": 0.8825,
+          "p95_ms": 155.4287,
+          "max_ms": 195.5186
+        },
+        "reviewed": {
+          "n": 64,
+          "p50_ms": 147.2953,
+          "p95_ms": 176.9306,
+          "max_ms": 195.5186
+        }
+      },
+      "followup": {
+        "all": {
+          "n": 192,
+          "positive": 64,
+          "correct": 28,
+          "missed": 36,
+          "wrong": 0,
+          "calls": 39,
+          "tokens": 757,
+          "paths": {
+            "q8": 39,
+            "host": 21,
+            "student": 121,
+            "manual": 11
+          },
+          "wrong_ids": [],
+          "latency": {
+            "n": 192,
+            "p50_ms": 0.7511,
+            "p95_ms": 154.8949,
+            "max_ms": 176.9306
+          },
+          "reviewed": {
+            "n": 39,
+            "p50_ms": 141.5671,
+            "p95_ms": 173.7737,
+            "max_ms": 176.9306
+          }
+        },
+        "zh": {
+          "n": 96,
+          "positive": 32,
+          "correct": 14,
+          "missed": 18,
+          "wrong": 0,
+          "calls": 21,
+          "tokens": 405,
+          "paths": {
+            "q8": 21,
+            "host": 14,
+            "student": 59,
+            "manual": 2
+          },
+          "wrong_ids": [],
+          "latency": {
+            "n": 96,
+            "p50_ms": 0.5992,
+            "p95_ms": 149.1146,
+            "max_ms": 165.3899
+          },
+          "reviewed": {
+            "n": 21,
+            "p50_ms": 138.8021,
+            "p95_ms": 161.6461,
+            "max_ms": 165.3899
+          }
+        },
+        "en": {
+          "n": 96,
+          "positive": 32,
+          "correct": 14,
+          "missed": 18,
+          "wrong": 0,
+          "calls": 18,
+          "tokens": 352,
+          "paths": {
+            "student": 62,
+            "q8": 18,
+            "manual": 9,
+            "host": 7
+          },
+          "wrong_ids": [],
+          "latency": {
+            "n": 96,
+            "p50_ms": 0.9167,
+            "p95_ms": 158.6126,
+            "max_ms": 176.9306
+          },
+          "reviewed": {
+            "n": 18,
+            "p50_ms": 148.5411,
+            "p95_ms": 176.9306,
+            "max_ms": 176.9306
+          }
+        },
+        "vs_bf16": {
+          "changed": [
+            "SFZ013-0",
+            "SFE005-1",
+            "SFE018-0",
+            "SFE024-0",
+            "SFE028-0"
+          ],
+          "lost": 2,
+          "gained": 2,
+          "prevented": 1,
+          "introduced": 0
+        },
+        "recall_change": {
+          "groups": 32,
+          "delta": 0.0,
+          "ci95": [
+            -0.0625,
+            0.0625
+          ]
+        },
+        "vs_q8": {
+          "changed": [
+            "SFE005-1",
+            "SFE018-0",
+            "SFE024-0"
+          ],
+          "lost": 2,
+          "gained": 0,
+          "prevented": 1,
+          "introduced": 0
+        }
+      },
+      "challenge": {
+        "all": {
+          "n": 72,
+          "positive": 24,
+          "correct": 3,
+          "missed": 21,
+          "wrong": 0,
+          "calls": 11,
+          "tokens": 203,
+          "paths": {
+            "q8": 11,
+            "student": 46,
+            "manual": 6,
+            "host": 9
+          },
+          "wrong_ids": [],
+          "latency": {
+            "n": 72,
+            "p50_ms": 0.8016,
+            "p95_ms": 152.7829,
+            "max_ms": 164.749
+          },
+          "reviewed": {
+            "n": 11,
+            "p50_ms": 148.9072,
+            "p95_ms": 164.749,
+            "max_ms": 164.749
+          }
+        },
+        "zh": {
+          "n": 36,
+          "positive": 12,
+          "correct": 2,
+          "missed": 10,
+          "wrong": 0,
+          "calls": 7,
+          "tokens": 133,
+          "paths": {
+            "q8": 7,
+            "student": 21,
+            "manual": 2,
+            "host": 6
+          },
+          "wrong_ids": [],
+          "latency": {
+            "n": 36,
+            "p50_ms": 0.6252,
+            "p95_ms": 156.2747,
+            "max_ms": 164.749
+          },
+          "reviewed": {
+            "n": 7,
+            "p50_ms": 152.7829,
+            "p95_ms": 164.749,
+            "max_ms": 164.749
+          }
+        },
+        "en": {
+          "n": 36,
+          "positive": 12,
+          "correct": 1,
+          "missed": 11,
+          "wrong": 0,
+          "calls": 4,
+          "tokens": 70,
+          "paths": {
+            "student": 25,
+            "host": 3,
+            "manual": 4,
+            "q8": 4
+          },
+          "wrong_ids": [],
+          "latency": {
+            "n": 36,
+            "p50_ms": 1.15,
+            "p95_ms": 142.0574,
+            "max_ms": 149.8402
+          },
+          "reviewed": {
+            "n": 4,
+            "p50_ms": 140.4695,
+            "p95_ms": 149.8402,
+            "max_ms": 149.8402
+          }
+        },
+        "vs_bf16": {
+          "changed": [
+            "SCZ002-0",
+            "SCE002-0",
+            "SCE012-0"
+          ],
+          "lost": 3,
+          "gained": 0,
+          "prevented": 0,
+          "introduced": 0
+        },
+        "recall_change": {
+          "groups": 12,
+          "delta": -0.125,
+          "ci95": [
+            -0.333333,
+            0.0
+          ]
+        },
+        "vs_q8": {
+          "changed": [
+            "SCZ002-0",
+            "SCE002-0",
+            "SCE012-0"
+          ],
+          "lost": 3,
+          "gained": 0,
+          "prevented": 0,
+          "introduced": 0
+        }
+      },
+      "corrections": {
+        "all": {
+          "n": 144,
+          "positive": 72,
+          "correct": 10,
+          "missed": 62,
+          "wrong": 0,
+          "calls": 14,
+          "tokens": 303,
+          "paths": {
+            "manual": 28,
+            "host": 25,
+            "student": 65,
+            "q8": 14,
+            "too_long": 12
+          },
+          "wrong_ids": [],
+          "latency": {
+            "n": 144,
+            "p50_ms": 1.1258,
+            "p95_ms": 160.8248,
+            "max_ms": 195.5186
+          },
+          "reviewed": {
+            "n": 14,
+            "p50_ms": 161.1934,
+            "p95_ms": 195.5186,
+            "max_ms": 195.5186
+          }
+        },
+        "zh": {
+          "n": 72,
+          "positive": 36,
+          "correct": 4,
+          "missed": 32,
+          "wrong": 0,
+          "calls": 5,
+          "tokens": 106,
+          "paths": {
+            "manual": 16,
+            "host": 19,
+            "student": 32,
+            "q8": 5
+          },
+          "wrong_ids": [],
+          "latency": {
+            "n": 72,
+            "p50_ms": 0.9024,
+            "p95_ms": 155.4287,
+            "max_ms": 179.5299
+          },
+          "reviewed": {
+            "n": 5,
+            "p50_ms": 156.9083,
+            "p95_ms": 179.5299,
+            "max_ms": 179.5299
+          }
+        },
+        "en": {
+          "n": 72,
+          "positive": 36,
+          "correct": 6,
+          "missed": 30,
+          "wrong": 0,
+          "calls": 9,
+          "tokens": 197,
+          "paths": {
+            "manual": 12,
+            "student": 33,
+            "host": 6,
+            "q8": 9,
+            "too_long": 12
+          },
+          "wrong_ids": [],
+          "latency": {
+            "n": 72,
+            "p50_ms": 1.2744,
+            "p95_ms": 163.1162,
+            "max_ms": 195.5186
+          },
+          "reviewed": {
+            "n": 9,
+            "p50_ms": 161.5619,
+            "p95_ms": 195.5186,
+            "max_ms": 195.5186
+          }
+        },
+        "strata": {
+          "update": {
+            "n": 24,
+            "positive": 12,
+            "correct": 0,
+            "missed": 12,
+            "wrong": 0,
+            "calls": 0,
+            "tokens": 0,
+            "paths": {
+              "manual": 7,
+              "host": 2,
+              "student": 15
+            },
+            "wrong_ids": [],
+            "latency": {
+              "n": 24,
+              "p50_ms": 1.037,
+              "p95_ms": 2.3818,
+              "max_ms": 2.4597
+            },
+            "reviewed": null
+          },
+          "courtesy": {
+            "n": 24,
+            "positive": 12,
+            "correct": 0,
+            "missed": 12,
+            "wrong": 0,
+            "calls": 0,
+            "tokens": 0,
+            "paths": {
+              "manual": 11,
+              "student": 12,
+              "host": 1
+            },
+            "wrong_ids": [],
+            "latency": {
+              "n": 24,
+              "p50_ms": 0.9942,
+              "p95_ms": 1.4375,
+              "max_ms": 1.7196
+            },
+            "reviewed": null
+          },
+          "mixed": {
+            "n": 24,
+            "positive": 12,
+            "correct": 2,
+            "missed": 10,
+            "wrong": 0,
+            "calls": 2,
+            "tokens": 41,
+            "paths": {
+              "manual": 10,
+              "student": 9,
+              "host": 3,
+              "q8": 2
+            },
+            "wrong_ids": [],
+            "latency": {
+              "n": 24,
+              "p50_ms": 0.9624,
+              "p95_ms": 135.3687,
+              "max_ms": 156.9083
+            },
+            "reviewed": {
+              "n": 2,
+              "p50_ms": 146.1385,
+              "p95_ms": 156.9083,
+              "max_ms": 156.9083
+            }
+          },
+          "unpunctuated": {
+            "n": 24,
+            "positive": 12,
+            "correct": 4,
+            "missed": 8,
+            "wrong": 0,
+            "calls": 6,
+            "tokens": 116,
+            "paths": {
+              "q8": 6,
+              "student": 13,
+              "host": 5
+            },
+            "wrong_ids": [],
+            "latency": {
+              "n": 24,
+              "p50_ms": 1.092,
+              "p95_ms": 163.1162,
+              "max_ms": 175.9385
+            },
+            "reviewed": {
+              "n": 6,
+              "p50_ms": 154.5205,
+              "p95_ms": 175.9385,
+              "max_ms": 175.9385
+            }
+          },
+          "reopen": {
+            "n": 24,
+            "positive": 12,
+            "correct": 4,
+            "missed": 8,
+            "wrong": 0,
+            "calls": 6,
+            "tokens": 146,
+            "paths": {
+              "student": 16,
+              "q8": 6,
+              "host": 2
+            },
+            "wrong_ids": [],
+            "latency": {
+              "n": 24,
+              "p50_ms": 0.8903,
+              "p95_ms": 185.1814,
+              "max_ms": 195.5186
+            },
+            "reviewed": {
+              "n": 6,
+              "p50_ms": 175.7305,
+              "p95_ms": 195.5186,
+              "max_ms": 195.5186
+            }
+          },
+          "long": {
+            "n": 24,
+            "positive": 12,
+            "correct": 0,
+            "missed": 12,
+            "wrong": 0,
+            "calls": 0,
+            "tokens": 0,
+            "paths": {
+              "host": 12,
+              "too_long": 12
+            },
+            "wrong_ids": [],
+            "latency": {
+              "n": 24,
+              "p50_ms": 1.6946,
+              "p95_ms": 2.1966,
+              "max_ms": 2.6173
+            },
+            "reviewed": null
+          }
+        },
+        "vs_q8": {
+          "changed": [
+            "SWZ001-0",
+            "SWE001-0",
+            "SWZ005-0",
+            "SWZ007-0",
+            "SWE007-0",
+            "SWE009-0",
+            "SWZ010-0",
+            "SWZ011-0",
+            "SWZ012-0",
+            "SWZ013-0",
+            "SWZ015-0",
+            "SWE015-0",
+            "SWZ016-0",
+            "SWZ017-0",
+            "SWE018-0"
+          ],
+          "lost": 15,
+          "gained": 0,
+          "prevented": 0,
+          "introduced": 0
+        }
+      },
+      "gate": {
+        "no_wrong": true,
+        "retained": true,
+        "p95": true,
+        "passes": true
+      }
+    }
+  }
+}
