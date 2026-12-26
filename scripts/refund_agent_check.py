@@ -10,6 +10,7 @@ from pathlib import Path
 from llmguard.serde import parse
 from scripts.refund_agent_dialogues import DIALOGUES, generate
 from scripts.refund_agent_eval import ARMS, RESULT, summarize, verify
+from scripts.refund_agent_isolation import compare as compare_isolated
 from scripts.refund_agent_race import verify as verify_races
 from scripts.refund_eval import read
 
@@ -60,6 +61,7 @@ def check(archive=REPEAT):
         gate=report["gate"],
         dialogues=dialogues["summary"],
         overlap_ms=verify_races(),
+        isolated=compare_isolated(),
     )
 
 
