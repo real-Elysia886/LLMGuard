@@ -6,6 +6,7 @@ import argparse
 import gzip
 import json
 import math
+import re
 import time
 from collections import Counter
 from pathlib import Path
@@ -21,7 +22,7 @@ from scripts.refund_inquiries import MODEL as STUDENT
 from scripts.refund_intent_data import digest
 from scripts.refund_q8 import arguments
 from scripts.refund_shift import ARMS, CUT, LOCK, Shared, ShiftAgent
-from scripts.refund_shift_data import CLINC, DATA, ROOT, audit, evaluation
+from scripts.refund_shift_data import CLINC, DATA, ROOT, audit, evaluation, fitting
 from scripts.refund_shift_fit import CONFIG, MODEL, VECTORS, Semantic, encoder_for, vectors
 
 PLAN = DATA / "refund-shift-lock.json"
@@ -171,7 +172,19 @@ def measure(args):
     p = verified()
     agent = ShiftAgent()
     records = {}
-    with encoder_for(args.cpu, args.base, args.server) as (enc, binary):
+    journal = args.journal or args.output.with_suffix(".partial")
+    plan_sha = sha(PLAN)
+    if journal.exists():
+        for line in journal.read_text(encoding="utf8").splitlines():
+            entry = parse(line)
+            require(entry["plan"] == plan_sha, "journal for a different experiment")
+            if "record" in entry:
+                require(entry["key"] not in records, "duplicate result")
+                records[entry["key"]] = entry["record"]
+    with (
+        encoder_for(args.cpu, args.base, args.server) as (enc, binary),
+        journal.open("a", encoding="utf8") as out,
+    ):
         shared = Shared(enc, binary)
         probe = next(iter(read(FROZEN)["calibration"].items()))
         from scripts.refund_data import rows
@@ -183,11 +196,49 @@ def measure(args):
         )
         for name, group in evaluation().items():
             for r in group:
-                records[r.key] = one(agent, r, p["lengths"][r.key], enc.tokens, shared)
+                if r.key in records:
+                    continue
+                errors = []
+
+                def monitored(ids, errors=errors):
+                    try:
+                        return shared(ids)
+                    except (OSError, RuntimeError, ValueError, ArithmeticError, TypeError) as exc:
+                        errors.append(type(exc).__name__)
+                        if isinstance(exc, RuntimeError) and str(exc).startswith(
+                            "resource stop at "
+                        ):
+                            errors.append(str(exc))
+                        raise
+
+                row = one(agent, r, p["lengths"][r.key], enc.tokens, monitored)
+                item = dict(plan=plan_sha, key=r.key, runtime=enc.stats)
+                if row["reason"] == "model_failure":
+                    print(
+                        json.dumps(dict(item, interrupted=row, errors=errors)), file=out, flush=True
+                    )
+                    raise RuntimeError(f"model unavailable at {r.key}, kept partial results")
+                records[r.key] = row
+                print(json.dumps(dict(item, record=row)), file=out, flush=True)
             print(
                 name, len(group), "calls", sum(records[r.key]["calls"] for r in group), flush=True
             )
-        live = dict(plan=sha(PLAN), runtime=enc.stats, records=records)
+        history = [parse(line) for line in journal.read_text(encoding="utf8").splitlines()]
+        successful = [i["runtime"] for i in history if "record" in i]
+        stats = enc.stats.copy()
+        for key, reduce in [
+            ("minimum_available_mib", min),
+            ("client_peak_mib", max),
+            ("server_peak_mib", max),
+        ]:
+            stats[key] = reduce(s[key] for s in successful)
+        live = dict(
+            plan=plan_sha,
+            runtime=stats,
+            records=records,
+            starts=sorted({s["ready_ms"] for s in successful}),
+            interruptions=[i for i in history if "interrupted" in i],
+        )
     compress(args.output, live)
     print("Saved", args.output, enc.stats)
 
@@ -204,6 +255,18 @@ def verify_records(live, p):
     agent = ShiftAgent()
     records = live["records"]
     require(set(records) == set(p["lengths"]), "cohort coverage")
+    for interrupt in live["interruptions"]:
+        item = interrupt["interrupted"]
+        require(
+            interrupt["key"] in records
+            and interrupt["plan"] == live["plan"]
+            and item["reason"] == "model_failure"
+            and item["action"] == "review"
+            and item["calls"] == 1
+            and item["tokens"] == records[interrupt["key"]]["tokens"]
+            and item["ms"] > 0,
+            "invalid interruption",
+        )
     for group in evaluation().values():
         for r in group:
             n = p["lengths"][r.key]
@@ -242,11 +305,17 @@ def verify_records(live, p):
             require(digest(expect) == digest(record), "inconsistent record " + r.key)
 
 
+def trigrams(text):
+    words = re.findall(r"[a-z]+|[一-鿿]", text.casefold())
+    return set(zip(words, words[1:], words[2:], strict=False))
+
+
 def summarize(live):
     p = verified()
     verify_records(live, p)
     records = live["records"]
     report = {}
+    known = set().union(*(trigrams(r.text) for s in ("train", "dev") for r in fitting(s)))
     for name, rows in evaluation().items():
 
         def table(group, records=records):
@@ -275,9 +344,20 @@ def summarize(live):
                 lang: table([r for r in rows if r.lang == lang]) for lang in ("zh", "en")
             }
         if name == "novel":
+            data["topics"] = {
+                key: table([r for r in rows if r.group == key])
+                for key in sorted({r.group for r in rows})
+            }
             data["variants"] = {
                 str(j): table([r for r in rows if r.key.endswith(str(j))]) for j in range(6)
             }
+        if name in ("novel", "raw", "mixed"):
+            # For a composite, measure novelty of the external utterance alone.
+            origins = evaluation()["raw"] if name == "mixed" else rows
+            novel = [
+                r for r, orig in zip(rows, origins, strict=True) if trigrams(orig.text) - known
+            ]
+            data["unseen_trigram"] = table(novel)
         if name == "mixed":
             data["position"] = {
                 key: table(rows[j::2]) for j, key in enumerate(("suffix", "prefix"))
@@ -306,6 +386,7 @@ def main():
     )
     p.add_argument("--output", type=Path, default=TRIAL)
     p.add_argument("--report", type=Path, default=REPORT)
+    p.add_argument("--journal", type=Path, help="append-only resume file for measure")
     args = p.parse_args()
     if args.action == "freeze":
         freeze(args.base)
