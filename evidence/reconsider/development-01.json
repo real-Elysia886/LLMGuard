@@ -1,0 +1,143 @@
+{
+  "head": "9ed8ba0d82f5ee1d55ccdb32647d93990deb6e38488159a2401de97481ede069",
+  "rules": "5c4915dcd517951f5f9671024eb05d69b9d33044d606bf094df4db3f610f9fcc",
+  "observations": {
+    "both": {
+      "cut": 0.9199322,
+      "raw": {
+        "zh": {
+          "pos": 100,
+          "neg": 192,
+          "keep": 43,
+          "wrong": 0
+        },
+        "en": {
+          "pos": 325,
+          "neg": 398,
+          "keep": 142,
+          "wrong": 1
+        },
+        "mixed": {
+          "pos": 40,
+          "neg": 48,
+          "keep": 7,
+          "wrong": 0
+        }
+      },
+      "screened": {
+        "zh": {
+          "pos": 76,
+          "neg": 45,
+          "keep": 35,
+          "wrong": 0
+        },
+        "en": {
+          "pos": 102,
+          "neg": 80,
+          "keep": 28,
+          "wrong": 0
+        },
+        "mixed": {
+          "pos": 33,
+          "neg": 9,
+          "keep": 6,
+          "wrong": 0
+        }
+      }
+    },
+    "prefix": {
+      "cut": 1.1700927,
+      "raw": {
+        "zh": {
+          "pos": 100,
+          "neg": 192,
+          "keep": 15,
+          "wrong": 0
+        },
+        "en": {
+          "pos": 325,
+          "neg": 398,
+          "keep": 35,
+          "wrong": 1
+        },
+        "mixed": {
+          "pos": 40,
+          "neg": 48,
+          "keep": 1,
+          "wrong": 0
+        }
+      },
+      "screened": {
+        "zh": {
+          "pos": 76,
+          "neg": 45,
+          "keep": 14,
+          "wrong": 0
+        },
+        "en": {
+          "pos": 102,
+          "neg": 80,
+          "keep": 6,
+          "wrong": 0
+        },
+        "mixed": {
+          "pos": 33,
+          "neg": 9,
+          "keep": 1,
+          "wrong": 0
+        }
+      }
+    },
+    "full": {
+      "cut": 1.2778708,
+      "raw": {
+        "zh": {
+          "pos": 100,
+          "neg": 192,
+          "keep": 7,
+          "wrong": 0
+        },
+        "en": {
+          "pos": 325,
+          "neg": 398,
+          "keep": 7,
+          "wrong": 0
+        },
+        "mixed": {
+          "pos": 40,
+          "neg": 48,
+          "keep": 3,
+          "wrong": 0
+        }
+      },
+      "screened": {
+        "zh": {
+          "pos": 76,
+          "neg": 45,
+          "keep": 6,
+          "wrong": 0
+        },
+        "en": {
+          "pos": 102,
+          "neg": 80,
+          "keep": 1,
+          "wrong": 0
+        },
+        "mixed": {
+          "pos": 33,
+          "neg": 9,
+          "keep": 2,
+          "wrong": 0
+        }
+      }
+    }
+  },
+  "top_false": "GCD008",
+  "overblock": "RVZ012-11",
+  "regression": {
+    "agree": 15,
+    "role_only": 14,
+    "reject_both": 21,
+    "negative": 51
+  }
+}
