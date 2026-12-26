@@ -77,6 +77,10 @@ footer{border-top:1px solid var(--line);margin:26px 0 24px;padding-top:16px;flex
 #item{flex:1}
 #highlighted,#playQuote{margin-top:10px;padding:12px 14px;line-height:1.75;border-radius:8px;background:var(--paper);overflow-wrap:anywhere}
 #trySelected{margin-top:14px}
+#inbox{margin:14px 0;padding:12px 18px}
+#inboxLine{flex-wrap:wrap}
+#inboxIds{display:block;overflow-wrap:anywhere}
+#inbox summary{font-size:14px}
 #playControls{flex-wrap:wrap;margin-top:22px}
 textarea{font-family:inherit;font-size:17px;line-height:1.7;resize:vertical;padding:14px;width:100%;min-height:125px;background:#f9fbf8;border-radius:9px;border:1px solid #a5b8ae;color:var(--ink)}
 textarea:focus-visible{outline:2px solid var(--teal);outline-offset:2px}

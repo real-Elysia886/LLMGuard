@@ -93,6 +93,15 @@
   </div>
   <div class="metrics" id="queueMetrics"></div>
   <p id="queueCaption" class="caption"></p>
+  <details class="panel" id="inbox">
+    <summary>排队后又收到消息，旧条目还能打开吗？</summary>
+    <p class="caption" id="inboxExplain"></p>
+    <div class="row" id="inboxLine">
+      <div><small id="inboxLabel"></small><strong id="inboxIds"></strong></div>
+      <button id="refreshInbox">回放撤回和递补</button>
+    </div>
+    <p id="inboxStatus" class="story" role="status"></p>
+  </details>
   <div class="columns">
     <article class="panel">
       <div class="row"><h2>逐条复查</h2><span class="muted" id="queuePosition"></span></div>

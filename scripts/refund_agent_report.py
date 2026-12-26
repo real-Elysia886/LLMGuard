@@ -17,6 +17,7 @@ from scripts.refund_agent_isolation import ISOLATION
 from scripts.refund_context import _ACK, _CUES, DIM
 from scripts.refund_data import ROOT
 from scripts.refund_eval import read
+from scripts.refund_inbox_check import verify as check_inbox
 from scripts.refund_inquiries import MODEL, OUTPUT, holdout
 from scripts.refund_inquiries import verify as check_inquiries
 from scripts.refund_intent import CLAUSE
@@ -34,6 +35,7 @@ def review_data():
     from scripts.refund_agent_data import fresh
 
     groups = check_inquiries()["groups"]
+    inbox = check_inbox()
     reviews = {}
     for split, items in (("inquiry", holdout()), ("test", stress()), ("previous", fresh())):
         data = groups[split]
@@ -62,6 +64,7 @@ def review_data():
         }
         reviews[split] = dict(
             items=messages,
+            inbox=inbox[split],
             stats=metrics,
             budget=data["budget"],
             pool=data["pool"],

@@ -209,8 +209,18 @@ const methods={margin:"原分数",full:"仅全文",ending:"加入末句",revised
 const isPositive=r=>["direct","confirm"].includes(r.gold);
 const isMissed=r=>isPositive(r)&&r.action!=="require_approval";
 let group,subset,index=0;
+function showRefresh(after){
+  const s=group.inbox;
+  put("inboxExplain","实际运行 "+s.admission.n+" 张合成工单，调用 Q8 共 "+s.calls+" 次。含工单检查与意图说明的热运行 P95 为 "+ms(s.admission.p95_ms)+"。下方逐条对照始终保留原始名单。");
+  put("inboxLabel",after?"递补进队的两张工单":"原队列首位和末位");
+  put("inboxIds",(after?s.promoted:s.canceled).join("　·　"));
+  put("inboxStatus",after?"旧条目已失效。宿主拒绝打开，再按原分数补齐 "+group.budget+" 个名额。刷新用时 "+ms(s.refresh_ms)+"，没有再次推理，收据为 "+s.receipts+" 张。":"在另一个 SQLite 连接里，这两张工单都收到了后续消息。请观察刷新后的名单。");
+  put("refreshInbox",after?"查看原始位置":"回放撤回和递补");
+  get("refreshInbox").onclick=()=>showRefresh(!after);
+}
 function reviewItems(filter="selected"){
-  group=data.review.groups[get("cohort").value];
+  const cohort=data.review.groups[get("cohort").value];
+  if(group!==cohort){group=cohort;showRefresh(false);}
   const {queues,items,budget,missed,stats}=group, revised=queues.revised;
   const metrics=get("queueMetrics");metrics.replaceChildren();
   for(const [key,label] of Object.entries(methods)){

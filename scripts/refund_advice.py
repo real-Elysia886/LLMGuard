@@ -2,17 +2,28 @@
 
 from __future__ import annotations
 
-from scripts.qwen_base import sha
+import hashlib
+
+from llmguard.serde import parse
 from scripts.refund_agent import AgentContext, snapshot
 from scripts.refund_eval import read
-from scripts.refund_inquiries import LOCK, MODEL, student
-from scripts.refund_intent import contract
+from scripts.refund_inquiries import LOCK, MODEL
+from scripts.refund_intent import INTENTS, SCHEMA, Student, contract
 
 
 def reviewer():
-    if read(LOCK)["student"] != sha(MODEL):
+    # Load the frozen model without fitting, loading training examples or recalibrating on dev.
+    raw = MODEL.read_bytes()
+    if read(LOCK)["student"] != hashlib.sha256(raw).hexdigest():
         raise ValueError("mismatched review classifier")
-    return student()
+    model = parse(raw.decode("utf8"))
+    if (
+        model["schema"] != SCHEMA
+        or model["classes"] != list(INTENTS)
+        or model["models"]["ending"]["name"] != "ending"
+    ):
+        raise ValueError("invalid review model")
+    return Student(model["models"]["ending"])
 
 
 def explain(model, message, result, screen, *, stale=False):

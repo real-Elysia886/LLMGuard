@@ -14,6 +14,7 @@ from scripts.refund_agent_dialogues import DIALOGUES
 from scripts.refund_agent_eval import ARMS, RESULT
 from scripts.refund_agent_isolation import ISOLATION
 from scripts.refund_eval import read
+from scripts.refund_inbox_check import RECORD
 from scripts.refund_inquiries import OUTPUT, augmented, holdout, student
 from scripts.refund_intent_data import expansion, stress
 from scripts.refund_scenarios import SPLITS
@@ -22,11 +23,18 @@ from scripts.refund_scenarios import SPLITS
 def check_queue(page):
     page.click("#reviews")
     source = read(OUTPUT)["result"]["groups"]
+    inbox = read(RECORD)["groups"]
     count = 0
     for name, items in (("inquiry", holdout()), ("test", stress()), ("previous", fresh())):
         page.select_option("#cohort", name)
         data = source[name]
         selected = data["queues"]["revised"]
+        page.click("#inbox summary")
+        expect(page.locator("#inboxIds")).to_have_text(" · ".join(inbox[name]["canceled"]))
+        page.click("#refreshInbox")
+        expect(page.locator("#inboxIds")).to_have_text(" · ".join(inbox[name]["promoted"]))
+        expect(page.locator("#inboxStatus")).to_contain_text("0 张")
+        page.click("#inbox summary")
         assert (
             page.locator("#item option").evaluate_all("opts=>opts.map(o=>o.text.split(' ')[0])")
             == selected["ids"]

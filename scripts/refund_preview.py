@@ -78,7 +78,12 @@ def run(
 
             if experiment.resolve() != Path(".").resolve():
                 raise ValueError("review classifier is bound to the local v3 experiment")
-            extra["triage"] = explain(reviewer(), message, result, chosen["screen"])
+            model = (
+                reviewer()
+                if result["path"] in ("student", "q8", "manual", "needs_review")
+                else None
+            )
+            extra["triage"] = explain(model, message, result, chosen["screen"])
     else:
         if phase != "new" or follow_up or explain_intent:
             raise ValueError("state requires agent-v3")
