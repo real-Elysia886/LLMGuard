@@ -1,0 +1,1220 @@
+{
+  "notice": "Modified subset of Bitext - Customer Service Tagged Training Dataset for LLM-based Virtual Assistants. CDLA-Sharing-1.0, see bitext-LICENSE.txt. Selected and deduplicated instructions, replaced numbers, removed template variables, added synthetic fields and contrast labels. https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+  "source_sha256": "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434",
+  "rows": [
+    {
+      "row": 5400,
+      "instruction": "I try to list your payment methods",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 1017,
+      "instruction": "need help with switching an item of purchase detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 5914,
+      "instruction": "I try to see your accepted payment methods",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 1761,
+      "instruction": "i have got to change purchase detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 6131,
+      "instruction": "I don't know how I can see your money back guarantee",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 26094,
+      "instruction": "I expect an restitution of detaildetail",
+      "intent": "track_refund"
+    },
+    {
+      "row": 15494,
+      "instruction": "send me bills from detail",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 11963,
+      "instruction": "I have got to see the delivery methods, can I get some help?",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 1376,
+      "instruction": "can you help me to update order detail?",
+      "intent": "change_order"
+    },
+    {
+      "row": 15658,
+      "instruction": "I don't know what I need to do to download invoice #number",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 15028,
+      "instruction": "get invoices from detail",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 6839,
+      "instruction": "I need to see in what situations can I request refunds",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 12134,
+      "instruction": "the available delivery options",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 5733,
+      "instruction": "I want assistance to see your allowed payment modalties",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 6281,
+      "instruction": "help me see under which circumstances can i request a refund",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 12394,
+      "instruction": "can i place an order frim detail",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 6139,
+      "instruction": "help me check in which situations can i ask to be refunded",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 6370,
+      "instruction": "I try to check in which situations can I ask for a refund",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 1283,
+      "instruction": "need to switch some products of purchase detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 6350,
+      "instruction": "can I check your refund policy?",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 12193,
+      "instruction": "want help checking what shipment methods you offer",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 1054,
+      "instruction": "how to edt order detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 15172,
+      "instruction": "I don't know what I need to do to download the bill #number",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 26388,
+      "instruction": "what do i need to do to see the status of the rebate",
+      "intent": "track_refund"
+    },
+    {
+      "row": 5160,
+      "instruction": "list the allowed payment options",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 1250,
+      "instruction": "can uhelp me switching somedthing of order detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 6348,
+      "instruction": "I need help seeing how long reimbursements take",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 5721,
+      "instruction": "i need help to see the goddamn allowed payment methods",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 26741,
+      "instruction": "I want assistance to check my reimbursement status",
+      "intent": "track_refund"
+    },
+    {
+      "row": 1958,
+      "instruction": "add some items to purchase detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 15162,
+      "instruction": "I need to download my invoice #number, can you help me?",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 12183,
+      "instruction": "I need assistance checking the methods for shipment",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 4981,
+      "instruction": "i want help to see ur allowed payment modalities",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 26429,
+      "instruction": "assistance to see if there are any news on the refund",
+      "intent": "track_refund"
+    },
+    {
+      "row": 12881,
+      "instruction": "help me seeing what delivery methods I can choose",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 15766,
+      "instruction": "i lost the invoicesfrom detail mail them to me",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 12053,
+      "instruction": "is it possibleto place an order from detail",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 15481,
+      "instruction": "I am calling to download my invoices from detail",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 5605,
+      "instruction": "I do not know how I can list the accepted payment modalitiws",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 12606,
+      "instruction": "is it possible to order from detail",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 1399,
+      "instruction": "could you help me update order detail?",
+      "intent": "change_order"
+    },
+    {
+      "row": 12767,
+      "instruction": "shipmetns to detail",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 5871,
+      "instruction": "i need help checking what payment options are accepted",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 1882,
+      "instruction": "problems wiuth changing order detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 12677,
+      "instruction": "can you help me check what options for delivery you offer?",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 26682,
+      "instruction": "I expect a compendation of detaildetail",
+      "intent": "track_refund"
+    },
+    {
+      "row": 26200,
+      "instruction": "I have got to know if there are any updates on my rebate",
+      "intent": "track_refund"
+    },
+    {
+      "row": 5826,
+      "instruction": "what are your available payment options?",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 5027,
+      "instruction": "help me listing the available payment options",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 4960,
+      "instruction": "can you show me what payment options you accept?",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 15355,
+      "instruction": "I need help getting my bill from detail",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 26141,
+      "instruction": "I don't know what to do to track the refund",
+      "intent": "track_refund"
+    },
+    {
+      "row": 15828,
+      "instruction": "get invoices from seven months ago",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 15447,
+      "instruction": "I want to download my invoices from detail",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 15834,
+      "instruction": "i do not know how to download my bill #number",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 15629,
+      "instruction": "what do i have to do to download my invoice #number",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 15075,
+      "instruction": "I don't know how to get the invoice #number",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 12774,
+      "instruction": "I am trying to check what delivery methods are available",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 6339,
+      "instruction": "help me seeing how long reimbuursements take",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 1445,
+      "instruction": "can you help me to delete something from order detail?",
+      "intent": "change_order"
+    },
+    {
+      "row": 5350,
+      "instruction": "help to list the accepted payment options",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 1911,
+      "instruction": "remove something from order",
+      "intent": "change_order"
+    },
+    {
+      "row": 6535,
+      "instruction": "I have got to see your refund policy, help me",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 6342,
+      "instruction": "i do not know how i can check ur money back guarantee",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 6128,
+      "instruction": "i have got to see in which cases can i request my money back",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 14970,
+      "instruction": "send me mybill from detail",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 1474,
+      "instruction": "can you help me changing a product of a purchase?",
+      "intent": "change_order"
+    },
+    {
+      "row": 12691,
+      "instruction": "how could I check what shipping options are available?",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 6347,
+      "instruction": "I cannot see your reimbursement policy",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 6823,
+      "instruction": "in what cases can I request a refund?",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 26495,
+      "instruction": "i expecdt a refund of detail dollars",
+      "intent": "track_refund"
+    },
+    {
+      "row": 15574,
+      "instruction": "help me to download the invoice #number",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 26858,
+      "instruction": "I want to see my refund current status, help me",
+      "intent": "track_refund"
+    },
+    {
+      "row": 1288,
+      "instruction": "add product to purchase detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 1260,
+      "instruction": "I can't edit order detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 5138,
+      "instruction": "i have to se ur available payment methods could ya help me",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 15289,
+      "instruction": "I do not know what I have to do to download the bill #number",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 26449,
+      "instruction": "I am waiting for a compensation of detail doolars",
+      "intent": "track_refund"
+    },
+    {
+      "row": 5372,
+      "instruction": "help me see what payment payment modalities are accepted",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 15087,
+      "instruction": "get invoice",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 1790,
+      "instruction": "updating purchase detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 6854,
+      "instruction": "I do not know how I can see your reimbursement policy",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 1527,
+      "instruction": "I want assistance changing a product of order detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 15322,
+      "instruction": "get invoices from last purchase",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 6280,
+      "instruction": "assistance seeing in what casew can i ask to be refunded",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 1621,
+      "instruction": "correcting order detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 1197,
+      "instruction": "hlw do I add several products to purchase detail?",
+      "intent": "change_order"
+    },
+    {
+      "row": 14900,
+      "instruction": "want assistance to download invoice #number",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 26294,
+      "instruction": "assistance knowing if there are any news on my rebate",
+      "intent": "track_refund"
+    },
+    {
+      "row": 26646,
+      "instruction": "I do not know how to know if there are any news on my rebate",
+      "intent": "track_refund"
+    },
+    {
+      "row": 12868,
+      "instruction": "I need assistance checking the options for shipment",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 12386,
+      "instruction": "I have to see what shipping options I have, I need help",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 12103,
+      "instruction": "can i order frrom detail",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 5256,
+      "instruction": "help me to check ur avialable payment options",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 15217,
+      "instruction": "need to download my invoice #number will ya help me",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 15129,
+      "instruction": "what do I need to do to download my bills from detail?",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 26447,
+      "instruction": "I have to check the status of my rebate, I need help",
+      "intent": "track_refund"
+    },
+    {
+      "row": 4975,
+      "instruction": "i do not know what to do to list ur payment modalities",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 12401,
+      "instruction": "I have got to check the shipment methods, how to do it?",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 15815,
+      "instruction": "i dont know what i have to do to get my bill #number",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 1741,
+      "instruction": "want help to remove several products from purchase detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 5311,
+      "instruction": "how could I see your bloody accepted payment modalities?",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 5883,
+      "instruction": "want assistance checking your available payment methods",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 26474,
+      "instruction": "I don't know how I can check my compensation status",
+      "intent": "track_refund"
+    },
+    {
+      "row": 15838,
+      "instruction": "need help getting the bill from detail",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 26444,
+      "instruction": "I am waiting for an restitution of detaildetail",
+      "intent": "track_refund"
+    },
+    {
+      "row": 26743,
+      "instruction": "help me to see if there is anything new on the reimbursement",
+      "intent": "track_refund"
+    },
+    {
+      "row": 12340,
+      "instruction": "can I ordrr from detail?",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 15726,
+      "instruction": "I lost the bill #number, mail it to me",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 15392,
+      "instruction": "i need help to download my bill from detail",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 26518,
+      "instruction": "how can I see if there is anything new on my compensation?",
+      "intent": "track_refund"
+    },
+    {
+      "row": 5342,
+      "instruction": "could you help me to see what payment methods are accepted?",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 12795,
+      "instruction": "i do not know how to check what shipment options uoffer",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 12757,
+      "instruction": "help me to see the goddamn delivery options",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 12740,
+      "instruction": "where can i check themethods for shipment",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 14923,
+      "instruction": "send me bill #number",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 12381,
+      "instruction": "I have to see the shipment methods, can you help me?",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 12275,
+      "instruction": "need to see what shipment options are there how to do it",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 1744,
+      "instruction": "help me removing a product from order detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 15274,
+      "instruction": "i dont know what i nede to do to get the bill #number",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 15760,
+      "instruction": "can I download the invoice from detail?",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 15247,
+      "instruction": "i dont know what i have to do to get the invoice #number",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 5523,
+      "instruction": "i need assistance to see the allowed payment modalities",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 15892,
+      "instruction": "I need assistance getting the invoices from detail",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 5462,
+      "instruction": "list accepted payment methods",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 15142,
+      "instruction": "I have got to download the bill #number, how do I do it?",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 5820,
+      "instruction": "where do i ilst the accepted payment modalities",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 15622,
+      "instruction": "download bills from detail",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 14948,
+      "instruction": "how can I get the invoices from detail?",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 12412,
+      "instruction": "help me see what shipping methods are there",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 12452,
+      "instruction": "I want to see what shipping options I have, how can I do it?",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 5433,
+      "instruction": "where can i check the allowed payment modalities",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 15183,
+      "instruction": "I don't know how to download my bill #number",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 14917,
+      "instruction": "i do not know what i need to do to download invoice #number",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 5275,
+      "instruction": "is it possible to check ur allowed payment modalities",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 6428,
+      "instruction": "i have to see in which cases can i askfor my money back",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 15013,
+      "instruction": "help to get my invoices from detail",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 12641,
+      "instruction": "i dont know what i have to do to see the shipment methods",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 14995,
+      "instruction": "I don't know what to do to download thr invoice #number",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 5189,
+      "instruction": "I need to see what payment options you accept",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 1141,
+      "instruction": "I have to correct order detail, could you help me?",
+      "intent": "change_order"
+    },
+    {
+      "row": 1243,
+      "instruction": "how to swap several items of purchase detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 26364,
+      "instruction": "i expect a rebate of detaildetail has it been processd already",
+      "intent": "track_refund"
+    },
+    {
+      "row": 6179,
+      "instruction": "i need help seeing ur reimbursement policy",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 5788,
+      "instruction": "i need help to see ur available payment methods",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 12727,
+      "instruction": "what do I need to do to see what delivery options you offer?",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 15295,
+      "instruction": "want heop downloading the bill from detail",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 26550,
+      "instruction": "I expect a bloody rebate of detaildetail, was it processed already",
+      "intent": "track_refund"
+    },
+    {
+      "row": 15770,
+      "instruction": "I am trying to download the bill from detail",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 5740,
+      "instruction": "I do not know what I have to do to list the payment options",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 5682,
+      "instruction": "assistance to see the accepted payment options",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 15868,
+      "instruction": "I need to get my goddamn invoice from detail",
+      "intent": "get_invoice"
+    },
+    {
+      "row": 12123,
+      "instruction": "assistance to see what shipment methods I can choose",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 12422,
+      "instruction": "can i place an oeder from detail",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 1475,
+      "instruction": "I can't remove some articles from purchase detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 6898,
+      "instruction": "wanna check how long refunds usually take help me",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 6575,
+      "instruction": "I want help seeing in what cases can I ask for refunds",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 26658,
+      "instruction": "help me knowing if there are any updates on the refund",
+      "intent": "track_refund"
+    },
+    {
+      "row": 6319,
+      "instruction": "I'd like to check in which situations can i ask for a refund",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 6631,
+      "instruction": "help me check in which cases can i ask ofr reimbursements",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 26460,
+      "instruction": "I need help to know if there are any updates on my refund",
+      "intent": "track_refund"
+    },
+    {
+      "row": 6723,
+      "instruction": "i need help to check in which cases can i ask for refunds",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 1381,
+      "instruction": "I am trying to swap some goddamn items of purchase detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 5706,
+      "instruction": "I need to check the payment methods, how can I do it?",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 26318,
+      "instruction": "where could I see if there is anything new on my refund?",
+      "intent": "track_refund"
+    },
+    {
+      "row": 26194,
+      "instruction": "I don't know how to track my restitution",
+      "intent": "track_refund"
+    },
+    {
+      "row": 5731,
+      "instruction": "how do i see ur accepted payment options",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 26622,
+      "instruction": "I have got to check my reimbursement status, help me",
+      "intent": "track_refund"
+    },
+    {
+      "row": 1441,
+      "instruction": "help switching an article of order detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 1662,
+      "instruction": "could uhelp me switch some articles of order detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 12635,
+      "instruction": "how to see the shipment options",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 12832,
+      "instruction": "i need information about the shipment options",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 5136,
+      "instruction": "assistance checking the accepted payment options",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 5356,
+      "instruction": "what are the payment payment modalities allowed?",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 26684,
+      "instruction": "want assistance checking the restitution status",
+      "intent": "track_refund"
+    },
+    {
+      "row": 5097,
+      "instruction": "where do I list the accepted payment modalities?",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 6201,
+      "instruction": "want assistance seeing your reimbursement policy",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 5166,
+      "instruction": "i want help to list ur payment modalities",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 6814,
+      "instruction": "help me to check how long reimbursements usually take",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 26420,
+      "instruction": "I don't know how I can see my compensation status",
+      "intent": "track_refund"
+    },
+    {
+      "row": 12822,
+      "instruction": "I need help checking what fucking shipping options I have",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 1726,
+      "instruction": "i have to add some items to purchase detail help me",
+      "intent": "change_order"
+    },
+    {
+      "row": 1570,
+      "instruction": "change purchase detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 12615,
+      "instruction": "check the available delivery options",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 1537,
+      "instruction": "how do i swap a product of order detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 5216,
+      "instruction": "I need to check the available payment methods, help me",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 5867,
+      "instruction": "wanna see ur available payment metods i need assistance",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 12519,
+      "instruction": "I do not know what to do to check the options for shipment",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 5129,
+      "instruction": "I need assistance to check what payment options you accept",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 1681,
+      "instruction": "wanna modify order detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 5150,
+      "instruction": "i do not know how i can check the payment methods",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 5300,
+      "instruction": "how do i check what goddamn payment methods are lalowed",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 5434,
+      "instruction": "want assistance to see your allowed payment options",
+      "intent": "check_payment_methods"
+    },
+    {
+      "row": 1821,
+      "instruction": "need to swap several items of purchase detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 1176,
+      "instruction": "i want assistance to swap something of purchase detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 1902,
+      "instruction": "can i remove something from order detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 1163,
+      "instruction": "chnaging order detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 26265,
+      "instruction": "i expect a compensqtion of detail dollars",
+      "intent": "track_refund"
+    },
+    {
+      "row": 6302,
+      "instruction": "help seeing ur money back guarantee",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 1801,
+      "instruction": "update order detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 11981,
+      "instruction": "shipping to detail",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 12095,
+      "instruction": "I am calling to see the shipment options",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 1815,
+      "instruction": "I want information about correcting order detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 1459,
+      "instruction": "i made an mistake could i modify order detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 26417,
+      "instruction": "want help to know if there are any updates on my restitution",
+      "intent": "track_refund"
+    },
+    {
+      "row": 26640,
+      "instruction": "help checking the current status of the restitution",
+      "intent": "track_refund"
+    },
+    {
+      "row": 6703,
+      "instruction": "check in what situations can I ask for reimbursements",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 1589,
+      "instruction": "I have to change some articles of order detail, help me",
+      "intent": "change_order"
+    },
+    {
+      "row": 1014,
+      "instruction": "I cannot modify purchase detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 12000,
+      "instruction": "do ya deoiver to detail",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 6415,
+      "instruction": "i want help checking in what cases can i ask for a refund",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 6691,
+      "instruction": "can I check in which situations can I request a refund?",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 12577,
+      "instruction": "I have got to check the shipment options, I need help",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 26722,
+      "instruction": "status of refund",
+      "intent": "track_refund"
+    },
+    {
+      "row": 1804,
+      "instruction": "I try to delete an product from purchase detail",
+      "intent": "change_order"
+    },
+    {
+      "row": 12864,
+      "instruction": "I want help to check what shipping methods are there",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 12120,
+      "instruction": "is it possible to place a damn order from detail?",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 11931,
+      "instruction": "deliverids to detail",
+      "intent": "delivery_options"
+    },
+    {
+      "row": 6577,
+      "instruction": "I am trying to see in what cases can I ask for refunds",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 6255,
+      "instruction": "how could I check your money back guarantee?",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 26836,
+      "instruction": "I need assistance to check the status of my compensation",
+      "intent": "track_refund"
+    },
+    {
+      "row": 6375,
+      "instruction": "I want to see in what cases can I request a refund, help me",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 6578,
+      "instruction": "I need to check your reimbursement policy, hbow to do it?",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 6581,
+      "instruction": "need to see how long refunds take can i get somehelp",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 6441,
+      "instruction": "I try to see under which circumstances can I ask for refunds",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 6503,
+      "instruction": "see under what circumstances can i ask for reimbursements",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 6871,
+      "instruction": "I try to see in what cases can I ask to be reimbursed",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 6448,
+      "instruction": "I try to check how long reimbursements usually take",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 26697,
+      "instruction": "assistance to see my compensation status",
+      "intent": "track_refund"
+    },
+    {
+      "row": 26208,
+      "instruction": "I need to check if there are any updates on my bloody rebate",
+      "intent": "track_refund"
+    },
+    {
+      "row": 6663,
+      "instruction": "chwck under which circumstances can I request reimbursements",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 6305,
+      "instruction": "need help to see in what cases can I ask for refunds",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 6318,
+      "instruction": "I need help checking in what cases can I request refunds",
+      "intent": "check_refund_policy"
+    },
+    {
+      "row": 26264,
+      "instruction": "want help to know if there is anything wrong with the refund",
+      "intent": "track_refund"
+    },
+    {
+      "row": 26546,
+      "instruction": "help me check if there are any news on the rebate",
+      "intent": "track_refund"
+    },
+    {
+      "row": 26295,
+      "instruction": "i expect an reimbursement of detail dollars",
+      "intent": "track_refund"
+    },
+    {
+      "row": 26331,
+      "instruction": "I need assistance checking the status of the restitution",
+      "intent": "track_refund"
+    },
+    {
+      "row": 26465,
+      "instruction": "I want help seeing if there are any news on my reimbursement",
+      "intent": "track_refund"
+    },
+    {
+      "row": 26548,
+      "instruction": "i want help to see the rebate status",
+      "intent": "track_refund"
+    },
+    {
+      "row": 26353,
+      "instruction": "how can I track the compensation?",
+      "intent": "track_refund"
+    }
+  ],
+  "inventory": 5985,
+  "selections": {
+    "check_payment_methods": 40,
+    "change_order": 40,
+    "check_refund_policy": 40,
+    "track_refund": 40,
+    "get_invoice": 40,
+    "delivery_options": 40
+  },
+  "skipped": {
+    "previous_row": 373,
+    "normalized_overlap": 480,
+    "limit": 4892
+  }
+}
