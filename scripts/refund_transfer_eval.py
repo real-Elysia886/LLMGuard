@@ -144,12 +144,14 @@ def resume(path, stamp):
 
 
 def measure(args):
+    collect_trial(args, verify_plan(), TransferAgent(), PLAN, groups())
+
+
+def collect_trial(args, plan, agent, lock, cohorts):
     require(not args.output.exists(), "provide a fresh output")
-    plan = verify_plan()
-    agent = TransferAgent()
     path = args.journal or args.output.with_suffix(".partial")
     path.parent.mkdir(exist_ok=True, parents=True)
-    stamp = sha(PLAN)
+    stamp = sha(lock)
     records, interruptions, runs = resume(path, stamp)
     require(set(records) <= set(plan["lengths"]), "unknown key")
     run = str(len(runs) + 1)
@@ -159,7 +161,7 @@ def measure(args):
     ):
         require(binary == read(BINARY)["head"], "binary readout")
         reader = Readouts(binary)
-        for name, part in groups().items():
+        for name, part in cohorts.items():
             for r in part:
                 if r.key in records:
                     continue

@@ -46,7 +46,7 @@ def runtime(stats):
     )
 
 
-def replay(agent, reader, row, record, n):
+def replay(agent, reader, row, record, n, arms_to_check=ARMS):
     p = candidate(row.message).proposal
     if (
         p
@@ -83,7 +83,7 @@ def replay(agent, reader, row, record, n):
     base = agent.router.route(row.message, AgentContext(), tokenize, lambda _: score["binary"])
     require(arms["v3"]["action"] == base["advice"], "baseline drift " + row.key)
     require(
-        all(base["keep"] or arms[arm]["action"] != "propose" for arm in ARMS),
+        all(base["keep"] or arms[arm]["action"] != "propose" for arm in arms_to_check),
         "promotion " + row.key,
     )
     ms = record["ms"]
@@ -148,7 +148,7 @@ def opportunities(stats):
     return stats["correct"] + stats["asked"]
 
 
-def comparable(record):
+def comparable(record, arms=ARMS):
     """A host discard precedes all five arms. Never assign it a classifier score."""
     if "arms" in record:
         return record
@@ -156,14 +156,18 @@ def comparable(record):
     return dict(
         record,
         plan=dict(path="intake", need=False),
-        arms={k: dict(action="discard", reason=record["reason"]) for k in ARMS},
+        arms={k: dict(action="discard", reason=record["reason"]) for k in arms},
     )
 
 
-def breakdown(rows, records):
+def breakdown(rows, records, arms=ARMS):
     def table(part):
         n = sum(records[r.key]["action"] == "discard" for r in part)
-        result = {arm: dict(totals(part, records, arm), discard=n) for arm in ARMS}
+        result = {arm: dict(totals(part, records, arm), discard=n) for arm in arms}
+        if "no_topic" in arms:
+            base_calls = sum(records[r.key]["plan"].get("eligible", False) for r in part)
+            for arm in ("previous", "transfer", "no_topic"):
+                result[arm]["calls"] = base_calls
         for item in result.values():
             require(
                 sum(
@@ -212,25 +216,27 @@ def breakdown(rows, records):
         latency=times(rows),
         encoded=times(encoded),
         tokens=sum(records[r.key]["tokens"] for r in rows),
-        wrong={arm: wrong(arm, ("propose",)) for arm in ARMS},
-        wrong_asks={arm: wrong(arm, ("ask",)) for arm in ARMS},
-        stopped_positives={arm: top(arm) for arm in ARMS},
+        wrong={arm: wrong(arm, ("propose",)) for arm in arms},
+        wrong_asks={arm: wrong(arm, ("ask",)) for arm in arms},
+        stopped_positives={arm: top(arm) for arm in arms},
         reasons=dict(Counter(records[r.key]["reason"] for r in rows)),
         changes={
             arm: dict(
                 gained=sorted(covered("guarded") - covered(arm)),
                 lost=sorted(covered(arm) - covered("guarded")),
             )
-            for arm in ARMS[:-1]
+            for arm in arms[:-1]
         },
     )
     if len({r.lang for r in rows}) > 1:
         result["languages"] = slice_by(("zh", "en"), lambda r: r.lang)
-    if rows[0].group.startswith(("FT", "NS")):
+    if rows[0].group.startswith(("FT", "NS", "MT")):
         result["topics"] = slice_by(sorted({r.group for r in rows}), lambda r: r.group)
         result["variants"] = slice_by(VARIANTS, lambda r: VARIANTS[int(r.key[-1])])
         if rows[0].group.startswith("FT"):
             result["code_switch"] = table([r for r in rows if int(r.group[2:]) > 20])
+        if rows[0].group.startswith("MT"):
+            result["code_switch"] = table([r for r in rows if int(r.group[2:]) > 16])
     if rows[0].group in LABELS:
         result["intents"] = slice_by(LABELS, lambda r: r.group)
     return result
