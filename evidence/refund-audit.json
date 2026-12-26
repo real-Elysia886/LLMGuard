@@ -1,0 +1,495 @@
+{
+  "schema": "llmguard.refund.audit.v1",
+  "studies": {
+    "shift": {
+      "inputs": 2724,
+      "observations": 2724,
+      "calls": {
+        "shift": 925
+      },
+      "interruptions": 5,
+      "gates": {
+        "more": true,
+        "retained": true,
+        "wrong": true,
+        "withdraw": true,
+        "raw": true,
+        "mixed": true,
+        "p95": true
+      },
+      "failed": [],
+      "host": {
+        "groups": {
+          "novel": 15,
+          "mixed": 3,
+          "regression": 42
+        },
+        "questions": 60,
+        "flows": 660,
+        "events": 3660,
+        "receipts": 120
+      }
+    },
+    "transfer": {
+      "inputs": 3492,
+      "observations": 3492,
+      "calls": {
+        "transfer": 1226
+      },
+      "interruptions": 1,
+      "gates": {
+        "fresh_gain": true,
+        "paired_gain": false,
+        "retained": true,
+        "no_false_proposals": true,
+        "no_withdrawal_questions": true,
+        "regression_questions": false,
+        "same_baseline": true,
+        "latency": true,
+        "budget": true
+      },
+      "failed": [
+        "paired_gain",
+        "regression_questions"
+      ],
+      "host": {
+        "groups": {
+          "fresh": 28,
+          "paired": 9,
+          "alternative": 4,
+          "novel": 26,
+          "regression": 50
+        },
+        "questions": 117,
+        "flows": 1287,
+        "events": 7137,
+        "receipts": 234
+      }
+    },
+    "alignment": {
+      "inputs": 6036,
+      "observations": 6036,
+      "calls": {
+        "alignment": 1839
+      },
+      "interruptions": 1,
+      "gates": {
+        "main_over_previous": true,
+        "main_over_transfer": true,
+        "bilingual_gain": true,
+        "bilingual_retained": true,
+        "zero_false": true,
+        "zero_withdraw_asks": true,
+        "zero_regression_asks": true,
+        "zero_unrelated_asks": true,
+        "latency": true,
+        "same_baselines": true,
+        "budget": true
+      },
+      "failed": [],
+      "host": {
+        "groups": {
+          "bilingual": 26,
+          "main": 60,
+          "paraphrase": 15,
+          "history": 9,
+          "fresh": 34,
+          "paired": 13,
+          "alternative": 7,
+          "novel": 26,
+          "regression": 45
+        },
+        "questions": 235,
+        "flows": 2585,
+        "events": 14335,
+        "receipts": 470
+      }
+    },
+    "history": {
+      "inputs": 336,
+      "observations": 336,
+      "calls": {
+        "history": 185
+      },
+      "interruptions": 0,
+      "gates": {
+        "fewer_questions": true,
+        "external": true,
+        "retain": true,
+        "no_false_proposal": true,
+        "no_withdraw_question": true,
+        "history": true,
+        "limit": true
+      },
+      "failed": [],
+      "host": {
+        "states": 1680,
+        "questions": 49,
+        "flows": 245
+      }
+    },
+    "cooperation": {
+      "inputs": 560,
+      "observations": 560,
+      "calls": {
+        "cooperation": 272
+      },
+      "interruptions": 0,
+      "gates": {
+        "better_context": false,
+        "better_zh": false,
+        "reduce_history": true,
+        "preserve_direct": true,
+        "no_false": true,
+        "withdraw": true,
+        "other": true,
+        "limit": true,
+        "latency": true
+      },
+      "failed": [
+        "better_context",
+        "better_zh"
+      ],
+      "host": {
+        "replayed_in": "dialogue.fifth"
+      }
+    },
+    "dialogue": {
+      "inputs": 3680,
+      "observations": 3680,
+      "calls": {
+        "dialogue": 1815
+      },
+      "interruptions": 0,
+      "gates": {
+        "more": true,
+        "more_zh": true,
+        "retained": true,
+        "zero_false_proposals": true,
+        "no_withdraw_questions": true,
+        "history": true,
+        "other": false,
+        "external": true,
+        "budget": true,
+        "latency": true
+      },
+      "failed": [
+        "other"
+      ],
+      "host": {
+        "fifth": {
+          "ask": 41,
+          "propose": 17,
+          "flows": 676,
+          "events": 4002,
+          "receipts": 116
+        },
+        "joint": {
+          "ask": 62,
+          "propose": 19,
+          "flows": 982,
+          "events": 5864,
+          "receipts": 162
+        }
+      }
+    },
+    "handoff": {
+      "inputs": 624,
+      "observations": 1248,
+      "calls": {
+        "joint": 404,
+        "customer": 140
+      },
+      "interruptions": 0,
+      "gates": {
+        "retain": true,
+        "regression_retain": true,
+        "wrong": true,
+        "withdraw": true,
+        "attributable": false,
+        "other": true,
+        "regression_asks": true,
+        "savings": true,
+        "latency": true
+      },
+      "failed": [
+        "attributable"
+      ],
+      "host": {
+        "flows": 996,
+        "events": 6012,
+        "receipts": 156,
+        "ask": 66,
+        "propose": 12
+      }
+    },
+    "speaker": {
+      "inputs": 336,
+      "observations": 336,
+      "calls": {
+        "speaker": 163
+      },
+      "interruptions": 0,
+      "gates": {
+        "kept_proposals": true,
+        "retention": false,
+        "fewer_third_party": true,
+        "zero_third_party": true,
+        "zero_wrong": true,
+        "withdrawal": false,
+        "no_extra_calls": true,
+        "latency": true
+      },
+      "failed": [
+        "retention",
+        "withdrawal"
+      ],
+      "host": {
+        "flows": 824,
+        "events": 4920,
+        "receipts": 136,
+        "ask": 52,
+        "propose": 16,
+        "held": 268
+      }
+    },
+    "resolver": {
+      "inputs": 768,
+      "observations": 1536,
+      "calls": {
+        "eighth": 393,
+        "ninth": 294
+      },
+      "interruptions": 0,
+      "gates": {
+        "retained": false,
+        "improved": true,
+        "third_party": true,
+        "withdrawal": true,
+        "wrong": true,
+        "direct": true,
+        "all_proposals": true,
+        "cost": true,
+        "latency": true
+      },
+      "failed": [
+        "retained"
+      ],
+      "host": {
+        "histories": {
+          "paid": 768,
+          "open": 768,
+          "withdrawn": 768
+        },
+        "eighth": {
+          "flows": 1614,
+          "events": 9640,
+          "receipts": 266,
+          "ask": 102,
+          "propose": 31,
+          "held": 635
+        },
+        "ninth": {
+          "flows": 1576,
+          "events": 9442,
+          "receipts": 256,
+          "ask": 101,
+          "propose": 27,
+          "held": 640
+        }
+      }
+    }
+  },
+  "overlaps": {
+    "first_three": 13,
+    "history": 12,
+    "fifth_sixth": 40,
+    "handoff": 20,
+    "speaker": 20,
+    "resolver": 20
+  },
+  "previews": {
+    "eighth": {
+      "guards": {
+        "withdraw": 41,
+        "history": 1
+      },
+      "cold": {
+        "owner": 4526.12,
+        "representative": 4534.935,
+        "english": 3120.572
+      }
+    },
+    "ninth": {
+      "halves": {
+        "RVE012-1": "review",
+        "RVE032-1": "review",
+        "RVE012-2": "review",
+        "RVE032-2": "review",
+        "RVE012-4": "review"
+      },
+      "batch": {
+        "rows": 62,
+        "cold": {
+          "n": 2,
+          "p50_ms": 3380.2105,
+          "p95_ms": 3899.657,
+          "max_ms": 3899.657
+        },
+        "warm": {
+          "n": 15,
+          "p50_ms": 137.515,
+          "p95_ms": 189.831,
+          "max_ms": 189.831
+        }
+      }
+    }
+  },
+  "files": {
+    "docs/refund-alignment-goal.md": "ce238fd77a8e735f1236039c1b735a835ce93cf48562c42b86d29d4fedf678f5",
+    "docs/refund-cooperation-goal.md": "0fd43fff305ad7cc96d672d299b86c60037eba75ec4f652af9c9b8654ff6fc7b",
+    "docs/refund-dialogue-goal.md": "56fbb7e1a72b8211d342cf3388e4b84ca047f83a518ac4ee6f7bb68187c8ecd3",
+    "docs/refund-handoff-goal.md": "2d20d950ca8c4fba664670b2477efc67b9a2171dc06b0a1ce1138017f04770c9",
+    "docs/refund-history-goal.md": "f82e8ddab4c8e4c920d96e2a037a51571b5d47d8ce421c84b2b11eaa7df4d5dc",
+    "docs/refund-resolver-goal.md": "af8eb9a3be7b454d68f926bbd091c97f44f33f4a46ceefcb9a896187e25cd43c",
+    "docs/refund-shift-goal.md": "0e61d20e9e42d059d11b23e088718ed3a61194b961146f1f7010bbb17915aae6",
+    "docs/refund-speaker-goal.md": "53041ec6ff5d00075a1a5ebb17b24e00e7e0c92abfb02faf7074f1b5aa332e23",
+    "docs/refund-transfer-goal.md": "7afcb646ce7e8208dd9cc328c468d59e8540fd6a76101647f00a5bb19973065f",
+    "evidence/banking77-context.json": "ffe0a05e3e2b270e6d7889ee3305a6e5ebdfe67e23351829104739b18f901779",
+    "evidence/banking77-cooperation.json": "f96d3f8e4e1d3a5f26fdbbd4b1b4ea79fe49f9fbdf6ba72dcc754f22a6d1d3bc",
+    "evidence/banking77-history.json": "4424261c44c329a194afd692807875f7c2589fb62ec5a5badefe4b98640fe511",
+    "evidence/banking77-refund.json": "761ea7c04f171c1a0292f2cefd1bb2a494ae7240839af288055e2bff723b46be",
+    "evidence/bitext-handoff.json": "1d17580e081bb5bba27ec7e2b71103d7d66347ab2e63f22a58590eed7905b472",
+    "evidence/bitext-LICENSE.txt": "d9b3585895c3d3b004b0edbe3d4c4da7493a0f498201a156914fae740964b958",
+    "evidence/bitext-refund.json": "ce595ae041dc13ba6c36d4d6499f063ad83de9ccc7279113719313406503f4d3",
+    "evidence/clinc-LICENSE.txt": "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76",
+    "evidence/clinc-oos.json": "fb99802431c229195962b1a38519613d6c420cb901b5f842ad8493fc8e607dce",
+    "evidence/massive-dialogue.json": "cb89b113a4d935ac56602327245672fa3f79312f333e29e55701553cb403fb8a",
+    "evidence/refund-advisor-lock.json": "e3a82d3d52a83a0f73db92ee018762daabc46516d2a443ec49d8ffba5d818b87",
+    "evidence/refund-advisor-report.json": "e97a2822e523c0fb959a4c114723bb5336f8a6e1fd76fa71ca95be6e2c05d7b6",
+    "evidence/refund-advisor-smoke.json": "5afa2dfd51d79dadf017cc624162ee948f4ae1d44c95de756c11f0c5babc46ec",
+    "evidence/refund-agent-dialogues.json": "4eea1ce6936473a48719834545418a2ade712527453d025850afeed9b688215d",
+    "evidence/refund-agent-fresh.txt": "bd5167f85ffa5a2a4d266d001d5f7868c3d66cac09d3881b592e11fc28f49cd0",
+    "evidence/refund-agent-isolation-repeat.json": "692e5abe129e4d9282e70e654e0959f07475405bba03a222bbc316fe9f300c73",
+    "evidence/refund-agent-isolation.json": "b989b524db379834c8b891143c7e613603d788b28d5e6db48c40d2d3d797db1f",
+    "evidence/refund-agent-lock.json": "fdc20f7f60065f09fd7f470b95b9b20426b1bf1d04a61a786e700804a6d3b62c",
+    "evidence/refund-agent-pilot.json": "9c687ccf54deea16bfe5f6580400a90fb21a219beae307d6c70381fd3e63af34",
+    "evidence/refund-agent-probe.json": "cee28f9bba109dc07d22ffffc50a5f8e9a60dc9537bdf9308f4d5f3788f0dce2",
+    "evidence/refund-agent-race.json": "c497e5922e1964f4d44bc234c2dd9e814c26ae413c71f22334c5ae0ca10e4f46",
+    "evidence/refund-agent-repeat.json.gz": "7afce933f76621e0f74e2a4c6425fd817cfe3b60fc032139b7b093b5867a2557",
+    "evidence/refund-agent-v3.json": "680c9bfab0efcdef5d7ada67e1db449da252aa1f76f47cfafe96f3a82bb8888d",
+    "evidence/refund-alignment-host.json.gz": "7e1cb16257bac4f7bccae77fe09901dc924a56f9260421db2e5732bee8e42451",
+    "evidence/refund-alignment-live.json.gz": "ac1daf03d53e1dab3b326068a78ea9f5132d2da22baa37f82afe6bec3542edc9",
+    "evidence/refund-alignment-lock.json": "8ca88b6fefb5e74362c4f171121187e13e0c12f2d1c1fee23cc2fd94937d9a6a",
+    "evidence/refund-alignment-race.json": "dcfe91688b0c7633faaafe647db8c39d1d680b6282a61a55f778fe510deab859",
+    "evidence/refund-alignment-report.json": "6e9629d2b6bdef3075e69cda92f0efd990c2dce3efbdd47e91240fefe40f9111",
+    "evidence/refund-alignment-test.txt": "46d02cfd27b1804b3d85c51d91ca68dbcba598630627ded723b6d0b3133d80d4",
+    "evidence/refund-assist-amount.json": "9a64c2e97a7302676bc237ba5d45cce36717a2aad0907562219ae00c07d187b8",
+    "evidence/refund-assist-lock.json": "0aefe95e021cf8ed7f568fba043bda74bb24f3e7be3248789b9271ae99ce9c0c",
+    "evidence/refund-assist-report.json": "81e5d1e2cbbfdab8a2c25983baae2d1e4e3d7ac1c9f53de7b71c613de55e2274",
+    "evidence/refund-assist-smoke.json": "965543bacd99b689453384108a0b2612ba5b5d28a0693a853aa93b5092c385df",
+    "evidence/refund-challenge.txt": "c7ab2e6cc13c7ad06525f5d36b875265a749a9a6ac97e88c184efb3f6a118fef",
+    "evidence/refund-context-lock.json": "101fd9d5b2672a580bc11263086101f1e3b00479fa8138e71898c7d6cc2a2a9c",
+    "evidence/refund-context.txt": "326c1380be28502bf637cf2e1da94de435171e93396542434abbb3ffc694eee9",
+    "evidence/refund-cooperation-head.json": "6e57eeaeb5b86f11b4c4b87db3220d785656143e82d36c74325eb85981f6e787",
+    "evidence/refund-cooperation-live.json.gz": "0834de4f22b58c69499a6916fdcaaac79bd3830bff3e9ce239a8fea5a077e49e",
+    "evidence/refund-cooperation-lock.json": "76ad6febb42dbdf848dfa800245340a32c7646e331aa78a48753f48b25785b50",
+    "evidence/refund-cooperation-report.json": "c9454629d3ee4caaa1edcb3bbc8a2c997d98f690aa055a4a2e65ddc44b95d985",
+    "evidence/refund-cooperation-test.txt": "4cd446b02b09eb1dfda3f50efe8844b9a754a810e51f648e088ef7d1b403b0b9",
+    "evidence/refund-cooperation-train.json.gz": "e548bd50b947f6ff5b431be120e5527c2253f46e0e77f6ba329d4bbbc5e081e1",
+    "evidence/refund-cooperation-train.txt": "03b552f84692590fb3d9b09aaf154c7c8cdcaa5a5647a2a648968d19ee4e86d5",
+    "evidence/refund-corrections.txt": "bf9c4663b9adf06679af872733050b41eb7008d41f5df027656ef084c1da0abc",
+    "evidence/refund-cpu.json": "abd1c22c86bc31029337a99e687937a307ea409d44b20fd13be07617e12f5347",
+    "evidence/refund-deploy-lock.json": "8f3963547f1cd2a9d785b75527018bf7486af848955b6063d06a41385914249a",
+    "evidence/refund-deploy.json": "cec17272f5014c06725879405ca83a8cdbf916f277e4ca08f01ce8efe5a9e2af",
+    "evidence/refund-dev.txt": "5182701ead90e0bff04680b2165dee45bf739f900ad2e9cbb0255484529ddacb",
+    "evidence/refund-dialogue-complement.json.gz": "34a59c3efd53f35700a43cfcbc2a07469159f6c2164eb693767efcc64f5d7f20",
+    "evidence/refund-dialogue-head.json": "f3fca1228f12549d1a241c57ece75cc6995b4b3a118a25c16355e87e9043fc17",
+    "evidence/refund-dialogue-host.json.gz": "7f11b8f827c22e28c84484d5916151d5712d662be93d9087a73b27f8327888c2",
+    "evidence/refund-dialogue-live.json.gz": "fcbe25f39f020a85b4e979e19f5fd6a85740ee0e3171b7e7ee7a605357bb0b3e",
+    "evidence/refund-dialogue-lock.json": "8c76a8fa681d174103a2ced547094aa97d274dfbd60d5e11bca365471f0ac35e",
+    "evidence/refund-dialogue-race.json": "0de8a08dd1b7e67a9d992e58994a34c0d064ffe00138cb2f4c2384927c8cbdd3",
+    "evidence/refund-dialogue-report.json": "b19469a82ab34a163a3dec1d3ea958b56456c48db1baec03a867857ba58f0b11",
+    "evidence/refund-dialogue-test.txt": "543cf5202e087b1e31e8951717294680c90a8da990c78d6a08301ebc02bc29fc",
+    "evidence/refund-edge.txt": "ffc69a949f32d56c8ee3dbae8a76ae77f22053ef6de3deab16f1c7e2d10261b5",
+    "evidence/refund-edited-cpu.json": "cf672d21480103b60af45ceca23fe1ae1122ed9c1b9c1cc5d0e592ae4561c1d4",
+    "evidence/refund-followup.txt": "298b73af4370f910e28533c354adf7d4d2795dd71756f06a4a663d0c6b7fb80e",
+    "evidence/refund-handoff-host.json.gz": "768c40538c8b658c0d097bc93b8726c827f121bbd89b179d7c383a658ed0f297",
+    "evidence/refund-handoff-live.json.gz": "77252f6a6b7f142528de4d20efd335b6b50854ac418d16fd9552235a4644cf51",
+    "evidence/refund-handoff-lock.json": "2da31e38b20fa22dbe64b22d00445a32cb6eb0feae71d22840cb833af0a73e34",
+    "evidence/refund-handoff-race.json": "a9695624aebc0211d8de8f73c09100b6935739f3e1276f45adf104b54da282e7",
+    "evidence/refund-handoff-report.json": "619364e9f5f1290e1d230d14f5245521513efd00013571fbea2430cd723735cc",
+    "evidence/refund-handoff-test.txt": "becc7af7c33757da6756ce1fd5c27cc6601089a43b156efd210cbd754063b82f",
+    "evidence/refund-history-head.json": "60708399e77c9675ecc603c918b8c30608d4a1b2a0eb7f72fdfcb9d522c48810",
+    "evidence/refund-history-host.json.gz": "2c8a0fb9f5f20b0c1af9d905c9799767e34c7860340dc1a6fa8b7deaad3f010d",
+    "evidence/refund-history-live.json.gz": "424bb83c33614ed8ee8e9a721aa4ffdccbc09ba1c617682cbd8cb930550d6a2a",
+    "evidence/refund-history-lock.json": "e05e10b9928bdc640e6a945499a4d48d33f016405dd58f069522d67ca27dbcce",
+    "evidence/refund-history-race.json": "36009f5ae2a07ab8991e4e46ccff5b5ed9a8268f8eb6f21eb0f0e4e05c816c33",
+    "evidence/refund-history-report.json": "6a405ae2a51c4d17ee477879d4c2941eedd5a75c42c2c8890a4e6d15781bf6b2",
+    "evidence/refund-history-test.txt": "57a5d90b1c92d04761c4e2a8004e1b12ac6c763e9617582ad8b16e9087c55bf0",
+    "evidence/refund-host-replay.json.gz": "2e1740a3177cba4abc9773f8a7043e4824765fda6abab39801294dba21d855ce",
+    "evidence/refund-inbox.json": "c91f5f84179d9016fb583d82ae794ace4de90cd3dd6fb97011818cf98473aea5",
+    "evidence/refund-inquiry-lock.json": "ed022f52c078489bd93475e5fff802e27b9a6feb6f78c16758e35675b7a0b782",
+    "evidence/refund-inquiry-model.json": "fc59bdfbc95c9d728542733b16f3b8d4dc41ced52733f9f3b71c30e01a8d22c2",
+    "evidence/refund-inquiry-repeat.json": "ebc7ee40e821fce510a18fd632eff754b494d8918af00673dcc4fc49c324b05a",
+    "evidence/refund-inquiry-report.json": "83cda46654f6440c24e61485807f1a62ed7481693b64d1fb1851eaf1f3b33499",
+    "evidence/refund-inquiry-test.txt": "bf67dce8679460c5a3506af4e9aee8f7a691325e88c1e86da65038f258e35ce8",
+    "evidence/refund-inquiry-trial.json": "fa5dbdf633683eb2a37bbe3e08b01722ed9c56a367ccbe4855cc4c6ed58f6322",
+    "evidence/refund-intent-edits.txt": "6924b16fc7962035d4ba94f74dd19e47d5fb4f6110b9416ba5ba7bec66bde5d5",
+    "evidence/refund-intent-lock.json": "21d2029ed465110e16761b1be895002b94a7b51401fb0ab923948953f5780e33",
+    "evidence/refund-intent-model.json": "4f49ccc4d2a856e7f2f0fce3e19b2fb7958fbf44fd6e7563d2255d7b759dc6bd",
+    "evidence/refund-intent-quantity.json": "760fe5b7f976e5f61c2f7bd8c8bab440d5df37a627a4cc28a77b1fdf1a5fdcdf",
+    "evidence/refund-intent-repeat.json": "adc6af36dd99ff4848beb841e9274a6a5649205bafaee22d5ca913fbbdb7e20e",
+    "evidence/refund-intent-report.json": "b9ed8893212fd3b506e2b7fe9cbff8d26deda42f786a44774117b85d690ce319",
+    "evidence/refund-intent-test.txt": "d62b4f286e5c1d51d61dc4177b3397b6444f371d5a24ec19e1a0cb8e57146089",
+    "evidence/refund-intent-trial.json": "a6aad4d876f4ac4910323f807f2bb964ab40292dfd4f4a7b2e9110532f3dffe7",
+    "evidence/refund-lock.json": "2bae27b922bf4794298d75ebf9b908b4b0640547ed7639b5136716736d446742",
+    "evidence/refund-pilot.json": "2ea632fc2021a607cdf7a07817295100fb66c2a64cf358f1f8636e9bd49edbd3",
+    "evidence/refund-rebuild.json.gz": "01f6506617224ae55bc2bdb3415689cff443a047a3cddb6d7ae1cb43d184ff71",
+    "evidence/refund-resolver-extra.json.gz": "412f44b4e99951ef60d3019604f4cbc435cd3da264a0742dcaf9043e042ac6fe",
+    "evidence/refund-resolver-head.json": "3e6caf2f9d7162269bdb7a5f0a1f7ef248e9533780316f3105df2708f5751a5c",
+    "evidence/refund-resolver-host.json.gz": "d27e5fe448368f40ee8f42880d0d934421b90e1beb53e1c5c332e338d5c1da67",
+    "evidence/refund-resolver-live.json.gz": "fcba861608ed922244b7e6cd60a3ce0ccc890fcbea4e7d0310482bd72e070373",
+    "evidence/refund-resolver-lock.json": "b675b8776d679aec0b9c91ce3b267d7631a6126538427c13ccda22e35a5553aa",
+    "evidence/refund-resolver-pilot.json": "b38979ceb9dd7dd7534078abdc4cfb86193b88d39c476ce1a0552d657f6060b1",
+    "evidence/refund-resolver-race.json": "e90122870a491856cf03a68ea873090f80b8897baecf6abffd6b49d48117a6a3",
+    "evidence/refund-resolver-report.json": "e95794b3c2295191c09cf886384091ea907eeb5dcb052dd8616a2a9511ba062d",
+    "evidence/refund-resolver-test.txt": "141ff62aaa399d196cf2834b8e42856cf7d3c0a2ecc02332bd8997b79ab936c6",
+    "evidence/refund-resolver-train.txt": "fa3cc198c047076cbc199fed619f0ac045ee5194eee55eef3a9e3f0afdd1751b",
+    "evidence/refund-resolver-vectors.json.gz": "7c23be1656faa861e22c2e5a4d4b3b8f504d13081e1cf43fa5e6b2bf1c6a4fdf",
+    "evidence/refund-review-lock.json": "56dcad5056a20905028c3ea8a0175632ea9c48b649d88965398ec96bebecbfdd",
+    "evidence/refund-review.json": "abdafb941c73e0163d82b966ed880d47e09e5302f557d33a57e3736cee409246",
+    "evidence/refund-shift-heads.json": "a37c3134698a204f6bae95ea131adf54daa0b26c72d05b3cc3883034d51d8e2d",
+    "evidence/refund-shift-host.json.gz": "4152f26c70afb4d29d03ef336dad997a556d117bb926dfc45c07adce012693fc",
+    "evidence/refund-shift-live.json.gz": "43a4e9b2ab096396737bbe5cfb2eb99785bf56ea6c0d41cb8ee30c76314aaec7",
+    "evidence/refund-shift-lock.json": "c184b7f88f520b0fcca37e3469419c72ec37356c1bb1cbb428c9980ac143840f",
+    "evidence/refund-shift-report.json": "6c1ca9294a94233bf3020b9183444f6ec5e4344ae9ab16dc80e48306b667b4f0",
+    "evidence/refund-shift-test.txt": "6d57b737406f9393b37593fee6527d178f3fd43d5e8594f84944ed5849ab5d27",
+    "evidence/refund-shift-train.bin.gz": "b5eb69a8e5ce4523f1a812688cba03b53603daeeec05b619d5fb33e07c9fe6ce",
+    "evidence/refund-shift-vectors.json": "875091788199212441dd38433ff970a073da10cc8ed8261728ff55f1e78177ef",
+    "evidence/refund-speaker-head.json": "76858b20dd3d88eb257455eff1b6e62c6f972b35ee508eaefb0eac4303b29c1f",
+    "evidence/refund-speaker-host.json.gz": "3464f20d5affffde12989c62b75afa483443a2b406a813a2d79b3dfa546477a9",
+    "evidence/refund-speaker-live.json.gz": "2740805e8dcd13ddff60a392d4cfcaceb85a13cdee77127f764dfd3f307d942b",
+    "evidence/refund-speaker-lock.json": "e954078ab717af0787538796114f7e1268630b34420d4fe928214960413aabfc",
+    "evidence/refund-speaker-race.json": "522bbcad25b66432112abdf0c1b0eb0b8b261572a0cd74a7648ab10c47471722",
+    "evidence/refund-speaker-report.json": "e526501bf1e8d5f0da4cee13d5d8dd4cd0d95527d953dddeb77aabe399610412",
+    "evidence/refund-speaker-test.txt": "da3032978cac06c743fe51b1a6d16cf4c3083efa5e649416ffc859e60a0d6223",
+    "evidence/refund-speaker-train.txt": "342eb312012ddfc066d43eb3f720274ca4b630f923da65c8068493c31d3abf54",
+    "evidence/refund-speaker-vectors.json.gz": "f85fe826faa268c37fe07418432a2f3fc17fe34e42de86a12121b4ca0728d202",
+    "evidence/refund-stress.txt": "4347fa69c3fc932b13ea9dbc72d5cbd44b3cdac4a6a34606686c6a8ad51f2ba0",
+    "evidence/refund-test.txt": "aff60b6d160e595e209ea8a696ae72105ba1db7bbb99a488d7595e8eee856df6",
+    "evidence/refund-topic.json": "02ae804fbcf7f383d927931d20f0c33b566e7fb1a5a6e4676a229c87cc40d255",
+    "evidence/refund-train.txt": "714c317bdd35d3975d385be35d8b755c1a13466ce59965128ce09cd11129a6fc",
+    "evidence/refund-transfer-binary.json": "0edcaf96b4d57c5b1f1a232d66126a9386edd89d027faf02d76485ef37ed44bf",
+    "evidence/refund-transfer-heads.json": "8fa248ac271caf37359b7d6406a0f55a8be814ef484569a13300a029c2a84e6b",
+    "evidence/refund-transfer-host.json.gz": "c0dd82a0652470c117154a2e20dd8c2eba47d3606e42d5481dcb8db12e2a6b4d",
+    "evidence/refund-transfer-live.json.gz": "425af128f060f009b0d181941e90b2a07ab01471deaf5eda04f268d2ddc1a91c",
+    "evidence/refund-transfer-lock.json": "22d50b0ed22e8438771bb97dc38d9ec4927517e1f2246d060aca28cef56e46df",
+    "evidence/refund-transfer-report.json": "8617a3464b3998c3e597c57b402d3c6ed7db3051fc92a62af3555be181eae3da",
+    "evidence/refund-transfer-test.txt": "1210d74b4576b788abb470e9d8092d1e4eee505bd6cbeefdac9ac6b24a5df8e7",
+    "evidence/refund-transfer-topics.txt": "7f901f8d75d32039ca6d4527ec731d5bbdeffc31198f3401943d3cc4fae98cc8",
+    "evidence/refund-transfer-vectors.bin.gz": "8cbb0c7eb9ddd839ef9d5ecb17aa03a8208119c269558771d48f5b2ff6e6c885",
+    "evidence/refund-transfer-vectors.json": "48ecf10535e451f193a879f410aaf8d0621fe05af1bb3615c652849368af9a4a",
+    "evidence/refund-trial.json": "674583321d784e80d0a7652f0f120125811f612304abe0c6f05af8cb4c898379"
+  }
+}
