@@ -1,0 +1,18 @@
+# Data, model and runtime acknowledgements
+
+Application code is under [MIT](LICENSE). Third-party data and models retain their original terms. No GGUF weights, executables, raw server logs or parquet files are shipped.
+
+## BANKING77
+
+Iñigo Casanueva, Tadas Temčinas, Daniela Gerz, Matthew Henderson and Ivan Vulić, [Efficient Intent Detection with Dual Sentence Encoders](https://aclanthology.org/2020.nlp4convai-1.5/), 2020. [PolyAI BANKING77](https://huggingface.co/datasets/PolyAI/banking77/tree/1846984189f2bc0ac51c6fc3a600fa9e1714e0c6) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We retain label names and test label order, split the training partition, fit classifiers and add ranks, calibration margins, timings and metrics. The label material remains under CC BY 4.0. No endorsement is implied. See [triage.py](llmguard/triage.py) for the two file digests.
+
+## Optional local inference
+
+| Upstream | File used | SHA-256 |
+| --- | --- | --- |
+| [Qwen2.5-0.5B-Instruct GGUF](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) · Apache-2.0 | `qwen2.5-0.5b-instruct-q4_k_m.gguf` | `74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db` |
+| [Qwen2.5-1.5B-Instruct GGUF](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) · Apache-2.0 | `qwen2.5-1.5b-instruct-q4_k_m.gguf` | `6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e` |
+| [BAAI BGE-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) · MIT | `bge-small-en-v1.5-q8_0.gguf` | `ec38e8da142596baa913124ae50550de284b6916bf59577ef2f0cb9660c2f514` |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp/tree/0376b39f9) · MIT | `llama-server.exe` build 13712 Windows x86_64 | `f73f616139e260b58e1d66f5621f739fb866d039e986bc04aed04d8eaa54bf42` |
+
+Use `Get-FileHash -Algorithm SHA256` to check local files. Qwen uses mean pooling for embeddings. BGE uses CLS pooling. Different quantizations can share the same name. Each fitted head requires the exact file digest. Other CPU builds may yield different floating point results. Follow the model cards and [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) for model use.

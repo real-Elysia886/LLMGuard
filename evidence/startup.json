@@ -1,0 +1,566 @@
+{
+  "schema": "llmguard.startup.v1",
+  "python": "3.13.2",
+  "platform": "Windows",
+  "threads": 6,
+  "weights": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "server": "f73f616139e260b58e1d66f5621f739fb866d039e986bc04aed04d8eaa54bf42",
+  "cases": {
+    "clear": "订单 R601 请退我 60 元。",
+    "context": "R601 送来的伞撑不开。麻烦退回 60 元。"
+  },
+  "rows": [
+    {
+      "case": "clear",
+      "lazy": false,
+      "action": {
+        "proposal": {
+          "tool": "refund",
+          "order_id": "R601",
+          "amount_cents": 6000
+        },
+        "reason": "exact_request",
+        "options": [
+          {
+            "tool": "refund",
+            "order_id": "R601",
+            "amount_cents": 6000
+          }
+        ],
+        "choice": null
+      },
+      "startup_ms": 1582.48,
+      "request_ms": null,
+      "tokens": null,
+      "route": "unused",
+      "process_ms": 1911.71
+    },
+    {
+      "case": "clear",
+      "lazy": true,
+      "action": {
+        "proposal": {
+          "tool": "refund",
+          "order_id": "R601",
+          "amount_cents": 6000
+        },
+        "reason": "exact_request",
+        "options": [
+          {
+            "tool": "refund",
+            "order_id": "R601",
+            "amount_cents": 6000
+          }
+        ],
+        "choice": null
+      },
+      "startup_ms": null,
+      "request_ms": null,
+      "tokens": null,
+      "route": "unused",
+      "process_ms": 262.79
+    },
+    {
+      "case": "context",
+      "lazy": false,
+      "action": {
+        "proposal": {
+          "tool": "refund",
+          "order_id": "R601",
+          "amount_cents": 6000
+        },
+        "reason": "agreement",
+        "options": [
+          {
+            "tool": "refund",
+            "order_id": "R601",
+            "amount_cents": 6000
+          }
+        ],
+        "choice": 1
+      },
+      "startup_ms": 1517.36,
+      "request_ms": 101.96,
+      "tokens": [
+        16,
+        0
+      ],
+      "route": "embedding",
+      "process_ms": 1932.57
+    },
+    {
+      "case": "context",
+      "lazy": true,
+      "action": {
+        "proposal": {
+          "tool": "refund",
+          "order_id": "R601",
+          "amount_cents": 6000
+        },
+        "reason": "agreement",
+        "options": [
+          {
+            "tool": "refund",
+            "order_id": "R601",
+            "amount_cents": 6000
+          }
+        ],
+        "choice": 1
+      },
+      "startup_ms": 1513.68,
+      "request_ms": 81.13,
+      "tokens": [
+        16,
+        0
+      ],
+      "route": "embedding",
+      "process_ms": 1912.05
+    },
+    {
+      "case": "clear",
+      "lazy": true,
+      "action": {
+        "proposal": {
+          "tool": "refund",
+          "order_id": "R601",
+          "amount_cents": 6000
+        },
+        "reason": "exact_request",
+        "options": [
+          {
+            "tool": "refund",
+            "order_id": "R601",
+            "amount_cents": 6000
+          }
+        ],
+        "choice": null
+      },
+      "startup_ms": null,
+      "request_ms": null,
+      "tokens": null,
+      "route": "unused",
+      "process_ms": 264.72
+    },
+    {
+      "case": "clear",
+      "lazy": false,
+      "action": {
+        "proposal": {
+          "tool": "refund",
+          "order_id": "R601",
+          "amount_cents": 6000
+        },
+        "reason": "exact_request",
+        "options": [
+          {
+            "tool": "refund",
+            "order_id": "R601",
+            "amount_cents": 6000
+          }
+        ],
+        "choice": null
+      },
+      "startup_ms": 1513.25,
+      "request_ms": null,
+      "tokens": null,
+      "route": "unused",
+      "process_ms": 1834.69
+    },
+    {
+      "case": "context",
+      "lazy": true,
+      "action": {
+        "proposal": {
+          "tool": "refund",
+          "order_id": "R601",
+          "amount_cents": 6000
+        },
+        "reason": "agreement",
+        "options": [
+          {
+            "tool": "refund",
+            "order_id": "R601",
+            "amount_cents": 6000
+          }
+        ],
+        "choice": 1
+      },
+      "startup_ms": 1514.7,
+      "request_ms": 84.98,
+      "tokens": [
+        16,
+        0
+      ],
+      "route": "embedding",
+      "process_ms": 1910.74
+    },
+    {
+      "case": "context",
+      "lazy": false,
+      "action": {
+        "proposal": {
+          "tool": "refund",
+          "order_id": "R601",
+          "amount_cents": 6000
+        },
+        "reason": "agreement",
+        "options": [
+          {
+            "tool": "refund",
+            "order_id": "R601",
+            "amount_cents": 6000
+          }
+        ],
+        "choice": 1
+      },
+      "startup_ms": 1575.11,
+      "request_ms": 85.07,
+      "tokens": [
+        16,
+        0
+      ],
+      "route": "embedding",
+      "process_ms": 1996.9
+    },
+    {
+      "case": "clear",
+      "lazy": false,
+      "action": {
+        "proposal": {
+          "tool": "refund",
+          "order_id": "R601",
+          "amount_cents": 6000
+        },
+        "reason": "exact_request",
+        "options": [
+          {
+            "tool": "refund",
+            "order_id": "R601",
+            "amount_cents": 6000
+          }
+        ],
+        "choice": null
+      },
+      "startup_ms": 1509.24,
+      "request_ms": null,
+      "tokens": null,
+      "route": "unused",
+      "process_ms": 1820.58
+    },
+    {
+      "case": "clear",
+      "lazy": true,
+      "action": {
+        "proposal": {
+          "tool": "refund",
+          "order_id": "R601",
+          "amount_cents": 6000
+        },
+        "reason": "exact_request",
+        "options": [
+          {
+            "tool": "refund",
+            "order_id": "R601",
+            "amount_cents": 6000
+          }
+        ],
+        "choice": null
+      },
+      "startup_ms": null,
+      "request_ms": null,
+      "tokens": null,
+      "route": "unused",
+      "process_ms": 266.78
+    },
+    {
+      "case": "context",
+      "lazy": false,
+      "action": {
+        "proposal": {
+          "tool": "refund",
+          "order_id": "R601",
+          "amount_cents": 6000
+        },
+        "reason": "agreement",
+        "options": [
+          {
+            "tool": "refund",
+            "order_id": "R601",
+            "amount_cents": 6000
+          }
+        ],
+        "choice": 1
+      },
+      "startup_ms": 1509.92,
+      "request_ms": 64.73,
+      "tokens": [
+        16,
+        0
+      ],
+      "route": "embedding",
+      "process_ms": 1870.9
+    },
+    {
+      "case": "context",
+      "lazy": true,
+      "action": {
+        "proposal": {
+          "tool": "refund",
+          "order_id": "R601",
+          "amount_cents": 6000
+        },
+        "reason": "agreement",
+        "options": [
+          {
+            "tool": "refund",
+            "order_id": "R601",
+            "amount_cents": 6000
+          }
+        ],
+        "choice": 1
+      },
+      "startup_ms": 1503.38,
+      "request_ms": 70.71,
+      "tokens": [
+        16,
+        0
+      ],
+      "route": "embedding",
+      "process_ms": 1884.06
+    },
+    {
+      "case": "clear",
+      "lazy": true,
+      "action": {
+        "proposal": {
+          "tool": "refund",
+          "order_id": "R601",
+          "amount_cents": 6000
+        },
+        "reason": "exact_request",
+        "options": [
+          {
+            "tool": "refund",
+            "order_id": "R601",
+            "amount_cents": 6000
+          }
+        ],
+        "choice": null
+      },
+      "startup_ms": null,
+      "request_ms": null,
+      "tokens": null,
+      "route": "unused",
+      "process_ms": 257.08
+    },
+    {
+      "case": "clear",
+      "lazy": false,
+      "action": {
+        "proposal": {
+          "tool": "refund",
+          "order_id": "R601",
+          "amount_cents": 6000
+        },
+        "reason": "exact_request",
+        "options": [
+          {
+            "tool": "refund",
+            "order_id": "R601",
+            "amount_cents": 6000
+          }
+        ],
+        "choice": null
+      },
+      "startup_ms": 1511.0,
+      "request_ms": null,
+      "tokens": null,
+      "route": "unused",
+      "process_ms": 1790.8
+    },
+    {
+      "case": "context",
+      "lazy": true,
+      "action": {
+        "proposal": {
+          "tool": "refund",
+          "order_id": "R601",
+          "amount_cents": 6000
+        },
+        "reason": "agreement",
+        "options": [
+          {
+            "tool": "refund",
+            "order_id": "R601",
+            "amount_cents": 6000
+          }
+        ],
+        "choice": 1
+      },
+      "startup_ms": 1487.88,
+      "request_ms": 81.31,
+      "tokens": [
+        16,
+        0
+      ],
+      "route": "embedding",
+      "process_ms": 1880.76
+    },
+    {
+      "case": "context",
+      "lazy": false,
+      "action": {
+        "proposal": {
+          "tool": "refund",
+          "order_id": "R601",
+          "amount_cents": 6000
+        },
+        "reason": "agreement",
+        "options": [
+          {
+            "tool": "refund",
+            "order_id": "R601",
+            "amount_cents": 6000
+          }
+        ],
+        "choice": 1
+      },
+      "startup_ms": 1512.62,
+      "request_ms": 87.85,
+      "tokens": [
+        16,
+        0
+      ],
+      "route": "embedding",
+      "process_ms": 1918.61
+    },
+    {
+      "case": "clear",
+      "lazy": false,
+      "action": {
+        "proposal": {
+          "tool": "refund",
+          "order_id": "R601",
+          "amount_cents": 6000
+        },
+        "reason": "exact_request",
+        "options": [
+          {
+            "tool": "refund",
+            "order_id": "R601",
+            "amount_cents": 6000
+          }
+        ],
+        "choice": null
+      },
+      "startup_ms": 1510.6,
+      "request_ms": null,
+      "tokens": null,
+      "route": "unused",
+      "process_ms": 1825.36
+    },
+    {
+      "case": "clear",
+      "lazy": true,
+      "action": {
+        "proposal": {
+          "tool": "refund",
+          "order_id": "R601",
+          "amount_cents": 6000
+        },
+        "reason": "exact_request",
+        "options": [
+          {
+            "tool": "refund",
+            "order_id": "R601",
+            "amount_cents": 6000
+          }
+        ],
+        "choice": null
+      },
+      "startup_ms": null,
+      "request_ms": null,
+      "tokens": null,
+      "route": "unused",
+      "process_ms": 282.47
+    },
+    {
+      "case": "context",
+      "lazy": false,
+      "action": {
+        "proposal": {
+          "tool": "refund",
+          "order_id": "R601",
+          "amount_cents": 6000
+        },
+        "reason": "agreement",
+        "options": [
+          {
+            "tool": "refund",
+            "order_id": "R601",
+            "amount_cents": 6000
+          }
+        ],
+        "choice": 1
+      },
+      "startup_ms": 1544.02,
+      "request_ms": 78.93,
+      "tokens": [
+        16,
+        0
+      ],
+      "route": "embedding",
+      "process_ms": 1934.83
+    },
+    {
+      "case": "context",
+      "lazy": true,
+      "action": {
+        "proposal": {
+          "tool": "refund",
+          "order_id": "R601",
+          "amount_cents": 6000
+        },
+        "reason": "agreement",
+        "options": [
+          {
+            "tool": "refund",
+            "order_id": "R601",
+            "amount_cents": 6000
+          }
+        ],
+        "choice": 1
+      },
+      "startup_ms": 1488.17,
+      "request_ms": 100.0,
+      "tokens": [
+        16,
+        0
+      ],
+      "route": "embedding",
+      "process_ms": 1899.25
+    }
+  ],
+  "median": {
+    "clear-eager": {
+      "process_ms": 1825.36,
+      "startup_ms": 1511.0,
+      "request_ms": null
+    },
+    "clear-lazy": {
+      "process_ms": 264.72,
+      "startup_ms": null,
+      "request_ms": null
+    },
+    "context-eager": {
+      "process_ms": 1932.57,
+      "startup_ms": 1517.36,
+      "request_ms": 85.07
+    },
+    "context-lazy": {
+      "process_ms": 1899.25,
+      "startup_ms": 1503.38,
+      "request_ms": 81.31
+    }
+  }
+}

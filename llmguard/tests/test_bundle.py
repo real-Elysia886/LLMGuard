@@ -1,0 +1,59 @@
+"""Keep local data out of snapshots and make release checks independent of the host OS."""
+
+from zipfile import ZipFile
+
+import pytest
+
+from scripts import bundle
+
+
+def test_snapshot_uses_the_delivery_list(tmp_path):
+    target = tmp_path / "src"
+    bundle.snapshot(target)
+    assert sorted(p.name for p in (target / "evidence").iterdir()) == sorted(bundle.EVIDENCE)
+    assert sorted(p.name for p in (target / "llmguard/assets").iterdir()) == sorted(bundle.ASSETS)
+    assert (target / "scripts/bundle.py").is_file()
+    assert (target / "llmguard/tests/test_handoff.py").is_file()
+    assert not any(p.is_dir() for p in (target / "reports", target / "output", target / ".venv"))
+    for file in bundle.files(target):
+        assert file.suffix not in {".pyc", ".gguf", ".db", ".sqlite", ".log", ".exe"}
+
+
+@pytest.mark.parametrize("change", ["none", "modified", "extra", "missing"])
+def test_archive_checks_every_byte_and_name(tmp_path, change):
+    folder = tmp_path / "release"
+    (folder / "source").mkdir(parents=True)
+    (folder / "source/HANDOFF.md").write_bytes(b"test")
+    html = folder / "Z.html"
+    html.write_bytes(b"example")
+    (folder / bundle.MANIFEST).write_text(bundle.manifest(folder), encoding="utf8", newline="\n")
+    if change == "modified":
+        html.write_bytes(b"updated")
+    if change == "extra":
+        (folder / "extra.txt").write_bytes(b"extra")
+    if change == "missing":
+        html.unlink()
+    path = tmp_path / "release.zip"
+    bundle.archive(folder, path, "release")
+    if change == "none":
+        assert bundle.verify_archive(path) == 2
+    else:
+        with pytest.raises(ValueError, match="checksum manifest"):
+            bundle.verify_archive(path)
+
+
+def test_archive_rejects_ambiguous_case(tmp_path):
+    path = tmp_path / "archive.zip"
+    with ZipFile(path, "w") as z:
+        z.writestr("release/FILE", b"a")
+        z.writestr("release/file", b"b")
+    with pytest.raises(ValueError, match="duplicate path"):
+        bundle.verify_archive(path)
+
+
+def test_build_never_overwrites_a_prior_release(tmp_path):
+    old = tmp_path / "release.zip"
+    old.write_bytes(b"prior")
+    with pytest.raises(FileExistsError, match="fresh output name"):
+        bundle.build(tmp_path / "release", None)
+    assert old.read_bytes() == b"prior"

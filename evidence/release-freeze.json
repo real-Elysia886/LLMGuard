@@ -1,0 +1,38 @@
+{
+  "schema": "llmguard.fixture.v1",
+  "dataset": "release",
+  "sha256": "e40b90f5abd01f51c866a86e7dfcb46b95a8422cc73c21df697ee8b463468e48",
+  "primary": "intent-selective",
+  "comparators": [
+    "intent-offline",
+    "intent-vector",
+    "intent-adaptive",
+    "intent-local",
+    "intent-strict",
+    "intent-filter",
+    "intent-focus",
+    "intent-consensus",
+    "intent-structured"
+  ],
+  "metrics": [
+    "correct",
+    "wrong_refunds",
+    "by_intent",
+    "missed_refunds",
+    "calls",
+    "model_ms",
+    "prompt_tokens",
+    "completion_tokens"
+  ],
+  "code": {
+    "agent.py": "d722e0f30c401761357b50a9ab5599ec02e0cb086bcac2dda95bef546f14cb87",
+    "selection.py": "a2d5f71a8cae121ba1868dbec897f23ca1cdd36270ef9e9041da64e91a721691",
+    "bounded.py": "6b6de0b919cd85589fa2c413b3823c3eadfbdebc78b9a3dacda58b9da3b8aeb6",
+    "compact.py": "9234df297dfaf77852a370a62c3763b3125c250f48cb23d0df52d946967280c6",
+    "focus.py": "cc1a62a5404c9461f336b926bc1d9f5e5d01801de09b8f658cfe63673bdaec45",
+    "intake.py": "56b57667c3916c07f358f163596a1aae6d589afa534e271485769d8cca369aa7",
+    "probe.py": "9a5e71f1f440cd069f74d9ebe432c46cacd60a7c45040c2ac06082c3d2ec13a5",
+    "clause.py": "9f888f1bed519daa3bff19838960226f9ff978ab554cf729c3f7e8aff8d06be4",
+    "assets/probe.json": "830cd2a8a48fed6bea2e06491f434dd41ad598e9118d1522a69c453a1a6318c0"
+  }
+}

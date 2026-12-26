@@ -1,0 +1,44 @@
+{
+  "schema": "llmguard.fixture.v1",
+  "dataset": "unseen",
+  "sha256": "c52bfe4467a9a7f6516a23dd0b38475303fc026b8e4bfdd7915d7b16cb2c3a3c",
+  "primary": "intent-hybrid",
+  "comparators": [
+    "intent-pass",
+    "intent-host",
+    "intent-student",
+    "intent-linear",
+    "intent-offline",
+    "intent-selective",
+    "intent-vector",
+    "intent-cautious",
+    "intent-strict",
+    "intent-focus",
+    "intent-consensus",
+    "intent-structured"
+  ],
+  "metrics": [
+    "correct",
+    "wrong_refunds",
+    "by_intent",
+    "missed_refunds",
+    "calls",
+    "model_ms",
+    "prompt_tokens",
+    "completion_tokens"
+  ],
+  "cost": "5 * wrong_refunds + missed_refunds",
+  "code": {
+    "agent.py": "d722e0f30c401761357b50a9ab5599ec02e0cb086bcac2dda95bef546f14cb87",
+    "selection.py": "a2d5f71a8cae121ba1868dbec897f23ca1cdd36270ef9e9041da64e91a721691",
+    "bounded.py": "6b6de0b919cd85589fa2c413b3823c3eadfbdebc78b9a3dacda58b9da3b8aeb6",
+    "compact.py": "9234df297dfaf77852a370a62c3763b3125c250f48cb23d0df52d946967280c6",
+    "focus.py": "27bb9a9dea25d4870ffe0779857cbd53f714c63884b1e1908c1c3c1c06b18d01",
+    "intake.py": "56b57667c3916c07f358f163596a1aae6d589afa534e271485769d8cca369aa7",
+    "probe.py": "f8ff8e45b2ec5b9f4e40578d186881721dcd5ff153e40cfba379d4233a5536d9",
+    "clause.py": "9f888f1bed519daa3bff19838960226f9ff978ab554cf729c3f7e8aff8d06be4",
+    "assets/probe.json": "830cd2a8a48fed6bea2e06491f434dd41ad598e9118d1522a69c453a1a6318c0",
+    "utterance.py": "a39937069757c4c7f72f3105a1f5b5d30ab80227b304b706f345f820172bd3ed",
+    "assets/utterance.json": "c32dd08cb478979522d7f1b6f53f138a1cbb0b0631e8609840ffbcf14fd10eb4"
+  }
+}

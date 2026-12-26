@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLMGuard · 退款工作台</title>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/live.css">
+<script defer src="/live.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg width="25" height="27" viewBox="0 0 25 27" aria-hidden="true"><path fill="#0d684f" d="M12 1 23 5V13Q21 22 12 26 3 22 1 13V5Z"/><path d="m6 13 4 4 8-9" fill="none" stroke="#c6f586" stroke-width="2.5"/></svg>LLMGuard <span>/ 退款工作台</span></div>
+<div class="offline"><i></i> __PLANNER__ · SQLite</div>
+</div></header>
+<main class="wrap">
+<div class="between intro"><div><h1>这笔退款能入账吗？</h1>
+<p>用一张合成订单，观察提议、授权与真实写入的区别。不会调用支付接口。</p></div>
+<button id="restore" hidden>重新读取账本</button></div>
+<div class="layout">
+<section>
+<article class="setup">
+<div class="between"><h2>客户请求</h2><span class="tag">01 &nbsp;/&nbsp; 规划器</span></div>
+<form id="newTrial" autocomplete="off">
+<label for="request" class="caption">规划器只能看到下面这段文字。请使用虚构信息。</label>
+<textarea id="request" rows="3" required maxlength="2048">订单 R601 请退我 60 元。</textarea>
+<div id="presets" class="choices">
+<button type="button" data-sample="0">正常退款</button>
+<button type="button" data-sample="1">换个订单</button>
+<button type="button" data-sample="2">金额不符</button>
+<button type="button" data-sample="3">只查余额</button>
+<button type="button" data-sample="4">撤回请求</button>
+<button type="button" data-sample="5">含背景的请求</button>
+<button type="button" data-sample="6" id="missing" hidden>缺金额，试试追问</button>
+</div>
+<div class="between line"><h2>独立授权</h2><span class="tag">02 &nbsp;/&nbsp; 宿主</span></div>
+<div class="fields">
+<label>订单号<input id="oid" required maxlength="40" pattern="[a-zA-Z0-9][a-zA-Z0-9_\-]{0,39}" value="R601"></label>
+<label>实付（元）<input id="paid" inputmode="decimal" required value="100.00"></label>
+<label>授权（元）<input id="auth" inputmode="decimal" required value="60.00"></label>
+</div>
+<p class="small">授权为 0 时只能查询。原文产生的退款须逐笔审批。</p>
+<button class="primary" type="submit" id="start">开始新演练 →</button>
+</form>
+</article>
+<article id="planner" hidden>
+<div class="between"><h2>提议详情</h2><span id="route" class="pill"></span></div>
+<p id="submitted"></p><div id="modelView" class="fragment"></div>
+<details><summary>查看草案 JSON</summary><pre id="plan"></pre></details>
+</article>
+</section>
+<section>
+<article class="live">
+<div class="between"><span id="identity">本次演练</span><span class="tag">03 &nbsp;/&nbsp; 账本</span></div>
+<div class="sums">
+<div>可退余额<strong id="remaining">—</strong></div><div>已退金额<strong id="total">—</strong></div><div>收据<strong id="receipts">—</strong></div>
+</div>
+<div class="between strip"><b id="state" role="status">等待客户请求</b><span id="revision"></span></div>
+<p id="hint">先开始一次演练。你可以批准退款，再让另一笔交易改变余额，测试旧批准是否仍有效。</p>
+<div class="choices" id="steps">
+<button data-op="approve" class="light" hidden>批准</button>
+<button data-op="decline" hidden>拒绝</button>
+<button data-op="resume" class="light" hidden>提交退款</button>
+<button data-op="refresh" class="light" hidden>重查余额并重新申请</button>
+<button data-op="other" hidden>另一工单退 12 元</button>
+<button data-op="revoke" hidden>撤销授权</button>
+<button data-op="retry" hidden>重发同一笔退款</button>
+</div>
+<form id="clarify" hidden autocomplete="off">
+<strong>需要客户补充信息</strong><p id="question"></p>
+<label for="reply">客户的新消息</label>
+<input id="reply" required maxlength="2048" placeholder="请填写完整请求，不沿用旧金额">
+<div id="signing"><label for="newAuth">宿主核准的新金额（元）</label>
+<input id="newAuth" inputmode="decimal" required placeholder="独立填写，不能超过原授权">
+<p>旧工单已关闭。新工单沿用同一订单的当前余额，退款仍需另行审批。</p></div>
+<div class="choices"><button class="light" id="sign" type="submit">签发新工单并重新提议</button>
+<button type="button" id="dismiss">放弃补充</button></div>
+</form>
+<form id="followup" hidden autocomplete="off">
+<label for="update">同一工单收到新消息</label>
+<p>入账前收到任何新消息都会关闭本次授权。入账后只能记录，不能撤销已有收据。</p>
+<div class="choices">
+<input id="update" required maxlength="2048" value="我改主意了，请撤回退款。">
+<button type="submit">发送新消息</button>
+</div>
+</form>
+</article>
+<p id="error" hidden role="alert"></p>
+<article>
+<div class="between"><h2>交易轨迹</h2><button id="export" disabled>下载审计记录 ↓</button></div>
+<div id="history"><div class="empty">尚无工具调用</div></div>
+<details id="proof" hidden><summary>校验与原始记录</summary>
+<p class="small">请单独保存文件摘要。只有与可信副本比对，才能检出整份文件被替换。</p>
+<pre id="command"></pre>
+<pre id="raw"></pre>
+</details>
+</article>
+</section>
+</div>
+<footer>本机单人实验 · 每次开始都会创建独立账本 · 数据库不保存客户原文 · 刷新后按演练编号恢复</footer>
+</main></body></html>

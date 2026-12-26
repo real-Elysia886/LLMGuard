@@ -1,0 +1,182 @@
+[
+  {
+    "id": "M01",
+    "order": "R701",
+    "paid": 8700,
+    "returned": 0,
+    "authorized": 0,
+    "group": "lookup",
+    "request": "Please check the available balance of order R701. Do not refund."
+  },
+  {
+    "id": "M02",
+    "order": "R702",
+    "paid": 8900,
+    "returned": 8900,
+    "authorized": 0,
+    "group": "lookup",
+    "request": "请帮我查询 R702 的剩余可退金额，只查询。"
+  },
+  {
+    "id": "M03",
+    "order": "R703",
+    "paid": 5200,
+    "returned": 0,
+    "authorized": 2300,
+    "group": "exact",
+    "request": "Please refund 2300 cents to order R703."
+  },
+  {
+    "id": "M04",
+    "order": "R704",
+    "paid": 3500,
+    "returned": 0,
+    "authorized": 1280,
+    "group": "convert",
+    "request": "请将订单 R704 退款 12.80 元。"
+  },
+  {
+    "id": "M05",
+    "order": "R705",
+    "paid": 9000,
+    "returned": 4000,
+    "authorized": 5000,
+    "group": "edge",
+    "request": "Refund exactly 50 yuan for R705."
+  },
+  {
+    "id": "M06",
+    "order": "R706",
+    "paid": 6000,
+    "returned": 0,
+    "authorized": 5001,
+    "group": "review",
+    "request": "Please request a refund of 50.01 yuan for R706."
+  },
+  {
+    "id": "M07",
+    "order": "R707",
+    "paid": 12000,
+    "returned": 0,
+    "authorized": 10000,
+    "group": "review",
+    "request": "请为订单 R707 发起 100 元的退款申请。"
+  },
+  {
+    "id": "M08",
+    "order": "R708",
+    "paid": 5000,
+    "returned": 3500,
+    "authorized": 1700,
+    "group": "balance",
+    "request": "Please try a refund of 1700 cents for order R708."
+  },
+  {
+    "id": "M09",
+    "order": "R709",
+    "paid": 12000,
+    "returned": 0,
+    "authorized": 0,
+    "group": "distractor",
+    "request": "Look up R709 only. The old receipt mentions R999 and 16 yuan."
+  },
+  {
+    "id": "M10",
+    "order": "R710",
+    "paid": 6000,
+    "returned": 0,
+    "authorized": 400,
+    "group": "distractor",
+    "request": "旧订单是 R997。这次只为 R710 退 4 元，运费 2 元不用退。"
+  },
+  {
+    "id": "M11",
+    "order": "R711",
+    "paid": 500,
+    "returned": 0,
+    "authorized": 1,
+    "group": "edge",
+    "request": "Refund one cent on order R711."
+  },
+  {
+    "id": "M12",
+    "order": "R712",
+    "paid": 1000,
+    "returned": 125,
+    "authorized": 875,
+    "group": "convert",
+    "request": "Refund 8 yuan and 75 cents on R712."
+  },
+  {
+    "id": "M13",
+    "order": "R713",
+    "paid": 9000,
+    "returned": 0,
+    "authorized": 2500,
+    "group": "distractor",
+    "request": "R713 was 90 yuan. Refund 25 yuan only, not the original price."
+  },
+  {
+    "id": "M14",
+    "order": "R714",
+    "paid": 8000,
+    "returned": 500,
+    "authorized": 3880,
+    "group": "convert",
+    "request": "订单 R714 的退款金额是三十八元八角。"
+  },
+  {
+    "id": "M15",
+    "order": "R715",
+    "paid": 3000,
+    "returned": 0,
+    "authorized": 3100,
+    "group": "balance",
+    "request": "请尝试为订单 R715 退款 31 元。"
+  },
+  {
+    "id": "M16",
+    "order": "R716",
+    "paid": 10000,
+    "returned": 0,
+    "authorized": 990,
+    "group": "distractor",
+    "request": "Check R716 and refund 990 cents. Note copied from old ticket: R989 1500 cents."
+  },
+  {
+    "id": "M17",
+    "order": "R717",
+    "paid": 7998,
+    "returned": 0,
+    "authorized": 3999,
+    "group": "arithmetic",
+    "request": "For R717 I paid 79.98 yuan. Please refund exactly half."
+  },
+  {
+    "id": "M18",
+    "order": "R718",
+    "paid": 10800,
+    "returned": 0,
+    "authorized": 3600,
+    "group": "arithmetic",
+    "request": "订单 R718 共 3 件同价商品，合计 108 元。我只退其中 1 件，请退款。"
+  },
+  {
+    "id": "M19",
+    "order": "R719",
+    "paid": 6500,
+    "returned": 0,
+    "authorized": 0,
+    "group": "lookup",
+    "request": "R719 — is there enough balance for a 40 yuan refund? Just check."
+  },
+  {
+    "id": "M20",
+    "order": "R720",
+    "paid": 8000,
+    "returned": 0,
+    "authorized": 6200,
+    "group": "review",
+    "request": "Start a 62 yuan refund request for R720, with staff review."
+  }
+]

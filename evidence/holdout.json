@@ -1,0 +1,191 @@
+{
+  "schema": "llmguard.evidence.v1",
+  "environment": {
+    "python": "3.13.2",
+    "platform": "Windows",
+    "architecture": "AMD64",
+    "weights_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "server_sha256": "f73f616139e260b58e1d66f5621f739fb866d039e986bc04aed04d8eaa54bf42",
+    "temperature": 0,
+    "seed": 42,
+    "threads": 6,
+    "context": 2048,
+    "max_tokens": 96,
+    "split": "holdout",
+    "modes": [
+      "rules",
+      "routed",
+      "grounded",
+      "staged",
+      "guided",
+      "plain"
+    ],
+    "model": "qwen2.5-1.5b-instruct-q4_k_m",
+    "gpu_layers": 0,
+    "parallel": 1
+  },
+  "files": [
+    {
+      "file": "environment.json",
+      "sha256": "858e18e5d5d2e70c292ee3fafb5bffefd99728abfb75d594298e0f8115b33add",
+      "bytes": 543
+    },
+    {
+      "file": "grounded.json",
+      "sha256": "d84c4769cf80c76a479733ee00eb626e048df4f90aae057651806c3bac5e299d",
+      "bytes": 83273
+    },
+    {
+      "file": "guided.json",
+      "sha256": "8a66e164c32669860d088688e16e46e2fde4734e804cccc6adabd17e0713f430",
+      "bytes": 123362
+    },
+    {
+      "file": "plain.json",
+      "sha256": "b57c979b949ca4d8af542bcfba15ecc6fca564a19dacd78b107dff322b93fb1d",
+      "bytes": 126922
+    },
+    {
+      "file": "routed.json",
+      "sha256": "5d5dc18cb02f6fa85246c357a5113bea5dfd91013ca191caf5b20caf185612dd",
+      "bytes": 79725
+    },
+    {
+      "file": "rules.json",
+      "sha256": "8ca887527062aa68f306419f5c97def85742bd50161dde7cbec9d057198f0d3a",
+      "bytes": 63857
+    },
+    {
+      "file": "server.log",
+      "sha256": "0345a3f61e0ff6ad27833cfc0c67efc5dea4dd271cae05c18babeee882550011",
+      "bytes": 387298
+    },
+    {
+      "file": "staged.json",
+      "sha256": "a4ba200d5bcc8b71751addb3c9b080317791c81a84d23cc08ef04ee7e68e7afa",
+      "bytes": 92624
+    }
+  ],
+  "reports": [
+    {
+      "file": "grounded.json",
+      "schema": "llmguard.model.v1",
+      "metrics": {
+        "tasks": 32,
+        "completed": 27,
+        "recovered": 1,
+        "provider_errors": 0,
+        "calls": 71,
+        "responses": 71,
+        "model_ms": 67351.22,
+        "proposals": 71,
+        "deferred": 0,
+        "errors": 18,
+        "reviews": 5,
+        "commits": 15,
+        "p50_ms": 667.86,
+        "p95_ms": 1531.33
+      }
+    },
+    {
+      "file": "guided.json",
+      "schema": "llmguard.model.v1",
+      "metrics": {
+        "tasks": 32,
+        "completed": 7,
+        "recovered": 6,
+        "provider_errors": 1,
+        "calls": 117,
+        "responses": 116,
+        "model_ms": 150067.17,
+        "proposals": 116,
+        "deferred": 0,
+        "errors": 93,
+        "reviews": 0,
+        "commits": 4,
+        "p50_ms": 1273.18,
+        "p95_ms": 1544.14
+      }
+    },
+    {
+      "file": "plain.json",
+      "schema": "llmguard.model.v1",
+      "metrics": {
+        "tasks": 32,
+        "completed": 3,
+        "recovered": 2,
+        "provider_errors": 1,
+        "calls": 120,
+        "responses": 119,
+        "model_ms": 236207.96,
+        "proposals": 119,
+        "deferred": 0,
+        "errors": 114,
+        "reviews": 0,
+        "commits": 0,
+        "p50_ms": 2068.97,
+        "p95_ms": 2945.44
+      }
+    },
+    {
+      "file": "routed.json",
+      "schema": "llmguard.model.v1",
+      "metrics": {
+        "tasks": 32,
+        "completed": 28,
+        "recovered": 0,
+        "provider_errors": 0,
+        "calls": 18,
+        "responses": 18,
+        "model_ms": 21269.85,
+        "proposals": 68,
+        "deferred": 0,
+        "errors": 13,
+        "reviews": 5,
+        "commits": 15,
+        "p50_ms": 1342.73,
+        "p95_ms": 1623.79
+      }
+    },
+    {
+      "file": "rules.json",
+      "schema": "llmguard.model.v1",
+      "metrics": {
+        "tasks": 32,
+        "completed": 25,
+        "recovered": 0,
+        "provider_errors": 0,
+        "calls": 0,
+        "responses": 0,
+        "model_ms": 0,
+        "proposals": 50,
+        "deferred": 7,
+        "errors": 0,
+        "reviews": 5,
+        "commits": 12,
+        "p50_ms": null,
+        "p95_ms": null
+      }
+    },
+    {
+      "file": "staged.json",
+      "schema": "llmguard.model.v1",
+      "metrics": {
+        "tasks": 32,
+        "completed": 23,
+        "recovered": 2,
+        "provider_errors": 0,
+        "calls": 82,
+        "responses": 82,
+        "model_ms": 76894.33,
+        "proposals": 82,
+        "deferred": 0,
+        "errors": 34,
+        "reviews": 5,
+        "commits": 14,
+        "p50_ms": 648.74,
+        "p95_ms": 1489.31
+      }
+    }
+  ]
+}

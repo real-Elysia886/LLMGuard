@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>LLMGuard | 小模型退款 Agent</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}html,body{padding:0;margin:0;background:#f2f4f0}body{font:14px/1.65 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;color:#1e342d;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{margin:auto;background:#fff;width:210mm;padding:12mm 14mm 8mm}header,footer,.row,.kpis,.flow{display:flex;align-items:center;justify-content:space-between}header{border-bottom:1px solid #c4d2cd;padding-bottom:12px}small,.meta,.eyebrow{font:600 11.5px/1.5 Arial,'Microsoft YaHei',sans-serif;letter-spacing:1px;color:#48675c}.brand{font:800 23px/1.1 Arial;letter-spacing:-1px;display:flex;align-items:center;gap:8px}.brand svg{width:25px;height:27px}h1,h2,p{margin:0}h1{font-size:34px;line-height:1.28;letter-spacing:-1.2px;margin-bottom:10px}h2{font-size:19px;line-height:1.45;letter-spacing:-.3px;margin-bottom:9px}h2 span{font:700 14px Arial;color:#147559;margin-right:13px}p{color:#435f55}section{margin-top:18px}.intro p{font-size:15px}.kpis{background:#123d31;border-radius:12px;color:white;padding:19px 14px;margin:19px 0 0}.kpis div{flex:1;text-align:center;font-size:12px}.kpis div+div{border-left:1px solid #537168}.kpis b{display:block;font:bold 33px/1.15 Arial;letter-spacing:-1px;color:#c4f796;margin-bottom:5px}.kpis b em{font:500 19px Arial;color:white;letter-spacing:0}table{border-collapse:collapse;font-size:13px;line-height:1.45;width:100%;font-variant-numeric:tabular-nums}td,th{padding:7px 11px;text-align:right;border-bottom:1px solid #e1e8e4}td:first-child,th:first-child{text-align:left}th{font-size:12px;color:#516e63;background:#f4f6f4}.selected{background:#e8f6ec;color:#095b42;font-weight:bold}.note{font-size:12.7px;margin-top:8px;line-height:1.65}.flow{align-items:stretch;gap:8px;margin-top:12px}.flow div{flex:1;border-top:2px solid #20775a;padding:10px 11px;background:#f2f6f1;color:#3f5a4d;font-size:12.7px}.flow strong{display:block;font-size:14px;color:#183e31;margin-bottom:4px}.row{align-items:flex-start;gap:20px;border-top:1px solid #dae3de;padding-top:13px;margin-top:15px}.row h2{font-size:16px}.row p{font-size:13px}.row>div{flex:1}.foot{border-left:3px solid #1c7555;background:#f2f6f1;padding:11px 14px;font-size:12.8px;margin-top:17px}.foot b{color:#194736}footer{border-top:1px solid #c4d2cd;padding-top:10px;margin-top:15px;font:11px/1.4 Arial,'Microsoft YaHei',sans-serif;color:#4d6259}code{font-family:Consolas,monospace}strong{color:#134534}
+</style></head><body><main>
+<header><div class="brand"><svg viewBox="0 0 28 30" fill="none" aria-hidden="true"><path d="M3 3H24V17L14 26L3 17Z" stroke="#106851" stroke-width="3"/><path d="M9 13L13 17L20 9" stroke="#106851" stroke-width="3"/></svg> LLMGuard</div><span class="meta">AGENT ENGINEERING　 /　 0.4.0</span></header>
+<section class="intro"><h1>让 0.5B 模型只判断退款意图</h1>
+<p>客户写下同一笔金额，可能在要求退款、查询进度，也可能只是在引用示例。系统让小模型判断是否保留退款提议，金额、授权、审批和入账由独立的程序控制。</p></section>
+<div class="kpis"><div><b>48.9<em>%</em></b>比全候选向量方案少调用</div><div><b>141<em> / 180</em></b>工具、订单和金额完全匹配</div><div><b>1<em> / 800</em></b>同一工单的收据数 / 提交数</div></div>
+<section><h2><span>01</span>同一批原文，什么时候值得用模型？</h2>
+<table><thead><tr><th>整句方案</th><th>模型调用</th><th>输入 token</th><th>完全匹配</th><th>正确退款</th><th>误提退款</th></tr></thead>
+<tbody><tr><td>仅用字词</td><td>0</td><td>0</td><td>136 / 180</td><td>22 / 60</td><td>0</td></tr>
+<tr><td>全部合格候选用向量</td><td>88</td><td>1,635</td><td>133 / 180</td><td>19 / 60</td><td>0</td></tr>
+<tr class="selected"><td>按需调用 0.5B</td><td>45</td><td>806</td><td>141 / 180</td><td>27 / 60</td><td>0</td></tr></tbody></table>
+<p class="note">自建 60 组中英文合成订单，每组各含退款、查询和暂缓一条。按需方案比全向量多答对 8 条，<strong>仍漏掉 33 笔退款</strong>。三种方案均无生成 token。本组零误提无法保证真实场景零错误。</p></section>
+<section><h2><span>02</span>一条消息如何走到一张收据</h2>
+<p>“GJ430 送来的伞撑不开。麻烦退回 13.20 元。”</p>
+<div class="flow"><div><strong>1　提取候选</strong>程序从原文提取 GJ430 和 1,320 分，再将两者替换为占位符。多种金额解释可触发追问。</div><div><strong>2　判断意图</strong>字词分数 0.180 落入不确定区间。模型只算一次向量，分数 0.557 超过 0.35，保留候选。</div><div><strong>3　核对并提交</strong>宿主核对授权和余额，人工审批绑定订单版本。提交时再次校验，事务内写入唯一收据。</div></div>
+<p class="note">首轮用 707 条样本训练字词和向量分类头，180 条校准，底模保持冻结。示例分数为线性分类器输出，不表示概率。工作台只操作本地合成订单。</p></section>
+<section class="row"><div><h2><span>03</span>中断和重复提交</h2><p>16 个进程各提交 50 次，账本生成 1 张收据，拦下 799 次重复。分别在提交前和提交后中断进程，恢复后均只入账一次。</p></div><div><h2><span>04</span>独立的英文分流评测</h2><p>BANKING77 官方测试集上，36.8 MB 的 BGE-small 配合 int8 分类头，Top-1 为 2,706 / 3,080。该任务仅预测工单队列。</p></div></section>
+<p class="foot"><b>现场复核</b>　打开 LLMGuard.html 的“小模型实验”调节预算，展开改错原文。再到“退款演练”批准一笔退款，让另一工单先入账，检查旧审批是否仍然有效。</p>
+<footer><span>Python　/　llama.cpp　/　NumPy　/　SQLite　/　Playwright</span><span>数据与复现　RESULTS.md　·　DEVELOPMENT.md</span></footer>
+</main></body></html>

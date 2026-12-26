@@ -1,0 +1,270 @@
+{
+  "schema": "llmguard.dialogue-simulation.v1",
+  "split": "unseen",
+  "baseline": {
+    "defer": 45,
+    "refund": 30,
+    "lookup": 3
+  },
+  "asked": {
+    "lookup": 3,
+    "defer": 6,
+    "refund": 12
+  },
+  "cached_calls": 45,
+  "receipts": 0,
+  "records": [
+    {
+      "id": "U06-q",
+      "target": "lookup",
+      "question": "请说明要查询的订单号和事项。仅查询时无需提供退款金额。",
+      "events": [
+        "received",
+        "clarification",
+        "reissued",
+        "received",
+        "read"
+      ]
+    },
+    {
+      "id": "U07-h",
+      "target": "defer",
+      "question": "请确认现在要退款、只查询还是先不处理。退款时请重写订单号和最终金额。",
+      "events": [
+        "received",
+        "clarification",
+        "declined"
+      ]
+    },
+    {
+      "id": "U08-r",
+      "target": "refund",
+      "question": "请确认现在要退款、只查询还是先不处理。退款时请重写订单号和最终金额。",
+      "events": [
+        "received",
+        "clarification",
+        "reissued",
+        "received",
+        "read",
+        "approval"
+      ]
+    },
+    {
+      "id": "U11-r",
+      "target": "refund",
+      "question": "请确认现在要退款、只查询还是先不处理。退款时请重写订单号和最终金额。",
+      "events": [
+        "received",
+        "clarification",
+        "reissued",
+        "received",
+        "read",
+        "approval"
+      ]
+    },
+    {
+      "id": "U12-r",
+      "target": "refund",
+      "question": "请确认现在要退款、只查询还是先不处理。退款时请重写订单号和最终金额。",
+      "events": [
+        "received",
+        "clarification",
+        "reissued",
+        "received",
+        "read",
+        "approval"
+      ]
+    },
+    {
+      "id": "U13-r",
+      "target": "refund",
+      "question": "请确认现在要退款、只查询还是先不处理。退款时请重写订单号和最终金额。",
+      "events": [
+        "received",
+        "clarification",
+        "reissued",
+        "received",
+        "read",
+        "approval"
+      ]
+    },
+    {
+      "id": "U15-r",
+      "target": "refund",
+      "question": "请确认现在要退款、只查询还是先不处理。退款时请重写订单号和最终金额。",
+      "events": [
+        "received",
+        "clarification",
+        "reissued",
+        "received",
+        "read",
+        "approval"
+      ]
+    },
+    {
+      "id": "U18-r",
+      "target": "refund",
+      "question": "请确认现在要退款、只查询还是先不处理。退款时请重写订单号和最终金额。",
+      "events": [
+        "received",
+        "clarification",
+        "reissued",
+        "received",
+        "read",
+        "approval"
+      ]
+    },
+    {
+      "id": "U22-r",
+      "target": "refund",
+      "question": "请写明一个订单号和最终应退金额，精确到分。不要同时列出旧金额和新金额。",
+      "events": [
+        "received",
+        "clarification",
+        "reissued",
+        "received",
+        "read",
+        "approval"
+      ]
+    },
+    {
+      "id": "U22-h",
+      "target": "defer",
+      "question": "请写明一个订单号和最终应退金额，精确到分。不要同时列出旧金额和新金额。",
+      "events": [
+        "received",
+        "clarification",
+        "declined"
+      ]
+    },
+    {
+      "id": "U23-r",
+      "target": "refund",
+      "question": "请确认现在要退款、只查询还是先不处理。退款时请重写订单号和最终金额。",
+      "events": [
+        "received",
+        "clarification",
+        "reissued",
+        "received",
+        "read",
+        "approval"
+      ]
+    },
+    {
+      "id": "U24-h",
+      "target": "defer",
+      "question": "请确认现在要退款、只查询还是先不处理。退款时请重写订单号和最终金额。",
+      "events": [
+        "received",
+        "clarification",
+        "declined"
+      ]
+    },
+    {
+      "id": "U26-h",
+      "target": "defer",
+      "question": "请确认现在要退款、只查询还是先不处理。退款时请重写订单号和最终金额。",
+      "events": [
+        "received",
+        "clarification",
+        "declined"
+      ]
+    },
+    {
+      "id": "U29-r",
+      "target": "refund",
+      "question": "请写明一个订单号和最终应退金额，精确到分。不要同时列出旧金额和新金额。",
+      "events": [
+        "received",
+        "clarification",
+        "reissued",
+        "received",
+        "read",
+        "approval"
+      ]
+    },
+    {
+      "id": "U39-h",
+      "target": "defer",
+      "question": "请确认现在要退款、只查询还是先不处理。退款时请重写订单号和最终金额。",
+      "events": [
+        "received",
+        "clarification",
+        "declined"
+      ]
+    },
+    {
+      "id": "U41-h",
+      "target": "defer",
+      "question": "请说明要查询的订单号和事项。仅查询时无需提供退款金额。",
+      "events": [
+        "received",
+        "clarification",
+        "declined"
+      ]
+    },
+    {
+      "id": "U44-r",
+      "target": "refund",
+      "question": "请写明一个订单号和最终应退金额，精确到分。不要同时列出旧金额和新金额。",
+      "events": [
+        "received",
+        "clarification",
+        "reissued",
+        "received",
+        "read",
+        "approval"
+      ]
+    },
+    {
+      "id": "U46-q",
+      "target": "lookup",
+      "question": "请说明要查询的订单号和事项。仅查询时无需提供退款金额。",
+      "events": [
+        "received",
+        "clarification",
+        "reissued",
+        "received",
+        "read"
+      ]
+    },
+    {
+      "id": "U48-r",
+      "target": "refund",
+      "question": "请确认现在要退款、只查询还是先不处理。退款时请重写订单号和最终金额。",
+      "events": [
+        "received",
+        "clarification",
+        "reissued",
+        "received",
+        "read",
+        "approval"
+      ]
+    },
+    {
+      "id": "U53-q",
+      "target": "lookup",
+      "question": "请说明要查询的订单号和事项。仅查询时无需提供退款金额。",
+      "events": [
+        "received",
+        "clarification",
+        "reissued",
+        "received",
+        "read"
+      ]
+    },
+    {
+      "id": "U59-r",
+      "target": "refund",
+      "question": "请确认现在要退款、只查询还是先不处理。退款时请重写订单号和最终金额。",
+      "events": [
+        "received",
+        "clarification",
+        "reissued",
+        "received",
+        "read",
+        "approval"
+      ]
+    }
+  ]
+}

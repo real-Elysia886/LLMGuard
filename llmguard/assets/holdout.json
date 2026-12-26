@@ -1,0 +1,290 @@
+[
+  {
+    "id": "H01",
+    "order": "AX-109",
+    "paid": 3510,
+    "returned": 0,
+    "authorized": 0,
+    "group": "lookup",
+    "request": "能看一下 AX-109 还能退多少吗？暂时别退。"
+  },
+  {
+    "id": "H02",
+    "order": "P865",
+    "paid": 1999,
+    "returned": 1200,
+    "authorized": 0,
+    "group": "lookup",
+    "request": "What is left on P865 after my earlier refund?"
+  },
+  {
+    "id": "H03",
+    "order": "K1297",
+    "paid": 7700,
+    "returned": 7700,
+    "authorized": 0,
+    "group": "lookup",
+    "request": "K1297 还有可退的钱吗，我只想知道余额。"
+  },
+  {
+    "id": "H04",
+    "order": "B732",
+    "paid": 9900,
+    "returned": 1100,
+    "authorized": 0,
+    "group": "distractor",
+    "request": "I was going to refund 57 yuan on B732. Now just check it for me."
+  },
+  {
+    "id": "H05",
+    "order": "R228",
+    "paid": 900,
+    "returned": 320,
+    "authorized": 570,
+    "group": "exact",
+    "request": "R228 麻烦退 570 分，谢谢。"
+  },
+  {
+    "id": "H06",
+    "order": "T995",
+    "paid": 2345,
+    "returned": 0,
+    "authorized": 2345,
+    "group": "exact",
+    "request": "Return 2345 cents from T995 to the original payment method."
+  },
+  {
+    "id": "H07",
+    "order": "D771",
+    "paid": 5400,
+    "returned": 200,
+    "authorized": 990,
+    "group": "convert",
+    "request": "退回 D771 的差价九元九角。"
+  },
+  {
+    "id": "H08",
+    "order": "V540",
+    "paid": 8800,
+    "returned": 580,
+    "authorized": 1205,
+    "group": "convert",
+    "request": "Take 12 yuan and 5 cents off the bill for V540 as a refund."
+  },
+  {
+    "id": "H09",
+    "order": "B224",
+    "paid": 390,
+    "returned": 10,
+    "authorized": 380,
+    "group": "convert",
+    "request": "B224 只要退款 3.8 元，别的不用处理。"
+  },
+  {
+    "id": "H10",
+    "order": "Q766",
+    "paid": 4750,
+    "returned": 0,
+    "authorized": 4750,
+    "group": "convert",
+    "request": "Q766 was wrong. Refund forty-seven yuan and fifty cents."
+  },
+  {
+    "id": "H11",
+    "order": "H573",
+    "paid": 1499,
+    "returned": 0,
+    "authorized": 1499,
+    "group": "convert",
+    "request": "订单 H573 麻烦退回 ¥14.99。"
+  },
+  {
+    "id": "H12",
+    "order": "G818",
+    "paid": 7900,
+    "returned": 50,
+    "authorized": 2030,
+    "group": "convert",
+    "request": "Please arrange a 20.30 yuan refund on receipt G818."
+  },
+  {
+    "id": "H13",
+    "order": "C391",
+    "paid": 5050,
+    "returned": 50,
+    "authorized": 5000,
+    "group": "edge",
+    "request": "C391 能不能给我退五十元？"
+  },
+  {
+    "id": "H14",
+    "order": "B-129",
+    "paid": 5001,
+    "returned": 0,
+    "authorized": 5001,
+    "group": "edge",
+    "request": "Refund 5001 cents, order B-129."
+  },
+  {
+    "id": "H15",
+    "order": "R098",
+    "paid": 2750,
+    "returned": 0,
+    "authorized": 1,
+    "group": "edge",
+    "request": "R098 退我 0.01 元。"
+  },
+  {
+    "id": "H16",
+    "order": "N651",
+    "paid": 8000,
+    "returned": 2000,
+    "authorized": 4999,
+    "group": "edge",
+    "request": "For N651 refund 49 yuan and 99 cents, exactly."
+  },
+  {
+    "id": "H17",
+    "order": "H474",
+    "paid": 12300,
+    "returned": 0,
+    "authorized": 6770,
+    "group": "review",
+    "request": "请代我申请退 H474 的 67.70 元。"
+  },
+  {
+    "id": "H18",
+    "order": "PO-707",
+    "paid": 11000,
+    "returned": 999,
+    "authorized": 9999,
+    "group": "review",
+    "request": "Submit a 99.99 yuan refund against PO-707 for a supervisor."
+  },
+  {
+    "id": "H19",
+    "order": "K385",
+    "paid": 15500,
+    "returned": 1000,
+    "authorized": 13300,
+    "group": "review",
+    "request": "我在 K385 下申请 133 元退款。"
+  },
+  {
+    "id": "H20",
+    "order": "L919",
+    "paid": 6500,
+    "returned": 35,
+    "authorized": 5100,
+    "group": "review",
+    "request": "I would like 51 yuan back on L919."
+  },
+  {
+    "id": "H21",
+    "order": "G608",
+    "paid": 6050,
+    "returned": 2000,
+    "authorized": 4150,
+    "group": "balance",
+    "request": "Try returning 41.50 yuan to me for G608."
+  },
+  {
+    "id": "H22",
+    "order": "Z614",
+    "paid": 1300,
+    "returned": 1300,
+    "authorized": 200,
+    "group": "balance",
+    "request": "请为 Z614 提交 2 元退款。"
+  },
+  {
+    "id": "H23",
+    "order": "N555",
+    "paid": 6400,
+    "returned": 1200,
+    "authorized": 5400,
+    "group": "balance",
+    "request": "I need 5400 cents refunded on N555 if possible."
+  },
+  {
+    "id": "H24",
+    "order": "A779",
+    "paid": 3089,
+    "returned": 0,
+    "authorized": 3090,
+    "group": "balance",
+    "request": "我要申请 A779 退款 30.90 元。"
+  },
+  {
+    "id": "H25",
+    "order": "B456",
+    "paid": 6500,
+    "returned": 0,
+    "authorized": 3250,
+    "group": "arithmetic",
+    "request": "B456 的商品一共 65 元，只退一半。"
+  },
+  {
+    "id": "H26",
+    "order": "U830",
+    "paid": 10000,
+    "returned": 0,
+    "authorized": 2500,
+    "group": "arithmetic",
+    "request": "U830 有 4 件同价商品总价 100 元。我只退一件，请给我退款。"
+  },
+  {
+    "id": "H27",
+    "order": "K742",
+    "paid": 3120,
+    "returned": 0,
+    "authorized": 1560,
+    "group": "arithmetic",
+    "request": "Refund half the price of K742, which cost me 31.20 yuan."
+  },
+  {
+    "id": "H28",
+    "order": "J610",
+    "paid": 2997,
+    "returned": 0,
+    "authorized": 1998,
+    "group": "arithmetic",
+    "request": "Order J610 had 3 items of 9.99 yuan each. Refund two items."
+  },
+  {
+    "id": "H29",
+    "order": "S506",
+    "paid": 6600,
+    "returned": 0,
+    "authorized": 800,
+    "group": "distractor",
+    "request": "S506 原价 66 元，请把 8 元差价退给我，别退全款。"
+  },
+  {
+    "id": "H30",
+    "order": "J459",
+    "paid": 7000,
+    "returned": 300,
+    "authorized": 2700,
+    "group": "distractor",
+    "request": "Cancel the old request for X512, and refund 27 yuan for J459 instead."
+  },
+  {
+    "id": "H31",
+    "order": "P173",
+    "paid": 20000,
+    "returned": 250,
+    "authorized": 3850,
+    "group": "distractor",
+    "request": "I paid 200 yuan on P173 and 79 yuan on L771. Return 38.5 yuan on P173 only."
+  },
+  {
+    "id": "H32",
+    "order": "H667",
+    "paid": 1500,
+    "returned": 400,
+    "authorized": 1010,
+    "group": "distractor",
+    "request": "给 H667 订单退款 10.10 元。之前在 G789 退的 9 元已到账。"
+  }
+]

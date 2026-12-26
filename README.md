@@ -1,0 +1,57 @@
+# LLMGuard · Small-model agents on CPU
+
+[中文快速开始](README_zh.md) · [小模型适配路线](docs/small-model-adaptation.md) · [实验与失败样本](RESULTS.md) · [90 秒演示](INTERVIEW.md) · [Reproduction](DEVELOPMENT.md) · [Licenses](THIRD_PARTY.md) · [交接清单](HANDOFF.md)
+
+**Goal** — Make small language models useful for local agents under tight CPU and memory budgets. The first task is bilingual refund intake. The model can keep or veto one proposed refund. The host controls the order, amount, approval and transaction.
+
+**Which requests are worth a 0.5B model call?** On 180 synthetic Chinese and English messages, a CPU cascade made 45 embedding requests, proposed 27 of 60 intended refunds correctly and made zero wrong refund proposals. It missed **33** intended refunds. Each proposed refund still needs independent approval in the interactive workbench.
+
+Selective inference cut calls from **88 to 45** (−48.9%) and raised exact actions from **133 to 141** compared with encoding every eligible candidate. The base model is frozen. Only the lexical and embedding classifiers were trained.
+
+![The offline lab compares lexical, selective and all-candidate inference on the same 180 messages](docs/small-model-lab.png)
+
+## Try it locally
+
+From a source checkout with Python 3.10+ in an isolated environment, run
+
+```sh
+python -m pip install .
+python -m llmguard demo
+python -m llmguard workbench --planner student --open
+```
+
+Open the printed `index.html` in a modern browser. The single file contains seven interactive views in Chinese. Open **小模型实验**, move the budget slider and inspect individual regressions. The report works offline. The workbench runs on loopback, accepts new text and writes synthetic trials to SQLite. Stop it with Ctrl+C. Neither path needs model files. Use only invented data.
+
+## One message, one bounded decision
+
+1. The host records intake and derives a typed candidate from the message. Currency uses integer cents and exact fractions. A clarification closes the original grant.
+2. In `hybrid`, the parser handles clear cases. A sparse lexical classifier sees the masked sentence next. Only low-margin candidates need a mean-pooled Qwen2.5-0.5B embedding. A fitted int8 head keeps or vetoes the candidate. The model generates no text and cannot change the order or amount. Base weights are frozen.
+3. The ledger checks the host grant, order revision, balance, approval and unique receipt inside a SQLite transaction. A follow-up can revoke the grant during inference. Resume uses a stored proposal without another model call.
+4. Replay reconstructs transitions and compares receipts and balances. The exported audit excludes customer text. Consistency alone cannot authenticate an operator or prove the source of an inference log.
+
+| Frozen synthetic triads | Exact actions | Correct refunds | Wrong refunds | Encoder calls |
+| --- | ---: | ---: | ---: | ---: |
+| Lexical only | 136/180 | 22/60 | 0 | 0 |
+| All eligible candidates encoded | 133/180 | 19/60 | 0 | 88 |
+| Selective 0.5B | **141/180** | **27/60** | 0 | **45** |
+
+On the separate BANKING77 English routing task, a 36.8 MB BGE-small encoder plus an int8 head scored 2,706/3,080 top-1. This benchmark measures queue selection only. A 16-process SQLite test recorded one receipt and 799 duplicates for 800 submissions on one ticket. See [results](RESULTS.md) for protocols and limitations.
+
+## What should we train next?
+
+Of the 33 missed refunds, **20** reached the embedding classifier, **7** stopped at the lexical classifier and **6** stopped before classification. With routing fixed, even perfect embedding decisions could recover at most 20 of those misses. Run `python -m scripts.adaptation` to reproduce this analysis.
+
+The [small-model adaptation plan](docs/small-model-adaptation.md) starts with new, independently labeled bilingual data and a stronger frozen-encoder baseline. We then plan to compare task-specific LoRA tuning of the 0.5B encoder and distillation into a smaller bilingual encoder. These are future experiments. The deciding question is whether refund recall improves on fresh data at the same false-proposal and CPU budgets. Tool permissions stay with the host.
+
+## Check the evidence
+
+```sh
+python -m llmguard samples
+python -m llmguard replay --strict
+python -m llmguard routing
+python -m llmguard verify evidence/stress.json
+python -m scripts.clarifications
+python -m scripts.acceptance --stress
+```
+
+The last three commands use the source distribution. The wheel includes the fitted classifiers, traces and report assets. External model runtimes and weights are optional and distributed separately. Legacy text screening remains available as an independent interface. See [trust boundaries](SECURITY.md).

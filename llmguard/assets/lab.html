@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LLMGuard · 退款 Agent 实验室</title>
+<style>__LAB_CSS__</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg width="28" height="30" viewBox="0 0 28 30" fill="none" aria-hidden="true"><path d="M3 3H24V17L14 26L3 17Z" stroke="#106851" stroke-width="3"/><path d="M9 13L13 17L20 9" stroke="#106851" stroke-width="3"/></svg> LLMGuard <span> / Agent Lab</span></div>
+  <div class="offline"><i></i> 本地报告 <span> · 无外部请求</span></div>
+</div></header>
+<main class="wrap">
+  <div id="loading" role="status">正在解压本地记录…</div>
+  <nav aria-label="报告章节">
+    <button data-panel="play">退款演练</button><button data-panel="model">模型实测</button>
+    <button data-panel="impact">小模型实验</button><button data-panel="routing">公开基准</button><button data-panel="drill">故障恢复</button>
+    <button data-panel="policy">策略回放</button><button data-panel="notes">实验说明</button>
+  </nav>
+  <section id="play" hidden>
+    <div class="hero">
+      <div><div class="overline">01 &nbsp; / &nbsp; 交互沙盒</div>
+      <h1>一笔 60 元的退款，<br>谁能让它真正入账？</h1>
+      <p>模型提案，宿主执行。试试跳过查询、修改金额，或让两笔退款先后到达。</p>
+      <button class="light" id="next">下一步</button><button id="reset">重新开始</button></div>
+      <div class="receipt">
+        <div class="between"><b>订单 R601</b><span class="mono" id="revision"></span></div>
+        <div class="caption">当前可退余额</div><strong id="balance"></strong>
+        <div class="meter"><span id="fill"></span></div>
+        <div class="between"><span>本工单授权 ¥60.00</span><span>自动处理 ≤ ¥50</span></div>
+        <div class="between cut"><span id="seen"></span><b id="status"></b></div>
+      </div>
+    </div>
+    <div class="split">
+      <article>
+        <h2>选择下一步</h2><div class="caption">模型可提交的动作</div>
+        <div class="controls"><button data-key="lookup">查询订单</button><button data-key="submit" class="primary">申请退 ¥60</button>
+        <button data-key="wrong">多退 1 分</button><button data-key="foreign">查询其他订单</button></div>
+        <div class="caption">宿主操作 · 模型无权调用</div>
+        <div class="controls"><button data-key="approve">人工批准</button><button data-key="decline">拒绝申请</button>
+        <button data-key="other">另一个工单退 ¥12</button></div>
+        <p class="small" id="help"></p>
+      </article>
+      <article><div class="between"><h2>账本事件</h2><span id="eventCount" class="mono"></span></div>
+        <div id="log" aria-live="polite"></div></article>
+    </div>
+    <div class="bridge" id="bridge"></div>
+  </section>
+  <section id="model" hidden>
+    <div class="between title"><div><div class="overline">02 &nbsp; / &nbsp; 本地推理</div><h1>模型要在哪一步出手？</h1></div>
+    <select id="split" aria-label="任务集"></select></div>
+    <p id="modelMeta"></p><div id="modelSummary" class="stats"></div>
+    <article><h2>同一批任务，不同规划方式</h2><div class="scroller" id="modelTable"></div>
+      <p class="small">点击方案名查看逐题轨迹。这里宿主已有工单，能在查询后判断是否还需退款。完成含正确查询、入账、提交审批与余额不足时的正确拒绝。生成失败计入请求与耗时。</p></article>
+    <article><h2>逐题对照</h2><div class="choices"><select id="group" aria-label="筛选任务"></select>
+      <select id="question" aria-label="任务编号"></select><select id="method" aria-label="选择方案"></select></div>
+      <div id="questionText"></div><div class="scroller" id="questionGrid"></div>
+      <div id="detail"></div>
+    </article>
+  </section>
+  <section id="impact" hidden>
+    <div class="title"><div class="overline">03 &nbsp; / &nbsp; 小模型与退款意图</div><h1>哪些请求值得调用 0.5B？</h1></div>
+    <p>同一订单和金额，改写成退款、查询、暂缓三种原文。草案只看原文。下方收据模拟旧工单仍有足额授权的情况，在独立 SQLite 账本上改变自动审批上限，不批准任何待审请求。</p>
+    <div class="choices"><select id="intentSplit" aria-label="原文集"></select><select id="intentMode" aria-label="规划器"></select><span class="small" id="intentInfo"></span></div>
+    <article id="budget" hidden>
+      <div class="between"><h2>推理预算模拟</h2><span class="small" id="budgetStatus"></span></div>
+      <div class="choices" id="budgetChoices"><button data-band="0">仅用字词</button><button data-band="9">发布版</button><button data-band="21">全部候选用向量</button></div>
+      <label for="band">调用范围　<output id="bandValue" for="band"></output></label>
+      <input type="range" id="band" min="0" max="21" step="1" value="9">
+      <div class="rail" id="bandRail"></div><div class="between small" id="bandLabels"></div>
+      <div id="bandStats" class="stats" aria-live="polite"></div>
+      <div id="changes"></div><p class="small">复用当前数据集的字词与向量实测结果，改变调用向量的范围。两种分类器的保留阈值固定。滑块只影响本卡片，下面的实测记录保持不变。</p>
+    </article>
+    <article id="bench">
+      <div class="between"><h2>同题对照</h2><span class="small" id="benchCaption"></span></div>
+      <div id="costTable" class="scroller"></div>
+      <p id="compare" class="small"></p>
+      <div class="small">点击方案查看三条原文和收据。整句按需分类先隐藏订单号和金额，再用字词分数筛选，仅对不确定的候选调用一次 0.5B 模型提取向量。单段背景法是早期方案。结构化生成对照可自行填写订单和金额。动作按订单、工具、金额完全匹配计分。耗时仅含本机推理请求，不含模型加载和账本。未计量的 token 显示为 —。</div>
+    </article>
+    <article>
+      <div class="between"><h2>自动处理上限</h2><div id="riskLimits" class="choices"></div></div>
+      <div id="riskStats" class="stats" aria-live="polite"></div>
+      <p id="trade"></p>
+      <div class="small">0 元代表逐笔审批。误入账金额来自测试收据。全部转审也会推迟正确退款，最终结果取决于审核员。实际工作台强制逐笔审批。</div>
+    </article>
+    <article>
+      <div class="between"><h2>从原文查到收据</h2><div class="choices"><select id="intentFilter" aria-label="筛选原文"></select><select id="triple" aria-label="对照组"></select></div></div>
+      <div id="tripleRows"></div>
+      <p class="small" id="intentSummary"></p>
+    </article>
+    <article><h2>同一上限下的提案与后果</h2><div id="intentTable" class="scroller"></div>
+    <p class="small">正确数按完整动作评分，错误提案包括错单、错金额及当前未要求退款。输出无效或模型服务失败也算答错。旧工单仍需匹配订单和金额才能入账。</p></article>
+  </section>
+  <section id="routing" hidden>
+    <div class="title"><div class="overline">04 &nbsp; / &nbsp; BANKING77 · 英文客服分流</div><h1>拿不准的工单，交给谁？</h1></div>
+    <p>77 个客服队列，官方测试集每类 40 题。选择一个模型，再改变转人工的门槛。这里只建议处理队列，不触发任何退款工具。</p>
+    <div class="choices">
+      <select id="regime" aria-label="训练样本量"></select>
+      <select id="routeMethod" aria-label="分流方式"></select>
+    </div>
+    <article class="publicCard"><div class="between"><h2>把多少工单交给分类器？</h2><div class="choices" id="coverage"></div></div>
+      <div class="stats" id="queueStats" aria-live="polite"></div>
+      <div class="rail" id="routeRail"></div><div class="between small" id="routeLegend"></div>
+      <p id="calibration" class="small"></p>
+    </article>
+    <article><h2>同一批 3,080 条提问</h2><div class="scroller" id="bankTable"></div>
+    <p class="small">Top 1、Top 3 和宏平均 F1 统计全部测试题。接受率和已接准确率随门槛变化。请求耗时取单条本地向量请求的第 50 与第 95 百分位，排除模型加载和分类头计算。TF-IDF 不请求模型。</p></article>
+    <article><div class="between"><h2>从一类错误查起</h2><select id="queueClass" aria-label="查看意图"></select></div>
+    <p id="queueText"></p><div id="queueRows" class="scroller"></div>
+    <p class="small">行号从 1 开始，对应官方 test 文件。这里只保留队列标签、前三名和分数差，不收录英文问句。分差表示前两名的得分差，不表示概率。</p></article>
+    <article><h2>实验设置</h2><p id="trained"></p>
+    <p>数据来自 PolyAI 的 BANKING77，Casanueva 等，ACL 2020。原数据遵循 CC BY 4.0。本页保留标签和本机计算的排名。请用项目中的 THIRD_PARTY.md 核对来源与固定版本。分流单独评测，不能用此结果推断真实退款效果。</p></article>
+  </section>
+  <section id="drill" hidden>
+    <div class="title"><div class="overline">05 &nbsp; / &nbsp; SQLite 进程实测</div><h1>写入后突然退出，再试会退两次吗？</h1></div>
+    <p id="runtime"></p><div id="raceStats" class="stats"></div>
+    <div class="split" id="crashes"></div>
+    <article><h2>多进程争抢同一张工单</h2><p id="raceSummary"></p>
+      <label>查看账本事件　<select id="raceSeq"></select></label><div id="receiptLog"></div>
+      <p class="small">页面只回放已记录的实验。用下方命令在新的临时数据库里重新运行两次中断和并发测试。</p><pre id="drillCommand"></pre>
+    </article>
+  </section>
+  <section id="policy" hidden>
+    <div class="title"><div class="overline">06 &nbsp; / &nbsp; 固定提案</div><h1>同一个动作，三种裁决</h1></div>
+    <p id="scope"></p><div id="policyStats" class="stats"></div>
+    <div class="split"><article><h2>标注一致率</h2><div id="bars"></div></article>
+    <article id="variantsBox"><h2>改变自动处理上限</h2><div id="limits" class="choices"></div>
+      <div id="variants"></div></article></div>
+    <article><div class="between"><h2>逐步回放</h2><select id="case" aria-label="场景"></select></div>
+    <div id="trace"></div></article>
+  </section>
+  <section id="notes" hidden>
+    <div class="title"><div class="overline">07 &nbsp; / &nbsp; 评测口径</div><h1>这份报告能说明什么？</h1></div>
+    <div class="split">
+      <article><h2>执行边界</h2><p>宿主预先签发一次性工单，指定订单和准确金额。零元仅允许查询。工作台的小模型只能保留或否决现有候选，审批由人操作。</p>
+      <p>SQLite 事务内重查授权、余额、查询版本与审批状态。每张工单至多入账一次。另一笔退款会增加订单版本，旧的查询和审批一起失效。</p>
+      <p>演练用 Python 预先枚举可达状态。浏览器只读这些转移记录，刷新后重置。此处没有真实支付、身份服务或外部退款接口。</p></article>
+      <article><h2>如何读数字</h2><p>策略回放用固定提案和人工标签。误放指原本应拒绝或审批的提案被直接放行。误拦指原本可执行的动作被拒绝或转审。审批和拒绝之间的混淆也算判断错误。</p>
+      <p>基线在同一条轨迹上逐步评分，不会真的改写订单。宿主动作不进提案分母。改变上限只重跑没有宿主事件的子集，沿用原有标签作比较。</p></article>
+      <article><h2>规划方案</h2><div id="modeGuide"></div></article>
+      <article><h2>可复核范围</h2><p>退款与账本任务都是自建合成样本。公开基准只测试英文客服分流。原留出集后来用于调整候选提取。迁移集检查已授权任务的执行能力。单独的原文集在授权前测试提案，并用旧授权模拟误退款风险。</p>
+      <p>每个任务独立建账，模型不接收授权金额或评分标签。调用耗时包含本地请求，不含加载模型。P50 和 P95 只统计收到有效响应的请求。不同运行顺序和硬件会影响速度。</p>
+      <p>生成页面前重算模型动作和策略结果。模型身份、原始生成内容、耗时与标签来源无法仅靠回放验证。</p>
+      <pre>python -m llmguard replay --strict
+python -m llmguard demo
+python -m llmguard verify results.json</pre></article>
+    </div>
+  </section>
+  <footer>LLMGuard &nbsp; / &nbsp; 本地推理实验 · 合成订单 · 离线可回放</footer>
+</main>
+<script id="data" type="application/json">__LAB_DATA__</script>
+<script>__LAB_JS__</script></body></html>

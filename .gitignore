@@ -1,0 +1,83 @@
+# Ignore log files and database
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Ignore Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Reports
+reports/
+output/
+*.html
+!llmguard/assets/*.html
+!docs/project-card.html
+*.gguf
+*.npz
+*.parquet
+*.whl
+.ruff_cache/
+.mypy_cache/
+coverage.xml
+*.sqlite-wal
+*.sqlite-shm
+
+# Environment variables
+.env
+.env.local
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Distribution
+dist/
+build/
+
+# Cache
+.cache/
+
+# OS
+.DS_Store
+Thumbs.db
+dist-*/
+*.db-wal
+*.db-shm
+*.db-journal
+.playwright-cli/
+evidence/holdout-2.json
