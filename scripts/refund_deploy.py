@@ -241,6 +241,7 @@ if __name__ == "__main__":
     arguments(p)
     p.add_argument("--lock", type=Path, default=FROZEN)
     p.add_argument("--report", type=Path, default=RESULT)
+    p.add_argument("--raw-dir", type=Path)
     args = p.parse_args()
     if args.step == "freeze":
         obj = freeze(args.cpu, args.base)
@@ -250,7 +251,7 @@ if __name__ == "__main__":
         if args.step == "evaluate":
             from scripts.refund_live import evaluate
 
-            evaluate(args.cpu, args.base, args.server, args.lock, args.report)
+            evaluate(args.cpu, args.base, args.server, args.lock, args.report, args.raw_dir)
         for mode, result in audit(args.lock, args.report).items():
             for split in groups():
                 print(mode, split, result[split]["all"])

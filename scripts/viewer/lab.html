@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LLMGuard · 退款意图实验室</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg viewBox="0 0 32 36" width="28" height="32" fill="none" aria-hidden="true"><path d="M3 4H29V21L16 32L3 21Z" stroke="currentColor" stroke-width="3"/><path d="M10 16L15 21L23 12" stroke="currentColor" stroke-width="3"/></svg>LLMGuard</div>
+  <span class="product">退款意图实验室</span><span class="badge">离线回放 · 只读</span>
+</div></header>
+<main class="wrap">
+<section class="intro">
+  <div><h1>同一笔退款，客户改口了怎么办？</h1>
+  <p>看五条推理路径如何处理同一条消息。模型只能保留或否决候选，所有操作均不入账。</p></div>
+  <div id="splits" class="toggle" role="group" aria-label="评测分区">
+    <button data-s="context">常规测试 <b>256</b></button><button data-s="edge">压力测试 <b>96</b></button>
+  </div>
+</section>
+<div class="layout">
+<section class="panel bench">
+  <div class="panelhead"><h2>五种策略的取舍</h2><span id="count"></span></div>
+  <div class="metrics" id="metrics"></div>
+  <div class="matrix" id="matrix" role="group" aria-label="选择策略"></div>
+  <details class="explain"><summary>五种策略有什么区别？</summary>
+    <p>原 Q8 用蒸馏学生筛选，再由本地编码器复核。保守策略遇到退款请求后的不明确补充会转人工。</p>
+    <p>在保守策略上，换学生会分别分析全文和末句，改末句会让简短的确认、催办或致谢继续接受 Q8 复核。组合策略同时启用两项改动。</p>
+  </details>
+  <p id="comparison" class="note"></p>
+  <div class="details"><div class="panelhead"><h3>这条策略在哪里漏提？</h3><span id="missN"></span></div>
+  <div id="loss"></div><div id="legend" role="group" aria-label="按漏提环节查看案例"></div>
+  <p class="hint">点选环节查看漏提原文，再点一次看下一条。</p></div>
+</section>
+<section class="panel specimen">
+  <div class="panelhead"><h2>逐条复盘</h2><span id="position"></span></div>
+  <div id="presets" class="presets" role="group" aria-label="典型案例">
+    <button data-id="SNZ001-1">确认后找回</button><button data-id="SNZ026-2">改口叫停</button><button data-id="SXEZ001-3">转述误提</button><button data-id="miss">仍有漏提</button>
+  </div>
+  <div class="nav">
+    <select id="lang" aria-label="语言"><option value="zh">中文</option><option value="en">英文</option></select>
+    <select id="orders" aria-label="订单消息"></select>
+    <button id="prev" aria-label="上一组">‹</button><button id="next" aria-label="下一组">›</button>
+  </div>
+  <div class="toggle variants" id="variants" role="group" aria-label="切换同一订单的意图"></div>
+  <div class="message"><div class="panelhead"><span id="key"></span><strong id="truth"></strong></div><blockquote id="text"></blockquote>
+    <details><summary>查看遮盖后的消息</summary><p id="masked"></p></details>
+  </div>
+  <div id="decisions" role="group" aria-label="逐条策略对照"></div>
+  <div id="trace" aria-live="polite"></div>
+</section></div>
+<section class="guide">
+  <div><h3>如何读这些数字</h3><p id="method"></p></div>
+  <div><h3>哪些成本没算进去</h3><p id="timing"></p></div>
+  <div><h3>边界与复核</h3><p>使用合成消息和预先锁定的阈值。零次误提不能证明线上无风险。此页只重放本机实测记录，不执行模型、审批或支付。</p></div>
+</section>
+<footer><span>Qwen3-Embedding-0.6B　/　LoRA · Q8_0　/　CPU × 2</span><code>python -m scripts.refund_trial</code><span id="digest"></span></footer>
+</main>
+<script type="application/json" id="payload">/*DATA*/</script>
+<script>/*JS*/</script>
+</body></html>

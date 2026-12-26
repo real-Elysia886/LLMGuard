@@ -29,6 +29,9 @@ jobs:
           mypy llmguard
           node --check llmguard/assets/lab.js
           node --check llmguard/assets/workbench.js
+          node --check scripts/viewer/lab.js
+          python -m scripts.refund_report
+          python -m scripts.refund_recheck
           python -m scripts.acceptance
           python -m scripts.clarifications
           python -m build --wheel

@@ -12,8 +12,9 @@ from scripts.refund_policy import preview
 from scripts.refund_q8 import predict, runtime
 
 
-def evaluate(cpu, base, server, path, output):
-    if output.exists():
+def evaluate(cpu, base, server, path, output, raw_dir=None):
+    raw = (raw_dir or cpu) / ("raw-" + output.name)
+    if output.exists() or raw.exists():
         raise FileExistsError("choose a new report path")
     lock = read(path)
     validate(lock)
@@ -53,6 +54,6 @@ def evaluate(cpu, base, server, path, output):
             print("Finished", split, flush=True)
         stats = encoder.stats
     record = dict(lock=sha(path), runtime=stats, live=live)
-    write(cpu / ("raw-" + output.name), record)
+    write(raw, record)
     record["summary"] = summarize(lock, live)
     write(output, record)

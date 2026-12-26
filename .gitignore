@@ -45,6 +45,7 @@ output/
 *.html
 !llmguard/assets/*.html
 !docs/project-card.html
+!scripts/viewer/lab.html
 *.gguf
 *.npz
 *.parquet

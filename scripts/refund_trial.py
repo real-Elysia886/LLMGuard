@@ -77,12 +77,18 @@ def replay(items, mode, trace, ref, lock):
     lengths = ref["lengths"] | lock["lengths"]
     for r in items:
         row = trace[r.key]
+
+        def tokens(text, item=r):
+            if text != item.text:
+                raise ValueError("masked input changed")
+            return range(lengths[item.key])
+
         expected = route(
             r.message,
             mode,
             ref,
             lock["model"],
-            lambda _, key=r.key: range(lengths[key]),
+            tokens,
             lambda _, result=row: result.get("teacher"),
         )
         if (
@@ -166,8 +172,8 @@ def verify(path=LOCK, output=REPORT):
     return result
 
 
-def evaluate(cpu, base, server, path, output):
-    raw = cpu / ("raw-" + output.name)
+def evaluate(cpu, base, server, path, output, raw_dir=None):
+    raw = (raw_dir or cpu) / ("raw-" + output.name)
     if output.exists() or raw.exists():
         raise FileExistsError("choose a new output")
     lock = read(path)
@@ -222,6 +228,7 @@ if __name__ == "__main__":
     p.add_argument("--model", default=NEW, type=Path)
     p.add_argument("--lock", default=LOCK, type=Path)
     p.add_argument("--output", default=REPORT, type=Path)
+    p.add_argument("--raw-dir", type=Path)
     args = p.parse_args()
     if args.stage == "freeze":
         obj = freeze(args.model, args.base)
@@ -229,7 +236,7 @@ if __name__ == "__main__":
         print("Locked", obj["data"], obj["model"]["screen"])
     else:
         if args.stage == "evaluate":
-            evaluate(args.cpu, args.base, args.server, args.lock, args.output)
+            evaluate(args.cpu, args.base, args.server, args.lock, args.output, args.raw_dir)
         summary = verify(args.lock, args.output)
         for mode, res in summary["results"].items():
             for s in SPLITS:
