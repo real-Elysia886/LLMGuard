@@ -1,0 +1,807 @@
+{
+  "notice": "Selection of 160 original English test utterances and label names from PolyAI BANKING77, Iñigo Casanueva et al. (2020). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ . https://huggingface.co/datasets/PolyAI/banking77",
+  "revision": "1846984189f2bc0ac51c6fc3a600fa9e1714e0c6",
+  "sha256": "1f40f777c33f0edfa6c530ff84fe2878db6490838c12d22d036f626948905341",
+  "rows": [
+    {
+      "row": 0,
+      "intent": "card_arrival",
+      "text": "How do I locate my card?"
+    },
+    {
+      "row": 1,
+      "intent": "card_arrival",
+      "text": "I still have not received my new card, I ordered over a week ago."
+    },
+    {
+      "row": 2,
+      "intent": "card_arrival",
+      "text": "I ordered a card but it has not arrived. Help please!"
+    },
+    {
+      "row": 3,
+      "intent": "card_arrival",
+      "text": "Is there a way to know when my card will arrive?"
+    },
+    {
+      "row": 4,
+      "intent": "card_arrival",
+      "text": "My card has not arrived yet."
+    },
+    {
+      "row": 5,
+      "intent": "card_arrival",
+      "text": "When will I get my card?"
+    },
+    {
+      "row": 6,
+      "intent": "card_arrival",
+      "text": "Do you know if there is a tracking number for the new card you sent me?"
+    },
+    {
+      "row": 7,
+      "intent": "card_arrival",
+      "text": "i have not received my card"
+    },
+    {
+      "row": 8,
+      "intent": "card_arrival",
+      "text": "still waiting on that card"
+    },
+    {
+      "row": 9,
+      "intent": "card_arrival",
+      "text": "Is it normal to have to wait over a week for my new card?"
+    },
+    {
+      "row": 10,
+      "intent": "card_arrival",
+      "text": "How do I track my card?"
+    },
+    {
+      "row": 11,
+      "intent": "card_arrival",
+      "text": "How long does a card delivery take?"
+    },
+    {
+      "row": 12,
+      "intent": "card_arrival",
+      "text": "I still don't have my card after 2 weeks.  What should I do?"
+    },
+    {
+      "row": 13,
+      "intent": "card_arrival",
+      "text": "still waiting on my new card"
+    },
+    {
+      "row": 14,
+      "intent": "card_arrival",
+      "text": "I am still waiting for my card after 1 week.  Is this ok?"
+    },
+    {
+      "row": 15,
+      "intent": "card_arrival",
+      "text": "I have been waiting longer than expected for my bank card, could you provide information on when it will arrive?"
+    },
+    {
+      "row": 16,
+      "intent": "card_arrival",
+      "text": "I've been waiting longer than expected for my card."
+    },
+    {
+      "row": 17,
+      "intent": "card_arrival",
+      "text": "Why hasn't my card been delivered?"
+    },
+    {
+      "row": 18,
+      "intent": "card_arrival",
+      "text": "Where is my new card? I have been waiting a week!"
+    },
+    {
+      "row": 19,
+      "intent": "card_arrival",
+      "text": "My card still hasn't arrived after 2 weeks. Is it lost?"
+    },
+    {
+      "row": 20,
+      "intent": "card_arrival",
+      "text": "I did not get my card yet, is it lost?"
+    },
+    {
+      "row": 21,
+      "intent": "card_arrival",
+      "text": "Status of the card I ordered."
+    },
+    {
+      "row": 22,
+      "intent": "card_arrival",
+      "text": "How long should my new card take to arrive?"
+    },
+    {
+      "row": 23,
+      "intent": "card_arrival",
+      "text": "I ordered my card 2 weeks ago and it still isn't here? What do I do?"
+    },
+    {
+      "row": 24,
+      "intent": "card_arrival",
+      "text": "My card has not arrived yet, where is it?"
+    },
+    {
+      "row": 25,
+      "intent": "card_arrival",
+      "text": "What is the tracking number for my card that was mailed?"
+    },
+    {
+      "row": 26,
+      "intent": "card_arrival",
+      "text": "I think something went wrong with my card delivery as I haven't received it yet."
+    },
+    {
+      "row": 27,
+      "intent": "card_arrival",
+      "text": "I'm still waiting for delivery of my new card, why is it taking so long?"
+    },
+    {
+      "row": 28,
+      "intent": "card_arrival",
+      "text": "I ordered a card a week ago, and it's still not here. What do I do?"
+    },
+    {
+      "row": 29,
+      "intent": "card_arrival",
+      "text": "i want to track the card you sent"
+    },
+    {
+      "row": 30,
+      "intent": "card_arrival",
+      "text": "My card hasn't arrived yet."
+    },
+    {
+      "row": 31,
+      "intent": "card_arrival",
+      "text": "I was expecting my new card and am wondering why I haven't received it yet?"
+    },
+    {
+      "row": 32,
+      "intent": "card_arrival",
+      "text": "How do I know when my card will arrive?"
+    },
+    {
+      "row": 33,
+      "intent": "card_arrival",
+      "text": "I'm still waiting on my card to be delivered."
+    },
+    {
+      "row": 34,
+      "intent": "card_arrival",
+      "text": "Does the card you sent have a way to track to it?"
+    },
+    {
+      "row": 35,
+      "intent": "card_arrival",
+      "text": "I ordered a card and I still haven't received it. It's been two weeks. What can I do?"
+    },
+    {
+      "row": 36,
+      "intent": "card_arrival",
+      "text": "I'm starting to think my card is lost because it still hasn't arrived, can you help?"
+    },
+    {
+      "row": 37,
+      "intent": "card_arrival",
+      "text": "Is there tracking info available?"
+    },
+    {
+      "row": 38,
+      "intent": "card_arrival",
+      "text": "What is the tracking number for the card you sent?"
+    },
+    {
+      "row": 39,
+      "intent": "card_arrival",
+      "text": "Where is the tracking number for the card you sent me?"
+    },
+    {
+      "row": 1080,
+      "intent": "card_payment_not_recognised",
+      "text": "I have a strange payment in my statement"
+    },
+    {
+      "row": 1081,
+      "intent": "card_payment_not_recognised",
+      "text": "There is a charge on my card that I did not make"
+    },
+    {
+      "row": 1082,
+      "intent": "card_payment_not_recognised",
+      "text": "I saw a payment i did not do"
+    },
+    {
+      "row": 1083,
+      "intent": "card_payment_not_recognised",
+      "text": "There is a payment that is not mine in the app.  Please advise/"
+    },
+    {
+      "row": 1084,
+      "intent": "card_payment_not_recognised",
+      "text": "An unauthorized payment is in my app"
+    },
+    {
+      "row": 1085,
+      "intent": "card_payment_not_recognised",
+      "text": "I did not make this card payment."
+    },
+    {
+      "row": 1086,
+      "intent": "card_payment_not_recognised",
+      "text": "What should I do if I see a payment I didn't make?"
+    },
+    {
+      "row": 1087,
+      "intent": "card_payment_not_recognised",
+      "text": "I found an unauthorized card payment"
+    },
+    {
+      "row": 1088,
+      "intent": "card_payment_not_recognised",
+      "text": "there is a transaction on my account that i didnt make"
+    },
+    {
+      "row": 1089,
+      "intent": "card_payment_not_recognised",
+      "text": "I don't recall making that payment?"
+    },
+    {
+      "row": 1090,
+      "intent": "card_payment_not_recognised",
+      "text": "There are some payments with my card that I don't know where they are coming from. Just checked today and it's been since a couple days as well! What to I do? Can I revert this retrospectively? My card needs to be frozen immediately as well!"
+    },
+    {
+      "row": 1091,
+      "intent": "card_payment_not_recognised",
+      "text": "Has someone accessed my card there are payments I did not make that are showing up on the app."
+    },
+    {
+      "row": 1092,
+      "intent": "card_payment_not_recognised",
+      "text": "There are some strange charges on my card that I didn't make from a few days ago.  Is my card stolen and if so should I cancel it?  Will I get refunded the charges?"
+    },
+    {
+      "row": 1093,
+      "intent": "card_payment_not_recognised",
+      "text": "Why would there be a payment on my account I don't recognize?"
+    },
+    {
+      "row": 1094,
+      "intent": "card_payment_not_recognised",
+      "text": "I have a payment I didn't do"
+    },
+    {
+      "row": 1095,
+      "intent": "card_payment_not_recognised",
+      "text": "There is a payment that is not mine."
+    },
+    {
+      "row": 1096,
+      "intent": "card_payment_not_recognised",
+      "text": "Can you freeze my account?  I just saw there are transactions on my account that I don't recognize.  How can I fix this?"
+    },
+    {
+      "row": 1097,
+      "intent": "card_payment_not_recognised",
+      "text": "There is a card payment I do not recognise."
+    },
+    {
+      "row": 1098,
+      "intent": "card_payment_not_recognised",
+      "text": "I don't recognise a card payment"
+    },
+    {
+      "row": 1099,
+      "intent": "card_payment_not_recognised",
+      "text": "Payment i did not do"
+    },
+    {
+      "row": 1100,
+      "intent": "card_payment_not_recognised",
+      "text": "Please put a freeze on my card,  I am worried there has been some payments on it and I don't know what for."
+    },
+    {
+      "row": 1101,
+      "intent": "card_payment_not_recognised",
+      "text": "I think my statement has a fraudulent charge"
+    },
+    {
+      "row": 1102,
+      "intent": "card_payment_not_recognised",
+      "text": "I'm concerned about a payment that has recently been made on my card.  I do not recognize the name that the transaction went to, can you help me?"
+    },
+    {
+      "row": 1103,
+      "intent": "card_payment_not_recognised",
+      "text": "What should I do to get transactions off of my account if I didn't make them?  My card must have been compromised and I need to freeze it asap!"
+    },
+    {
+      "row": 1104,
+      "intent": "card_payment_not_recognised",
+      "text": "I have a payment listed in error."
+    },
+    {
+      "row": 1105,
+      "intent": "card_payment_not_recognised",
+      "text": "What can I do about some payments on my card I didn't make.  Please put a freeze on my card till we can figure this out."
+    },
+    {
+      "row": 1106,
+      "intent": "card_payment_not_recognised",
+      "text": "I'm not familiar with a card payment."
+    },
+    {
+      "row": 1107,
+      "intent": "card_payment_not_recognised",
+      "text": "I have an unauthorized transaction on my statement"
+    },
+    {
+      "row": 1108,
+      "intent": "card_payment_not_recognised",
+      "text": "There is a payment in the App that is not mine."
+    },
+    {
+      "row": 1109,
+      "intent": "card_payment_not_recognised",
+      "text": "I don't know where this transaction came from?"
+    },
+    {
+      "row": 1110,
+      "intent": "card_payment_not_recognised",
+      "text": "I see a charge on my account that I don't recall making. I feel like my account may have been compromised."
+    },
+    {
+      "row": 1111,
+      "intent": "card_payment_not_recognised",
+      "text": "I know I didn't make this payment showing up on my card, I don't remember this person at all."
+    },
+    {
+      "row": 1112,
+      "intent": "card_payment_not_recognised",
+      "text": "Somebody used my card to make a purchase"
+    },
+    {
+      "row": 1113,
+      "intent": "card_payment_not_recognised",
+      "text": "There's a recent charge on my card that I know I didn't make because I've never seen the name before. Can we investigate this?"
+    },
+    {
+      "row": 1114,
+      "intent": "card_payment_not_recognised",
+      "text": "Some of my card payments look different than where I purchased products from. Why is that?"
+    },
+    {
+      "row": 1115,
+      "intent": "card_payment_not_recognised",
+      "text": "There is a strange payment on my statement. What should I do?"
+    },
+    {
+      "row": 1116,
+      "intent": "card_payment_not_recognised",
+      "text": "I think there has been a purchase made that wasn't by me."
+    },
+    {
+      "row": 1117,
+      "intent": "card_payment_not_recognised",
+      "text": "There is a fraudulent charge on my statement."
+    },
+    {
+      "row": 1118,
+      "intent": "card_payment_not_recognised",
+      "text": "What is the payment in my account that I did not do?"
+    },
+    {
+      "row": 1119,
+      "intent": "card_payment_not_recognised",
+      "text": "In my statement there is a payment that is I do not recognize"
+    },
+    {
+      "row": 1680,
+      "intent": "request_refund",
+      "text": "Hello- It is urgent I get a refund on this product. The merchant has not been helpful, what can I do now to get this resolved ASAP?"
+    },
+    {
+      "row": 1681,
+      "intent": "request_refund",
+      "text": "Can I receive a refund for my item?"
+    },
+    {
+      "row": 1682,
+      "intent": "request_refund",
+      "text": "Get an item refund"
+    },
+    {
+      "row": 1683,
+      "intent": "request_refund",
+      "text": "Would I be able to get a refund for something I bought?"
+    },
+    {
+      "row": 1684,
+      "intent": "request_refund",
+      "text": "I need to do a refund"
+    },
+    {
+      "row": 1685,
+      "intent": "request_refund",
+      "text": "I need a refund on an item I have not received.  Am I able to simply cancel the payment?  I don't know how to do this."
+    },
+    {
+      "row": 1686,
+      "intent": "request_refund",
+      "text": "I would like a refund for something I bought"
+    },
+    {
+      "row": 1687,
+      "intent": "request_refund",
+      "text": "I want to return an item."
+    },
+    {
+      "row": 1688,
+      "intent": "request_refund",
+      "text": "Can I have a refund?"
+    },
+    {
+      "row": 1689,
+      "intent": "request_refund",
+      "text": "I wasn't charged the correct amount for an item I purchased, how can I fix this?"
+    },
+    {
+      "row": 1690,
+      "intent": "request_refund",
+      "text": "Hi there! I need to cancel an order I recently made and start processing a refund. Can you please help me with this and set up the refund as soon as possible? It's very urgent."
+    },
+    {
+      "row": 1691,
+      "intent": "request_refund",
+      "text": "Please stop my purchase."
+    },
+    {
+      "row": 1692,
+      "intent": "request_refund",
+      "text": "I want a refund because my package has been taking too long to arrive. How do I go about doing that?"
+    },
+    {
+      "row": 1693,
+      "intent": "request_refund",
+      "text": "How do I apply for a refund?"
+    },
+    {
+      "row": 1694,
+      "intent": "request_refund",
+      "text": "Can I have an item refunded?"
+    },
+    {
+      "row": 1695,
+      "intent": "request_refund",
+      "text": "I ordered something ages ago online but it's simply not arriving. I've got enough! Give me back my money, I'm not paying these people."
+    },
+    {
+      "row": 1696,
+      "intent": "request_refund",
+      "text": "What do I need to do to get a refund?"
+    },
+    {
+      "row": 1697,
+      "intent": "request_refund",
+      "text": "I need a refund?"
+    },
+    {
+      "row": 1698,
+      "intent": "request_refund",
+      "text": "I am unhappy with my purchase, how do I cancel the order?"
+    },
+    {
+      "row": 1699,
+      "intent": "request_refund",
+      "text": "I bought something but now I would like a refund. How do I do that?"
+    },
+    {
+      "row": 1700,
+      "intent": "request_refund",
+      "text": "How do I get refunded?"
+    },
+    {
+      "row": 1701,
+      "intent": "request_refund",
+      "text": "Can you cancel my purchase?"
+    },
+    {
+      "row": 1702,
+      "intent": "request_refund",
+      "text": "How do I cancel a previous purchase"
+    },
+    {
+      "row": 1703,
+      "intent": "request_refund",
+      "text": "I would appreciate it if I could get an item refunded"
+    },
+    {
+      "row": 1704,
+      "intent": "request_refund",
+      "text": "How do I claim a refund?"
+    },
+    {
+      "row": 1705,
+      "intent": "request_refund",
+      "text": "I don't want the item, I bought it on accident, can I get a refund?"
+    },
+    {
+      "row": 1706,
+      "intent": "request_refund",
+      "text": "Hello I changed my mind and really need a refund on one of things I bought recently. Can you please cancel the transaction and get my money back. Please it's urgent."
+    },
+    {
+      "row": 1707,
+      "intent": "request_refund",
+      "text": "I would like a refund on one of your products that has been sold to me"
+    },
+    {
+      "row": 1708,
+      "intent": "request_refund",
+      "text": "I am not Happy with this product can i get a refund?"
+    },
+    {
+      "row": 1709,
+      "intent": "request_refund",
+      "text": "I want this amount reversed out of my account."
+    },
+    {
+      "row": 1710,
+      "intent": "request_refund",
+      "text": "Hello! I recently made a purchase and I'm needing to cancel my order and process a refund as soon as possible."
+    },
+    {
+      "row": 1711,
+      "intent": "request_refund",
+      "text": "I want to reverse a purchase. Can I cancel it?"
+    },
+    {
+      "row": 1712,
+      "intent": "request_refund",
+      "text": "I am chatting about an order from a long while back.  I never got it to this day and am deeply upset by this!  I want all of my money back!  I just can not accept paying for something I never got."
+    },
+    {
+      "row": 1713,
+      "intent": "request_refund",
+      "text": "I bought this item and was charged the wrong amount can I get a refund?"
+    },
+    {
+      "row": 1714,
+      "intent": "request_refund",
+      "text": "I would like to cancel a payment. I purchased something several days ago and i still have not received it."
+    },
+    {
+      "row": 1715,
+      "intent": "request_refund",
+      "text": "What's the refund process?"
+    },
+    {
+      "row": 1716,
+      "intent": "request_refund",
+      "text": "I want a refund for my purchase"
+    },
+    {
+      "row": 1717,
+      "intent": "request_refund",
+      "text": "How can I process a refund for something I purchased?"
+    },
+    {
+      "row": 1718,
+      "intent": "request_refund",
+      "text": "I want to get an item refunded"
+    },
+    {
+      "row": 1719,
+      "intent": "request_refund",
+      "text": "I need to cancel a purchase I made."
+    },
+    {
+      "row": 2680,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "I made a transfer a few hours ago from a UK banking account.  I do not yet see the transfer.  Please check on this for me."
+    },
+    {
+      "row": 2681,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "the balance on my account didnt change when i transferred money"
+    },
+    {
+      "row": 2682,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "How long will it take for my transferred money to show up?"
+    },
+    {
+      "row": 2683,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "Why didn't my balance change after I transferred some money?"
+    },
+    {
+      "row": 2684,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "When will my balance update after a transfer?"
+    },
+    {
+      "row": 2685,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "How long does it take for an international transfer into my account?"
+    },
+    {
+      "row": 2686,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "The amount of time that transfers usually take from a UK account is what?I just completed a transfer and it is not showing up at all. I'm wondering at this point if everything is actually okay."
+    },
+    {
+      "row": 2687,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "When will my transfer be available in my account."
+    },
+    {
+      "row": 2688,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "I didn't get the money I transferred"
+    },
+    {
+      "row": 2689,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "I just completed a bank transfer and the balance didn't update"
+    },
+    {
+      "row": 2690,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "I transferred some money but I think it has gotten lost somewhere."
+    },
+    {
+      "row": 2691,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "How long does a UK transfer take?"
+    },
+    {
+      "row": 2692,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "Hello I made a bank transfer couple hours ago from my UK account but it doesn't show up yet. Can you please check if everything is alright with it?"
+    },
+    {
+      "row": 2693,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "I made a transfer and am still waiting."
+    },
+    {
+      "row": 2694,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "I made an out of country transfer and it hasn't went through yet."
+    },
+    {
+      "row": 2695,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "After the transfer, the balance did not update."
+    },
+    {
+      "row": 2696,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "Could you please check one of my transfer which i made few hours ago from my UK bank account, as its not showing yet."
+    },
+    {
+      "row": 2697,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "I had cash transferred but the balance did not change."
+    },
+    {
+      "row": 2698,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "I can't see my latest bank transfer"
+    },
+    {
+      "row": 2699,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "My bank transfer is still not showing up in my account."
+    },
+    {
+      "row": 2700,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "I made a transfer and it doesnt' show up in my account."
+    },
+    {
+      "row": 2701,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "I transferred some money but it is yet to arrive."
+    },
+    {
+      "row": 2702,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "Why is my balance the same?  I processed a transfer."
+    },
+    {
+      "row": 2703,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "Why don't I have my transfer?"
+    },
+    {
+      "row": 2704,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "Why isn't the transfer on my account showing up?"
+    },
+    {
+      "row": 2705,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "The  money I transferred does not show in the balance."
+    },
+    {
+      "row": 2706,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "I have completed a transfer but it is not showing up."
+    },
+    {
+      "row": 2707,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "I did a transfer to my account but it doesn't show up"
+    },
+    {
+      "row": 2708,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "How long until my transfer will be available to me"
+    },
+    {
+      "row": 2709,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "Why doesn't it show that I did a balance transfer?"
+    },
+    {
+      "row": 2710,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "I made a bank transfer a couple of hours ago from my UK account.  It hasn't appeared, can you check to make sure it went through?"
+    },
+    {
+      "row": 2711,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "My transfer is pending."
+    },
+    {
+      "row": 2712,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "Hey, I try to make a bank transfer from my UK account a few hours ago, but it haven't show up yet. Please check my account to make sure everything alright with it?"
+    },
+    {
+      "row": 2713,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "Where is my transfer from [country]?"
+    },
+    {
+      "row": 2714,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "I made a bank transfer and my account balance did not show it."
+    },
+    {
+      "row": 2715,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "Where is my money? I transfered it and it isn't in my account."
+    },
+    {
+      "row": 2716,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "I need to know the time frame that is typical for a transfer from a UK account. I just made a transfer and it doesn't appear. I want to make sure everything is okay."
+    },
+    {
+      "row": 2717,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "Why doesn't my balance reflect my transfer"
+    },
+    {
+      "row": 2718,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "My account balance has not gone up even though I just transferred money into it"
+    },
+    {
+      "row": 2719,
+      "intent": "balance_not_updated_after_bank_transfer",
+      "text": "When will I see my new balance after making my bank transfer?"
+    }
+  ]
+}

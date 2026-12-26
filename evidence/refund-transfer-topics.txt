@@ -1,0 +1,34 @@
+# train
+租来的手推车|rental cart|轮子卡住了|the wheels jammed
+琴房|practice room|大门上了锁|the door was locked
+咖啡券|coffee voucher|扫码没反应|the code failed
+酿造体验|brewing class|老师没来|the instructor was absent
+烤箱托盘|oven tray|尺寸不对|the size was wrong
+洗衣柜|laundry locker|柜门打不开|the latch failed
+山地车|mountain bike|车胎漏气|the tire went flat
+语言课程|language course|课堂没有声音|there was no audio
+借阅卡|library pass|系统多收费了|I was overcharged
+花篮|flower basket|少了丝带|the ribbon was missing
+陶艺工具|clay tools|包裹是空的|the box was empty
+编曲课|arranging class|教室漏雨|the ceiling leaked
+划船项目|boat rental|船桨坏了|the paddle broke
+果酱礼盒|jam hamper|瓶盖破了|the lid was damaged
+背包寄存|bag storage|机器离线|the machine was offline
+健身房|gym booking|场馆停电|the building lost power
+展厅通票|gallery ticket|展区封闭|the gallery was closed
+包装服务|wrapping service|没有发包装袋|the bags never came
+礼服清洗|suit cleaning|衬里褪色|the lining faded
+滑雪教练|ski lesson|缆车故障|the lift broke down
+会议设备|conference kit|话筒没电|the mic was dead
+茶会席位|tea party|座位重复出售|my seat was double booked
+泳池手环|pool wristband|锁扣松了|the clasp came loose
+皮具护理|leather care|颜色变浅|the leather faded
+# dev
+灯具安装|lamp installation|工人缺席|no worker showed up
+烹饪讲座|cookery lecture|讲座延期|the event was postponed
+旧书订阅|book service|有缺页|pages were torn out
+寄养服务|pet boarding|没有空位|no places were available
+配镜服务|eyewear fitting|镜片划伤|the lens got scratched
+露营炉|camp stove|点不着火|the burner failed
+节庆摆摊费|festival stall|摊位被占|my booth was occupied
+照片冲印|print service|相纸泛黄|the paper was yellow
