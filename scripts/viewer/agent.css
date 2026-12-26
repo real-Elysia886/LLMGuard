@@ -76,7 +76,14 @@ footer{border-top:1px solid var(--line);margin:26px 0 24px;padding-top:16px;flex
 #filters,#queueFilters{margin:16px 0}
 #item{flex:1}
 #highlighted,#playQuote{margin-top:10px;padding:12px 14px;line-height:1.75;border-radius:8px;background:var(--paper);overflow-wrap:anywhere}
-#trySelected{margin-top:14px}
+[hidden]{display:none!important}
+#itemActions,#routeFlow{margin-top:14px}
+#reviewFlow,#routeFlow{background:var(--dark);color:white}
+#linked{flex-shrink:0}
+#traceInput{margin-bottom:18px;overflow-wrap:anywhere}
+#traceInput p{margin:10px 0}
+#sourceMasked{padding:10px 12px;border-radius:6px;background:var(--pale)}
+@media(max-width:900px){#linked{flex-shrink:1}}
 #inbox{margin:14px 0;padding:12px 18px}
 #inboxLine{flex-wrap:wrap}
 #inboxIds{display:block;overflow-wrap:anywhere}

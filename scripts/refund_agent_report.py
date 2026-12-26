@@ -17,6 +17,8 @@ from scripts.refund_agent_isolation import ISOLATION
 from scripts.refund_context import _ACK, _CUES, DIM
 from scripts.refund_data import ROOT
 from scripts.refund_eval import read
+from scripts.refund_host_replay import ARCHIVE
+from scripts.refund_host_replay import verify as host_replay
 from scripts.refund_inbox_check import verify as check_inbox
 from scripts.refund_inquiries import MODEL, OUTPUT, holdout
 from scripts.refund_inquiries import verify as check_inquiries
@@ -130,6 +132,7 @@ def payload():
         isolated=read(ISOLATION)["scores"],
         diagnosis=verified["isolated"],
         review=review_data(),
+        host=dict(digest=sha(ARCHIVE), **host_replay()),
         portable=portable_student(),
         cuts=dict(combined=read(LOCK)["model"]["screen"], v3=read(MANIFEST)["screen"]),
     )

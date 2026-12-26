@@ -21,6 +21,9 @@ def test_snapshot_uses_the_delivery_list(tmp_path):
         "evidence/refund-agent-repeat.json.gz",
         "evidence/refund-inquiry-model.json",
         "evidence/refund-inbox.json",
+        "docs/refund-replay-goal.md",
+        "scripts/refund_host_replay.py",
+        "evidence/refund-host-replay.json.gz",
     ):
         assert (target / path).is_file()
     assert not any(p.is_dir() for p in (target / "reports", target / "output", target / ".venv"))

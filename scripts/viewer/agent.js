@@ -14,6 +14,7 @@ const ms = n => n.toFixed(1) + " ms";
 const metric = n => n == null ? "未调用" : n.toFixed(3);
 const term = (list, name, value) => list.append(make("dt", name), make("dd", value));
 const names = {
+  no_proposal:["未保留候选","这条消息停在哪一步？","没有生成退款草稿。即使被选入人工复核队列，也不能直接送审或入账。"],
   inflight:["推理中撤回","模型还在判断，客户已经撤回","宿主先关闭授权。即使模型随后建议保留，迟到的结果也不能用于退款。"],
   resume:["审批与重试","服务恢复后，会再退一次吗？","恢复时读取已保存的草稿。重复提交只能看到原收据。"],
   pending_cancel:["待批时撤回","审批前的撤回让工单失效","收到第二条消息时，宿主会关闭原工单并清空待审批状态。"],
@@ -47,6 +48,13 @@ const events = {
   already_committed:["保留原收据","收据已经提交，后续消息不能撤销已经发生的记账。"]
 };
 const decisions = {
+  screen_veto:["学生未放行","字词学生分数未达到筛选阈值，跳过 Q8。四分类只提供复核优先级。"],
+  teacher_veto:["Q8 未保留候选","Q8 得分低于阈值。客户消息可参与额外人工复核排序，不能直接提交退款。"],
+  uncertain_ending:["末句需人工判断","末句未明确延续申请，已走原有人工流程，不占额外复核名额。"],
+  non_immediate:["未识别即时申请","宿主在筛选前停下，没有调用 Q8 或发起退款。"],
+  rule:["宿主结束分流","按宿主规则停止退款路径。未调用 Q8，也没有发起退款。"],
+  explicit_read:["仅查询","该流程只检查退款。查询不会生成退款提案。"],
+  unsupported:["未找到可用候选","宿主无法确定唯一退款候选，未进入模型复核。"],
   teacher_accept:["建议保留候选","Q8 分数达到阈值。宿主仍需校验唯一订单、金额、授权与余额，并独立审批。"],
   ambiguous:["转交宿主追问","没有唯一可用的退款金额，跳过筛选器和编码器。"],
   scope:["订单不符","消息的订单号不在授权范围内，停止处理。"],
@@ -58,11 +66,40 @@ const decisions = {
   already_committed:["跳过推理","已生成收据，后续消息不能修改工单。"]
 };
 function label(s) {
+  if(s.result?.decision.path==="host" && s.result.decision.reason==="ambiguous")
+    return ["候选有歧义","宿主未确定唯一候选，退款流程在筛选前停止。"];
   return s.event==="observe" ? decisions[s.result.decision.reason] : events[s.event];
 }
-let lang="zh", scene="inflight", selected=2;
+let lang="zh", scene="inflight", selected=2, linked=null;
+function chooseSource(row=null,origin=null){
+  linked=row?{row,origin,items:data.host.cases[row.key]}:null;
+  const keys=linked?linked.items.map(d=>d.case):Object.keys(names).filter(k=>k!=="no_proposal");
+  get("case").replaceChildren(...keys.map(k=>new Option("场景 · "+names[k][0],k)));
+  get("case").disabled=keys.length===1;
+  get("presets").hidden=keys.length===1;
+  get("linked").hidden=!linked;get("defaults").hidden=!!linked;
+  get("demoNote").hidden=!!linked;get("hostNote").hidden=!linked;
+  get("traceInput").hidden=!linked;
+  if(linked){
+    put("sourceText",row.message);put("sourceMasked",row.masked);
+    put("backToRow",origin==="reviews"?"← 返回复核记录":"← 返回路由对照");
+    put("hostNote",keys.length===1?"该消息只回放收件与分流。没有退款提案，后续审批场景不适用。":
+      "相同请求在 13 个相互独立的内存账本上演练。每个场景从头开始，使用存档分数和模拟审批。这里的推理中撤回由脚本触发，没有实测时间。");
+  }
+  scene=linked?(keys.length===1?"no_proposal":"resume"):"inflight";
+  showCase();
+}
+function openRecord(row,origin){
+  chooseSource(row,origin);view("tickets");
+  get("backToRow").focus({preventScroll:true});window.scrollTo(0,0);
+}
+get("resetScene").onclick=()=>{chooseSource();view("tickets");get(lang).focus();};
+get("backToRow").onclick=()=>{
+  const {origin}=linked;
+  view(origin); get(origin==="reviews"?"reviewFlow":"routeFlow").focus();
+};
 function showCase(reset=true) {
-  const d = data.dialogues.find(x => x.case===scene && x.lang===lang);
+  const d = linked?linked.items.find(x=>x.case===scene):data.dialogues.find(x => x.case===scene && x.lang===lang);
   if (reset) selected=scene==="inflight" ? 2 : d.steps.length-1;
   const s=d.steps[selected], a=d.audit;
   const [title,explain]=label(s);
@@ -73,8 +110,8 @@ function showCase(reset=true) {
   put("order",d.key+" · "+d.steps.length+" 步");
   put("request",s.message || [...d.steps.slice(0,selected+1)].reverse().find(x=>x.message).message);
   if(s.event==="discard") put("request",d.steps[0].message+"  →  "+d.steps[1].message);
-  get("timing").hidden=scene!=="inflight";
-  if(scene==="inflight"){
+  get("timing").hidden=!!linked || scene!=="inflight";
+  if(!linked && scene==="inflight"){
     const t=data.timing[d.key];
     put("cancelTime",ms(t.withdrawn));put("modelTime",ms(t.finish));
     get("cancelBar").style.width=100*t.withdrawn/t.finish+"%";
@@ -102,8 +139,10 @@ function showCase(reset=true) {
   const dec=s.result?.decision;
   if(dec){
     term(basis,"编码器复核",dec.calls ? "回放 1 次 · "+dec.tokens+" tokens" : "已跳过");
-    if(dec.calls){
+    if(dec.student!=null){
       term(basis,"学生分数 / 阈值",metric(dec.student)+" / "+metric(data.cuts.v3.student));
+    }
+    if(dec.calls){
       term(basis,"Q8 分数 / 阈值",metric(dec.teacher)+" / "+metric(data.cuts.v3.teacher));
     }
     term(basis,"可提交审批",s.result.eligible?"可提交":"不可提交");
@@ -112,9 +151,8 @@ function showCase(reset=true) {
     term(basis,"当前订单版本",s.receipts);
   }
   put("journal",JSON.stringify(a,null,2));
-  if(reset)get("audit").open=false;
+  if(reset){get("audit").open=false;get("traceInput").open=false;}
 }
-for(const [id,meta] of Object.entries(names)) get("case").add(new Option("场景 · "+meta[0],id));
 get("case").onchange=e=>{scene=e.target.value;showCase();};
 for(const btn of get("presets").children)btn.onclick=()=>{scene=btn.dataset.case;showCase();};
 for(const id of ["zh","en"])get(id).onclick=()=>{lang=id;showCase();};
@@ -163,6 +201,7 @@ function redraw(){
 }
 function specimen(){
   const r=pool[pos];
+  get("routeFlow").hidden=!data.host.cases[r.key];
   get("key").selectedIndex=pos;
   put("position",(pos+1)+" / "+pool.length);
   put("identity",r.key+" · "+(r.lang==="zh"?"中文":"英文"));
@@ -200,6 +239,7 @@ function specimen(){
   }
 }
 get("key").onchange=e=>{pos=e.target.selectedIndex;specimen();};
+get("routeFlow").onclick=()=>openRecord(pool[pos],"routes");
 get("language").onchange=redraw;
 get("split").onchange=()=>{filter="gain";get("language").value="";redraw();};
 get("prevRow").onclick=()=>{pos=(pos+pool.length-1)%pool.length;specimen();};
@@ -222,6 +262,8 @@ function reviewItems(filter="selected"){
   const cohort=data.review.groups[get("cohort").value];
   if(group!==cohort){group=cohort;showRefresh(false);}
   const {queues,items,budget,missed,stats}=group, revised=queues.revised;
+  const replay=data.host.summary[get("cohort").value];
+  put("cohortNote","工单回放覆盖本组 "+replay.rows+" 条消息。点“保留提案”可查看 "+replay.proposed+" 笔请求的审批与撤回。其余 "+replay.stopped+" 条止于送审前。");
   const metrics=get("queueMetrics");metrics.replaceChildren();
   for(const [key,label] of Object.entries(methods)){
     const summary=queues[key],box=make("div",label+" · 覆盖漏提");
@@ -233,6 +275,7 @@ function reviewItems(filter="selected"){
   const picked=revised.ids.map(id=>lookup.get(id));
   const options={
     selected:["排入队列",picked],
+    proposed:["保留提案",items.filter(r=>r.action==="require_approval")],
     false:["排入的负例",picked.filter(r=>!isPositive(r))],
     outside:["仍在队外",items.filter(r=>isMissed(r)&&!picked.includes(r))],
     error:["分类错误",items.filter(r=>r.gold!==r.after.intent).sort((a,b)=>b.after.confidence-a.after.confidence)],
@@ -339,14 +382,16 @@ get("evaluate").onclick=classify;
 intake.onchange=classify;
 input.oninput=()=>clearOutput("等待重新分类","输入已变更。请运行本地分类，查看新的结果。","只用虚构消息。修改时自动清除旧分数。");
 get("trySelected").onclick=()=>{setMessage(subset[index].message);view("try");input.focus();};
+get("reviewFlow").onclick=()=>openRecord(subset[index],"reviews");
 const views={tickets:"dialogues",routes:"comparison",reviews:"queue",try:"play"};
 function view(active){
+  if(linked && active!=="tickets")chooseSource();
   for(const [btn,area] of Object.entries(views)){
     get(area).hidden=active!==btn;pressed(get(btn),active===btn);
   }
-  const hash=active==="reviews"?data.review.digest:active==="try"?data.portable.digest:data.digest;
+  const hash=linked?data.host.digest:active==="reviews"?data.review.digest:active==="try"?data.portable.digest:data.digest;
   put("footerText",active==="try"?"int8 · 浏览器内推理 · 合成数据":"Qwen3-Embedding-0.6B · Q8_0 · 合成数据");
   put("digest",hash.slice(0,16));get("digest").title=hash;
 }
 for(const btn of Object.keys(views))get(btn).onclick=()=>view(btn);
-showCase();redraw();reviewItems();setMessage(sample(prompts["撤回"]));view("tickets");
+chooseSource();redraw();reviewItems();setMessage(sample(prompts["撤回"]));view("tickets");

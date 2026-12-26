@@ -13,6 +13,8 @@ Open **LLMGuard-Agent.html** in the full research bundle. From source with the p
 - Inspect a fixed-size review queue. The revised classifier covered 14 missed requests in 16 slots on a new 128-message set. The original score ranking covered 15. The classifier did better on two earlier sets. No queue entry becomes a proposal.
 - Edit a synthetic message to run the trained **80 KiB int8 student** directly in the browser. Only the four-class student runs live. Q8 predictions and host actions are recorded.
 
+Open any of the 480 review records to inspect its host outcome. Each of 71 retained requests was tested under 13 independent SQLite scenarios. The other 409 messages stopped before approval. All 1,332 scenarios use saved scores and scripted host actions. The browser checks every step and audit against the archive.
+
 [Protocol, failure cases and reproduction](docs/refund-agent.md) · [One-page project card](docs/project-card.html)
 
 ![The agent discards a late suggestion after withdrawal](docs/refund-agent.png)

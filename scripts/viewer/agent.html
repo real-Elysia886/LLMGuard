@@ -17,7 +17,8 @@
 <section id="dialogues">
   <div class="lead row"><div><small>AGENT &nbsp; / &nbsp; 01 &nbsp; 工单生命周期</small>
     <h1 id="title"></h1><p id="description"></p></div>
-    <div class="switch"><button id="zh">中文</button><button id="en">English</button></div>
+    <div class="switch" id="defaults"><button id="zh">中文</button><button id="en">English</button></div>
+    <div class="pills" id="linked" hidden><button id="backToRow">返回样本</button><button id="resetScene">返回双语演示</button></div>
   </div>
   <div class="row toolbar">
     <div id="presets" class="pills">
@@ -29,6 +30,7 @@
     <article class="panel">
       <div class="row"><h2>对话与事件</h2><span class="muted" id="order"></span></div>
       <blockquote id="request"></blockquote>
+      <details id="traceInput" hidden><summary>原始消息与遮盖文本</summary><p id="sourceText"></p><p id="sourceMasked"></p></details>
       <div id="timing">
         <div class="row"><strong>两条并行路径</strong><small>双线程 Q8 · 实测</small></div>
         <div class="lane"><span>撤回生效</span><div><i id="cancelBar"></i></div><b id="cancelTime"></b></div>
@@ -52,7 +54,8 @@
       </article>
     </aside>
   </div>
-  <p class="caption">用两笔已找回的合成请求回放 13 种流程，合计 26 条对话。模型只能建议，审批与收据由独立的 SQLite 测试驱动器模拟。</p>
+  <p class="caption" id="demoNote">用两笔已找回的合成请求回放 13 种流程，合计 26 条对话。模型只能建议，审批与收据由独立的 SQLite 测试驱动器模拟。</p>
+  <p class="caption" id="hostNote" hidden></p>
 </section>
 <section id="comparison" hidden>
   <div class="lead row"><div><small>AGENT &nbsp; / &nbsp; 02 &nbsp; 学生筛选与 Q8 复核</small>
@@ -74,6 +77,7 @@
       <blockquote id="message"></blockquote>
       <details><summary>查看遮盖后的消息</summary><p id="masked"></p></details>
       <p id="story" class="story"></p>
+      <button id="routeFlow" hidden>查看这条消息的工单 →</button>
       <div id="diagnostic">
         <div class="row"><strong>只看 Q8 会怎么判？</strong><span class="label" id="soloLabel"></span></div>
         <p id="soloScore"></p>
@@ -115,7 +119,7 @@
       <strong>遮盖文本与分数变化</strong>
       <p id="highlighted"></p><p class="caption" id="sensitivity"></p>
       <p id="queueStory" class="story"></p>
-      <button id="trySelected">改写这条消息试试 →</button>
+      <div class="pills" id="itemActions"><button id="reviewFlow">查看这条消息的工单 →</button><button id="trySelected">改写这条消息试试 →</button></div>
     </article>
     <article class="panel">
       <h2>四分类学生怎么看？</h2>
@@ -124,6 +128,7 @@
       <h2>同一条消息，能排进队列吗？</h2>
       <dl id="ranks"></dl>
       <p class="caption">用校准后的“申请”和“确认”分数之和排序。模型分数只反映合成语料上的意图判断。高分不能证明客户已授权。</p>
+      <p id="cohortNote" class="story"></p>
     </article>
   </div>
 </section>

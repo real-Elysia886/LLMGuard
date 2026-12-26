@@ -14,10 +14,113 @@ from scripts.refund_agent_dialogues import DIALOGUES
 from scripts.refund_agent_eval import ARMS, RESULT
 from scripts.refund_agent_isolation import ISOLATION
 from scripts.refund_eval import read
+from scripts.refund_host_replay import load as host_archive
 from scripts.refund_inbox_check import RECORD
 from scripts.refund_inquiries import OUTPUT, augmented, holdout, student
 from scripts.refund_intent_data import expansion, stress
 from scripts.refund_scenarios import SPLITS
+
+
+def check_linked(page, out):
+    """Use real links and buttons, then compare every displayed step and full audit."""
+    data = host_archive()
+    cases = data["cases"]
+    phases = {
+        "new": "已收件",
+        "in_progress": "处理中",
+        "awaiting_review": "等待审批",
+        "approved_pending_commit": "批准待提交",
+        "closed": "工单已关闭",
+        "withdrawn": "授权已撤回",
+        "committed": "已入账",
+    }
+    page.click("#routes")
+    page.select_option("#split", "fresh")
+    page.click("[data-filter=gain]")
+    selected = page.locator("#identity").inner_text().split()[0]
+    page.click("#routeFlow")
+    expect(page.locator("#order")).to_contain_text(selected)
+    expect(page.locator("#case")).to_have_value("resume")
+    page.click("#backToRow")
+    expect(page.locator("#identity")).to_contain_text(selected)
+    page.select_option("#split", "seen")
+    expect(page.locator("#routeFlow")).to_be_hidden()
+    page.click("#reviews")
+    page.select_option("#cohort", "test")
+    page.click("[data-queue=proposed]")
+    page.click("#reviewFlow")
+    page.click("#traceInput summary")
+    expect(page.locator("#sourceMasked")).to_contain_text("[id]")
+    for width in (1366, 1024, 900, 768, 375, 320):
+        page.set_viewport_size(dict(width=width, height=950))
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+        if width in (375, 1366):
+            page.screenshot(path=out / f"linked-{width}.png", full_page=True)
+    page.set_viewport_size(dict(width=1280, height=950))
+    page.click("[data-case=inflight]")
+    expect(page.locator("#timing")).to_be_hidden()
+    expect(page.locator("#hostNote")).to_contain_text("脚本触发")
+    page.click("#resetScene")
+    expect(page.locator("#timing")).to_be_visible()
+    page.click("#reviews")
+    count = steps = 0
+    for name, items in (("inquiry", holdout()), ("test", stress()), ("previous", fresh())):
+        page.select_option("#cohort", name)
+        page.click("[data-queue=all]")
+        for offset in range(0, len(items), 20):
+            batch = items[offset : offset + 20]
+            rendered = page.evaluate(
+                """([offset,n])=>{
+                const by=id=>document.getElementById(id);
+                const value=id=>by(id).textContent;
+                const select=(id,i)=>{
+                    by(id).selectedIndex=i;
+                    by(id).dispatchEvent(new Event('change'));
+                };
+                return Array.from({length:n},(_,j)=>{
+                    select("item",offset+j);by("reviewFlow").click();
+                    const source=[value("sourceText"),value("sourceMasked")];
+                    const flows=Array.from(by("case").options,(opt,i)=>{
+                        select("case",i);
+                        const rows=Array.from(by("steps").children,b=>{
+                            b.click();
+                            return ["ticket","stage","balance","receipts","count","outcome"].map(value);
+                        });
+                        return [opt.value,by("timing").hidden,value("order"),rows,value("journal")];
+                    });
+                    by("backToRow").click();
+                    return [source,flows,by("item").selectedIndex,!by("queue").hidden];
+                });
+            }""",
+                [offset, len(batch)],
+            )
+            for i, (row, (source, flows, back, visible)) in enumerate(
+                zip(batch, rendered, strict=True)
+            ):
+                assert source == [row.message, row.text] and back == offset + i and visible, row.key
+                for item, (case, no_time, order, screen, journal) in zip(
+                    cases[row.key], flows, strict=True
+                ):
+                    assert case == item["case"] and no_time and order.startswith(row.key + " · ")
+                    assert json.loads(journal) == item["audit"], row.key
+                    count += 1
+                    for number, (expected, display) in enumerate(
+                        zip(item["steps"], screen, strict=True), 1
+                    ):
+                        assert (
+                            display[:5]
+                            == [
+                                "工单 " + expected["ticket"],
+                                phases[expected["phase"]],
+                                f"¥{expected['balance'] / 100:.2f}",
+                                str(expected["receipts"]) + " 张",
+                                f"{number} / {len(screen)}",
+                            ]
+                            and display[5]
+                        ), (case, row.key, number)
+                        steps += 1
+    assert count == sum(s["scenarios"] for s in data["summary"].values())
+    print("Verified", count, "linked scenarios,", steps, "steps with audits")
 
 
 def check_queue(page):
@@ -29,6 +132,11 @@ def check_queue(page):
         page.select_option("#cohort", name)
         data = source[name]
         selected = data["queues"]["revised"]
+        count_kept = sum(
+            p["advisory"]["action"] == "require_approval" for p in data["predictions"].values()
+        )
+        expect(page.locator("#cohortNote")).to_contain_text(f"查看 {count_kept} 笔")
+        expect(page.locator("[data-queue=proposed]")).to_have_text(f"保留提案 {count_kept}")
         page.click("#inbox summary")
         expect(page.locator("#inboxIds")).to_have_text(" · ".join(inbox[name]["canceled"]))
         page.click("#refreshInbox")
@@ -275,6 +383,7 @@ def check(page, path, out):
             count += 1
     reviews = check_queue(page)
     count_student = check_portable(page)
+    check_linked(page, out)
     assert not issues, issues
     print(
         "Verified",

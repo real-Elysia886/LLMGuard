@@ -20,6 +20,7 @@ docs/training-goal.md docs/refund-routing-goal.md docs/refund-cpu-goal.md
 docs/refund-context-goal.md docs/refund-lab.md docs/refund-lab.png
 docs/refund-agent-goal.md docs/refund-intent-goal.md docs/refund-intent-revision.md
 docs/refund-inbox-goal.md docs/refund-agent.md docs/refund-agent.png docs/refund-student.png
+docs/refund-replay-goal.md
 scripts/viewer/lab.html scripts/viewer/lab.css scripts/viewer/lab.js
 scripts/viewer/agent.html scripts/viewer/agent.css scripts/viewer/agent.js scripts/viewer/intent.js
 README.md README_zh.md CHANGELOG.md CONTRIBUTING.md DEVELOPMENT.md HANDOFF.md
@@ -42,6 +43,7 @@ refund-intent-edits.txt refund-intent-lock.json refund-intent-model.json refund-
 refund-intent-repeat.json refund-intent-report.json refund-intent-test.txt refund-intent-trial.json
 refund-inquiry-lock.json refund-inquiry-model.json refund-inquiry-repeat.json
 refund-inquiry-report.json refund-inquiry-test.txt refund-inquiry-trial.json refund-inbox.json
+refund-host-replay.json.gz
 """.split()
 ASSETS = """
 audit180.json bge-small-en-v1.5-q8_0-router.json blind.json cases.jsonl challenge.json
@@ -192,6 +194,8 @@ def build(output: Path, pdf: Path | None) -> None:
 4. [验收摘要](acceptance/acceptance.json) · [合成账本](acceptance/audit.json) · [文件摘要](SHA256SUMS.txt)
 
 在 [Agent 实验指南](source/docs/refund-agent.md) 核对数据和复现步骤。四分类学生在浏览器中实时运行，Q8 判断和工单事件均为回放。网页不写账本，请勿输入真实资料。
+
+在“复核队列”点击“保留提案”，任选一条打开工单。比较同一申请在“审批与重试”和“批准后撤回”两种流程中的收据。也可以从“全部”查看没有进入审批的消息。
 
 另有 [Qwen3 五路对照](LLMGuard-Q8.html) 和 [工作台历史实验](LLMGuard.html)。三个网页都能离线双击打开。
 

@@ -9,7 +9,7 @@ Agent 工单与复核队列研究版 · 内含 0.4.0 工作台 · 适用于 Agen
 | 位置 | 内容与使用方式 |
 | --- | --- |
 | `LLMGuard-Agent.zip` | 完整包。先整体解压，打开 `START_HERE.md`。下列路径相对解压后的交付目录。 |
-| `LLMGuard-Agent.html` | 回放 26 段工单对话、1,904 条路由决定和 480 张复核工单。可实时运行内置四分类学生，回放的 Q8 分数不用于新输入。 |
+| `LLMGuard-Agent.html` | 回放 26 段工单对话、1,904 条路由决定和 480 张工单。复核页可逐条追溯到 1,332 个脚本场景的状态和账本。可实时运行内置四分类学生，回放的 Q8 分数不用于新输入。 |
 | `LLMGuard-Q8.html` | 双语只读回放，切换 352 条合成消息和五种策略。无网络、无权重、无工具调用。 |
 | `LLMGuard.pdf` 和 `LLMGuard.html` | 一页中文项目卡和单文件离线实验室。后者支持预算、同题比较、并发退款、审批和故障演练。输入新消息和中途撤回请用工作台。 |
 | `llmguard-0.4.0-py3-none-any.whl` | Python 安装包，内含分类头、前端和回放材料。运行依赖为 Click 与 Requests。 |
@@ -52,6 +52,7 @@ python -m scripts.refund_trial
 python -m scripts.refund_recheck
 python -m scripts.refund_agent_report -o reports/handoff-agent.html
 python -m scripts.refund_inbox_check
+python -m scripts.refund_host_replay
 python -m scripts.acceptance --stress -o reports/handoff-01
 python -m llmguard verify reports/handoff-01/audit.json
 python -m scripts.clarifications
