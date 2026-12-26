@@ -18,7 +18,10 @@ DOCUMENTS = """
 docs/small-model-adaptation.md docs/small-model-lab.png
 docs/training-goal.md docs/refund-routing-goal.md docs/refund-cpu-goal.md
 docs/refund-context-goal.md docs/refund-lab.md docs/refund-lab.png
+docs/refund-agent-goal.md docs/refund-intent-goal.md docs/refund-intent-revision.md
+docs/refund-inbox-goal.md docs/refund-agent.md docs/refund-agent.png docs/refund-student.png
 scripts/viewer/lab.html scripts/viewer/lab.css scripts/viewer/lab.js
+scripts/viewer/agent.html scripts/viewer/agent.css scripts/viewer/agent.js scripts/viewer/intent.js
 README.md README_zh.md CHANGELOG.md CONTRIBUTING.md DEVELOPMENT.md HANDOFF.md
 INTERVIEW.md PROJECT_PLAN.md RESULTS.md SECURITY.md THIRD_PARTY.md
 .github/workflows/tests.yml .github/ISSUE_TEMPLATE/bug_report.md
@@ -32,6 +35,13 @@ refund-challenge.txt refund-corrections.txt refund-context.txt refund-edge.txt
 refund-lock.json refund-pilot.json refund-cpu.json refund-edited-cpu.json
 refund-review-lock.json refund-review.json refund-deploy-lock.json refund-deploy.json
 refund-context-lock.json refund-trial.json refund-rebuild.json.gz
+refund-agent-dialogues.json refund-agent-fresh.txt refund-agent-isolation-repeat.json
+refund-agent-isolation.json refund-agent-lock.json refund-agent-pilot.json refund-agent-probe.json
+refund-agent-race.json refund-agent-repeat.json.gz refund-agent-v3.json
+refund-intent-edits.txt refund-intent-lock.json refund-intent-model.json refund-intent-quantity.json
+refund-intent-repeat.json refund-intent-report.json refund-intent-test.txt refund-intent-trial.json
+refund-inquiry-lock.json refund-inquiry-model.json refund-inquiry-repeat.json
+refund-inquiry-report.json refund-inquiry-test.txt refund-inquiry-trial.json refund-inbox.json
 """.split()
 ASSETS = """
 audit180.json bge-small-en-v1.5-q8_0-router.json blind.json cases.jsonl challenge.json
@@ -163,6 +173,12 @@ def build(output: Path, pdf: Path | None) -> None:
         run(work, "llmguard", "demo", "-o", str(Path(tmp) / "lab"))
         shutil.copyfile(Path(tmp) / "lab/index.html", release / "LLMGuard.html")
         run(work, "scripts.refund_report", "-o", str((release / "LLMGuard-Q8.html").resolve()))
+        run(
+            work,
+            "scripts.refund_agent_report",
+            "-o",
+            str((release / "LLMGuard-Agent.html").resolve()),
+        )
         run(work, "scripts.refund_recheck")
         run(work, "scripts.acceptance", "--stress", "-o", str(release / "acceptance"))
         if pdf:
@@ -170,12 +186,14 @@ def build(output: Path, pdf: Path | None) -> None:
         card = "[一页项目卡](LLMGuard.pdf)" if pdf else "[项目卡](source/docs/project-card.html)"
         guide = f"""# LLMGuard · 小模型退款 Agent
 
-1. 先完整解压。看 {card}，打开 [Qwen3 双语实验](LLMGuard-Q8.html) 对比五种策略，再到 [LLMGuard.html](LLMGuard.html) 演练审批与撤回。
+1. 先完整解压。看 {card}，再打开 [退款 Agent](LLMGuard-Agent.html)。用“工单回放”查看撤回，在“本地试句”改写一条虚构消息。无需安装依赖。
 2. [投递文案和 90 秒演示](source/INTERVIEW.md) · [实验和失败样本](source/RESULTS.md)
 3. [维护交接](source/HANDOFF.md) · [开发与复现](source/DEVELOPMENT.md) · [许可](source/THIRD_PARTY.md)
 4. [验收摘要](acceptance/acceptance.json) · [合成账本](acceptance/audit.json) · [文件摘要](SHA256SUMS.txt)
 
-在 [专项指南](source/docs/refund-lab.md) 核对模型的适用范围和复现步骤。前两份网页无需安装依赖，双击即可使用。Q8 页只回放已记录的预测。请用合成数据演练。
+在 [Agent 实验指南](source/docs/refund-agent.md) 核对数据和复现步骤。四分类学生在浏览器中实时运行，Q8 判断和工单事件均为回放。网页不写账本，请勿输入真实资料。
+
+另有 [Qwen3 五路对照](LLMGuard-Q8.html) 和 [工作台历史实验](LLMGuard.html)。三个网页都能离线双击打开。
 
 源码和实验材料在 `source/`。在独立 Python 环境中，从本目录执行以下命令可体验本机工作台。
 

@@ -1,5 +1,7 @@
 # Security boundaries
 
+The optional Qwen3 experiments are read-only. The offline Agent HTML embeds a small four-class student and synthetic examples. It has no payment or approval endpoint. Use only invented messages, including in the local input box. Order and currency masking is limited to supported patterns and does not remove all identifying information. The session-local queue rechecks each ticket when opened. Its output is advisory and may become stale immediately afterward. The host must independently validate a current grant and approval at use time.
+
 This demonstration runs on synthetic orders. The local operator is trusted and owns the SQLite file, host commands, grant amounts, approvals and policy. Anyone who can run those commands or edit the database is inside that trust boundary. There is no identity service, independent reviewer authentication, payment integration or service SLA.
 
 Customer messages and model responses are untrusted data. The only model actions are lookup and refund. Strict decoding rejects unknown keys, repeated keys, surrounding prose, invalid identifiers and fractional, negative or boolean cents. The application executes decisions inside a SQLite write transaction. A receipt is unique per ticket. Distinct tickets can represent separate authorizations against one order.

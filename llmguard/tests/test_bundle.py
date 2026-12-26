@@ -14,6 +14,15 @@ def test_snapshot_uses_the_delivery_list(tmp_path):
     assert sorted(p.name for p in (target / "llmguard/assets").iterdir()) == sorted(bundle.ASSETS)
     assert (target / "scripts/bundle.py").is_file()
     assert (target / "llmguard/tests/test_handoff.py").is_file()
+    for path in (
+        "docs/refund-agent.md",
+        "scripts/viewer/agent.html",
+        "scripts/viewer/intent.js",
+        "evidence/refund-agent-repeat.json.gz",
+        "evidence/refund-inquiry-model.json",
+        "evidence/refund-inbox.json",
+    ):
+        assert (target / path).is_file()
     assert not any(p.is_dir() for p in (target / "reports", target / "output", target / ".venv"))
     for file in bundle.files(target):
         assert file.suffix not in {".pyc", ".gguf", ".db", ".sqlite", ".log", ".exe"}

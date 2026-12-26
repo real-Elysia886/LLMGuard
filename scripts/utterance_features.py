@@ -30,7 +30,11 @@ def corpus() -> tuple[list[str], list[int], int]:
     # Exclude identical masked examples across the calibration boundary from fit.
     dev = pairs(CALIBRATION)
     excluded = {t.casefold() for t, _ in dev + pairs("release")}
-    train = [(t, next(iter(ys))) for t, ys in by_text.items() if len(ys) == 1 and t.casefold() not in excluded]
+    train = [
+        (t, next(iter(ys)))
+        for t, ys in by_text.items()
+        if len(ys) == 1 and t.casefold() not in excluded
+    ]
     return [s for s, _ in train + dev], [y for _, y in train + dev], len(train)
 
 

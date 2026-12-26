@@ -1,14 +1,15 @@
 # LLMGuard 交接手册
 
-Qwen3 只读实验版 · 内含 0.4.0 工作台 · 适用于 Agent 工程面试与实验复现
+Agent 工单与复核队列研究版 · 内含 0.4.0 工作台 · 适用于 Agent 工程面试与实验复现
 
-**演示时先打开 `LLMGuard-Q8.html`，再用独立工作台完成一笔带审批的合成退款。** [专项实验与逐条证据](docs/refund-lab.md) · [投递文案与 90 秒操作](INTERVIEW.md) · [历史实验](RESULTS.md) · [完整复现命令](DEVELOPMENT.md) · [模型和数据许可](THIRD_PARTY.md)
+**演示时先打开 `LLMGuard-Agent.html`，看一次推理中撤回，再到“本地试句”改写客户原话。** [专项实验与逐条证据](docs/refund-agent.md) · [投递文案与 90 秒操作](INTERVIEW.md) · [历史实验](RESULTS.md) · [完整复现命令](DEVELOPMENT.md) · [模型和数据许可](THIRD_PARTY.md)
 
 ## 交付了什么
 
 | 位置 | 内容与使用方式 |
 | --- | --- |
-| `LLMGuard-Q8.zip` | 完整包。先整体解压，打开 `START_HERE.md`。下列路径相对解压后的交付目录。 |
+| `LLMGuard-Agent.zip` | 完整包。先整体解压，打开 `START_HERE.md`。下列路径相对解压后的交付目录。 |
+| `LLMGuard-Agent.html` | 回放 26 段工单对话、1,904 条路由决定和 480 张复核工单。可实时运行内置四分类学生，回放的 Q8 分数不用于新输入。 |
 | `LLMGuard-Q8.html` | 双语只读回放，切换 352 条合成消息和五种策略。无网络、无权重、无工具调用。 |
 | `LLMGuard.pdf` 和 `LLMGuard.html` | 一页中文项目卡和单文件离线实验室。后者支持预算、同题比较、并发退款、审批和故障演练。输入新消息和中途撤回请用工作台。 |
 | `llmguard-0.4.0-py3-none-any.whl` | Python 安装包，内含分类头、前端和回放材料。运行依赖为 Click 与 Requests。 |
@@ -16,7 +17,7 @@ Qwen3 只读实验版 · 内含 0.4.0 工作台 · 适用于 Agent 工程面试�
 | `source/` | 完整的交付源码、测试、脚本、文档和精选证据。本手册在此处。可编辑的项目卡在 [docs/project-card.html](docs/project-card.html)。 |
 | `SHA256SUMS.txt` | 包内各文件的相对路径和 SHA-256，清单自身除外。 |
 
-开发机的 `output/` 还保留同名展开目录、单独的 `LLMGuard-Q8-source.zip` 和两个 ZIP 共用的 `LLMGuard-Q8.sha256`。纯源码包与完整包内的 `source/` 等价。检查副本时，请先从可信来源取得摘要。文件校验只能说明内容一致，不能证明操作者身份或实验发生时间。
+开发机的 `output/` 还保留同名展开目录、单独的 `LLMGuard-Agent-source.zip` 和两个 ZIP 共用的 `LLMGuard-Agent.sha256`。纯源码包与完整包内的 `source/` 等价。检查副本时，请先从可信来源取得摘要。文件校验只能说明内容一致，不能证明操作者身份或实验发生时间。
 
 ## 五分钟接手
 
@@ -49,6 +50,8 @@ python -m scripts.refund_metrics
 python -m scripts.refund_review
 python -m scripts.refund_trial
 python -m scripts.refund_recheck
+python -m scripts.refund_agent_report -o reports/handoff-agent.html
+python -m scripts.refund_inbox_check
 python -m scripts.acceptance --stress -o reports/handoff-01
 python -m llmguard verify reports/handoff-01/audit.json
 python -m scripts.clarifications
@@ -65,6 +68,7 @@ python -m scripts.clarifications
 | 授权和入账 | [guard.py](llmguard/guard.py)、[ledger.py](llmguard/ledger.py) | 整数分。核对订单、授权、余额和版本。自然语言退款须人工审批。收据按工单唯一，收据和余额同事务提交。 |
 | 中断和撤回 | [workbench.py](llmguard/workbench.py)、[drill.py](llmguard/drill.py) | 推理期间不持有写锁。撤回先提交则关闭旧授权，入账先提交则保留收据并记录迟到消息。澄清时只能同订单、不增额地重签，旧审批不会继承。 |
 | 回放与证据 | [audit.py](llmguard/audit.py)、[verify.py](llmguard/verify.py)、[samples.py](llmguard/samples.py) | 对照开账状态、事件、收据和余额。不要手工改账本、冻结记录或基准答案来消除差异。 |
+| 复核队列 | [refund_advice.py](scripts/refund_advice.py)、[refund_inbox.py](scripts/refund_inbox.py) | 一次收件最多调用一次 Q8。只对未保留的学生或编码器决定排序。按最新快照重新检查，打开条目也不获得执行权限。 |
 | 公开分流 | [benchmark.py](llmguard/benchmark.py)、[banking_fit.py](scripts/banking_fit.py) | BANKING77 只评估英文队列选择，与退款执行分开报告。 |
 
 ## 重启、重试与故障排查
@@ -76,7 +80,8 @@ python -m scripts.clarifications
 
 ## 哪些数字可复核
 
-- Qwen3 两轮的原始实验和 CPU 对照在 `source/evidence/refund-*`。第二轮验收结果应为 False，原 Q8 也保留一次旧误提。五路主比较通过。新测试与压力合计 82/176 笔正确提议，176 条负例未观察到误提。剩余主要瓶颈是学生拦截的 51 笔。只能用新分区检验后续改动。
+- [v3 与复核队列](docs/refund-agent.md) 将新分区、回归和事后诊断分开保存。v3 新增测试识别 40/96，仍漏 56 笔。补样版队列另测 128 条，16 个名额覆盖 14 笔漏提，比原分数少 1 笔。优先用新标注验证这一差异。没有真实人工复核结果，入队不能计为退款成功。
+- Qwen3 两轮的原始实验和 CPU 对照在 `source/evidence/refund-*`。第二轮验收结果应为 False，原 Q8 也保留一次旧误提。五路主比较通过。当时的常规测试与压力合计 82/176 笔正确提议，176 条负例未观察到误提。学生拦截的 51 笔推动了后来的 v3 实验。
 - [独立重建记录](evidence/refund-rebuild.json.gz) 只含两轮 CPU 评测的第二份输出与对照。解压后的源码中用 `python -m scripts.refund_recheck` 验证 2,984 个决定。在本地开发仓库可按 `946b775 → f8c462a → 7356805` 和 `ca08f05 → 34ca96a → 9e67007` 查阅两次目标、锁定与结果。登记文件中的提交链接需对应提交在远端可用，离线核对不依赖这些链接。
 
 - 冻结的 60 组三联请求共 180 条。字词、全向量、按需分别答对 136、133、141 条，模型调用 0、88、45 次。按需识别 27/60 笔有效退款，漏掉 33 笔。本组零误提，不能外推为线上零错误。报告中的预算滑块、旧授权金额模拟和脚本化理想回复均为事后分析。

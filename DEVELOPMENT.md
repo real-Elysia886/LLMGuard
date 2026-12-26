@@ -6,9 +6,11 @@
 
 ## Qwen3 专项实验
 
+最新版从源码运行 `python -m scripts.refund_agent_report -o output/demo-agent.html`，会核对两次 Q8 实跑、隔离对照、四分类、队列和工单记录，再生成可离线试句的页面。在有 Edge 和 Playwright 的环境中执行 `python -m scripts.refund_agent_browser output/demo-agent.html --channel msedge`。命令、输入文件、实验登记与校准方法见 [Agent 实验指南](docs/refund-agent.md)。
+
 从源码根目录执行 `python -m scripts.refund_trial` 核验 CPU 记录，执行 `python -m scripts.refund_report` 生成离线回放。两条命令仅需基本运行依赖。新数据、分区锁定、只读预览、依赖版本、量化和独立重跑见 [专项实验指南](docs/refund-lab.md)。完整包另含 `LLMGuard-Q8.html`。工作台的 wheel 不包含研究脚本。
 
-本机专项回归在 Python 3.10.20、3.11.15、3.12.13 和 3.13.2 上均通过 168 项测试。在源码目录运行 `python -m scripts.refund_recheck` 还可校验同机第二次独立构建的 2,984 条决定。时间指标因设备及负载而异。
+早期五路对照版本在 Python 3.10.20、3.11.15、3.12.13 和 3.13.2 上均通过 168 项测试。当前版本的试验和交付核验见 [交接清单](HANDOFF.md)。在源码目录运行 `python -m scripts.refund_recheck` 还可校验同机第二次独立构建的 2,984 条决定。时间指标因设备及负载而异。
 
 ## 快速验收
 
@@ -34,6 +36,8 @@ ruff check llmguard scripts
 mypy llmguard
 node --check llmguard/assets/lab.js
 node --check llmguard/assets/workbench.js
+node --check scripts/viewer/agent.js
+node --check scripts/viewer/intent.js
 python -m llmguard replay --strict
 python -m llmguard verify evidence/stress.json
 python -m llmguard samples -o reports/records

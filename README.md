@@ -2,9 +2,22 @@
 
 [Download v0.4.0](https://github.com/real-Elysia886/LLMGuard/releases/tag/v0.4.0) · [中文快速开始](README_zh.md) · [小模型适配路线](docs/small-model-adaptation.md) · [实验与失败样本](RESULTS.md) · [90 秒演示](INTERVIEW.md) · [Reproduction](DEVELOPMENT.md) · [Licenses](THIRD_PARTY.md) · [交接清单](HANDOFF.md)
 
-**Goal** — Make small language models useful for local agents under tight CPU and memory budgets. The first task is bilingual refund intake. The model can keep or veto one proposed refund. The host controls the order, amount, approval and transaction.
+**LLMGuard is a CPU-only refund agent with a bilingual intent model and a replayable SQLite ledger.** The model can keep or veto one candidate and suggest which rejected requests deserve a human review. The host controls the order, amount, approval and transaction.
 
-## What happens when the customer changes their mind?
+## Try a withdrawal during inference
+
+Open **LLMGuard-Agent.html** in the full research bundle. From source with the project installed, run `python -m scripts.refund_agent_report` and open `output/LLMGuard-Agent.html`. The release link above points to the earlier workbench. The research demo has four offline views in Chinese.
+
+- Replay two SQLite connections racing a customer withdrawal against a real local Q8 call. In the Chinese example, withdrawal took effect at 6.8 ms and the model returned at 165.2 ms. The host discarded its suggestion.
+- Compare 1,904 routing decisions. On 192 new synthetic messages the revised gate kept **40/96** valid requests, up from **31/96**, for 66 vs 47 Q8 calls. All 96 negatives stopped before Q8. Running Q8 alone on every message would have misclassified seven negatives.
+- Inspect a fixed-size review queue. The revised classifier covered 14 missed requests in 16 slots on a new 128-message set. The original score ranking covered 15. The classifier did better on two earlier sets. No queue entry becomes a proposal.
+- Edit a synthetic message to run the trained **80 KiB int8 student** directly in the browser. Only the four-class student runs live. Q8 predictions and host actions are recorded.
+
+[Protocol, failure cases and reproduction](docs/refund-agent.md) · [One-page project card](docs/project-card.html)
+
+![The agent discards a late suggestion after withdrawal](docs/refund-agent.png)
+
+## Earlier five-policy Q8 experiment
 
 The [read-only Qwen3 experiment](docs/refund-lab.md) fine-tunes 81,920 LoRA parameters in Qwen3-Embedding-0.6B, merges them into a 639 MB Q8_0 model and runs it on two CPU threads. A small int8 classifier screens each message. The host masks the order and amount before inference.
 

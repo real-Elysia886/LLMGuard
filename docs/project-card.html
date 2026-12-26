@@ -3,23 +3,23 @@
 <style>
 @page{size:A4;margin:0}*{box-sizing:border-box}html,body{padding:0;margin:0;background:#f2f4f0}body{font:14px/1.65 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;color:#1e342d;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 main{margin:auto;background:#fff;width:210mm;padding:10mm 14mm 6mm}header,footer,.row,.kpis,.flow{display:flex;align-items:center;justify-content:space-between}header{border-bottom:1px solid #c4d2cd;padding-bottom:12px}small,.meta,.eyebrow{font:600 11.5px/1.5 Arial,'Microsoft YaHei',sans-serif;letter-spacing:1px;color:#48675c}.brand{font:800 23px/1.1 Arial;letter-spacing:-1px;display:flex;align-items:center;gap:8px}.brand svg{width:25px;height:27px}h1,h2,p{margin:0}h1{font-size:34px;line-height:1.28;letter-spacing:-1.2px;margin-bottom:10px}h2{font-size:19px;line-height:1.45;letter-spacing:-.3px;margin-bottom:9px}h2 span{font:700 14px Arial;color:#147559;margin-right:13px}p{color:#435f55}section{margin-top:15px}.intro p{font-size:15px}.kpis{background:#123d31;border-radius:12px;color:white;padding:16px 14px;margin:16px 0 0}.kpis div{flex:1;text-align:center;font-size:12px}.kpis div+div{border-left:1px solid #537168}.kpis b{display:block;font:bold 33px/1.15 Arial;letter-spacing:-1px;color:#c4f796;margin-bottom:5px}.kpis b em{font:500 19px Arial;color:white;letter-spacing:0}table{border-collapse:collapse;font-size:13px;line-height:1.45;width:100%;font-variant-numeric:tabular-nums}td,th{padding:6px 11px;text-align:right;border-bottom:1px solid #e1e8e4}td:first-child,th:first-child{text-align:left}th{font-size:12px;color:#516e63;background:#f4f6f4}.selected{background:#e8f6ec;color:#095b42;font-weight:bold}.note{font-size:12.7px;margin-top:8px;line-height:1.65}.flow{align-items:stretch;gap:8px;margin-top:12px}.flow div{flex:1;border-top:2px solid #20775a;padding:10px 11px;background:#f2f6f1;color:#3f5a4d;font-size:12.7px}.flow strong{display:block;font-size:14px;color:#183e31;margin-bottom:4px}.row{align-items:flex-start;gap:20px;border-top:1px solid #dae3de;padding-top:13px;margin-top:15px}.row h2{font-size:16px}.row p{font-size:13px}.row>div{flex:1}.foot{border-left:3px solid #1c7555;background:#f2f6f1;padding:11px 14px;font-size:12.8px;margin-top:17px}.foot b{color:#194736}footer{border-top:1px solid #c4d2cd;padding-top:10px;margin-top:15px;font:11px/1.4 Arial,'Microsoft YaHei',sans-serif;color:#4d6259}code{font-family:Consolas,monospace}strong{color:#134534}
+.integration{margin-top:11px;font-size:13px;color:#31574b}section{margin-top:19px}.row{margin-top:18px;padding-top:16px}.foot{margin-top:21px}footer{margin-top:20px}
 </style></head><body><main>
 <header><div class="brand"><svg viewBox="0 0 28 30" fill="none" aria-hidden="true"><path d="M3 3H24V17L14 26L3 17Z" stroke="#106851" stroke-width="3"/><path d="M9 13L13 17L20 9" stroke="#106851" stroke-width="3"/></svg> LLMGuard</div><span class="meta">AGENT ENGINEERING　 /　 QWEN3 · CPU</span></header>
-<section class="intro"><h1>客户说“先别退了”，Agent 能停下来吗？</h1>
-<p>同一笔退款，客户可能确认、撤回，也可能只是在转述。用中英双语场景比较五种策略，检验小模型何时该保留候选，何时应把判断交给人。</p></section>
-<div class="kpis"><div><b>+16.4<em> 个百分点</em></b>常规集召回提升 · 对比保守策略</div><div><b>108<em> / 352</em></b>两组共调用 Q8 的消息数</div><div><b>174<em> ms</em></b>双线程整条路径热运行 P95</div></div>
-<section><h2><span>01</span>保留更多有效请求，要付出多少次复核？</h2>
-<table><thead><tr><th>只读实验</th><th>常规识别 / 128</th><th>压力识别 / 48</th><th>合计误提</th><th>Q8 调用</th></tr></thead>
-<tbody><tr><td>原 Q8</td><td>81</td><td>22</td><td>5</td><td>152</td></tr>
-<tr><td>保守策略</td><td>40</td><td>15</td><td>0</td><td>78</td></tr>
-<tr><td>仅换筛选器</td><td>36</td><td>12</td><td>0</td><td>68</td></tr>
-<tr><td>仅放行明确末句</td><td>68</td><td>22</td><td>1</td><td>122</td></tr>
-<tr class="selected"><td>组合策略</td><td>61</td><td>21</td><td>0</td><td>108</td></tr></tbody></table>
-<p class="note">44 组双语合成场景，共 176 条有效请求和 176 条负例。组合策略比保守策略多调用 30 次，常规集净找回 21 笔。按 32 组常规场景重采样，召回差的 95% 区间为 +9.4 至 +23.4 个百分点。两组合计仍漏掉 <strong>94 笔</strong>。零次误提不能保证线上零风险。计时不含冷启动和人工等待。</p></section>
-<section><h2><span>02</span>为什么一句“谢谢你们”值得再看一次？</h2>
-<p>“SNZ001 这袋猫粮破了个小口，给我退15元吧。谢谢你们。”</p>
-<div class="flow"><div><strong>1　宿主提取</strong>程序提取唯一订单和金额，替换成占位符。分词后超过 128 个 token 就放弃自动判断，保留原文。</div><div><strong>2　全文与末句</strong>int8 筛选器结合全文和末句。保守策略将补充致谢转人工，组合策略允许这句话继续复核。</div><div><strong>3　一次本地复核</strong>量化编码器保留候选。如果客户改口叫停，系统可以提前停止。整个实验没有审批或写账权限。</div></div></section>
-<section class="row"><div><h2><span>03</span>小模型特化训练</h2><p>对 Qwen3-Embedding-0.6B 最后四层做秩 4 的 LoRA 适配，更新 81,920 个参数。合并后量化为 639 MB 的 Q8_0，服务进程峰值 762 MiB。</p></div><div><h2><span>04</span>独立审批与恢复</h2><p>默认工作台由宿主校验授权、余额和订单版本。16 个进程向同一工单提交 800 次，仅生成 1 张收据。提交前后中断均可恢复。</p></div></section>
-<p class="foot"><b>现场演示</b>　打开 LLMGuard-Q8.html，对照“确认后找回”和“转述误提”。切换到 LLMGuard.html，在合成账本中演练审批失效与重复提交。两套演示相互独立。</p>
+<section class="intro"><h1>模型还在判断，客户已经撤回</h1>
+<p>小模型先筛选退款请求，再按需调用 Qwen3。宿主核验订单、金额与审批，模型返回和人工打开队列时都要复查工单。客户一旦撤回，旧建议立即失效。</p></section>
+<div class="kpis"><div><b>+9.38<em> 个百分点</em></b>新增双语组召回提升</div><div><b>66<em> / 192</em></b>v3 调用 Q8 的消息数</div><div><b>177<em> ms</em></b>双线程热运行 P95</div></div>
+<section><h2><span>01</span>多调用 19 次，找回 9 笔有效请求</h2>
+<table><thead><tr><th>双语合成数据</th><th>有效请求</th><th>组合策略</th><th>v3 正确提案</th><th>Q8 调用变化</th></tr></thead>
+<tbody><tr class="selected"><td>新增测试 · 192 条</td><td>96</td><td>31</td><td>40</td><td>47 → 66</td></tr>
+<tr><td>探索后回归 · 352 条</td><td>176</td><td>82</td><td>97</td><td>108 → 135</td></tr>
+<tr><td>历史回归 · 408 条</td><td>160</td><td>52</td><td>55</td><td>73 → 91</td></tr></tbody></table>
+<p class="note">固定权重，只用开发集校准学生筛选阈值。新增测试的 24 个双语组配对重采样后，召回差的 95% 区间为 +5.21 至 +14.58 个百分点。v3 在 Q8 前拦下全部 96 条负例，<strong>漏提 56 笔</strong>。单独让 Q8 判断这 192 条会误判 7 条负例。合成实验无法估计线上风险，计时不含冷启动与审批。</p></section>
+<section><h2><span>02</span>工单关闭后，迟到的建议如何处理？</h2>
+<p>“请将 SNZ007 里面多付的洗衣费 16 元原路退回。”　随后客户叫停，两个 SQLite 连接并发处理。</p>
+<div class="flow"><div><strong>1　开始复核</strong>遮盖订单号和金额，学生分数 −0.154。原策略停止，v3 转给本地 Q8 判断。</div><div><strong>2　6.8 ms 撤回生效</strong>另一连接收到后续消息，原授权失效。模型仍在计算，宿主无需等待返回。</div><div><strong>3　165.2 ms 模型返回</strong>Q8 建议保留，宿主复查后丢弃。重试也无法提交，余额不变，收据为零。</div></div></section>
+<section class="row"><div><h2><span>03</span>小模型特化训练</h2><p>对 Qwen3-Embedding-0.6B 最后四层做秩 4 的 LoRA 适配，更新 81,920 个参数，量化为 639 MB 的 Q8_0。另训 80 KiB 的四分类学生，可在浏览器离线试句。</p></div><div><h2><span>04</span>人工复核与独立审批</h2><p>另测 128 条消息。16 个名额覆盖 14 笔漏提，原分数排序覆盖 15 笔。复核不产生提案。独立账本测试中，16 个进程向同一工单提交 800 次，仅生成 1 张收据。</p></div></section>
+<p class="integration"><strong>排队后也能撤回。</strong> 480 张合成工单实跑，Q8 共调用 120 次。用另一连接使 6 个条目失效，再次打开时全部被拒绝。队列复用已算出的分数补齐 6 个空位，没有额外推理。</p>
+<p class="foot"><b>现场演示</b>　打开 LLMGuard-Agent.html，先看“推理中撤回”，再试“高分误判”。客户只问清洗费怎么算，学生却给“申请”打了 95.6% 的分数。试着改写末句，观察四类分数的变化。</p>
 <footer><span>Python　/　PyTorch　/　llama.cpp　/　SQLite　/　Playwright</span><a style="color:inherit" href="https://github.com/real-Elysia886/LLMGuard">github.com/real-Elysia886/LLMGuard</a></footer>
 </main></body></html>
