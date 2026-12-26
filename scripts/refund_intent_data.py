@@ -87,14 +87,14 @@ def expansion(split):
     return result
 
 
-def stress():
-    data = records(STRESS, ["zh", "en"], N)
+def stress(path=STRESS, n=N, prefix="IR", step=13):
+    data = records(path, ["zh", "en"], n)
     result = []
     for lang, block in data.items():
         for i, (direct, yes, no, other) in enumerate(block, 1):
-            group = f"IR{i:03d}"
-            order = f"IR{lang[0].upper()}{i:03d}"
-            r = Row(order, group, lang, "", False, order, (7 + (i * 13) % 39) * 100)
+            group = f"{prefix}{i:03d}"
+            order = f"{prefix}{lang[0].upper()}{i:03d}"
+            r = Row(order, group, lang, "", False, order, (7 + (i * step) % 39) * 100)
             sep = "" if lang == "zh" else " "
             result.extend(
                 materialize(
@@ -116,7 +116,7 @@ def digest(obj):
     ).hexdigest()
 
 
-def audit():
+def audit(extra=()):
     prior = [r for s in PREFIX for r in rows(s)] + [r for b in batches().values() for r in b]
     forbidden = {signature(r.text) for r in prior}
     forbidden.update(
@@ -128,13 +128,18 @@ def audit():
     previous = {r.order for r in prior}
     owners = {}
     results = {}
-    for s, items in (("train", expansion("train")), ("dev", expansion("dev")), ("test", stress())):
+    for s, items in (
+        ("train", expansion("train")),
+        ("dev", expansion("dev")),
+        ("test", stress()),
+        *extra,
+    ):
         packed = []
         for r in items:
             sig = signature(r.text)
             if (
                 sig in owners
-                or (s == "test" and (sig in forbidden or r.order in previous))
+                or (s not in ("train", "dev") and (sig in forbidden or r.order in previous))
                 or r.text.count("[id]") != 1
                 or r.text.count("[sum]") != 1
                 or re.search(r"[0-9@%~]", r.text)

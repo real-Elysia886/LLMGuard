@@ -50,20 +50,25 @@ def manifest(lengths):
 
 
 def freeze(base):
+    lengths = token_lengths(base, stress())
+    plan = manifest(lengths)
+    write(PLAN, plan)
+    print(plan["data"], plan["rules"], max(lengths.values()))
+
+
+def token_lengths(base, batch):
     from tokenizers import Tokenizer
 
     if sha(base / "tokenizer.json") != FILES["tokenizer.json"][1]:
         raise ValueError("incorrect tokenizer")
     tokenizer = Tokenizer.from_file(str(base / "tokenizer.json"))
     lengths = {}
-    for row in stress():
+    for row in batch:
         ids = tokenizer.encode(row.text).ids
         if tokenizer.truncation is not None or ids[-1] != 151643:
             raise ValueError("incomplete sequence")
         lengths[row.key] = len(ids)
-    plan = manifest(lengths)
-    write(PLAN, plan)
-    print(plan["data"], plan["rules"], max(lengths.values()))
+    return lengths
 
 
 def inputs():
@@ -77,9 +82,12 @@ def inputs():
 
 
 def measure(cpu, base, server, path):
+    measure_batch(cpu, base, server, path, PLAN, stress(), *inputs())
+
+
+def measure_batch(cpu, base, server, path, lock, batch, plan, router):
     if path.exists():
         raise FileExistsError("use a fresh path")
-    plan, router = inputs()
     ref = read(FROZEN)
     fit = cpu / "fit.json"
     if sha(fit) != ref["fit"] or sha(server) != ref["runtime"]["server"]:
@@ -87,7 +95,7 @@ def measure(cpu, base, server, path):
     head = read(fit)["head"]
     live = {}
     with runtime(cpu, base, server, ref["build"]["gguf"]) as encoder:
-        for row in stress():
+        for row in batch:
 
             def tokens(text, item=row):
                 ids = encoder.tokens(text)
@@ -100,7 +108,7 @@ def measure(cpu, base, server, path):
                 row.message, AgentContext(), tokens, lambda ids: predict(encoder.embed(ids), head)
             )
             live[row.key] = dict(trace, ms=round((time.perf_counter_ns() - start) / 1e6, 4))
-        raw = dict(plan=sha(PLAN), runtime=encoder.stats, live=live)
+        raw = dict(plan=sha(lock), runtime=encoder.stats, live=live)
     # Persist the untouched timing and predictions before computing any quality gates.
     write(path, raw)
 
@@ -208,18 +216,23 @@ def cohort(batch, live, models, router, budget):
 
 def reconstruct(record):
     plan, router = inputs()
+    live = validate_live(record, PLAN, stress(), plan, router)
+    return report_for(live, plan, router)
+
+
+def validate_live(record, lock, batch, plan, router):
     stats = record["runtime"]
     ref = read(FROZEN)["runtime"]
     live = record["live"]
     if (
-        record["plan"] != sha(PLAN)
+        record["plan"] != sha(lock)
         or set(live) != set(plan["lengths"])
         or stats["threads"] != 2
         or stats["minimum_available_mib"] < 1024
         or any(stats[k] != ref[k] for k in ("tokenizers", "server"))
     ):
         raise ValueError("unexpected intent trial")
-    for row in stress():
+    for row in batch:
         trace = live[row.key]
         validate_decision(trace, router.model["screen"])
         replay = router.route(
@@ -230,6 +243,10 @@ def reconstruct(record):
         )
         if digest(dict(replay, ms=trace["ms"])) != digest(trace):
             raise ValueError(f"decision changed for {row.key}")
+    return live
+
+
+def report_for(live, plan, router):
     models = load()
     report = {}
     for name, batch, predictions in (

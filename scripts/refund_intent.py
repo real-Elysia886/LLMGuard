@@ -46,14 +46,14 @@ def calibrate(model):
     return {"temperature": best, "before": round(nll(dev, 1), 8), "after": round(nll(dev, best), 8)}
 
 
-def fit():
+def fit(train=None, names=ARMS):
     limit_threads()
     import numpy as np
 
-    train = expansion("train")
+    train = expansion("train") if train is None else train
     y = np.eye(len(INTENTS), dtype=np.float64)[[INTENTS.index(label(r)) for r in train]]
     result = {}
-    for name in ARMS:
+    for name in names:
         x = np.zeros((len(train), DIMS[name]), dtype=np.float64)
         for i, r in enumerate(train):
             for k, v in FEATURES[name](r.text).items():
