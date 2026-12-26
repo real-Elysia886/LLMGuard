@@ -10,7 +10,7 @@
 <body>
 <header><div class="wrap top">
   <div class="brand"><svg width="26" height="30" viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M3 4H29V21L16 32L3 21Z" stroke="currentColor" stroke-width="3"/><path d="M10 16L15 21L23 12" stroke="currentColor" stroke-width="3"/></svg>LLMGuard</div>
-  <nav aria-label="切换实验"><button id="tickets" aria-pressed="true">工单回放</button><button id="routes" aria-pressed="false">路由对照</button><button id="reviews" aria-pressed="false">复核队列</button></nav>
+  <nav aria-label="切换实验"><button id="tickets" aria-pressed="true">工单回放</button><button id="routes" aria-pressed="false">路由对照</button><button id="reviews" aria-pressed="false">复核队列</button><button id="try" aria-pressed="false">本地试句</button></nav>
   <div class="tag">离线只读</div>
 </div></header>
 <main class="wrap">
@@ -106,6 +106,7 @@
       <strong>遮盖文本与分数变化</strong>
       <p id="highlighted"></p><p class="caption" id="sensitivity"></p>
       <p id="queueStory" class="story"></p>
+      <button id="trySelected">改写这条消息试试 →</button>
     </article>
     <article class="panel">
       <h2>四分类学生怎么看？</h2>
@@ -117,9 +118,47 @@
     </article>
   </div>
 </section>
-<footer><span>Qwen3-Embedding-0.6B &nbsp;·&nbsp; Q8_0 &nbsp;·&nbsp; 合成数据</span><span>记录摘要 <code id="digest"></code></span></footer>
+<section id="play" hidden>
+  <div class="lead"><small>AGENT &nbsp; / &nbsp; 04 &nbsp; 浏览器内推理</small>
+    <h1>加一句“先不退”，模型会改判吗？</h1>
+    <p>输入虚构订单和金额。浏览器直接运行四分类学生，不调用 Q8，不发起退款，也不保存输入。</p>
+  </div>
+  <div class="columns">
+    <article class="panel">
+      <h2><label for="utterance">写一条中英文消息</label></h2>
+      <div class="pills slim" id="examples"></div>
+      <textarea id="utterance" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="tip"></textarea>
+      <div class="row"><small id="tip">例如 A123 和 18 元。请勿输入真实资料。</small><span class="muted" id="length"></span></div>
+      <div class="row slim" id="playControls">
+        <select id="intake" aria-label="模拟工单状态"><option value="new">新工单 · 一条完整消息</option><option value="follow">旧工单 · 收到追加消息</option><option value="done">旧工单 · 已经入账</option></select>
+        <button id="evaluate">运行本地分类</button>
+      </div>
+      <p id="playNote" class="story" role="status"></p>
+      <div id="playDetails">
+        <h2>哪一段影响最大？</h2>
+        <p id="playQuote"></p>
+        <p class="caption" id="playChange"></p>
+      </div>
+    </article>
+    <aside>
+      <div class="dark" aria-live="polite">
+        <div class="row"><span>学生判断</span><span>int8 · 80 KiB 权重</span></div>
+        <h2 id="playTitle"></h2><p id="playExplain"></p>
+      </div>
+      <article class="panel">
+        <h2>校准后的四类分数</h2><div id="liveScores"></div>
+        <p class="caption">用 560 条合成消息拟合，在另外 128 条上校准。切到“高分误判”，看看一句咨询怎样被模型当成申请。</p>
+        <details><summary>这个试验能说明什么？</summary>
+          <p>只试四分类头和模拟的工单状态。它不解析真实授权，也不运行完整退款路由。遮盖只针对指定格式的订单和金额，不能去除其他个人信息。</p>
+        </details>
+      </article>
+    </aside>
+  </div>
+</section>
+<footer><span id="footerText">Qwen3-Embedding-0.6B &nbsp;·&nbsp; Q8_0 &nbsp;·&nbsp; 合成数据</span><span>摘要 <code id="digest"></code></span></footer>
 </main>
 <script id="data" type="application/json">/*DATA*/</script>
+<script>/*PORTABLE*/</script>
 <script>/*JS*/</script>
 </body>
 </html>

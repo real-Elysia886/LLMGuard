@@ -31,6 +31,7 @@ jobs:
           node --check llmguard/assets/workbench.js
           node --check scripts/viewer/lab.js
           node --check scripts/viewer/agent.js
+          node --check scripts/viewer/intent.js
           python -m scripts.refund_agent_report
           python -m scripts.refund_report
           python -m scripts.refund_recheck

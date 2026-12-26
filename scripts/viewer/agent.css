@@ -75,7 +75,19 @@ footer{border-top:1px solid var(--line);margin:26px 0 24px;padding-top:16px;flex
 .metrics small{display:block;letter-spacing:0;font-weight:400;color:#cedeD7}
 #filters,#queueFilters{margin:16px 0}
 #item{flex:1}
-#highlighted{margin-top:10px;padding:12px 14px;line-height:1.75;border-radius:8px;background:var(--paper);overflow-wrap:anywhere}
+#highlighted,#playQuote{margin-top:10px;padding:12px 14px;line-height:1.75;border-radius:8px;background:var(--paper);overflow-wrap:anywhere}
+#trySelected{margin-top:14px}
+#playControls{flex-wrap:wrap;margin-top:22px}
+textarea{font-family:inherit;font-size:17px;line-height:1.7;resize:vertical;padding:14px;width:100%;min-height:125px;background:#f9fbf8;border-radius:9px;border:1px solid #a5b8ae;color:var(--ink)}
+textarea:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#playNote{margin:16px 0 20px}
+#evaluate{background:var(--dark);color:white;font-weight:600;padding-inline:22px}
+#evaluate:hover{background:var(--teal)}
+#length{white-space:nowrap}
+#playTitle{overflow-wrap:anywhere}
+#play details p{margin-top:10px}
+#liveScores{min-height:100px}
+#liveScores:empty::after{display:block;content:"本次未进行分类";color:var(--muted);padding:24px 0}
 mark{color:#164738;background:#d5efab;border-radius:3px}
 #queue .lane{grid-template-columns:60px 1fr 66px}
 #ranks{font-size:13px}
@@ -102,10 +114,12 @@ mark{color:#164738;background:#d5efab;border-radius:3px}
   .toolbar select,.lead select{width:100%}button,select{min-height:42px}blockquote{font-size:16px}
 }
 @media(max-width:375px){.top{gap:7px}.brand{font-size:15px}nav button{font-size:13px}.metrics div{padding:0 9px}.metrics b{font-size:18px}.metrics small{font-size:11px}#order{font-size:12px}#steps small{max-width:70px}.browse button{padding:5px 8px}}
-@media(max-width:420px){
+@media(max-width:500px){
   .top{height:auto;flex-wrap:wrap;justify-content:space-between;padding:10px 0 0;gap:4px}
   .top nav{width:100%;order:3;justify-content:space-between}
   .tag{display:block;font-size:12px}nav button{flex:1}
   .metrics div{padding-inline:10px}.metrics b{font-size:18px}
   #queue h2{font-size:16px}#queue .label{font-size:12px}
+  nav button{padding-inline:2px;font-size:13px}
+  #playControls>*{width:100%}
 }

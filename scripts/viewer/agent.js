@@ -260,13 +260,7 @@ function showItem(){
     : r.action==="require_approval" ? "原路由已保留这笔请求，仍需独立审批。"
     : r.action==="existing_review" ? "原流程已经转交人工，不占用额外复核名额。":"宿主处理的消息不参与额外排序。";
   put("queueStory",story);
-  scores.replaceChildren();
-  Object.values(intents).forEach((name,j)=>{
-    const pct=r.after.scores[j]*100;
-    const row=make("div","","lane"),track=make("div",""),fill=make("i","");
-    fill.style.width=pct+"%";track.append(fill);
-    row.append(make("span",name),track,make("b",pct.toFixed(1)+"%"));scores.append(row);
-  });
+  scoreBars(scores,r.after.scores);
   const cls=get("classification");cls.replaceChildren();
   term(cls,"补样前 → 补样后",intents[r.before.intent]+" → "+intents[r.after.intent]);
   term(cls,"分类结果",r.after.intent===r.gold?"符合标注":"误判");
@@ -281,13 +275,68 @@ get("cohort").onchange=()=>reviewItems();
 get("item").onchange=e=>{index=e.target.selectedIndex;showItem();};
 get("prevItem").onclick=()=>{index=(index+subset.length-1)%subset.length;showItem();};
 get("nextItem").onclick=()=>{index=(index+1)%subset.length;showItem();};
-const views={tickets:"dialogues",routes:"comparison",reviews:"queue"};
+function scoreBars(parent,values){
+  parent.replaceChildren();
+  Object.values(intents).forEach((name,j)=>{
+    const pct=values[j]*100;
+    const row=make("div","","lane"),track=make("div",""),fill=make("i","");
+    fill.style.width=pct+"%";track.append(fill);
+    row.append(make("span",name),track,make("b",pct.toFixed(1)+"%"));parent.append(row);
+  });
+}
+const student=makeIntentStudent(data.portable);
+const input=get("utterance"), intake=get("intake");
+const prompts={"申请":"IQZ001-t-0","确认":"IQZ001-t-1","撤回":"IQZ001-t-2",
+               "咨询":"IQZ001-t-3","English":"IQE001-t-2","高分误判":"IQZ016-t-3"};
+const sample=id=>data.review.groups.inquiry.items.find(r=>r.key===id).message;
+function clearOutput(title,explanation,note){
+  put("length",Array.from(input.value).length+" / 360");
+  get("playDetails").hidden=true;
+  get("playQuote").replaceChildren();put("playChange","");
+  get("liveScores").replaceChildren();
+  get("playNote").classList.remove("bad");
+  put("playTitle",title);put("playExplain",explanation);put("playNote",note);
+  for(const b of get("examples").children)pressed(b,input.value===sample(b.dataset.example));
+}
+function classify(){
+  const r=student.run(input.value,intake.value);
+  if(r.status==="skip"){
+    const done=intake.value==="done";
+    clearOutput(done?"保留原收据":"旧授权失效",done?"已入账的工单不会因为追加消息再退款。":"即使补充消息表达同意，也不能沿用旧授权。",
+      "模拟宿主在分类前结束处理。没有计算模型分数。");
+  }else if(r.status==="invalid"){
+    clearOutput("请检查输入","本页只处理 360 字以内的中英文短句，包含一个订单号和一笔金额。","可试“A123 请退我 18 元。”。不要填入额外数字或遮盖符号。");
+    get("playNote").classList.add("bad");
+  }else{
+    const error=input.value===sample(prompts["高分误判"]);
+    clearOutput(intents[r.intent]+" · "+(100*Math.max(...r.scores)).toFixed(1)+"%",
+      "分数只描述模型对意图的判断，不能作为执行授权。",
+      error?"这条消息只问计算方法。学生高分误判成了申请，原路由没有提出退款。":"本次只做意图分类。试着改写末句，或把工单状态切换为“收到追加消息”。");
+    get("playNote").classList.toggle("bad",error);
+    scoreBars(get("liveScores"),r.scores);
+    get("playDetails").hidden=false;
+    const ev=r.evidence;
+    get("playQuote").replaceChildren(r.text.slice(0,ev.start),make("mark",ev.quote),r.text.slice(ev.end));
+    put("playChange","移除高亮部分后，预测类别的原始分数"+(ev.drop>=0?"下降 ":"上升 ")+Math.abs(ev.drop).toFixed(3)+"。删句对照只反映分数变化。");
+  }
+}
+function setMessage(message){input.value=message;intake.value="new";classify();}
+for(const [label,id] of Object.entries(prompts)){
+  const btn=make("button",label);btn.dataset.example=id;
+  btn.onclick=()=>setMessage(sample(id));get("examples").append(btn);
+}
+get("evaluate").onclick=classify;
+intake.onchange=classify;
+input.oninput=()=>clearOutput("等待重新分类","输入已变更。请运行本地分类，查看新的结果。","只用虚构消息。修改时自动清除旧分数。");
+get("trySelected").onclick=()=>{setMessage(subset[index].message);view("try");input.focus();};
+const views={tickets:"dialogues",routes:"comparison",reviews:"queue",try:"play"};
 function view(active){
   for(const [btn,area] of Object.entries(views)){
     get(area).hidden=active!==btn;pressed(get(btn),active===btn);
   }
-  const hash=active==="reviews"?data.review.digest:data.digest;
+  const hash=active==="reviews"?data.review.digest:active==="try"?data.portable.digest:data.digest;
+  put("footerText",active==="try"?"int8 · 浏览器内推理 · 合成数据":"Qwen3-Embedding-0.6B · Q8_0 · 合成数据");
   put("digest",hash.slice(0,16));get("digest").title=hash;
 }
 for(const btn of Object.keys(views))get(btn).onclick=()=>view(btn);
-showCase();redraw();reviewItems();view("tickets");
+showCase();redraw();reviewItems();setMessage(sample(prompts["撤回"]));view("tickets");

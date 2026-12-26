@@ -8,13 +8,14 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
+from llmguard.utterance import mask, normalize
 from scripts.refund_agent_data import batches, fresh
 from scripts.refund_agent_dialogues import DIALOGUES
 from scripts.refund_agent_eval import ARMS, RESULT
 from scripts.refund_agent_isolation import ISOLATION
 from scripts.refund_eval import read
-from scripts.refund_inquiries import OUTPUT, holdout
-from scripts.refund_intent_data import stress
+from scripts.refund_inquiries import OUTPUT, augmented, holdout, student
+from scripts.refund_intent_data import expansion, stress
 from scripts.refund_scenarios import SPLITS
 
 
@@ -53,7 +54,7 @@ def check_queue(page):
                 sel.selectedIndex=i;
                 sel.dispatchEvent(new Event('change'));
                 return [opt.text.split(' ')[0],read('original'),read('highlighted'),
-                        document.querySelector('mark')?.textContent??null,
+                        document.querySelector('#highlighted mark')?.textContent??null,
                         Array.from(document.querySelectorAll('#scores b'),e=>parseFloat(e.textContent)),
                         Array.from(document.querySelectorAll('#ranks dd'),e=>e.textContent)];
             })}""")
@@ -81,6 +82,72 @@ def check_queue(page):
     return count
 
 
+def check_portable(page):
+    page.click("#trySelected")
+    expect(page.locator("#play")).to_be_visible()
+    expect(page.locator("#utterance")).to_have_value(fresh()[-1].message)
+    for key, intent in (
+        ("IQZ001-t-0", "申请"),
+        ("IQZ001-t-1", "确认"),
+        ("IQZ001-t-2", "撤回"),
+        ("IQZ001-t-3", "其他"),
+        ("IQZ016-t-3", "申请"),
+    ):
+        page.click(f"[data-example='{key}']")
+        expect(page.locator("#playTitle")).to_contain_text(intent)
+    expect(page.locator("#playNote")).to_contain_text("误判")
+    for state in ("follow", "done"):
+        page.select_option("#intake", state)
+        expect(page.locator("#liveScores b")).to_have_count(0)
+        expect(page.locator("#playQuote")).to_be_empty()
+    page.select_option("#intake", "new")
+    for invalid in (
+        "",
+        "A123 退款",
+        "A123 和 B234 请退 20 元",
+        "A123 请退我 5 元或 9 元",
+        "A123 请退我 18 元" + "甲" * 360,
+        "[id] 请退我 [sum]",
+    ):
+        page.fill("#utterance", invalid)
+        expect(page.locator("#liveScores b")).to_have_count(0)
+        page.click("#evaluate")
+        expect(page.locator("#playTitle")).to_contain_text("检查输入")
+    manual = [
+        "A123 少了一颗扣子，退我12.50元吧。再等等，我找到了。",
+        "Please return 17 yuan on ZX111. I agree. Thanks!",
+        "请退给我 K321 的十六元。🐟 等一等，不必处理了。",
+        "A234 请帮忙退两块五。",
+        "Z123 退伍活动，要求退回¥6。",
+    ]
+    model = student()
+    for msg in manual:
+        page.fill("#utterance", msg)
+        page.click("#evaluate")
+        result = model.classify(mask(normalize(msg)))
+        expect(page.locator("#liveScores b")).to_have_text([f"{p:.1%}" for p in result["scores"]])
+        expect(page.locator("#playQuote")).to_have_text(mask(normalize(msg)))
+    messages = [
+        row.message for row in augmented() + expansion("dev") + holdout() + stress() + fresh()
+    ] + manual
+    output = page.evaluate("xs=>xs.map(x=>student.run(x,'new'))", messages)
+    for msg, item in zip(messages, output, strict=True):
+        text = mask(normalize(msg))
+        assert item.get("text") == text, (msg, text, item)
+        p = model.classify(text)
+        assert item["intent"] == p["intent"], msg
+        for k in ("logits", "scores"):
+            assert all(abs(a - b) <= 1e-7 for a, b in zip(p[k], item[k], strict=True)), (
+                msg,
+                p,
+                item,
+            )
+        ev = model.evidence(text, p)
+        assert ev["quote"] == item["evidence"]["quote"], msg
+        assert abs(ev["margin_drop"] - item["evidence"]["drop"]) <= 1e-7, msg
+    return len(messages)
+
+
 def check(page, path, out):
     issues = []
     page.on("pageerror", lambda error: issues.append(str(error)))
@@ -96,7 +163,7 @@ def check(page, path, out):
     page.click("#audit summary")
     for width in (1366, 1024, 900, 768, 375, 320):
         page.set_viewport_size(dict(width=width, height=960))
-        for mode in ("tickets", "routes", "reviews"):
+        for mode in ("tickets", "routes", "reviews", "try"):
             page.click("#" + mode)
             if width in (1366, 375):
                 page.screenshot(path=out / f"{mode}-{width}.png", full_page=True)
@@ -199,6 +266,7 @@ def check(page, path, out):
                         assert score == "未调用"
             count += 1
     reviews = check_queue(page)
+    count_student = check_portable(page)
     assert not issues, issues
     print(
         "Verified",
@@ -209,7 +277,9 @@ def check(page, path, out):
         2 * count,
         "decisions, 192 isolated scores,",
         reviews,
-        "review rows, 6 widths, no network",
+        "review rows,",
+        count_student,
+        "portable inferences, 6 widths, no network",
     )
 
 

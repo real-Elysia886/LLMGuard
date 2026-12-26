@@ -6,17 +6,22 @@ import argparse
 import json
 from pathlib import Path
 
+from llmguard.selection import _MONEY, _ORDER
+from llmguard.utterance import _MINOR, _SHORT, _TOKEN, BUCKETS
 from scripts.qwen_base import sha
 from scripts.refund_agent_check import check
 from scripts.refund_agent_data import batches
 from scripts.refund_agent_dialogues import DIALOGUES
 from scripts.refund_agent_eval import ARMS, MANIFEST, RESULT
 from scripts.refund_agent_isolation import ISOLATION
+from scripts.refund_context import _ACK, _CUES, DIM
 from scripts.refund_data import ROOT
 from scripts.refund_eval import read
-from scripts.refund_inquiries import OUTPUT, holdout
+from scripts.refund_inquiries import MODEL, OUTPUT, holdout
 from scripts.refund_inquiries import verify as check_inquiries
+from scripts.refund_intent import CLAUSE
 from scripts.refund_intent_data import label, stress
+from scripts.refund_policy import _BOUNDARY, _REFUND, _RENEW, _UNCERTAIN
 from scripts.refund_scenarios import SPLITS
 from scripts.refund_trial import LOCK
 
@@ -66,6 +71,35 @@ def review_data():
     return dict(groups=reviews, digest=sha(OUTPUT))
 
 
+def portable_student():
+    """Serialize the trained int8 heads and the actual feature regexes, never a lookup table."""
+    model = read(MODEL)
+    spec = model["models"]["ending"]
+    patterns = dict(
+        order=_ORDER,
+        money=_MONEY,
+        short=_SHORT,
+        minor=_MINOR,
+        token=_TOKEN,
+        ack=_ACK,
+        boundary=_BOUNDARY,
+        refund=_REFUND,
+        renew=_RENEW,
+        uncertain=_UNCERTAIN,
+        clause=CLAUSE,
+    )
+    return dict(
+        digest=sha(MODEL),
+        classes=model["classes"],
+        heads=spec["heads"],
+        temperature=spec["calibration"]["temperature"],
+        width=BUCKETS,
+        dim=DIM,
+        cues=[p.pattern for p in _CUES],
+        patterns={k: p.pattern for k, p in patterns.items()},
+    )
+
+
 def payload():
     verified = check()
     report = read(RESULT)
@@ -93,6 +127,7 @@ def payload():
         isolated=read(ISOLATION)["scores"],
         diagnosis=verified["isolated"],
         review=review_data(),
+        portable=portable_student(),
         cuts=dict(combined=read(LOCK)["model"]["screen"], v3=read(MANIFEST)["screen"]),
     )
 
@@ -106,7 +141,8 @@ def build(path):
         html = html.replace(
             "/*" + tag + "*/", (ASSETS / ("agent." + ext)).read_text(encoding="utf8")
         )
-    html = html.replace("/*DATA*/", content)
+    html = html.replace("/*PORTABLE*/", (ASSETS / "intent.js").read_text(encoding="utf8"), 1)
+    html = html.replace("/*DATA*/", content, 1)
     path.parent.mkdir(exist_ok=True, parents=True)
     with path.open("x", encoding="utf8", newline="\n") as out:
         out.write(html)
