@@ -34,7 +34,7 @@ def followup(text):
     )
 
 
-def preview(message, lock, tokenize, infer, *, cautious=False):
+def preview(message, lock, tokenize, infer, *, cautious=False, student_fn=None, allow_ending=None):
     """Both callbacks are injected so a recorded score can be replayed offline."""
     draft = candidate(message)
     if draft.reason != "check_intent":
@@ -51,13 +51,13 @@ def preview(message, lock, tokenize, infer, *, cautious=False):
     ids = tokenize(text)
     if not 1 <= len(ids) <= 128:
         return dict(path="too_long", keep=False, calls=0, tokens=0)
-    student = score(lock["student"], text)
+    student = (student_fn or score)(lock["student"], text)
     if not math.isfinite(student):
         raise ValueError("invalid student score")
     result = dict(keep=False, calls=0, tokens=0, student=student)
     if student < lock["screen"]["student"]:
         return dict(result, path="student")
-    if cautious and followup(text):
+    if cautious and followup(text) and not (allow_ending and allow_ending(text)):
         return dict(result, path="manual")
     if infer is None:
         return dict(result, path="needs_review")
