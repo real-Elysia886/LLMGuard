@@ -1,0 +1,21 @@
+{
+  "schema": "llmguard.assist.v1",
+  "runtime": {
+    "evidence/refund-resolver-lock.json": "b675b8776d679aec0b9c91ce3b267d7631a6126538427c13ccda22e35a5553aa",
+    "evidence/refund-resolver-head.json": "3e6caf2f9d7162269bdb7a5f0a1f7ef248e9533780316f3105df2708f5751a5c",
+    "llmguard/selection.py": "a2d5f71a8cae121ba1868dbec897f23ca1cdd36270ef9e9041da64e91a721691",
+    "scripts/refund_assist.py": "d858d1e7946fb110af8e9c1aeb0e1823a636f0b0a4002364ef0ae36b2281d7f7",
+    "scripts/refund_resolver.py": "a624046a2ad1e8a0e1bad4aa54e66f8f855b7ca0b7edf3d3873a4f02e2aa284d",
+    "scripts/refund_resolver_rules.py": "2ddc4622d96930b470fb5d89405b654f635447fb34874c862487afae11384b1a",
+    "scripts/refund_resolver_fit.py": "e1aea9762be6f54b8db85d4f7947d1ead3c9c46970746728f4b5f6516de8282c",
+    "scripts/refund_resolver_eval.py": "29bc2be56827ce5eefbfb85cbcc37894abadc2474b45445edb5a11183953b243",
+    "scripts/refund_resolver_host.py": "e1dc26838b228025d32708772e7d87446df6229f8af6f1ef6f790e3ce662202f"
+  },
+  "archive": {
+    "refund-resolver-live.json.gz": "fcba861608ed922244b7e6cd60a3ce0ccc890fcbea4e7d0310482bd72e070373",
+    "refund-resolver-test.txt": "141ff62aaa399d196cf2834b8e42856cf7d3c0a2ecc02332bd8997b79ab936c6",
+    "refund-resolver-report.json": "e95794b3c2295191c09cf886384091ea907eeb5dcb052dd8616a2a9511ba062d",
+    "refund-resolver-host.json.gz": "d27e5fe448368f40ee8f42880d0d934421b90e1beb53e1c5c332e338d5c1da67",
+    "refund-resolver-race.json": "e90122870a491856cf03a68ea873090f80b8897baecf6abffd6b49d48117a6a3"
+  }
+}

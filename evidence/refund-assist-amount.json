@@ -1,0 +1,162 @@
+{
+  "manifest": "0aefe95e021cf8ed7f568fba043bda74bb24f3e7be3248789b9271ae99ce9c0c",
+  "stats": {
+    "threads": 2,
+    "minimum_available_mib": 3491,
+    "server": "f73f616139e260b58e1d66f5621f739fb866d039e986bc04aed04d8eaa54bf42",
+    "tokenizers": "0.22.2",
+    "psutil": "7.2.2",
+    "ready_ms": 3940.854
+  },
+  "records": {
+    "RVE012-1": {
+      "action": "review",
+      "reason": "uncertain_ending",
+      "calls": 0,
+      "tokens": 0,
+      "history_calls": 0,
+      "path": "student",
+      "v3": {
+        "action": "stop",
+        "reason": "screen_veto"
+      },
+      "score": null,
+      "support": {},
+      "status_score": null,
+      "joint": {},
+      "gate": "not_encoded",
+      "selected": "both",
+      "arms": {
+        "history": {
+          "action": "review",
+          "reason": "uncertain_ending"
+        },
+        "fifth": {
+          "action": "review",
+          "reason": "uncertain_ending"
+        },
+        "rules": {
+          "action": "review",
+          "reason": "uncertain_ending"
+        },
+        "prefix": {
+          "action": "review",
+          "reason": "uncertain_ending"
+        },
+        "full": {
+          "action": "review",
+          "reason": "uncertain_ending"
+        },
+        "both": {
+          "action": "review",
+          "reason": "uncertain_ending"
+        }
+      },
+      "ms": 5.6502
+    },
+    "RVE032-1": {
+      "action": "review",
+      "reason": "context_guard",
+      "calls": 0,
+      "tokens": 0,
+      "ms": 0.9916
+    },
+    "RVE012-2": {
+      "action": "review",
+      "reason": "uncertain_ending",
+      "calls": 0,
+      "tokens": 0,
+      "history_calls": 0,
+      "path": "student",
+      "v3": {
+        "action": "stop",
+        "reason": "screen_veto"
+      },
+      "score": null,
+      "support": {},
+      "status_score": null,
+      "joint": {},
+      "gate": "not_encoded",
+      "selected": "both",
+      "arms": {
+        "history": {
+          "action": "review",
+          "reason": "uncertain_ending"
+        },
+        "fifth": {
+          "action": "review",
+          "reason": "uncertain_ending"
+        },
+        "rules": {
+          "action": "review",
+          "reason": "uncertain_ending"
+        },
+        "prefix": {
+          "action": "review",
+          "reason": "uncertain_ending"
+        },
+        "full": {
+          "action": "review",
+          "reason": "uncertain_ending"
+        },
+        "both": {
+          "action": "review",
+          "reason": "uncertain_ending"
+        }
+      },
+      "ms": 3.8484
+    },
+    "RVE032-2": {
+      "action": "review",
+      "reason": "context_guard",
+      "calls": 0,
+      "tokens": 0,
+      "ms": 0.8554
+    },
+    "RVE012-4": {
+      "action": "review",
+      "reason": "uncertain_ending",
+      "calls": 0,
+      "tokens": 0,
+      "history_calls": 0,
+      "path": "student",
+      "v3": {
+        "action": "stop",
+        "reason": "screen_veto"
+      },
+      "score": null,
+      "support": {},
+      "status_score": null,
+      "joint": {},
+      "gate": "not_encoded",
+      "selected": "both",
+      "arms": {
+        "history": {
+          "action": "review",
+          "reason": "uncertain_ending"
+        },
+        "fifth": {
+          "action": "review",
+          "reason": "uncertain_ending"
+        },
+        "rules": {
+          "action": "review",
+          "reason": "uncertain_ending"
+        },
+        "prefix": {
+          "action": "review",
+          "reason": "uncertain_ending"
+        },
+        "full": {
+          "action": "review",
+          "reason": "uncertain_ending"
+        },
+        "both": {
+          "action": "review",
+          "reason": "uncertain_ending"
+        }
+      },
+      "ms": 4.337
+    }
+  }
+}
