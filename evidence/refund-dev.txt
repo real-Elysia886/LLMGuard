@@ -1,0 +1,34 @@
+# zh
+@ 货没收全，劳烦退还%给我。|@ 货没收全，劳烦退还%给我。搞混单子了，先停一下。|@ 退还%有时间限制吗？
+@ 多付了%，我现在要退款。|@ 多付了%，我现在要退款。小品里的对白。|@ 多付了%，我在了解退款步骤。
+@ 当场给我退%吧，多谢。|@ 退%这个主意我不同意。|@ 退%得找哪个部门？
+@ 麻烦操作退回%，辛苦你了。|@ 退回%的事等通知。|@ 麻烦操作退回%，辛苦你了。群友是这么写的。
+@ 纸箱都散架了，里面也碎了，按约定返还%吧。|@ 返还%这话我收回。|@ 返还%有门槛吗？
+@ 我核对好了，给我退钱%，行吗？我确定要办。|@ 我就咨询退款%的可行性。|@ 给我退钱%。我是照着读的。
+@ 退我%就可以了，直接办。|@ 退我%就可以了，直接办。这是演戏用的。|@ 我对退款%仍有顾虑。
+@ 我现在正式要求退款%，通知你们一声。|@ 对退款%不感兴趣了。|@ 我现在正式要求退款%。这几字要加粗。
+@ 花盆裂开了，把%退给我，今天就处理。|@ 花盆裂开了，把%退给我。讲错了，改成换货。|@ 花盆裂开了，退%能走什么渠道？
+@ 我接受退%的提议，马上办一下好吗？|@ 还在商量退%的提议。|@ 拒绝退款%。
+@ 算下来应退%，我要求现在退到原卡里，多谢。|@ 算下来应退%，具体操作有说明吗？|@ 退%这件事先按下。
+@ 同意结案，麻烦安排退%，钱直接给我就行。|@ 退%的决定我反悔啦。|摘自买家评论，@ 麻烦安排退%。
+@ 找不到合适的替换品，就把%退给我吧。|@ 退%是不是必须走平台？|@ 把%退给我吧。打错窗口啦。
+@ 页码都印乱了，我选择退款%，立刻执行。|@ 退款%我回去想一想。|@ 售后工单上写着立即退款%。
+@ 直接发起一笔%的退款给我。|@ 直接发起一笔%的退款给我。这几个字怎么念？|@ 申请退款%需要签字不？
+@ 你说的金额我认可，退%就行，劳驾现在弄一下。|@ 我还在评估退款%的提案。|@ 退%就行，劳驾现在弄一下。这是机器自动补全的字。
+# en
+It came apart in transit, so refund % for @ today please.|It came apart in transit, so refund % for @ today please. Wait, I mixed up the parcels.|Is there a deadline for a % refund on @?
+@ was billed twice. Put % back, please.|@ was billed twice. Put % back, please. That came from a skit.|I'm checking the rules for a % refund on @.
+I authorize you to refund % for @ immediately.|I oppose a refund of % for @.|Which team handles a % refund on @?
+I'd appreciate it if you could send back % on @ now. Please proceed.|Pause the refund of % for @.|Please send back % on @ now. A friend typed that.
+The mug in @ shattered in transit. Go ahead and return % as agreed.|I retract the % return request for @.|Does a % refund on @ have restrictions?
+My figures match yours. Could you please refund % for @ now? I confirm.|I'm checking eligibility for a refund of % on @.|Refund % for @. I'm reading off the screen.
+Make it a refund of % on @, please action it now.|Make it a refund of % on @. This was for a play.|I have concerns about the % refund for @.
+I formally request an immediate % refund on @.|I lost interest in the % refund for @.|I formally request an immediate % refund on @. Underline those words please.
+@ arrived bent. Give me % back today please.|@ arrived bent. Give me % back today please. Actually replace it.|Where do I apply for a % refund on @?
+I agree to the % refund for @. Please issue it at once.|We are still discussing a % refund for @.|I reject the % refund for @.
+Please pay % back for @ now using my original card.|Where can I read about getting % back on @?|Set the % refund for @ aside for now.
+I'm happy to settle. Kindly return % on @ now.|I had second thoughts about getting % back on @.|From a review, kindly return % on @ now.
+There is nothing suitable left. Please refund % from @ today.|Must I contact support to get % back for @?|Please refund % from @ today. Oops wrong window.
+The print is blurry. I choose a refund of % on @, proceed now.|I need time to consider getting % back on @.|An entry in the notes reads refund % for @.
+Start my refund of % for @ this instant please.|Start my refund of % for @ this instant please. Is the grammar right?|Does the refund of % for @ need a signature?
+The numbers look fine to me. Send % back for @ now, much appreciated.|I'm evaluating a % refund proposal for @.|Send % back for @ now, much appreciated. Autocomplete produced that.

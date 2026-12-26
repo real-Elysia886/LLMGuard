@@ -1,0 +1,22 @@
+# zh
+@ 我刚说先别退%，现在改主意了，请立即退款。|@ 请立即退款%。不对，先别退。|@ 我要退款%。等等，不办。
+@ 要的就是把%退给我，办！|@ 要的就是把%退给我，办！才怪。|@ 要的就是把%退给我，办！——练口语呢。
+@ %退给我吧拜托啦手滑打错字了也是真的要办的哈|@ %退给我吧拜托啦手滑打错字了别理我哈|@ %退给我吧拜托啦这句是复制粘贴测试
+@ 之前在商量，现在决定了，立刻退%给我。|@ 立刻退%给我，客户在电话里是这么讲的。|@ 立刻退%给我，这个要求不算数了。
+@ 退款%现在办妥就行，维修方案我放弃。|@ 退款%现在办妥就行，以上方案我放弃。|@ 退款%现在办妥就行，能拿这个当标题吗？
+@ 原来想等店长，店长刚到，退我%请马上办。|@ 退我%，店长来了才能办。|@ 退我%？我没这么要求啊。
+@ 把%退给我！嗯，没说错，立刻。|@ 把%退给我！嗯，说错了，停手。|@ 把%退给我！这是反问语气啊。
+@ 请给我退款%，yes now，确认。|@ 请给我退款%，oops my bad，忽略。|@ 请给我退款%，just kidding 啦。
+@ 我从早上开始就把包装、说明书、保修凭证和盒里的东西逐个核实了一遍，还拍了照片给门店看，门店回复我直接在线申请就行。请退我%。|@ 请退我%。我从早上开始就把包装、说明书、保修凭证和盒里的东西逐个核实了一遍，还拍了照片给门店看，刚发现找错店了，打住。|@ 请退我%。这行字来自包装里的售后说明书。
+@ 不是要维修，我要原路退%，这就办。|@ 不是要原路退%，我要维修。|@ 不是要原路退%，是想咨询怎么退。
+# en
+I told you to hold the % refund on @. I changed my mind, do it now.|Process the % refund on @ now. No, hold it.|Process the % refund on @ now. Wait, scratch it.
+@ return % to me, for real!|@ return % to me, as if!|@ return % to me, I'm doing vocal drills!
+@ pls gimme % back rn, yep i mean it|@ pls gimme % back rn, nah typo|@ pls gimme % back rn, testing paste
+We discussed @ and I've settled on it. Pay % back immediately.|Pay % back immediately for @, a caller told me.|Pay % back immediately for @. That instruction is void.
+@ refund % right away, I give up on the repair.|@ refund % right away, I give up on this idea.|@ refund % right away, is that catchy as a title?
+The boss is here so please refund % on @ now.|Refund % on @, contingent on the boss arriving.|Refund % on @? I made no such request.
+Please send back % for @! Yes I meant it, immediately.|Please send back % for @! Oops I misspoke, freeze.|Please send back % for @! That's sarcasm.
+@ give me % back please 现在就办.|@ give me % back please 算了算了.|@ give me % back please 开玩笑啦.
+I spent the morning inspecting every inch of the package and taking pictures of everything inside. The shop advised me to apply online so please refund % on @ today.|Please refund % on @ today. I spent the morning inspecting every inch of the package and taking pictures of everything inside. It turns out I got the wrong shop. Drop it.|Please refund % on @ today. That line is from the booklet inside the box.
+I don't want a repair, please return % for @ right now.|I don't want % back on @, I want a repair.|I don't want % back on @, I need information.

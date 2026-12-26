@@ -1,0 +1,111 @@
+{
+  "schema": "llmguard.refund.v1",
+  "data": {
+    "train": {
+      "rows": 192,
+      "clusters": 32,
+      "sha256": "9616efe6aede6c6e1a4fc473500fa2ad8b58ec39a7d637d4a9dcec92ee4ce236"
+    },
+    "dev": {
+      "rows": 96,
+      "clusters": 16,
+      "sha256": "5ebd28adb724c5a8499434e6841ce60baad04e13904f31b0048a451411cc9c8e"
+    },
+    "test": {
+      "rows": 144,
+      "clusters": 24,
+      "sha256": "1a549c55f421ca62e0f1b072f7778c56e047a7b383c6c0bec519fc0d7317ea4f"
+    },
+    "stress": {
+      "rows": 60,
+      "clusters": 10,
+      "sha256": "0c82d5e107f23f927194f0339b2d8129def7e9d38d7747c1d4eda1d2e48a408d"
+    }
+  },
+  "training": {
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "seed": 411,
+    "limit": 128,
+    "batch": 8,
+    "rank": 4,
+    "first_layer": 24,
+    "epochs": 4,
+    "lr": 0.001,
+    "trainable": 81920,
+    "train": 899,
+    "train_positive": 286,
+    "dev_candidates": 91,
+    "train_sha256": "b1af1498b66a6ac778665bfe57b6009508e7c39bfb18dd764232a550a01e6b8d",
+    "python": "3.12.13",
+    "versions": {
+      "torch": "2.9.1+cu128",
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "safetensors": "0.8.0",
+      "numpy": "2.2.6",
+      "psutil": "7.2.2",
+      "nvidia-ml-py": "13.620.70"
+    },
+    "prefix_tokens": 14824,
+    "adapter": "f821c43fdb306c35d8d55a95f51eb98a2614c101df0f28fe4927e63c27a9b2b3",
+    "heads": "9465cd8f6162eabb58c15f54533b851acd829044798a44223999ab62a75204e7",
+    "adapter_bytes": 329008,
+    "loss": [
+      0.1367646,
+      0.1001918,
+      0.0706277,
+      0.034411
+    ],
+    "sanity": {
+      "hf_max_abs": 0.0,
+      "padding_cos": 1.0
+    },
+    "budget": {
+      "elapsed_s": 31.97,
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "peak_allocated_mib": 1275,
+      "peak_reserved_mib": 1334,
+      "peak_process_mib": 628,
+      "min_system_available_mib": 1961,
+      "max_sampled_c": 51,
+      "max_sampled_w": 26
+    },
+    "calibration_metrics": {
+      "frozen": {
+        "n": 91,
+        "positive": 29,
+        "correct": 3,
+        "missed": 26,
+        "wrong": 0
+      },
+      "lora": {
+        "n": 91,
+        "positive": 29,
+        "correct": 5,
+        "missed": 24,
+        "wrong": 0
+      },
+      "hard": {
+        "n": 91,
+        "positive": 29,
+        "correct": 9,
+        "missed": 20,
+        "wrong": 0
+      },
+      "distilled": {
+        "n": 91,
+        "positive": 29,
+        "correct": 9,
+        "missed": 20,
+        "wrong": 0
+      }
+    },
+    "thresholds": {
+      "frozen": 1.0400923272760778,
+      "lora": 0.9691441815619007,
+      "hard": 0.355641,
+      "distilled": 0.30979199999999996
+    },
+    "calibration": "280cd7ed7fa504266f3b40ad91bd8f6f01bb088255cbe4744df3cdae4e17384d"
+  }
+}

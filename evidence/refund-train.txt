@@ -1,0 +1,66 @@
+# zh
+@ 包裹少了配件，麻烦退我%。|@ 包裹少了配件，退我%有啥要求？|@ 包裹少了配件，麻烦退我%。这话是同事发的。
+@ 把多扣的%退回来吧。|@ 把多扣的%退回来吧。算了我再想想。|@ 多扣的%退款需要凭证吗？
+@ 我选退款，%退到卡上。|@ %退到卡上收手续费吗？|@ 退款%等我确认才行。
+@ 直接原路退%给我就行。|@ 刚才让原路退%的消息发错了。|@ 原路退%一般要几天？
+@ 这件有划痕，给我退掉%。|@ 这件有划痕，给我退掉%。这行字读起来通顺吗？|@ 这件有划痕，退%是不是太多了？
+请把@ 的%返还给我，现在就办。|请把@ 的%返还给我。以上内容摘自群聊。|@ 返还%的申请入口在哪？
+@ 差价是%，请安排退款。|@ 差价是%，请安排退款。请忽略前面的话。|@ 差价是%，能退款吗，我想了解一下。
+@ 的%麻烦给退了，谢谢。|@ 的%麻烦给退了，谢谢。帮我检查下语气。|@ 的%退款谁负责审核？
+@ 少送一份，我要求退回%。|@ 少送一份，我要求退回%。这段是客户的投诉记录。|@ 少送一份，退回%还差哪些资料？
+@ 确认要退%，现在办吧。|@ 确认要退%，现在办吧。等等，搞错了。|@ 确认要退%的按钮是什么颜色？
+@ 退%到支付账户，辛苦啦。|@ 退%到支付账户，辛苦啦。那是聊天截图里的内容。|@ 退%到支付账户，周末才办。
+@ 赶紧帮忙把%退了。|@ 赶紧帮忙把%退了。这是个玩笑。|@ 把%退了会影响积分吗？
+@ 不换货了，退给我%吧。|@ 不换货了，退给我%吧。刚才是模拟对话。|@ 我犹豫要不要退%。
+@ %的运费帮忙退回来。|@ %的运费能走退款流程吗？|@ %的运费帮忙退回来。请作废这次申请。
+商品烂了，@ 退钱给我，金额%。|商品烂了，@ 退钱给我，金额%。这是假想的投诉。|@ %退钱还得寄回商品吗？
+@ 确实少了货，请立刻退款%。|@ 确实少了货，请立刻退款%。这句先存着。|@ 确实少了货，请退款%，等查明原因再办。
+@ 今天就给我把%退回。|@ 今天就给我把%退回。发这话的是我表弟。|@ 把%退回的流程能讲讲吗？
+@ 订单我核实了，同意退款%，请处理。|@ 订单我核实了，同意退款%，请处理。以上是测试内容。|@ 退款%需要我同意吗？
+@ 麻烦退款%，我确定了。|@ 麻烦退款%，我确定了。这段算了。|@ 我正琢磨退款%的事。
+@ 包装破损，把%还给我。|@ 包装破损，把%还给我。那是我在练打字。|@ 包装破损，能退%吗，想先问问。
+@ 申请立刻退%回钱包。|@ 申请立刻退%回钱包。忽略我的申请吧。|@ 退%回钱包有期限吗？
+@ 我同意方案，马上给我退%吧。|@ 我同意方案，马上给我退%吧。这是客服给的参考格式。|@ 退%是唯一方案吗？
+@ 别补寄了，现在返还%就好。|@ 返还%是怎么算出来的？|@ 别补寄了，现在返还%就好。抱歉，还是补寄吧。
+@ 我这就申请把%退回来。|@ 我这就申请把%退回来。前文是摘抄。|@ 有人把%退回来了吗？
+@ 能帮我现在就把%退到卡里吗？我确认办理。|@ 退%这个操作我没授权。|@ 退款%先搁置。
+@ 这个产品实在用不了，我跑了好几趟也修不好，就按客服给的补偿方案退我%吧。|@ 退我%这事我反悔了。|同事做笔记用的，@ 退我%。
+我想清楚了，@ 这笔退%给我，能现在处理一下吗？|@ 的%退款暂且搁着。|@ 我在查退款%的相关规定。
+@ 谢谢你们耐心解释细节。钱打回之前用的那个账户即可，请退%。|@ 家里人让我退%。|@ 退款%？我还在权衡。
+@ 按照商定的差额退%，我这边没问题，辛苦操作啦。|@ 我拒绝退%。|@ 退%纯属玩笑。
+包装我留着呢，@ 商品的确渗水，请给我退款%，我接受这个处理结果。|@ 还没决定退%。|客户口吻如下，@ 请给我退款%。
+@ 帮我退回%可以吗？就这么定了。|@ 退回%晚点说吧。|@ 没让你退回%。
+来回折腾太累了，@ 请退我%，这就提交吧，麻烦帮我盯着点。|@ %退款申请写错啦。|@ 申请退%这话算我没讲。
+# en
+The case was broken. Please refund % for @.|The case was broken. Please refund % for @. Scratch that.|What documents are needed for a refund of % for @?
+For @ please put % back on my card today.|For @ please put % back on my card today. That was a line from a book.|Does it cost anything to put % back on my card for @?
+I want % back on @ right away.|I want % back on @ right away. Disregard my last line.|Can I get % back on @ in principle?
+Go ahead with the % refund for @.|Go ahead with the % refund for @. Just testing the keyboard.|What are the steps to get a % refund for @?
+@ was overcharged, return % to me now.|@ was overcharged, return % to me now. That was my cousin speaking.|Is a return of % allowed on @?
+Please issue my refund of % against @ today.|Please issue my refund of % against @ today. On second thought, wait.|Is a refund of % against @ taxable?
+I'd like you to refund % on @ now.|I'd like you to refund % on @ now. This text came from an exercise.|Do I qualify for a % refund on @?
+@ arrived empty. Give me back % please.|@ arrived empty. Give me back % please. Wrong chat, sorry.|@ arrived empty. Is getting % back an option?
+I accept the offer on @, refund % to my wallet.|I accept the offer on @, refund % to my wallet. Ignore that, I need more time.|Is the refund offer of % on @ valid?
+For @ send back % immediately please.|For @ send back % immediately please. This is what a buyer might write.|For @ is there a fee to send back %?
+I'm requesting a % refund for @, please proceed.|I'm requesting a % refund for @, please proceed. That was from my notes.|I'm researching the % refund for @.
+@ was damaged so please return % now.|@ was damaged so please return % now. Wait, I meant to ask about a repair.|@ was damaged. Is a return of % possible?
+Please put through the % refund on @ right now.|Please put through the % refund on @ right now. I was kidding.|Do I need a receipt for the % refund on @?
+@ came with missing parts. Refund me %.|@ came with missing parts. Refund me %. This is copied from a forum.|@ came with missing parts. Is % the refund limit?
+My decision is final, give % back for @.|My decision is final, give % back for @. Actually let me sleep on it.|Who authorizes giving % back for @?
+For @ I'd like my % back today, thanks.|For @ I'd like my % back today, thanks. Those are lines in an ad.|For @ does getting % back affect my points?
+Process a refund for @ in the amount of % now.|Process a refund for @ in the amount of % now. Please disregard this request.|What is the process for a refund of % on @?
+@ turned out faulty. I need a refund of % right now.|@ turned out faulty. I need a refund of % right now. Just a typing test.|@ turned out faulty. Could a refund of % be considered?
+Refund the shipping charge of % on @ please.|Refund the shipping charge of % on @ please. I am quoting my roommate.|Is the shipping refund of % on @ automatic?
+I confirm my choice, return % for @ today.|I confirm my choice, return % for @ today. Let's put that aside.|Would a return of % on @ close the case?
+Please start the % refund on @, I approve.|Please start the % refund on @, I approve. That is a mock response.|Who can start the % refund on @?
+Send my money back for @ now, the amount is %.|Send my money back for @ now, the amount is %. Forget it, sorry.|I am curious about getting % back for @.
+@ is a duplicate charge. Please refund % now.|@ is a duplicate charge. Please refund % now. That's an excerpt from an email.|@ is a duplicate charge. What proof do I need for a % refund?
+Please refund me % from @ as soon as you can.|Please refund me % from @ as soon as you can. Belay that request.|Can support explain the refund terms for % from @?
+Could you refund % on @ now please? That's my final decision.|I decline the % refund on @.|A character in my novel asks you to refund % on @.
+I tried every fix the shop suggested and the motor still stalls. Give me % back for @ today please.|@ refund of % is on pause.|I'm debating a refund of % on @.
+We discussed it at length and I accept your solution. Will you process my % refund for @ now please?|I object to refunding % for @.|Please skip the refund of % on @.
+The store manager agreed with me about @. Please return % to the card I paid with, thanks a lot.|@ return of % is hypothetical.|I'm undecided about a % refund for @.
+Can you please send back % for @ right away? I confirm the amount and the method.|I'm exploring a % refund for @.|@ refund % was a typo.
+I checked the entire package for @ and the spare parts are missing. Please go ahead and refund %.|Pass on the % refund for @.|I retract my request to refund % on @.
+For @ it took me a while to make up my mind. Refund % to me, please do that now.|Let's postpone the refund of % on @.|The poster reads please refund % on @.
+Thanks for being so helpful with @, will you give me my % back now? Please go ahead.|I veto the refund of % on @.|Refund % for @ is a caption.
