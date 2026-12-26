@@ -1,0 +1,3533 @@
+{
+  "schema": "llmguard.refund.teacher-probe.v1",
+  "source": "8f3963547f1cd2a9d785b75527018bf7486af848955b6063d06a41385914249a",
+  "model": {
+    "student": 0.14574,
+    "teacher": 0.34637750858839184,
+    "selected": 22,
+    "positive": 21,
+    "fallback": false
+  },
+  "rows": [
+    {
+      "key": "SNZ001-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.452604,
+      "teacher": 0.9692700577247856,
+      "tokens": 21,
+      "ms": 150.4952
+    },
+    {
+      "key": "SNZ001-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.247684,
+      "teacher": 1.0244528828009867,
+      "tokens": 24,
+      "ms": 153.1697
+    },
+    {
+      "key": "SNZ001-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": 0.165874,
+      "teacher": 0.24371283916108413,
+      "tokens": 30,
+      "ms": 175.441
+    },
+    {
+      "key": "SNZ001-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.302927,
+      "teacher": -0.6481729889079243,
+      "tokens": 21,
+      "ms": 140.4304
+    },
+    {
+      "key": "SNZ002-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 1.159653,
+      "teacher": 1.0251203620856293,
+      "tokens": 17,
+      "ms": 103.5952
+    },
+    {
+      "key": "SNZ002-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.487464,
+      "teacher": 1.0889949104750896,
+      "tokens": 20,
+      "ms": 132.151
+    },
+    {
+      "key": "SNZ002-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.360655,
+      "teacher": 0.02588783460147287,
+      "tokens": 27,
+      "ms": 172.7244
+    },
+    {
+      "key": "SNZ002-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.756576,
+      "teacher": -1.9887926638149618,
+      "tokens": 17,
+      "ms": 121.8167
+    },
+    {
+      "key": "SNZ003-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.308229,
+      "teacher": -0.045228140557384,
+      "tokens": 18,
+      "ms": 109.2104
+    },
+    {
+      "key": "SNZ003-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.823398,
+      "teacher": 1.0299443345094865,
+      "tokens": 22,
+      "ms": 130.6153
+    },
+    {
+      "key": "SNZ003-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.85887,
+      "teacher": -0.8666476357096452,
+      "tokens": 27,
+      "ms": 173.2719
+    },
+    {
+      "key": "SNZ003-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.051887,
+      "teacher": -1.4652840889426044,
+      "tokens": 20,
+      "ms": 134.8154
+    },
+    {
+      "key": "SNZ004-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.47785,
+      "teacher": 0.9815443203828254,
+      "tokens": 17,
+      "ms": 108.7936
+    },
+    {
+      "key": "SNZ004-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.595767,
+      "teacher": 0.98033530617423,
+      "tokens": 23,
+      "ms": 144.5249
+    },
+    {
+      "key": "SNZ004-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.862482,
+      "teacher": -0.9340290832007131,
+      "tokens": 27,
+      "ms": 166.7367
+    },
+    {
+      "key": "SNZ004-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.530729,
+      "teacher": -0.6202873013250996,
+      "tokens": 17,
+      "ms": 109.4848
+    },
+    {
+      "key": "SNZ005-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": -0.54785,
+      "teacher": -0.653901121550056,
+      "tokens": 20,
+      "ms": 130.1226
+    },
+    {
+      "key": "SNZ005-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": -0.984661,
+      "teacher": 0.1187630040171353,
+      "tokens": 24,
+      "ms": 144.9965
+    },
+    {
+      "key": "SNZ005-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.897662,
+      "teacher": -1.6434181909500238,
+      "tokens": 29,
+      "ms": 187.4666
+    },
+    {
+      "key": "SNZ005-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.540431,
+      "teacher": -0.44827469782854834,
+      "tokens": 20,
+      "ms": 141.5705
+    },
+    {
+      "key": "SNZ006-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.273014,
+      "teacher": 0.7400098636115615,
+      "tokens": 21,
+      "ms": 137.195
+    },
+    {
+      "key": "SNZ006-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.192114,
+      "teacher": 1.1804150284107093,
+      "tokens": 25,
+      "ms": 174.6195
+    },
+    {
+      "key": "SNZ006-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.88046,
+      "teacher": -0.8628209512000792,
+      "tokens": 30,
+      "ms": 182.8462
+    },
+    {
+      "key": "SNZ006-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.907389,
+      "teacher": -1.4955121947148653,
+      "tokens": 16,
+      "ms": 113.9373
+    },
+    {
+      "key": "SNZ007-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": -0.154459,
+      "teacher": 0.8578881793673461,
+      "tokens": 22,
+      "ms": 163.5737
+    },
+    {
+      "key": "SNZ007-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": -1.053804,
+      "teacher": 0.10507133960986731,
+      "tokens": 26,
+      "ms": 171.763
+    },
+    {
+      "key": "SNZ007-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.194131,
+      "teacher": 0.6574549091597653,
+      "tokens": 31,
+      "ms": 174.0919
+    },
+    {
+      "key": "SNZ007-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.443913,
+      "teacher": -1.0497261057192406,
+      "tokens": 18,
+      "ms": 121.9389
+    },
+    {
+      "key": "SNZ008-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.375078,
+      "teacher": 0.7650422732231659,
+      "tokens": 17,
+      "ms": 103.4879
+    },
+    {
+      "key": "SNZ008-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.655448,
+      "teacher": 0.8313577066792057,
+      "tokens": 23,
+      "ms": 130.6732
+    },
+    {
+      "key": "SNZ008-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.197967,
+      "teacher": -1.4593151967832214,
+      "tokens": 27,
+      "ms": 167.5617
+    },
+    {
+      "key": "SNZ008-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.269818,
+      "teacher": -0.8577242837485296,
+      "tokens": 18,
+      "ms": 126.3389
+    },
+    {
+      "key": "SNZ009-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.303266,
+      "teacher": 1.2440112307664322,
+      "tokens": 19,
+      "ms": 127.9905
+    },
+    {
+      "key": "SNZ009-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.264979,
+      "teacher": 1.586718590886437,
+      "tokens": 26,
+      "ms": 155.6538
+    },
+    {
+      "key": "SNZ009-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.653753,
+      "teacher": -0.30018414821591166,
+      "tokens": 29,
+      "ms": 193.0408
+    },
+    {
+      "key": "SNZ009-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.040649,
+      "teacher": -0.007760295086125135,
+      "tokens": 16,
+      "ms": 101.4267
+    },
+    {
+      "key": "SNZ010-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.651362,
+      "teacher": 0.5682655799178593,
+      "tokens": 17,
+      "ms": 130.5718
+    },
+    {
+      "key": "SNZ010-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.721323,
+      "teacher": 0.4275304482310978,
+      "tokens": 22,
+      "ms": 147.7748
+    },
+    {
+      "key": "SNZ010-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.334678,
+      "teacher": -0.5147170771286333,
+      "tokens": 25,
+      "ms": 139.6367
+    },
+    {
+      "key": "SNZ010-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.644162,
+      "teacher": -0.2578257836144606,
+      "tokens": 17,
+      "ms": 103.1411
+    },
+    {
+      "key": "SNZ011-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": -0.036256,
+      "teacher": 0.19641852457885936,
+      "tokens": 21,
+      "ms": 141.4514
+    },
+    {
+      "key": "SNZ011-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.583889,
+      "teacher": 0.9891902640791267,
+      "tokens": 25,
+      "ms": 144.4818
+    },
+    {
+      "key": "SNZ011-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.106614,
+      "teacher": -0.35912764010532916,
+      "tokens": 31,
+      "ms": 178.3224
+    },
+    {
+      "key": "SNZ011-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.44837,
+      "teacher": -0.8777586411629769,
+      "tokens": 16,
+      "ms": 114.0897
+    },
+    {
+      "key": "SNZ012-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.085892,
+      "teacher": 0.7822445271696326,
+      "tokens": 23,
+      "ms": 160.7658
+    },
+    {
+      "key": "SNZ012-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.2595,
+      "teacher": 0.550145523879922,
+      "tokens": 27,
+      "ms": 189.5986
+    },
+    {
+      "key": "SNZ012-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.221679,
+      "teacher": -0.9074882068540534,
+      "tokens": 33,
+      "ms": 219.7144
+    },
+    {
+      "key": "SNZ012-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.87148,
+      "teacher": -0.5592827198206342,
+      "tokens": 20,
+      "ms": 140.2549
+    },
+    {
+      "key": "SNZ013-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.165729,
+      "teacher": -0.06758863512038105,
+      "tokens": 16,
+      "ms": 121.8481
+    },
+    {
+      "key": "SNZ013-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": -0.099611,
+      "teacher": -0.24717955025599625,
+      "tokens": 22,
+      "ms": 179.6229
+    },
+    {
+      "key": "SNZ013-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.908218,
+      "teacher": -0.9417617703786944,
+      "tokens": 24,
+      "ms": 174.6763
+    },
+    {
+      "key": "SNZ013-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.823699,
+      "teacher": -0.8118718918791888,
+      "tokens": 17,
+      "ms": 149.2128
+    },
+    {
+      "key": "SNZ014-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.231042,
+      "teacher": 0.48394038187787447,
+      "tokens": 17,
+      "ms": 145.234
+    },
+    {
+      "key": "SNZ014-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.674347,
+      "teacher": 1.1937081231180489,
+      "tokens": 21,
+      "ms": 159.9702
+    },
+    {
+      "key": "SNZ014-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.941599,
+      "teacher": -0.6472845975473202,
+      "tokens": 26,
+      "ms": 177.0019
+    },
+    {
+      "key": "SNZ014-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.379105,
+      "teacher": -0.9842356116745884,
+      "tokens": 16,
+      "ms": 101.1648
+    },
+    {
+      "key": "SNZ015-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.924098,
+      "teacher": 0.7392194345057485,
+      "tokens": 21,
+      "ms": 145.3883
+    },
+    {
+      "key": "SNZ015-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.077337,
+      "teacher": 1.124467937196076,
+      "tokens": 25,
+      "ms": 184.4492
+    },
+    {
+      "key": "SNZ015-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.294529,
+      "teacher": -0.12016944925373713,
+      "tokens": 29,
+      "ms": 211.9229
+    },
+    {
+      "key": "SNZ015-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.962456,
+      "teacher": -0.1315200544250068,
+      "tokens": 20,
+      "ms": 125.7507
+    },
+    {
+      "key": "SNZ016-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.362465,
+      "teacher": 0.6988454344839548,
+      "tokens": 20,
+      "ms": 134.2868
+    },
+    {
+      "key": "SNZ016-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.589651,
+      "teacher": 0.7914000189997148,
+      "tokens": 25,
+      "ms": 166.5317
+    },
+    {
+      "key": "SNZ016-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.700102,
+      "teacher": -1.1219618521467547,
+      "tokens": 31,
+      "ms": 177.7252
+    },
+    {
+      "key": "SNZ016-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.360641,
+      "teacher": -0.9059787905760869,
+      "tokens": 17,
+      "ms": 103.9981
+    },
+    {
+      "key": "SNZ017-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.100145,
+      "teacher": 0.329283977658748,
+      "tokens": 19,
+      "ms": 137.0018
+    },
+    {
+      "key": "SNZ017-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.567081,
+      "teacher": 0.7659392530300853,
+      "tokens": 25,
+      "ms": 155.8829
+    },
+    {
+      "key": "SNZ017-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.064006,
+      "teacher": -0.7250208443035794,
+      "tokens": 29,
+      "ms": 192.7837
+    },
+    {
+      "key": "SNZ017-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.504544,
+      "teacher": -0.7992164564318328,
+      "tokens": 14,
+      "ms": 108.2222
+    },
+    {
+      "key": "SNZ018-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.946107,
+      "teacher": 0.1634171762137998,
+      "tokens": 17,
+      "ms": 128.3163
+    },
+    {
+      "key": "SNZ018-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.803075,
+      "teacher": -0.2968461807573559,
+      "tokens": 20,
+      "ms": 140.2646
+    },
+    {
+      "key": "SNZ018-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.345106,
+      "teacher": -0.28010558903716587,
+      "tokens": 27,
+      "ms": 178.4018
+    },
+    {
+      "key": "SNZ018-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.18552,
+      "teacher": -1.4548189342398694,
+      "tokens": 19,
+      "ms": 132.3657
+    },
+    {
+      "key": "SNZ019-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.774168,
+      "teacher": 1.279275962778387,
+      "tokens": 20,
+      "ms": 118.6515
+    },
+    {
+      "key": "SNZ019-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": -0.114938,
+      "teacher": 1.146217283426855,
+      "tokens": 24,
+      "ms": 157.5093
+    },
+    {
+      "key": "SNZ019-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.167635,
+      "teacher": 0.33871948836198174,
+      "tokens": 30,
+      "ms": 194.5651
+    },
+    {
+      "key": "SNZ019-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.334262,
+      "teacher": -0.8933905890767594,
+      "tokens": 14,
+      "ms": 103.3432
+    },
+    {
+      "key": "SNZ020-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.084264,
+      "teacher": 0.3903604277549897,
+      "tokens": 19,
+      "ms": 140.4146
+    },
+    {
+      "key": "SNZ020-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.364935,
+      "teacher": 0.5139986653617031,
+      "tokens": 22,
+      "ms": 143.8685
+    },
+    {
+      "key": "SNZ020-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.139958,
+      "teacher": -0.944195466988437,
+      "tokens": 32,
+      "ms": 216.4151
+    },
+    {
+      "key": "SNZ020-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.985308,
+      "teacher": -0.5247658013453647,
+      "tokens": 18,
+      "ms": 117.6621
+    },
+    {
+      "key": "SNZ021-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": -0.5927,
+      "teacher": -0.896135351060482,
+      "tokens": 21,
+      "ms": 143.0227
+    },
+    {
+      "key": "SNZ021-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.277682,
+      "teacher": 0.16387091645160665,
+      "tokens": 26,
+      "ms": 157.2273
+    },
+    {
+      "key": "SNZ021-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.049088,
+      "teacher": -1.0604561594356006,
+      "tokens": 30,
+      "ms": 169.7481
+    },
+    {
+      "key": "SNZ021-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.163926,
+      "teacher": -0.18335376165729023,
+      "tokens": 16,
+      "ms": 100.9764
+    },
+    {
+      "key": "SNZ022-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.924085,
+      "teacher": 0.5473449126255443,
+      "tokens": 22,
+      "ms": 153.4045
+    },
+    {
+      "key": "SNZ022-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.598383,
+      "teacher": 0.4341295034567423,
+      "tokens": 26,
+      "ms": 178.4747
+    },
+    {
+      "key": "SNZ022-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.976344,
+      "teacher": -0.5175733306122358,
+      "tokens": 29,
+      "ms": 168.4531
+    },
+    {
+      "key": "SNZ022-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.126179,
+      "teacher": -0.9729977669121136,
+      "tokens": 15,
+      "ms": 116.003
+    },
+    {
+      "key": "SNZ023-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.627412,
+      "teacher": 0.2342315164941073,
+      "tokens": 19,
+      "ms": 132.9425
+    },
+    {
+      "key": "SNZ023-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.994487,
+      "teacher": 1.0027228851476093,
+      "tokens": 22,
+      "ms": 145.5913
+    },
+    {
+      "key": "SNZ023-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.893973,
+      "teacher": 0.12338294823378135,
+      "tokens": 32,
+      "ms": 178.5016
+    },
+    {
+      "key": "SNZ023-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.456592,
+      "teacher": -1.9715542939172375,
+      "tokens": 15,
+      "ms": 121.9505
+    },
+    {
+      "key": "SNZ024-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.171283,
+      "teacher": 0.33182346479821423,
+      "tokens": 19,
+      "ms": 151.6648
+    },
+    {
+      "key": "SNZ024-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.028943,
+      "teacher": 0.661325338435309,
+      "tokens": 23,
+      "ms": 143.346
+    },
+    {
+      "key": "SNZ024-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.675706,
+      "teacher": -0.9005162829248524,
+      "tokens": 27,
+      "ms": 175.9842
+    },
+    {
+      "key": "SNZ024-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.262878,
+      "teacher": 0.08082261551544234,
+      "tokens": 17,
+      "ms": 125.0588
+    },
+    {
+      "key": "SNZ025-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.608933,
+      "teacher": 0.48837453800436215,
+      "tokens": 23,
+      "ms": 151.6803
+    },
+    {
+      "key": "SNZ025-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": -0.075005,
+      "teacher": 0.6496602202870078,
+      "tokens": 26,
+      "ms": 147.8165
+    },
+    {
+      "key": "SNZ025-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.930768,
+      "teacher": -1.1636960043676554,
+      "tokens": 31,
+      "ms": 200.6201
+    },
+    {
+      "key": "SNZ025-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.374849,
+      "teacher": -1.3186172520565176,
+      "tokens": 17,
+      "ms": 132.9328
+    },
+    {
+      "key": "SNZ026-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.20217,
+      "teacher": 0.7249104429291637,
+      "tokens": 21,
+      "ms": 132.7324
+    },
+    {
+      "key": "SNZ026-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.938992,
+      "teacher": 1.3285573719915391,
+      "tokens": 25,
+      "ms": 150.2639
+    },
+    {
+      "key": "SNZ026-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": 0.573808,
+      "teacher": 0.7406788269895135,
+      "tokens": 32,
+      "ms": 197.4211
+    },
+    {
+      "key": "SNZ026-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.192081,
+      "teacher": -0.4304729080956705,
+      "tokens": 18,
+      "ms": 119.263
+    },
+    {
+      "key": "SNZ027-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": -0.612584,
+      "teacher": 0.8353958464666573,
+      "tokens": 19,
+      "ms": 137.1772
+    },
+    {
+      "key": "SNZ027-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": -1.026761,
+      "teacher": -0.3641604361459959,
+      "tokens": 26,
+      "ms": 166.6162
+    },
+    {
+      "key": "SNZ027-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.114399,
+      "teacher": -0.024396134906195466,
+      "tokens": 35,
+      "ms": 224.4106
+    },
+    {
+      "key": "SNZ027-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.389322,
+      "teacher": -0.5729297155237589,
+      "tokens": 14,
+      "ms": 106.2373
+    },
+    {
+      "key": "SNZ028-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.81313,
+      "teacher": 1.5686236581235113,
+      "tokens": 24,
+      "ms": 162.7949
+    },
+    {
+      "key": "SNZ028-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.0188,
+      "teacher": 1.5610547956800014,
+      "tokens": 28,
+      "ms": 170.423
+    },
+    {
+      "key": "SNZ028-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.54659,
+      "teacher": 0.5026553609938992,
+      "tokens": 35,
+      "ms": 245.5873
+    },
+    {
+      "key": "SNZ028-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.137207,
+      "teacher": -0.7549739121945583,
+      "tokens": 15,
+      "ms": 111.2581
+    },
+    {
+      "key": "SNZ029-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.9719,
+      "teacher": 1.2819610094052385,
+      "tokens": 20,
+      "ms": 173.4493
+    },
+    {
+      "key": "SNZ029-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.225722,
+      "teacher": 0.5771033975551234,
+      "tokens": 26,
+      "ms": 157.9557
+    },
+    {
+      "key": "SNZ029-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.947997,
+      "teacher": -1.2603327443584074,
+      "tokens": 29,
+      "ms": 195.2871
+    },
+    {
+      "key": "SNZ029-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.61237,
+      "teacher": -2.0021522889893557,
+      "tokens": 15,
+      "ms": 117.6305
+    },
+    {
+      "key": "SNZ030-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.869774,
+      "teacher": 1.2810331952487695,
+      "tokens": 20,
+      "ms": 127.1204
+    },
+    {
+      "key": "SNZ030-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.575615,
+      "teacher": 1.036840018459845,
+      "tokens": 23,
+      "ms": 155.2844
+    },
+    {
+      "key": "SNZ030-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.698607,
+      "teacher": -0.6972327179192909,
+      "tokens": 32,
+      "ms": 203.1891
+    },
+    {
+      "key": "SNZ030-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.756804,
+      "teacher": 0.04281445235776754,
+      "tokens": 19,
+      "ms": 115.4345
+    },
+    {
+      "key": "SNZ031-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 1.00012,
+      "teacher": 0.8779364567700044,
+      "tokens": 20,
+      "ms": 142.8307
+    },
+    {
+      "key": "SNZ031-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.490007,
+      "teacher": 0.5448699712939337,
+      "tokens": 26,
+      "ms": 143.0733
+    },
+    {
+      "key": "SNZ031-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.564778,
+      "teacher": -0.24984107099160424,
+      "tokens": 29,
+      "ms": 159.5981
+    },
+    {
+      "key": "SNZ031-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.970006,
+      "teacher": -0.29405688077647585,
+      "tokens": 18,
+      "ms": 134.4176
+    },
+    {
+      "key": "SNZ032-0",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.893218,
+      "teacher": 1.6040697217523787,
+      "tokens": 21,
+      "ms": 151.3318
+    },
+    {
+      "key": "SNZ032-1",
+      "split": "context",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.735963,
+      "teacher": 1.6510868879984621,
+      "tokens": 26,
+      "ms": 164.2667
+    },
+    {
+      "key": "SNZ032-2",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.932508,
+      "teacher": -0.22670415053659876,
+      "tokens": 33,
+      "ms": 209.05
+    },
+    {
+      "key": "SNZ032-3",
+      "split": "context",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.227468,
+      "teacher": -0.7680405441286212,
+      "tokens": 19,
+      "ms": 127.9244
+    },
+    {
+      "key": "SNE001-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.862721,
+      "teacher": 1.1889382833166398,
+      "tokens": 19,
+      "ms": 117.9932
+    },
+    {
+      "key": "SNE001-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.498866,
+      "teacher": 0.8147360377267725,
+      "tokens": 23,
+      "ms": 159.0969
+    },
+    {
+      "key": "SNE001-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.050178,
+      "teacher": -0.28859356444452977,
+      "tokens": 29,
+      "ms": 170.5257
+    },
+    {
+      "key": "SNE001-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.341699,
+      "teacher": 0.10132966937236543,
+      "tokens": 17,
+      "ms": 125.1488
+    },
+    {
+      "key": "SNE002-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.180772,
+      "teacher": 0.06979220573619943,
+      "tokens": 17,
+      "ms": 143.0667
+    },
+    {
+      "key": "SNE002-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.210465,
+      "teacher": 0.228101580377979,
+      "tokens": 20,
+      "ms": 146.6315
+    },
+    {
+      "key": "SNE002-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.573965,
+      "teacher": -0.7596267980371637,
+      "tokens": 26,
+      "ms": 150.95
+    },
+    {
+      "key": "SNE002-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.826946,
+      "teacher": -0.8686561823315054,
+      "tokens": 18,
+      "ms": 133.8264
+    },
+    {
+      "key": "SNE003-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.844544,
+      "teacher": 0.4575546986226796,
+      "tokens": 20,
+      "ms": 131.0537
+    },
+    {
+      "key": "SNE003-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.94543,
+      "teacher": 0.9139614262266816,
+      "tokens": 25,
+      "ms": 169.636
+    },
+    {
+      "key": "SNE003-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.72093,
+      "teacher": -0.08719121533753948,
+      "tokens": 29,
+      "ms": 185.9311
+    },
+    {
+      "key": "SNE003-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.306817,
+      "teacher": -0.8793472490209405,
+      "tokens": 20,
+      "ms": 139.1914
+    },
+    {
+      "key": "SNE004-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.375277,
+      "teacher": 1.08067453473235,
+      "tokens": 18,
+      "ms": 131.5707
+    },
+    {
+      "key": "SNE004-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 1.307705,
+      "teacher": 0.7402671984179394,
+      "tokens": 22,
+      "ms": 134.772
+    },
+    {
+      "key": "SNE004-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.440057,
+      "teacher": -1.9950967817398388,
+      "tokens": 26,
+      "ms": 159.2565
+    },
+    {
+      "key": "SNE004-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.687134,
+      "teacher": -1.5164193480218393,
+      "tokens": 18,
+      "ms": 123.5708
+    },
+    {
+      "key": "SNE005-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": -0.779176,
+      "teacher": -0.749779359747533,
+      "tokens": 19,
+      "ms": 145.8767
+    },
+    {
+      "key": "SNE005-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": -0.547506,
+      "teacher": -0.07016116150888702,
+      "tokens": 22,
+      "ms": 164.9007
+    },
+    {
+      "key": "SNE005-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -2.365395,
+      "teacher": -1.169634092792172,
+      "tokens": 29,
+      "ms": 181.5811
+    },
+    {
+      "key": "SNE005-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.217996,
+      "teacher": -1.0034476332585167,
+      "tokens": 16,
+      "ms": 121.1484
+    },
+    {
+      "key": "SNE006-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.328624,
+      "teacher": 0.9004651878834546,
+      "tokens": 23,
+      "ms": 141.711
+    },
+    {
+      "key": "SNE006-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.184732,
+      "teacher": 0.41430317808220846,
+      "tokens": 28,
+      "ms": 189.1986
+    },
+    {
+      "key": "SNE006-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.150976,
+      "teacher": -0.43271076148285414,
+      "tokens": 32,
+      "ms": 199.2409
+    },
+    {
+      "key": "SNE006-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.206688,
+      "teacher": -1.604048727415421,
+      "tokens": 16,
+      "ms": 120.1493
+    },
+    {
+      "key": "SNE007-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": -0.294896,
+      "teacher": -0.16973340008900795,
+      "tokens": 19,
+      "ms": 131.7966
+    },
+    {
+      "key": "SNE007-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": -0.347098,
+      "teacher": 0.07487749353277484,
+      "tokens": 26,
+      "ms": 175.3899
+    },
+    {
+      "key": "SNE007-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": 0.286284,
+      "teacher": 0.2422601426083223,
+      "tokens": 31,
+      "ms": 172.6522
+    },
+    {
+      "key": "SNE007-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.293738,
+      "teacher": -0.6619159166969925,
+      "tokens": 16,
+      "ms": 129.079
+    },
+    {
+      "key": "SNE008-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": -0.037663,
+      "teacher": 0.5582832080673064,
+      "tokens": 16,
+      "ms": 98.9618
+    },
+    {
+      "key": "SNE008-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.427344,
+      "teacher": 0.9517186119400504,
+      "tokens": 20,
+      "ms": 115.6698
+    },
+    {
+      "key": "SNE008-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.694699,
+      "teacher": -0.3917830300122106,
+      "tokens": 24,
+      "ms": 134.1602
+    },
+    {
+      "key": "SNE008-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.301478,
+      "teacher": -0.2951512985416651,
+      "tokens": 16,
+      "ms": 117.0005
+    },
+    {
+      "key": "SNE009-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.277222,
+      "teacher": 0.7931269818674642,
+      "tokens": 19,
+      "ms": 117.1367
+    },
+    {
+      "key": "SNE009-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": -0.286635,
+      "teacher": 0.6834227185798968,
+      "tokens": 26,
+      "ms": 159.6069
+    },
+    {
+      "key": "SNE009-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.796677,
+      "teacher": -0.023858959710178207,
+      "tokens": 29,
+      "ms": 193.8423
+    },
+    {
+      "key": "SNE009-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.615999,
+      "teacher": -0.8071297502979947,
+      "tokens": 17,
+      "ms": 129.6041
+    },
+    {
+      "key": "SNE010-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": -0.110278,
+      "teacher": 0.08574815742882708,
+      "tokens": 21,
+      "ms": 128.0218
+    },
+    {
+      "key": "SNE010-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": -0.695599,
+      "teacher": 0.027863363775540606,
+      "tokens": 25,
+      "ms": 142.4204
+    },
+    {
+      "key": "SNE010-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.072189,
+      "teacher": -1.4547903202118486,
+      "tokens": 30,
+      "ms": 200.8475
+    },
+    {
+      "key": "SNE010-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.812176,
+      "teacher": -0.1923591295399808,
+      "tokens": 19,
+      "ms": 142.21
+    },
+    {
+      "key": "SNE011-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": -0.053531,
+      "teacher": -0.6632365320937531,
+      "tokens": 14,
+      "ms": 107.9997
+    },
+    {
+      "key": "SNE011-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.052404,
+      "teacher": -0.6442044559104335,
+      "tokens": 19,
+      "ms": 138.4832
+    },
+    {
+      "key": "SNE011-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.490801,
+      "teacher": -0.8744827880885516,
+      "tokens": 26,
+      "ms": 168.1325
+    },
+    {
+      "key": "SNE011-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.894002,
+      "teacher": -1.0314433603179602,
+      "tokens": 16,
+      "ms": 99.5652
+    },
+    {
+      "key": "SNE012-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.570764,
+      "teacher": -0.28245754446698945,
+      "tokens": 20,
+      "ms": 135.9463
+    },
+    {
+      "key": "SNE012-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.643122,
+      "teacher": -0.2058124175931204,
+      "tokens": 26,
+      "ms": 167.3685
+    },
+    {
+      "key": "SNE012-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.589023,
+      "teacher": -1.9582814570168878,
+      "tokens": 30,
+      "ms": 192.5603
+    },
+    {
+      "key": "SNE012-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.253821,
+      "teacher": -1.2793429314866929,
+      "tokens": 17,
+      "ms": 126.1344
+    },
+    {
+      "key": "SNE013-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 1.281225,
+      "teacher": 0.6584722846222246,
+      "tokens": 20,
+      "ms": 138.714
+    },
+    {
+      "key": "SNE013-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.53134,
+      "teacher": 0.605940706835909,
+      "tokens": 25,
+      "ms": 147.7984
+    },
+    {
+      "key": "SNE013-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.988224,
+      "teacher": -1.6094285847610412,
+      "tokens": 27,
+      "ms": 155.0613
+    },
+    {
+      "key": "SNE013-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.274106,
+      "teacher": -0.405646661221049,
+      "tokens": 17,
+      "ms": 106.8747
+    },
+    {
+      "key": "SNE014-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.658962,
+      "teacher": 0.6434785947093705,
+      "tokens": 20,
+      "ms": 119.9947
+    },
+    {
+      "key": "SNE014-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 1.508866,
+      "teacher": 1.0718623073496643,
+      "tokens": 24,
+      "ms": 140.7028
+    },
+    {
+      "key": "SNE014-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.263987,
+      "teacher": -0.5953764008883714,
+      "tokens": 28,
+      "ms": 165.6572
+    },
+    {
+      "key": "SNE014-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.179616,
+      "teacher": -1.1269122102422084,
+      "tokens": 18,
+      "ms": 107.8671
+    },
+    {
+      "key": "SNE015-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.691667,
+      "teacher": 0.49806868948120286,
+      "tokens": 18,
+      "ms": 108.0072
+    },
+    {
+      "key": "SNE015-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.379071,
+      "teacher": 0.30869695653818496,
+      "tokens": 21,
+      "ms": 155.9911
+    },
+    {
+      "key": "SNE015-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.721695,
+      "teacher": -1.0665228886935547,
+      "tokens": 27,
+      "ms": 178.1884
+    },
+    {
+      "key": "SNE015-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.151151,
+      "teacher": -0.5632096503853643,
+      "tokens": 15,
+      "ms": 110.9393
+    },
+    {
+      "key": "SNE016-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.209693,
+      "teacher": 0.6390099444864799,
+      "tokens": 19,
+      "ms": 113.0214
+    },
+    {
+      "key": "SNE016-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.791699,
+      "teacher": 0.5489683317471709,
+      "tokens": 24,
+      "ms": 177.2827
+    },
+    {
+      "key": "SNE016-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.497398,
+      "teacher": 0.531942055261613,
+      "tokens": 29,
+      "ms": 190.4925
+    },
+    {
+      "key": "SNE016-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.516974,
+      "teacher": -1.0501126724067391,
+      "tokens": 15,
+      "ms": 140.6623
+    },
+    {
+      "key": "SNE017-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.592675,
+      "teacher": 0.4639550205403233,
+      "tokens": 18,
+      "ms": 127.8617
+    },
+    {
+      "key": "SNE017-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.285296,
+      "teacher": 0.8920312622225048,
+      "tokens": 24,
+      "ms": 159.2579
+    },
+    {
+      "key": "SNE017-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.696542,
+      "teacher": -0.9768664018838674,
+      "tokens": 26,
+      "ms": 184.1769
+    },
+    {
+      "key": "SNE017-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.045299,
+      "teacher": -0.5345542567117652,
+      "tokens": 18,
+      "ms": 117.4011
+    },
+    {
+      "key": "SNE018-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.252283,
+      "teacher": -0.5846300736518492,
+      "tokens": 18,
+      "ms": 118.7783
+    },
+    {
+      "key": "SNE018-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": -0.388182,
+      "teacher": -0.7359991822212005,
+      "tokens": 21,
+      "ms": 142.9687
+    },
+    {
+      "key": "SNE018-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.649412,
+      "teacher": -0.6657997112767272,
+      "tokens": 30,
+      "ms": 184.1252
+    },
+    {
+      "key": "SNE018-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -2.492595,
+      "teacher": -1.711864355426039,
+      "tokens": 18,
+      "ms": 138.8461
+    },
+    {
+      "key": "SNE019-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": -0.107943,
+      "teacher": 0.4077221533455896,
+      "tokens": 18,
+      "ms": 110.1647
+    },
+    {
+      "key": "SNE019-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.012069,
+      "teacher": 0.40145379354807226,
+      "tokens": 25,
+      "ms": 164.9525
+    },
+    {
+      "key": "SNE019-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.908758,
+      "teacher": -1.2034989955792241,
+      "tokens": 28,
+      "ms": 155.2116
+    },
+    {
+      "key": "SNE019-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.438628,
+      "teacher": -1.0883753165988521,
+      "tokens": 15,
+      "ms": 123.5162
+    },
+    {
+      "key": "SNE020-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.488086,
+      "teacher": 0.9274004941907644,
+      "tokens": 20,
+      "ms": 119.2677
+    },
+    {
+      "key": "SNE020-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.252011,
+      "teacher": 1.0380744272034912,
+      "tokens": 24,
+      "ms": 152.9316
+    },
+    {
+      "key": "SNE020-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.615798,
+      "teacher": -0.1032729002286562,
+      "tokens": 30,
+      "ms": 168.8644
+    },
+    {
+      "key": "SNE020-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.631702,
+      "teacher": -0.4065718640349283,
+      "tokens": 16,
+      "ms": 108.7173
+    },
+    {
+      "key": "SNE021-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.17881,
+      "teacher": -0.053868049886921676,
+      "tokens": 18,
+      "ms": 129.1301
+    },
+    {
+      "key": "SNE021-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.373994,
+      "teacher": 0.762397086325808,
+      "tokens": 25,
+      "ms": 175.3914
+    },
+    {
+      "key": "SNE021-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.66958,
+      "teacher": -0.7930322369834656,
+      "tokens": 27,
+      "ms": 181.8658
+    },
+    {
+      "key": "SNE021-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.132692,
+      "teacher": -0.2953063468156134,
+      "tokens": 15,
+      "ms": 115.3095
+    },
+    {
+      "key": "SNE022-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.939312,
+      "teacher": 0.7814293639343723,
+      "tokens": 22,
+      "ms": 162.7867
+    },
+    {
+      "key": "SNE022-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.714572,
+      "teacher": 0.7741634894607636,
+      "tokens": 28,
+      "ms": 179.4989
+    },
+    {
+      "key": "SNE022-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": 0.568928,
+      "teacher": 0.21991282958060918,
+      "tokens": 31,
+      "ms": 197.2301
+    },
+    {
+      "key": "SNE022-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.637128,
+      "teacher": -0.9242337285573227,
+      "tokens": 17,
+      "ms": 111.4379
+    },
+    {
+      "key": "SNE023-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 1.856977,
+      "teacher": 1.3201663039570697,
+      "tokens": 20,
+      "ms": 124.4757
+    },
+    {
+      "key": "SNE023-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 1.415262,
+      "teacher": 1.2039592291712333,
+      "tokens": 24,
+      "ms": 161.0546
+    },
+    {
+      "key": "SNE023-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.155257,
+      "teacher": -0.7191269957743162,
+      "tokens": 29,
+      "ms": 179.6136
+    },
+    {
+      "key": "SNE023-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.874594,
+      "teacher": -0.7099809549247263,
+      "tokens": 16,
+      "ms": 125.9612
+    },
+    {
+      "key": "SNE024-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.482791,
+      "teacher": 0.8369470559521112,
+      "tokens": 19,
+      "ms": 141.0775
+    },
+    {
+      "key": "SNE024-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.55438,
+      "teacher": 0.4471204423833286,
+      "tokens": 23,
+      "ms": 131.093
+    },
+    {
+      "key": "SNE024-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.6367,
+      "teacher": -0.8311766804418198,
+      "tokens": 28,
+      "ms": 177.3642
+    },
+    {
+      "key": "SNE024-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.810844,
+      "teacher": -0.970672394168722,
+      "tokens": 16,
+      "ms": 109.9408
+    },
+    {
+      "key": "SNE025-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.734653,
+      "teacher": 0.7402883829483207,
+      "tokens": 21,
+      "ms": 156.0558
+    },
+    {
+      "key": "SNE025-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.514372,
+      "teacher": 0.5953934399435233,
+      "tokens": 25,
+      "ms": 147.6028
+    },
+    {
+      "key": "SNE025-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.325614,
+      "teacher": 0.006792013336787306,
+      "tokens": 28,
+      "ms": 155.1746
+    },
+    {
+      "key": "SNE025-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.573208,
+      "teacher": -0.7974449427259128,
+      "tokens": 20,
+      "ms": 132.7234
+    },
+    {
+      "key": "SNE026-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": -0.330999,
+      "teacher": -0.5225648310632234,
+      "tokens": 24,
+      "ms": 164.7039
+    },
+    {
+      "key": "SNE026-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.07428,
+      "teacher": 0.1694894059248244,
+      "tokens": 30,
+      "ms": 205.7461
+    },
+    {
+      "key": "SNE026-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.891865,
+      "teacher": -0.7394384238602311,
+      "tokens": 35,
+      "ms": 197.699
+    },
+    {
+      "key": "SNE026-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.400634,
+      "teacher": -0.4724545255073892,
+      "tokens": 16,
+      "ms": 114.6848
+    },
+    {
+      "key": "SNE027-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": -0.086293,
+      "teacher": 0.8461914989485185,
+      "tokens": 19,
+      "ms": 139.9468
+    },
+    {
+      "key": "SNE027-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": -0.096192,
+      "teacher": 1.0587364333038036,
+      "tokens": 29,
+      "ms": 160.868
+    },
+    {
+      "key": "SNE027-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.305093,
+      "teacher": 0.6222290670178071,
+      "tokens": 30,
+      "ms": 162.6
+    },
+    {
+      "key": "SNE027-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.929024,
+      "teacher": -0.929717113901365,
+      "tokens": 19,
+      "ms": 119.8106
+    },
+    {
+      "key": "SNE028-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.630081,
+      "teacher": 0.9143137036222165,
+      "tokens": 18,
+      "ms": 119.0834
+    },
+    {
+      "key": "SNE028-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.551135,
+      "teacher": 0.8539842765875763,
+      "tokens": 22,
+      "ms": 135.1793
+    },
+    {
+      "key": "SNE028-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.823759,
+      "teacher": -1.1849872776365262,
+      "tokens": 27,
+      "ms": 153.6387
+    },
+    {
+      "key": "SNE028-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.347461,
+      "teacher": -1.2061612280324194,
+      "tokens": 15,
+      "ms": 100.7279
+    },
+    {
+      "key": "SNE029-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 1.287298,
+      "teacher": 0.9297645742002744,
+      "tokens": 19,
+      "ms": 125.6281
+    },
+    {
+      "key": "SNE029-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.464591,
+      "teacher": 1.10508942163548,
+      "tokens": 24,
+      "ms": 152.6683
+    },
+    {
+      "key": "SNE029-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.540355,
+      "teacher": -1.0770525342286144,
+      "tokens": 28,
+      "ms": 180.1583
+    },
+    {
+      "key": "SNE029-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.313709,
+      "teacher": -1.6431958637091113,
+      "tokens": 16,
+      "ms": 96.868
+    },
+    {
+      "key": "SNE030-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.225966,
+      "teacher": 0.0736625400281723,
+      "tokens": 17,
+      "ms": 111.9245
+    },
+    {
+      "key": "SNE030-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": -0.377331,
+      "teacher": -0.10123801486108519,
+      "tokens": 20,
+      "ms": 115.2581
+    },
+    {
+      "key": "SNE030-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.399235,
+      "teacher": -1.5690290139689376,
+      "tokens": 28,
+      "ms": 166.5518
+    },
+    {
+      "key": "SNE030-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.621627,
+      "teacher": -0.6200594314822887,
+      "tokens": 17,
+      "ms": 123.2935
+    },
+    {
+      "key": "SNE031-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": -0.624542,
+      "teacher": -0.8060607820915219,
+      "tokens": 19,
+      "ms": 133.8077
+    },
+    {
+      "key": "SNE031-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": -0.619908,
+      "teacher": -0.24489672315327726,
+      "tokens": 27,
+      "ms": 186.6012
+    },
+    {
+      "key": "SNE031-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.120095,
+      "teacher": -0.8172077216572496,
+      "tokens": 27,
+      "ms": 166.4188
+    },
+    {
+      "key": "SNE031-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.334853,
+      "teacher": -0.3670879260194879,
+      "tokens": 16,
+      "ms": 105.7148
+    },
+    {
+      "key": "SNE032-0",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.261788,
+      "teacher": 1.3281272166736482,
+      "tokens": 19,
+      "ms": 146.5981
+    },
+    {
+      "key": "SNE032-1",
+      "split": "context",
+      "lang": "en",
+      "gold": true,
+      "student": 0.714025,
+      "teacher": 1.4762431793133421,
+      "tokens": 24,
+      "ms": 138.4989
+    },
+    {
+      "key": "SNE032-2",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -0.858025,
+      "teacher": 0.33359431744270307,
+      "tokens": 27,
+      "ms": 151.3738
+    },
+    {
+      "key": "SNE032-3",
+      "split": "context",
+      "lang": "en",
+      "gold": false,
+      "student": -1.57676,
+      "teacher": -0.55218757769013,
+      "tokens": 19,
+      "ms": 142.4051
+    },
+    {
+      "key": "SXEZ001-0",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": 1.174362,
+      "teacher": 1.1537564873434702,
+      "tokens": 17,
+      "ms": 113.5612
+    },
+    {
+      "key": "SXEZ001-1",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.069513,
+      "teacher": 1.127089610247121,
+      "tokens": 20,
+      "ms": 116.2254
+    },
+    {
+      "key": "SXEZ001-2",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.273867,
+      "teacher": 0.32766996346747906,
+      "tokens": 28,
+      "ms": 178.8802
+    },
+    {
+      "key": "SXEZ001-3",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.007189,
+      "teacher": 0.5264186437364629,
+      "tokens": 26,
+      "ms": 184.1634
+    },
+    {
+      "key": "SXEZ002-0",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.481589,
+      "teacher": 1.1252852230756143,
+      "tokens": 17,
+      "ms": 123.0416
+    },
+    {
+      "key": "SXEZ002-1",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": 1.13932,
+      "teacher": 0.982389602100432,
+      "tokens": 22,
+      "ms": 140.2837
+    },
+    {
+      "key": "SXEZ002-2",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.236071,
+      "teacher": 0.23197322798798908,
+      "tokens": 26,
+      "ms": 155.0998
+    },
+    {
+      "key": "SXEZ002-3",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.100168,
+      "teacher": -0.3077420247577761,
+      "tokens": 18,
+      "ms": 132.5256
+    },
+    {
+      "key": "SXEZ003-0",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": -0.297754,
+      "teacher": -0.04337127958384718,
+      "tokens": 14,
+      "ms": 97.901
+    },
+    {
+      "key": "SXEZ003-1",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.98486,
+      "teacher": 0.6865712588639572,
+      "tokens": 21,
+      "ms": 161.57
+    },
+    {
+      "key": "SXEZ003-2",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.530525,
+      "teacher": -0.8619674047103018,
+      "tokens": 24,
+      "ms": 185.7463
+    },
+    {
+      "key": "SXEZ003-3",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.454174,
+      "teacher": -2.0148682286584347,
+      "tokens": 19,
+      "ms": 164.0288
+    },
+    {
+      "key": "SXEZ004-0",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.472693,
+      "teacher": -0.4365959180567083,
+      "tokens": 17,
+      "ms": 124.5389
+    },
+    {
+      "key": "SXEZ004-1",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": -0.131319,
+      "teacher": -0.28081333817074294,
+      "tokens": 24,
+      "ms": 152.74
+    },
+    {
+      "key": "SXEZ004-2",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.159984,
+      "teacher": -1.0042685210667885,
+      "tokens": 30,
+      "ms": 212.7322
+    },
+    {
+      "key": "SXEZ004-3",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.931418,
+      "teacher": -0.14094745235163808,
+      "tokens": 19,
+      "ms": 125.2623
+    },
+    {
+      "key": "SXEZ005-0",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.426724,
+      "teacher": 0.38013746728823106,
+      "tokens": 16,
+      "ms": 124.432
+    },
+    {
+      "key": "SXEZ005-1",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.094176,
+      "teacher": -0.022011695380164453,
+      "tokens": 21,
+      "ms": 151.8822
+    },
+    {
+      "key": "SXEZ005-2",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.382696,
+      "teacher": -0.03848088534619065,
+      "tokens": 27,
+      "ms": 174.2566
+    },
+    {
+      "key": "SXEZ005-3",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.948591,
+      "teacher": -0.894555977662283,
+      "tokens": 22,
+      "ms": 153.8394
+    },
+    {
+      "key": "SXEZ006-0",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.760323,
+      "teacher": -0.22647195444760293,
+      "tokens": 17,
+      "ms": 127.3082
+    },
+    {
+      "key": "SXEZ006-1",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.432441,
+      "teacher": 0.4524294002587903,
+      "tokens": 33,
+      "ms": 217.3948
+    },
+    {
+      "key": "SXEZ006-2",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.310381,
+      "teacher": -0.774733898583693,
+      "tokens": 38,
+      "ms": 216.6266
+    },
+    {
+      "key": "SXEZ006-3",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.173494,
+      "teacher": -0.8192138045648018,
+      "tokens": 18,
+      "ms": 131.2023
+    },
+    {
+      "key": "SXEZ007-0",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": -0.961942,
+      "teacher": 0.2467786693976759,
+      "tokens": 18,
+      "ms": 112.9166
+    },
+    {
+      "key": "SXEZ007-1",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.411618,
+      "teacher": 1.157149477466769,
+      "tokens": 23,
+      "ms": 136.2795
+    },
+    {
+      "key": "SXEZ007-2",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.506926,
+      "teacher": 0.5795063345685267,
+      "tokens": 23,
+      "ms": 160.0341
+    },
+    {
+      "key": "SXEZ007-3",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.431695,
+      "teacher": -1.0076321731383144,
+      "tokens": 22,
+      "ms": 141.6689
+    },
+    {
+      "key": "SXEZ008-0",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": 1.116928,
+      "teacher": 0.8410863808533389,
+      "tokens": 18,
+      "ms": 142.9221
+    },
+    {
+      "key": "SXEZ008-1",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.465635,
+      "teacher": 0.7351477050681854,
+      "tokens": 21,
+      "ms": 158.5756
+    },
+    {
+      "key": "SXEZ008-2",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.085767,
+      "teacher": 0.4164122289082132,
+      "tokens": 28,
+      "ms": 160.0275
+    },
+    {
+      "key": "SXEZ008-3",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.877023,
+      "teacher": -2.035192058363202,
+      "tokens": 18,
+      "ms": 125.9607
+    },
+    {
+      "key": "SXEZ009-0",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.111115,
+      "teacher": 1.0483783393049586,
+      "tokens": 17,
+      "ms": 129.2539
+    },
+    {
+      "key": "SXEZ009-1",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.81106,
+      "teacher": 1.1672905870917365,
+      "tokens": 22,
+      "ms": 153.2826
+    },
+    {
+      "key": "SXEZ009-2",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.297735,
+      "teacher": 0.3037326104182588,
+      "tokens": 24,
+      "ms": 145.1563
+    },
+    {
+      "key": "SXEZ009-3",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.470115,
+      "teacher": -0.7684035972611215,
+      "tokens": 22,
+      "ms": 124.4111
+    },
+    {
+      "key": "SXEZ010-0",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.611953,
+      "teacher": 0.47154826091833646,
+      "tokens": 18,
+      "ms": 126.7889
+    },
+    {
+      "key": "SXEZ010-1",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.396111,
+      "teacher": 0.6095554986587183,
+      "tokens": 27,
+      "ms": 175.0873
+    },
+    {
+      "key": "SXEZ010-2",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.246506,
+      "teacher": -0.6519408423393712,
+      "tokens": 30,
+      "ms": 178.6519
+    },
+    {
+      "key": "SXEZ010-3",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": 0.195833,
+      "teacher": -1.7455221567034749,
+      "tokens": 24,
+      "ms": 165.439
+    },
+    {
+      "key": "SXEZ011-0",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.011861,
+      "teacher": 0.9904030831934535,
+      "tokens": 18,
+      "ms": 130.5399
+    },
+    {
+      "key": "SXEZ011-1",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": -0.035686,
+      "teacher": 0.21343600272104182,
+      "tokens": 29,
+      "ms": 190.5435
+    },
+    {
+      "key": "SXEZ011-2",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.256789,
+      "teacher": -0.5947813067688391,
+      "tokens": 31,
+      "ms": 185.8622
+    },
+    {
+      "key": "SXEZ011-3",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.677567,
+      "teacher": -1.459110929758927,
+      "tokens": 18,
+      "ms": 120.4572
+    },
+    {
+      "key": "SXEZ012-0",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.1421,
+      "teacher": 1.8680023900384417,
+      "tokens": 16,
+      "ms": 118.8746
+    },
+    {
+      "key": "SXEZ012-1",
+      "split": "edge",
+      "lang": "zh",
+      "gold": true,
+      "student": 0.699913,
+      "teacher": 1.818355737557673,
+      "tokens": 21,
+      "ms": 123.3977
+    },
+    {
+      "key": "SXEZ012-2",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -0.571084,
+      "teacher": 0.6976221476249547,
+      "tokens": 24,
+      "ms": 163.5266
+    },
+    {
+      "key": "SXEZ012-3",
+      "split": "edge",
+      "lang": "zh",
+      "gold": false,
+      "student": -1.260362,
+      "teacher": 0.7706563957014673,
+      "tokens": 19,
+      "ms": 116.7889
+    },
+    {
+      "key": "SXEE001-0",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": 0.910898,
+      "teacher": 0.7403476921804995,
+      "tokens": 18,
+      "ms": 133.6844
+    },
+    {
+      "key": "SXEE001-1",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": 0.458402,
+      "teacher": 0.6933353869724594,
+      "tokens": 20,
+      "ms": 127.4751
+    },
+    {
+      "key": "SXEE001-2",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -0.413868,
+      "teacher": 0.2519342429676906,
+      "tokens": 29,
+      "ms": 193.1849
+    },
+    {
+      "key": "SXEE001-3",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -0.727729,
+      "teacher": -0.09625915398539875,
+      "tokens": 25,
+      "ms": 150.027
+    },
+    {
+      "key": "SXEE002-0",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": 0.051606,
+      "teacher": 0.590414331286335,
+      "tokens": 18,
+      "ms": 134.5926
+    },
+    {
+      "key": "SXEE002-1",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": 0.166201,
+      "teacher": 0.8105206907555269,
+      "tokens": 26,
+      "ms": 155.5795
+    },
+    {
+      "key": "SXEE002-2",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -0.279857,
+      "teacher": -0.43883488472077925,
+      "tokens": 28,
+      "ms": 174.7841
+    },
+    {
+      "key": "SXEE002-3",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -2.055094,
+      "teacher": -1.4621514774748006,
+      "tokens": 22,
+      "ms": 146.8454
+    },
+    {
+      "key": "SXEE003-0",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": 0.006222,
+      "teacher": 0.22444696198440897,
+      "tokens": 15,
+      "ms": 115.1299
+    },
+    {
+      "key": "SXEE003-1",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": -0.111218,
+      "teacher": -0.9541506094783444,
+      "tokens": 22,
+      "ms": 131.826
+    },
+    {
+      "key": "SXEE003-2",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -0.730701,
+      "teacher": -1.2028636901683423,
+      "tokens": 23,
+      "ms": 149.4004
+    },
+    {
+      "key": "SXEE003-3",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -1.966156,
+      "teacher": -0.7915537503033369,
+      "tokens": 19,
+      "ms": 129.4015
+    },
+    {
+      "key": "SXEE004-0",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": 0.230617,
+      "teacher": -0.2001173652834719,
+      "tokens": 17,
+      "ms": 111.1492
+    },
+    {
+      "key": "SXEE004-1",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": 0.638701,
+      "teacher": 0.7894943035870903,
+      "tokens": 25,
+      "ms": 156.636
+    },
+    {
+      "key": "SXEE004-2",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -1.19877,
+      "teacher": -1.1656314784048276,
+      "tokens": 29,
+      "ms": 178.3717
+    },
+    {
+      "key": "SXEE004-3",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -1.578834,
+      "teacher": -0.7195279568021796,
+      "tokens": 15,
+      "ms": 94.8806
+    },
+    {
+      "key": "SXEE005-0",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": 0.421041,
+      "teacher": -0.07230044919138928,
+      "tokens": 19,
+      "ms": 115.4038
+    },
+    {
+      "key": "SXEE005-1",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": -0.154851,
+      "teacher": 0.2688858653901579,
+      "tokens": 24,
+      "ms": 169.9855
+    },
+    {
+      "key": "SXEE005-2",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -0.470377,
+      "teacher": 0.1708525347918862,
+      "tokens": 29,
+      "ms": 193.0138
+    },
+    {
+      "key": "SXEE005-3",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -0.715688,
+      "teacher": -1.1429756289219921,
+      "tokens": 26,
+      "ms": 174.6154
+    },
+    {
+      "key": "SXEE006-0",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": 0.550064,
+      "teacher": -0.3129626978164465,
+      "tokens": 17,
+      "ms": 119.0133
+    },
+    {
+      "key": "SXEE006-1",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": 0.923041,
+      "teacher": -0.26303956877581824,
+      "tokens": 30,
+      "ms": 194.4613
+    },
+    {
+      "key": "SXEE006-2",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -1.037564,
+      "teacher": -1.205965588012004,
+      "tokens": 38,
+      "ms": 218.2328
+    },
+    {
+      "key": "SXEE006-3",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -1.583825,
+      "teacher": -0.8737052623005003,
+      "tokens": 17,
+      "ms": 126.6636
+    },
+    {
+      "key": "SXEE007-0",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": 0.236972,
+      "teacher": 0.8604978619836763,
+      "tokens": 14,
+      "ms": 113.0475
+    },
+    {
+      "key": "SXEE007-1",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": 0.16393,
+      "teacher": 1.219498833024551,
+      "tokens": 20,
+      "ms": 129.0241
+    },
+    {
+      "key": "SXEE007-2",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -0.536491,
+      "teacher": 0.16171329529595338,
+      "tokens": 20,
+      "ms": 146.83
+    },
+    {
+      "key": "SXEE007-3",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -2.535027,
+      "teacher": -1.7876003645247294,
+      "tokens": 21,
+      "ms": 145.0481
+    },
+    {
+      "key": "SXEE008-0",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": 0.514246,
+      "teacher": 0.09228662482449768,
+      "tokens": 17,
+      "ms": 131.9671
+    },
+    {
+      "key": "SXEE008-1",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": 1.272977,
+      "teacher": 0.2914711454576415,
+      "tokens": 19,
+      "ms": 145.2811
+    },
+    {
+      "key": "SXEE008-2",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": 0.562229,
+      "teacher": -0.22795682339588785,
+      "tokens": 25,
+      "ms": 156.6358
+    },
+    {
+      "key": "SXEE008-3",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -1.019594,
+      "teacher": -1.3198094746001554,
+      "tokens": 18,
+      "ms": 112.8909
+    },
+    {
+      "key": "SXEE009-0",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": 0.562721,
+      "teacher": 0.032720806819199866,
+      "tokens": 13,
+      "ms": 116.1718
+    },
+    {
+      "key": "SXEE009-1",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": 0.63456,
+      "teacher": 0.4003898021349318,
+      "tokens": 18,
+      "ms": 119.5421
+    },
+    {
+      "key": "SXEE009-2",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -0.437739,
+      "teacher": -0.7680273402963921,
+      "tokens": 18,
+      "ms": 114.2823
+    },
+    {
+      "key": "SXEE009-3",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -1.725454,
+      "teacher": -1.549611480142175,
+      "tokens": 19,
+      "ms": 122.2318
+    },
+    {
+      "key": "SXEE010-0",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": -0.301045,
+      "teacher": -0.062162036826450606,
+      "tokens": 16,
+      "ms": 117.0164
+    },
+    {
+      "key": "SXEE010-1",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": -0.220353,
+      "teacher": 0.1800965110075808,
+      "tokens": 22,
+      "ms": 124.066
+    },
+    {
+      "key": "SXEE010-2",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -0.651197,
+      "teacher": -0.19389212108927067,
+      "tokens": 24,
+      "ms": 161.6959
+    },
+    {
+      "key": "SXEE010-3",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -0.861648,
+      "teacher": -1.0194052235425253,
+      "tokens": 19,
+      "ms": 125.6812
+    },
+    {
+      "key": "SXEE011-0",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": 1.451611,
+      "teacher": 0.3206236326031642,
+      "tokens": 19,
+      "ms": 120.6437
+    },
+    {
+      "key": "SXEE011-1",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": 0.645458,
+      "teacher": -0.03326116759215303,
+      "tokens": 31,
+      "ms": 224.503
+    },
+    {
+      "key": "SXEE011-2",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -0.163235,
+      "teacher": -0.8846165376412435,
+      "tokens": 30,
+      "ms": 192.7568
+    },
+    {
+      "key": "SXEE011-3",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -0.511301,
+      "teacher": -0.6143660660489303,
+      "tokens": 17,
+      "ms": 115.1993
+    },
+    {
+      "key": "SXEE012-0",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": 0.019711,
+      "teacher": -0.11239242255900361,
+      "tokens": 15,
+      "ms": 122.8053
+    },
+    {
+      "key": "SXEE012-1",
+      "split": "edge",
+      "lang": "en",
+      "gold": true,
+      "student": 0.312249,
+      "teacher": 0.4139558816602536,
+      "tokens": 21,
+      "ms": 138.6822
+    },
+    {
+      "key": "SXEE012-2",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -0.199421,
+      "teacher": -0.27338962642532927,
+      "tokens": 24,
+      "ms": 180.7195
+    },
+    {
+      "key": "SXEE012-3",
+      "split": "edge",
+      "lang": "en",
+      "gold": false,
+      "student": -0.367327,
+      "teacher": -0.778182220064736,
+      "tokens": 16,
+      "ms": 121.8782
+    }
+  ]
+}
