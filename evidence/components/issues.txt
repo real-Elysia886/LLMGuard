@@ -1,0 +1,49 @@
+# 故障甲|primary fault|故障乙|secondary fault|否认甲|denial|恢复甲|resolved|额外动作|task
+洗一次澡就开胶了|came unstuck after one shower|总往外渗水|lets water seep out|压根没有开胶|never came unstuck|重新贴牢了|has been stuck back on|把防滑垫铺平|lay the bath mat flat
+转起来一直抖|wobble while spinning|都歪到一边了|is leaning to one side|转起来完全不抖|do not wobble at all|如今已经调平了|have been balanced now|把风速调低点|turn down the fan speed
+刚换上就堵了|clogged up almost immediately|关了还在滴|keeps dripping when closed|一点都没堵|is not clogged at all|堵住的地方已疏通|is clear again|测下水质|test the water quality
+一推就卡死|jam at the slightest push|中间凹下去一截|has a dent in the middle|一次都没卡住|have never jammed|现在推起来很顺了|now glide smoothly|上点润滑油|oil the track
+还没用就生锈了|rusted before the first use|放不平|will not lie flat|没长过锈|have no trace of rust|锈已经除干净了|are free of rust now|把支架移高点|raise the bracket
+才拉几下就断了|snapped after a few pulls|好多都弯了|are bent in several places|从没断过|has never snapped|断的地方接上了|has been spliced back together|装个限位器|add a safety stop
+洗完还黏手|still feels greasy after cleaning|漏得到处都是|leaks onto the counter|早就不黏了|is not greasy anymore|油污都去掉了|has been degreased now|把炉台也擦掉|wipe down the hob
+一直降不下来|will not come down|按了毫无反应|does not respond to the buttons|升降从没出过问题|moves up and down just fine|卡住后已经复位|is moving again after a reset|把高度记下来|write down the height
+没几天就起球了|started pilling within days|好几处都脱线了|is coming unstitched|根本没起球|has not pilled|毛球都清理干净了|looks good after the pills were removed|留一份色卡|leave a swatch
+干透以后全裂了|cracked as soon as it dried|两端都翘起来了|is lifting at both ends|干了也没裂|did not crack as it dried|裂缝已经补齐|has been patched up|把地面拖一遍|mop the floor
+踩几次才亮|takes several taps to work|烫得不能碰|gets too hot to touch|每回踩都能亮|works on the first tap|已经换好了|was replaced and works now|配个暖色灯泡|fit a warm bulb
+磨得太浅了|were cut too shallow|已经开裂了|has split open|磨得并不浅|were not cut too shallow|已经重新磨深了|have been recut to the right depth|刻上房间名|engrave the room name
+拎起来就脱手|slipped out of my hand|塞不严|does not seal|从来没滑过|has never slipped|加固后很稳了|is secure after reinforcement|备点冰袋|supply some ice packs
+一下水就裂开了|split on contact with water|老往下滑|slides down constantly|没有一丝裂痕|has no cracks|裂口都补好了|has been sealed up|发份河道图|send a river map
+拧到底还是虚的|will not focus even at the limit|老卡在中间|sticks halfway|对焦没出错|focuses without a problem|现在对得准了|focuses correctly now|打一道侧光|aim a light from the side
+撑开就往回缩|folds back on its own|总是刹不住|does not stop the wheels|撑开不会缩回去|does not fold on its own|弹簧修好后能撑住了|stays open after the spring repair|装上杯架|mount the cup holder
+说话时老断音|keeps cutting out mid sentence|短得插不上|is too short to reach|说话一点也不断音|has never cut out|调好后不再断音|works after being tuned|把回声关掉|disable the echo effect
+扣好还是松|stays loose even when fastened|刮出一道深痕|has a deep scratch|扣紧之后不会松|is not loose when fastened|已经重新扣稳了|is snug after adjustment|给板子打蜡|wax the skis
+里面全是雾|fogged up on the inside|架起来直晃|shakes when extended|里面没有起雾|did not fog up|雾气早就散了|has cleared up completely|带条延长线|bring an extension lead
+一负重就转不动|seized up under load|推着硌手|hurts my hands when pushing|载重时从没卡过|did not seize under load|现在又能转了|rolls freely again|绑紧纸箱|strap down the cartons
+拆包就有霉味|smelled musty on arrival|结成一团了|has clumped together|闻起来没有霉味|does not smell musty|洗完味道散了|smells fresh after washing|留个靠枕|leave a spare pillow
+经常自己停下来|stops without warning|怎么放都不稳|will not stand level|转起来没停过|never stops unexpectedly|修完一直在转|has been running since the repair|往左挪个位置|shift it to the left
+有半边不亮|is dark on one side|按下去弹不回来|stays down when pressed|没有任何暗区|has no dark patches|现在两侧都亮了|lights up fully again|清空上一场的比分|clear the last score
+打不出火花|will not spark|一拧就漏气|leaks when turned|点火毫无问题|sparks just fine|现在一按就能打着|is working on the first try again|加个挡风板|add a wind shield
+全都糊成一片|came out hopelessly blurry|从头到尾都是乱的|are out of sequence|看着一点都不糊|are not blurry at all|重传后很清楚了|are sharp after the new upload|把封面居中|centre the cover
+越往后偏得越远|drift further out of sync|全粘在一起了|run together without breaks|并没有偏差|are accurate throughout|都校正过来了|are back in sync|把发言人分个组|group the speakers
+颜色全对不上|uses the wrong colours|小得看不清|is too small to read|颜色没有弄错|uses the right colours|重新配色后对上了|matches after recolouring|把北边标出来|mark north
+全指反了|point the wrong way|一直加载不出来|fail to load|没指错方向|point in the right direction|更新后都指对了|point correctly after the update|打开背景音|enable background sound
+放大后全是方块|looks blocky when enlarged|挡住了商品|covers the product|放大后仍然清晰|is sharp even when enlarged|重做后很清楚了|looks sharp after the edit|把折扣加粗|bold the discount
+隔几行就少一根|go missing every few rows|标错了|is incorrect|一根都不少|are all present|已经补全了|have been put back in|标出重音|mark the accents
+显示成了昨天|shows yesterday instead|跑到下一页了|spills onto the next page|显示的日期没错|has the right day|改完日期正确了|shows the correct date now|把地点放大|enlarge the venue name
+顺序全乱了|are all mixed up|缺了最后一场|is missing the final scene|顺序并没有乱|are in the right sequence|已按顺序排好|have been sorted correctly|导出一版清单|export a checklist
+每隔一会就断一下|cuts out at intervals|放了两遍|plays twice|没有断过|never cuts out|剪完已经连贯了|plays smoothly after editing|留点环境声|keep some room tone
+点了没反应|does not respond to clicks|挤到正文里了|get mixed into the body text|每次点都能打开|opens on every click|链接都恢复了|works again after relinking|压小文件体积|compress the file
+拐弯处全断开了|breaks apart at every bend|跑偏了好远|are way off target|没有断线|has no gaps|断点已经连好了|is continuous again|把起点圈上|circle the starting point
+锯齿特别明显|has very jagged edges|方向搞反了|falls the wrong way|边缘很平滑|has smooth edges|重新画过很平了|looks smooth after redrawing|多做个深色版|make a dark version
+压得深浅不一|came out uneven|扣不紧|will not fasten|深浅并无差别|is perfectly even|返工后均匀了|looks even after reworking|给尾端开孔|punch a hole near the tip
+钻歪了|was drilled at an angle|高低不平|are uneven|没有钻偏|was drilled straight|修整后已经对正|is straight after the correction|配条软管|include a hose
+短得盖不住腰|is too short to cover my waist|一直露在外面|keeps showing on the outside|长度刚刚好|is just the right length|已经放长了|has been let down again|把袖口收紧|narrow the cuffs
+一绷就裂开|splits under slight tension|偏得厉害|is badly off centre|绷紧也没裂|has not split under tension|已经缝回去了|has been sewn back up|在顶上打结|tie a knot at the top
+越刻越斜|slant more and more|磕掉了一个角|has a chipped corner|刻得很直|are perfectly straight|已经重新刻直了|have been straightened out|刻个落款|carve a signature
+一碰就弹开|springs open at a touch|边上掉了一圈|has peeled around the edge|扣好没有弹开|does not spring open|现在能扣牢了|stays shut after fixing|多配个纸盒|provide an extra carton
+拿起来就松动|came loose on first use|掉得只剩几根了|has lost most of its threads|拿着没有松动|has not come loose|重新装过很牢了|is firm after refitting|把穗子染红|dye the fringe red
+刚坐下就塌了|sagged the moment I sat down|总是扎人|keeps scratching me|坐下去没有塌|did not sag under me|现在已经撑起来了|has been reinforced successfully|包住边角|pad the corners
+烧完密密麻麻都是小孔|is covered in pinholes|裂了一道口子|has a long crack|没有任何小孔|has no pinholes|重新烧过很光滑了|is smooth after firing again|配一个托盘|include a saucer
+一梳就刮头皮|scratch my scalp with every stroke|有一道裂纹|has a hairline crack|一点也不刮头皮|do not scratch my scalp|返修后不刮了|feel smooth after polishing|包一层棉纸|wrap it in tissue
+沾水就花了|ran as soon as it got wet|透出来挡住字了|shows through the text|沾水也没花|did not run when wet|重印后清楚了|is legible after reprinting|多裁一段|cut an extra length
+刚挂上就变形了|bent as soon as I hung it up|根本挂不牢|will not hold|一点都没有变形|did not bend at all|掰回原样了|is back in shape|换根粗绳|use a thicker cord
