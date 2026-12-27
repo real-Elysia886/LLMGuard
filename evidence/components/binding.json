@@ -1,0 +1,13 @@
+{
+  "schema": "llmguard.parts.preview.v1",
+  "files": {
+    "evidence/components/lock.json": "df29c7961ff539c2cbf5dac8814b6f0c91199a30b28ff62d0c9c45f102b847ff",
+    "evidence/components/live.json.gz": "0852be146e1bf5d8d66454b8b4cad9c1210aa28cedc0764fb7cf27d8035cebc2",
+    "evidence/components/report.json.gz": "0e66af93e54184b5105caf3bc7a3d52af289db2f28829c0cda927b70aead23ba",
+    "evidence/components/host.json.gz": "6341d14422f6a8e096bfa310e05a2fb565bb7a8092112e6dbee0f05b46a0b3bd",
+    "evidence/components/race.json": "d846252713a94fa23029a9ea745e995a264aed86c5faaeb782a0728bab879626",
+    "scripts/refund_components_preview.py": "c636e44b365bad0848144e60aa1b472dc3641c82981d6f8d786423f3233f7a73",
+    "scripts/refund_components_host.py": "19f8c1626c2ed98d92b8a18cf93518a5ebf24ca7e2fce7e31dcc0e6cf54fbb26",
+    "scripts/refund_components_check.py": "04a68d593a9908674670a6df7d7e79fef0b8742e5a59d2d76eda30a90e2e4c14"
+  }
+}
