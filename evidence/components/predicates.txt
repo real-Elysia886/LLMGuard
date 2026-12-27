@@ -1,0 +1,37 @@
+# 部件|component|故障甲|fault A|故障乙|fault B
+背景|background|偏蓝了|has a blue cast|四周有黑点|is full of spots
+汤底|broth|全是沙子|is full of sand|已经发酸了|smells sour
+玻璃|glass|里面全是气泡|is covered in bubbles|边角没贴好|has a bare corner
+花瓣|petals|都发黑了|have turned black|掉了一地|fell all over the floor
+流苏|tassels|断了好几根|are nearly all broken|一直在掉毛|keep shedding
+柜门|door|根本关不上|will not close|装得一高一低|was hung crooked
+音乐|music|总是断断续续|keeps cutting out|前面几分钟没有声音|was silent at the start
+底片|negative|上有几处划痕|has scratches on it|弄花了|was damaged
+衣领|collar|还留着污渍|is still stained|一拿到就是湿的|felt wet on arrival
+箱底|bottom|裂了一条缝|has a split|整个凹下去|is badly dented
+耳套|tips|一碰就掉|fall off at a touch|压得耳朵疼|hurt my ears
+纸边|edges|受潮后全卷起来了|curled up from damp|缺了好几处|have several tears
+刀刃|blade|才用一次就卷了|bent on the first use|有个缺口|has a sharp nick
+篷布|fabric|下雨时一直漏|leaks whenever it rains|被扯破了|was torn
+手柄|handle|往外渗水|leaks water|已经断了|snapped off
+杯盖|lid|没法拧紧|never seals properly|有一股怪味|has a strange smell
+开关|switch|按下去没反应|does nothing|卡在中间了|got stuck halfway
+拉链|zipper|怎么也拉不上|will not fasten|用了两次就坏了|broke after two uses
+隔板|shelf|少了一片|was missing|明显装反了|was fitted backwards
+瓶口|rim|有霉斑|looks mouldy|粘的全是灰|is covered in dust
+根系|roots|已经干了|have dried out|全烂掉了|were completely rotten
+踏板|pedal|踩下去就起不来|gets stuck down|完全没反应|does not respond
+灯管|lamp|每隔一会就闪|keeps flickering|从来没亮过|has never lit up
+袖子|sleeves|太长了|are much too long|长短都不一样|are different lengths
+卡扣|catch|完全扣不严|will not latch|刚打开就松脱了|came loose right away
+火苗|flame|一会儿就灭了|dies after a moment|始终特别小|is barely visible
+墙角|corner|翘得厉害|has peeled back|沾的全是胶|is sticky with glue
+泥团|clay|一掰就碎|crumbles when bent|拿到时跟石头一样硬|arrived hard as rock
+轮子|wheels|总往一边偏|pull to one side|根本不转|are jammed solid
+缝线|seam|才摸一下就开了|opened at the slightest touch|歪得很明显|looks very uneven
+木塞|cork|已经发霉了|has gone mouldy|一拔就碎|fell apart when pulled
+支架|support|比标的短|is shorter than advertised|弯得根本装不上|is too bent to fit
+条码|barcode|被水泡花了|is smudged|扫了几次都不行|failed to scan every time
+读数|reading|一直在跳|jumps all over the place|和实际差得很远|is way off
+胶层|adhesive|没有粘性|does not stick|全在背纸上|stayed on the backing paper
+电机|motor|一通电就冒烟|smokes as soon as it starts|声音特别刺耳|makes a piercing noise
