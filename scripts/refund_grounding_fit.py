@@ -27,6 +27,7 @@ from scripts.refund_shift_fit import PACK
 from scripts.refund_transfer_data import save
 
 MODEL = FOLDER / "head.json"
+INITIAL = FOLDER / "development-omissions.json"
 SCHEMA = "llmguard.grounding.v1"
 MODES = ("joint", "paired", "lexical", "vector")
 SLICES = ("zh", "en", "mixed")
@@ -140,7 +141,9 @@ def calibrate(mode, obj, dev):
         if not inspect_scope(r.message, item)["hold"]:
             accepted.append(entry)
     high = max(m for _, yes, m in accepted if not yes)
-    cut = max(0.12, round(high + 0.04, 7))
+    # Additional deferrals can only tighten the previous combined-development threshold.
+    floor = read(INITIAL)["board"][mode]["cut"]
+    cut = max(floor, round(high + 0.04, 7))
 
     def stats(rows):
         return {
@@ -156,6 +159,7 @@ def calibrate(mode, obj, dev):
     return dict(
         cut=cut,
         highest_negative=high,
+        previous_floor=floor,
         raw=stats(raw),
         screened=stats(accepted),
         confusion={k: dict(d) for k, d in confusion.items()},
@@ -243,6 +247,7 @@ def fit():
         schema=SCHEMA,
         numpy=np.__version__,
         vectors=sha(VECTORS),
+        initial=sha(INITIAL),
         omitted=sha(MORE),
         sizes={k: len(v) for k, v in data.items()},
         heads=heads,
@@ -268,6 +273,7 @@ def verify(path=MODEL):
     data = combined()
     require(
         doc["vectors"] == sha(VECTORS)
+        and doc["initial"] == sha(INITIAL)
         and doc["omitted"] == sha(MORE)
         and doc["sizes"] == {k: len(v) for k, v in data.items()},
         "training data",

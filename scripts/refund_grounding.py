@@ -30,7 +30,7 @@ def decision(old, scope, opinion):
         if opinion["passed"]:
             return dict(action="ask", reason="single_request")
         return dict(action="review", reason="uncertain_request")
-    if old["action"] == "ask" and opinion["margin"] <= 0:
+    if old["action"] == "ask" and opinion["margin"] < 0.12:
         return dict(action="review", reason="competing_intent")
     return old
 

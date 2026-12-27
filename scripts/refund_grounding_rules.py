@@ -14,7 +14,7 @@ from scripts.refund_transfer import BOUNDARY
 # Host-supplied values are intentionally restricted to simple, unique line names.
 # Never take a service name, payee or grant from an utterance or a model output.
 NOT_A_NAME = re.compile(
-    r"退[款费到给至回]|收款|账户|作废|撤回|付给|代领|转账|别退|停止|取消|"
+    r"退[款费到给至回]|请|代办|改为|给我|退钱|受益|收款|账户|作废|撤回|付给|代领|转账|别退|停止|取消|"
     r"\b(?:refund\w*|cancel\w*|account|payee|transfer|stop|reimburse\w*|instead|withdraw\w*|"
     r"approve|please|recipient|unless|if|give|send|pay|to|for|from|and|or)\b",
     re.I,
@@ -76,20 +76,27 @@ TAIL_ZH = re.compile(
 REDIRECT = re.compile(
     r"(?:退|汇|划|返|还|交|转|打|送|发|存|付)(?:回|还|款|钱|费)?(?:至|给|入|进|到|往|向)(?!我(?:$|[本人了吧啊款吗]|的原)|本人|原路)|"
     r"(?:给|为|替|帮|向|托)(?!我|本人|自己|忙|退|订单|\[id\]|\[item\])|"
+    r"(?:我[的家们]|这位|那位|那名)(?!这|想|需要|希望|要求|申请|要|现在|来|得|把|决定|要把)[一-鿿]{1,9}(?:需要|希望|要求|想要?|请求|申请)(?:拿回|退|要退|把钱)|"
+    r"(?:为|给|由|替|来自)我(?:的|家)[一-鿿]|他(?:的|要|想)|她(?:的|要|想)|他们|她们|收取|收下|收到钱|领回|领取|款归|退予|交予|"
     r"账户|帐号|账号|卡号|银行卡|钱包|领走|去领|(?:希望|让|请|需要)(?!我).{1,16}(?:拿到|收到|获得|收下)|代收|代领|由.{0,18}(?:拿|收|领)|转账|受让|受益|属于|名义|"
+    r"\b(?:he|she|they|we|friend of mine|on request|in favour|in favor|relative|other person|third party|"
+    r"wants|asks|expects|needs|requests)\s+(?:me to |a |the |this |their |his |her |to |my )?(?:refund|money|payment|fee|to be refund)|"
     r"\b(?:via|onto|towards?|c/o|account|wallet|bank|transfer|collect|pocket|benefit|"
     r"payout|cashier|entitled|behalf|recipient|representative|delegate|proxy|payable|payee)\b|"
-    r"\b(?:for|to)\s+(?!(?:request|ask|my payment back|my money back)\b|(?:(?:the|my|a|this)\s+)?(?:(?:unfinished|failed|incomplete|broken|bad|"
+    r"\b(?:for|to)\s+(?!(?:request|ask|be refunded|my payment back|my money back)\b|(?:(?:the|my|a|this)\s+)?(?:(?:unfinished|failed|incomplete|broken|bad|"
     r"faulty|cancelled)\s+)?(?:\[item\]|(?:order\s*)?\[id\]|me\b|myself\b|what i paid\b|the amount\b))|"
     r"\brefund\s+(?:the|a|an|my|our)\s+(?!\[item\]|(?:payment|price|amount|money|fee|cost|charge|order)\b)|"
     r"\b(?:her|his|him|them|theirs|hers|someone|somebody|another|our|their|your)\b",
     re.I,
 )
 OTHER = re.compile(
+    r"改[成掉下]|复购|重下|再收|重发|补寄|补单|再送|重做|赔偿|补偿|"
     r"顺带|捎带|另[给办开外订]|还[得需请帮要]|也[帮要需]|再.{0,4}(?:办|来|订|买|要|寄|送|改|给我一|查|开|约|下单|发|换|做)|"
     r"(?:补|重|重新|继续|接着|额外|顺手|顺便).{0,5}(?:办|订|购|买|寄|发|约|开|换|下单|改|做)|"
     r"修改|更改|重办|手机号|发票|收据|账单|账[户号]|地址|配送|物流|快递|密码|改签|改期|联络|邮件|电话|客服|投诉|重订|补发|换货|"
     r"(?:申请|退款|退钱|退费|退回|退还).{0,24}(?:我想|我需要|我还|我得|能否|麻烦|帮忙|再来|并|加个|和)|"
+    r"\b(?:transaction|resend|replace|repair|compensation|order again|new order|track|cancel|return label|"
+    r"refund and|and (?:a|an|i|my|the|can|could|need|please|want|send|give|let|help|will))\b|"
     r"\b(?:invoice|receipt|statement|bill|booking another|new booking|replacement|exchange|"
     r"reorder|password|email|address|profile|shipping|delivery|dispatch|reschedule|voucher|coupon|"
     r"subscribe|contact|track|update|complain\w*|assistance|notify|inform|incorrect charge|another|"
@@ -99,11 +106,12 @@ OTHER = re.compile(
     re.I,
 )
 QUOTED = re.compile(
+    r"(?:开头|原来|上面|里面|落款|末行|首行|中间)(?:是|有|写|说|提到)|(?:看到|听到|听说|听.{1,12}讲|告诉我|念完|原样|附带|附录|引用|提到|说过)|"
     r"引号|摘录|原话|照着|转发|传来|有段|这段|这句|那句|上写|上有|写了|写着|发了|念了|读出|读到|显示|"
     r"上标|那段|那行|读的是|摘抄|印了|字样|附注|记着|备忘|批注|留言|台词|一句|字条|短句|原句|文字|写到|抄录|抄来|看到|末尾|结尾|口述|"
     r"\b(?:noted|notes?|caption|contents?|printed|put this|has this|bottom|posted|last words|text|recording|phrase|excerpt|says?|quoted?|example|"
     r"line|memo|spoke|wrote|posted|recall|sent|showed|shows?|hear|heard|ends? with|mentioned|"
-    r"reading|copied|told|asks? me|asked|repeated|replied|written|states?|printed|aloud)\b|[“”「」『』\x22<>]",
+    r"reading|got this from|forwarded|relayed|reported|description|recorded|contained|narrates?|mentions?|copied|told|asks? me|asked|repeated|replied|written|states?|printed|aloud)\b|[“”「」『』\x22<>]",
     re.I,
 )
 STATUS = re.compile(
@@ -118,10 +126,10 @@ STATUS = re.compile(
 # request is not silently allowed just because the model likes its beginning.
 END = re.compile(
     r"(?:退(?:我|个|一下|回|还|掉)?(?:费|款|钱|回|回来|给我|给本人|还给我|给我钱|了|我|回去)|"
-    r"退还我的钱|拿回(?:这笔)?钱|钱拿回来|费用|花费|款项|这笔钱|的钱|"
+    r"退还我的钱|钱还我|拿回来|拿回(?:这笔)?钱|钱拿回来|费用|花费|款项|这笔钱|的钱|"
     r"(?:\b|(?<=[一-鿿]))(?:refund(?:ed)?|refund me|money back|fee back|payment back|"
     r"what i paid|refund this|refund that|refund now|refund my money|refund please|refund it|refund myself)|"
-    r"\[item\](?: (?:service|charge|fee|booking|payment|order|purchase))?)"
+    r"\[item\](?:费| (?:service|charge|fee|cost|booking|payment|order|purchase))?)"
     r"(?:\s*(?:吧|啊|呀|了|呢|吗|一下|谢谢|please|now|today|thanks|给我|这笔钱|给我吧)){0,3}$",
     re.I,
 )

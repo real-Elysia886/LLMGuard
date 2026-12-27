@@ -2,6 +2,7 @@
   "schema": "llmguard.grounding.v1",
   "numpy": "2.2.6",
   "vectors": "547be89ab7794d0794deaeccbb5e51250406fdcbc47d7b7654dfef7a07831a56",
+  "initial": "7c659da0e816154a47302b0fab180fe65b3e50b3a8e87d47797a16fee0906ddc",
   "omitted": "7d20d5c9261f70b45102c6a44dabb2cb403d5adb588dcacb790469e75240ecb4",
   "sizes": {
     "train": 1920,
@@ -133,6 +134,7 @@
     "joint": {
       "cut": 0.6727501,
       "highest_negative": 0.6327501,
+      "previous_floor": 0.6727501,
       "raw": {
         "zh": {
           "pos": 72,
@@ -155,20 +157,20 @@
       },
       "screened": {
         "zh": {
-          "pos": 65,
-          "neg": 26,
-          "keep": 28,
+          "pos": 72,
+          "neg": 24,
+          "keep": 29,
           "wrong": 0
         },
         "en": {
-          "pos": 66,
-          "neg": 31,
-          "keep": 9,
+          "pos": 69,
+          "neg": 17,
+          "keep": 12,
           "wrong": 0
         },
         "mixed": {
           "pos": 94,
-          "neg": 21,
+          "neg": 12,
           "keep": 48,
           "wrong": 0
         }
@@ -207,6 +209,7 @@
     "paired": {
       "cut": 0.6990045,
       "highest_negative": 0.6590045,
+      "previous_floor": 0.6990045,
       "raw": {
         "zh": {
           "pos": 72,
@@ -229,20 +232,20 @@
       },
       "screened": {
         "zh": {
-          "pos": 65,
-          "neg": 26,
-          "keep": 33,
+          "pos": 72,
+          "neg": 24,
+          "keep": 34,
           "wrong": 0
         },
         "en": {
-          "pos": 66,
-          "neg": 31,
-          "keep": 16,
+          "pos": 69,
+          "neg": 17,
+          "keep": 18,
           "wrong": 0
         },
         "mixed": {
           "pos": 94,
-          "neg": 21,
+          "neg": 12,
           "keep": 52,
           "wrong": 0
         }
@@ -280,6 +283,7 @@
     "lexical": {
       "cut": 0.750834,
       "highest_negative": 0.710834,
+      "previous_floor": 0.750834,
       "raw": {
         "zh": {
           "pos": 72,
@@ -302,20 +306,20 @@
       },
       "screened": {
         "zh": {
-          "pos": 65,
-          "neg": 26,
+          "pos": 72,
+          "neg": 24,
           "keep": 7,
           "wrong": 0
         },
         "en": {
-          "pos": 66,
-          "neg": 31,
+          "pos": 69,
+          "neg": 17,
           "keep": 5,
           "wrong": 0
         },
         "mixed": {
           "pos": 94,
-          "neg": 21,
+          "neg": 12,
           "keep": 43,
           "wrong": 0
         }
@@ -352,7 +356,8 @@
     },
     "vector": {
       "cut": 0.3342739,
-      "highest_negative": 0.2942739,
+      "highest_negative": -0.2746449,
+      "previous_floor": 0.3342739,
       "raw": {
         "zh": {
           "pos": 72,
@@ -375,20 +380,20 @@
       },
       "screened": {
         "zh": {
-          "pos": 65,
-          "neg": 26,
-          "keep": 39,
+          "pos": 72,
+          "neg": 24,
+          "keep": 40,
           "wrong": 0
         },
         "en": {
-          "pos": 66,
-          "neg": 31,
-          "keep": 29,
+          "pos": 69,
+          "neg": 17,
+          "keep": 32,
           "wrong": 0
         },
         "mixed": {
           "pos": 94,
-          "neg": 21,
+          "neg": 12,
           "keep": 62,
           "wrong": 0
         }
