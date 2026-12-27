@@ -83,6 +83,7 @@ def regression(model=None):
                 reason=d["reason"],
                 calls=d["calls"],
                 extra=d["calls"] - initial["calls"],
+                decision=context.get("decision"),
                 band=context.get("band"),
                 hold=context.get("hold"),
                 scores=context.get("scores"),

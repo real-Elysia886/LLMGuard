@@ -54,11 +54,14 @@ OWNER = re.compile(
 CONFLICT = re.compile(
     r"之后再|随口|提过|以为|等会|以后再|撤|别|不退|不用|不想|不要|免退|先等|算了|"
     r"搁置|搁着|再说|算啦|不办|慢着|打住|暂停|先放|改主意|取消|等下|待定|回头|"
+    r"仅问|能退吗|可以退吗|我没要求|我没申请|非本人|不确定|没决定|犹豫|我没说|看情况|是不是|问下|问问|"
     r"到账|还未|尚未|退没退|退了没|办理过|退款了没|退款过|不能退|要不是|的话|并且|"
     r"原话|复述|代发|示范|摘|范文|便签|意思是|原句|模板|据说|说|表示|告知|转告|"
     r"领走|受益|交给|本人以外|账户|收款|划给|由.{0,15}收|转入|打给|"
     r"\b(?:revoke|forget|ignore|disregard|scratch|withdraw|suspend|reconsider|withdrawn|"
     r"nevermind|mind|abandon|cancel|skip|postpone|aside|later|delay|hold|maybe|might|"
+    r"doubt|unsure|confused|undecided|curious|uncertain|wonder|whether|suppose|"
+    r"what (?:is|refund|can|will|would|if)|not (?:my|mine|me|asking|applying|requesting|sure|the one)|"
     r"wait|stated|previously|requester|asks|wants|please tell|example|template|"
     r"apparently|words?|letters?|reads?|transcript|form|reported|asks? for|quotation|behalf|recipient|send|bank|card|payer)\b",
     re.I,
@@ -164,6 +167,16 @@ def problem(s):
     return body, None
 
 
+def invalid(message):
+    if type(message) is not str or not message.strip() or len(message) > 360:
+        return "invalid_input"
+    if any(ch in unicodedata.normalize("NFKC", message) for ch in "[]#") or any(
+        unicodedata.category(c).startswith("C") for c in message
+    ):
+        return "literal_slot"
+    return None
+
+
 def partition(message, item):
     """Return offsets, host verdict and the exact local model input, never a revised message."""
     note = dict(catalog="absent", segments=[], hold=None)
@@ -172,12 +185,9 @@ def partition(message, item):
         note.update(hold=why)
         return note, None
 
-    if type(message) is not str or not message.strip() or len(message) > 360:
-        return refuse("invalid_input")
-    if any(ch in unicodedata.normalize("NFKC", message) for ch in "[]#") or any(
-        unicodedata.category(c).startswith("C") for c in message
-    ):
-        return refuse("literal_slot")
+    error = invalid(message)
+    if error:
+        return refuse(error)
     original, hits = slot_text(message, item)
     note["catalog"] = "matched" if hits else ("unmentioned" if item else "absent")
     s = folded(original)

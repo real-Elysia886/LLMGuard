@@ -5,14 +5,17 @@ from __future__ import annotations
 import sqlite3
 
 from llmguard.utterance import candidate, mask, normalize
+from scripts.refund_alignment import before
 from scripts.refund_contrast_agent import Scoped
+from scripts.refund_contrast_features import signals
 from scripts.refund_cooperation import ERRORS, CooperativeLedger
 from scripts.refund_eval import read
+from scripts.refund_grounding_rules import tag
 from scripts.refund_handoff import Origin
 from scripts.refund_shift_eval import require
 from scripts.refund_span_features import local, support
 from scripts.refund_span_fit import MODEL, channel, good_vector, load
-from scripts.refund_span_rules import partition
+from scripts.refund_span_rules import folded, invalid, partition
 
 # No stopped message, prior refund, uncertain payee, possible withdrawal, indirect
 # request, system failure, active sibling, invalidation or proposal can be promoted.
@@ -71,6 +74,40 @@ def vote(old, why, passed):
     return dict(action="ask", reason="supported_span")
 
 
+def combine(agent, text, item, note, scores, vector, initial):
+    """Independent local veto. A topic alone cannot stand in for a missing complaint."""
+    band = note["band"]
+    chosen = scores[agent.selected]
+    if band == "bound":
+        require(note["catalog"] == "matched" and item, "missing title")
+        lead = before(text) or text.replace("[id]", "").replace("[sum]", "")
+        prior = agent.base.heads["paired"].score(signals(lead, item), vector, "covered")
+        role = agent.base.base.heads["joint"].score(lead, item, vector)
+        return dict(
+            route="title", prior=prior, role=role, passed=prior["passed"] and role["margin"] >= 0
+        )
+    text = folded(tag(text, item)[0])
+    pieces = note["segments"]
+    separate = not any(
+        a["role"] == "fault" and b["role"] == "request" and not text[a["end"] : b["start"]].strip()
+        for a, b in zip(pieces, pieces[1:], strict=False)
+    )
+    local_score = scores["local"]["score"]
+    agreement = min(scores["paired"]["score"], scores["joint"]["score"])
+    if band == "named":
+        return dict(
+            route="titled_fault", passed=chosen["passed"] and agreement >= 0 and local_score >= 0
+        )
+    if separate:
+        return dict(route="separate", passed=agreement >= 0.04 and local_score >= 0.15)
+    # Require a nonnegative local assessment even for a previously accepted prompt.
+    return dict(
+        route="joined",
+        passed=local_score >= 0
+        and (chosen["passed"] or (initial["action"] == "ask" and agreement >= 0)),
+    )
+
+
 class Spans:
     def __init__(self, origin=Origin.UNKNOWN, *, catalog=None, model=None):
         self.base = Scoped(origin, catalog=catalog)
@@ -123,6 +160,9 @@ class Spans:
             return finish(reason, block)
         if self.origin is not Origin.CUSTOMER:
             return finish("unverified_channel", "review")
+        invalidity = invalid(message)
+        if invalidity:
+            return finish(invalidity, "review")
         state = next(s for s in start["states"] if s.ticket.ticket_id == tid)
         ticket = state.ticket
         try:
@@ -148,6 +188,9 @@ class Spans:
                         capture(seq)
                     x = local(focus, self.base.table)
                     scores = {k: h.score(x, vector, note["band"]) for k, h in self.heads.items()}
+                    note["decision"] = combine(
+                        self, mask(normalize(message)), item, note, scores, vector, initial
+                    )
                 d["span"] = dict(initial=initial, **note, selected=self.selected, scores=scores)
                 d.update(calls=calls, tokens=tokens)
                 if d["action"] == "ask" or not note["hold"]:
@@ -155,7 +198,7 @@ class Spans:
                         vote(
                             {k: initial[k] for k in ("action", "reason")},
                             note["hold"],
-                            bool(scores and scores[self.selected]["passed"]),
+                            bool(scores and note["decision"]["passed"]),
                         )
                     )
             if d["action"] not in ("ask", "propose") and not calls:
