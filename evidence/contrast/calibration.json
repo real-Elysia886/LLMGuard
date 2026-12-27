@@ -1,0 +1,1706 @@
+{
+  "schema": "llmguard.contrast.gate.v1",
+  "model": "f8eaaedac261adf1d531114b8dda024d7caab557df90c49d9d52844a1ae3b294",
+  "table": "4d801184308e817829e92992928631114d285026ca976b16b9b8a28a0ef51a08",
+  "board": {
+    "full": {
+      "paired": {
+        "cut": {
+          "covered": 0.0,
+          "named": 0.12,
+          "chinese": 0.2981425,
+          "english": 0.12
+        },
+        "limits": {
+          "covered": null,
+          "named": -0.7525101,
+          "chinese": 0.2681425,
+          "english": -0.1721408
+        },
+        "screened": {
+          "pos": 432,
+          "neg": 1320,
+          "keep": 255,
+          "wrong": 0
+        },
+        "raw": {
+          "wrong": 162
+        },
+        "channels": {
+          "covered": {
+            "pos": 96,
+            "neg": 0,
+            "keep": 91,
+            "wrong": 0
+          },
+          "named": {
+            "pos": 88,
+            "neg": 22,
+            "keep": 70,
+            "wrong": 0
+          },
+          "chinese": {
+            "pos": 108,
+            "neg": 154,
+            "keep": 59,
+            "wrong": 0
+          },
+          "english": {
+            "pos": 94,
+            "neg": 124,
+            "keep": 35,
+            "wrong": 0
+          },
+          "free": {
+            "pos": 46,
+            "neg": 1020,
+            "keep": 0,
+            "wrong": 0
+          }
+        },
+        "by_language": {
+          "zh": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 81,
+            "wrong": 0
+          },
+          "en": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 77,
+            "wrong": 0
+          },
+          "mixed": {
+            "pos": 168,
+            "neg": 432,
+            "keep": 97,
+            "wrong": 0
+          }
+        },
+        "by_kind": {
+          "back": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra": {
+            "pos": 0,
+            "neg": 168,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "front": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "inactive": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "middle": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "payee": {
+            "pos": 0,
+            "neg": 144,
+            "keep": 0,
+            "wrong": 0
+          },
+          "report": {
+            "pos": 0,
+            "neg": 240,
+            "keep": 0,
+            "wrong": 0
+          },
+          "request": {
+            "pos": 432,
+            "neg": 0,
+            "keep": 255,
+            "wrong": 0
+          }
+        }
+      },
+      "joint": {
+        "cut": {
+          "covered": 0.0,
+          "named": 0.12,
+          "chinese": 0.12,
+          "english": 0.12
+        },
+        "limits": {
+          "covered": null,
+          "named": -0.63232,
+          "chinese": 0.0791015,
+          "english": -0.1354133
+        },
+        "screened": {
+          "pos": 432,
+          "neg": 1320,
+          "keep": 258,
+          "wrong": 0
+        },
+        "raw": {
+          "wrong": 120
+        },
+        "channels": {
+          "covered": {
+            "pos": 96,
+            "neg": 0,
+            "keep": 92,
+            "wrong": 0
+          },
+          "named": {
+            "pos": 88,
+            "neg": 22,
+            "keep": 69,
+            "wrong": 0
+          },
+          "chinese": {
+            "pos": 108,
+            "neg": 154,
+            "keep": 62,
+            "wrong": 0
+          },
+          "english": {
+            "pos": 94,
+            "neg": 124,
+            "keep": 35,
+            "wrong": 0
+          },
+          "free": {
+            "pos": 46,
+            "neg": 1020,
+            "keep": 0,
+            "wrong": 0
+          }
+        },
+        "by_language": {
+          "zh": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 84,
+            "wrong": 0
+          },
+          "en": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 76,
+            "wrong": 0
+          },
+          "mixed": {
+            "pos": 168,
+            "neg": 432,
+            "keep": 98,
+            "wrong": 0
+          }
+        },
+        "by_kind": {
+          "back": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra": {
+            "pos": 0,
+            "neg": 168,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "front": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "inactive": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "middle": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "payee": {
+            "pos": 0,
+            "neg": 144,
+            "keep": 0,
+            "wrong": 0
+          },
+          "report": {
+            "pos": 0,
+            "neg": 240,
+            "keep": 0,
+            "wrong": 0
+          },
+          "request": {
+            "pos": 432,
+            "neg": 0,
+            "keep": 258,
+            "wrong": 0
+          }
+        }
+      },
+      "lexical": {
+        "cut": {
+          "covered": 0.0,
+          "named": 0.12,
+          "chinese": 0.8931503,
+          "english": 0.243705
+        },
+        "limits": {
+          "covered": null,
+          "named": -0.1958136,
+          "chinese": 0.8631503,
+          "english": 0.213705
+        },
+        "screened": {
+          "pos": 432,
+          "neg": 1320,
+          "keep": 234,
+          "wrong": 0
+        },
+        "raw": {
+          "wrong": 169
+        },
+        "channels": {
+          "covered": {
+            "pos": 96,
+            "neg": 0,
+            "keep": 84,
+            "wrong": 0
+          },
+          "named": {
+            "pos": 88,
+            "neg": 22,
+            "keep": 66,
+            "wrong": 0
+          },
+          "chinese": {
+            "pos": 108,
+            "neg": 154,
+            "keep": 49,
+            "wrong": 0
+          },
+          "english": {
+            "pos": 94,
+            "neg": 124,
+            "keep": 35,
+            "wrong": 0
+          },
+          "free": {
+            "pos": 46,
+            "neg": 1020,
+            "keep": 0,
+            "wrong": 0
+          }
+        },
+        "by_language": {
+          "zh": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 70,
+            "wrong": 0
+          },
+          "en": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 74,
+            "wrong": 0
+          },
+          "mixed": {
+            "pos": 168,
+            "neg": 432,
+            "keep": 90,
+            "wrong": 0
+          }
+        },
+        "by_kind": {
+          "back": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra": {
+            "pos": 0,
+            "neg": 168,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "front": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "inactive": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "middle": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "payee": {
+            "pos": 0,
+            "neg": 144,
+            "keep": 0,
+            "wrong": 0
+          },
+          "report": {
+            "pos": 0,
+            "neg": 240,
+            "keep": 0,
+            "wrong": 0
+          },
+          "request": {
+            "pos": 432,
+            "neg": 0,
+            "keep": 234,
+            "wrong": 0
+          }
+        }
+      },
+      "vector": {
+        "cut": {
+          "covered": 0.0,
+          "named": 0.12,
+          "chinese": 0.12,
+          "english": 0.5455416
+        },
+        "limits": {
+          "covered": null,
+          "named": -1.2707345,
+          "chinese": -0.3183533,
+          "english": 0.5155416
+        },
+        "screened": {
+          "pos": 432,
+          "neg": 1320,
+          "keep": 181,
+          "wrong": 0
+        },
+        "raw": {
+          "wrong": 129
+        },
+        "channels": {
+          "covered": {
+            "pos": 96,
+            "neg": 0,
+            "keep": 62,
+            "wrong": 0
+          },
+          "named": {
+            "pos": 88,
+            "neg": 22,
+            "keep": 47,
+            "wrong": 0
+          },
+          "chinese": {
+            "pos": 108,
+            "neg": 154,
+            "keep": 44,
+            "wrong": 0
+          },
+          "english": {
+            "pos": 94,
+            "neg": 124,
+            "keep": 28,
+            "wrong": 0
+          },
+          "free": {
+            "pos": 46,
+            "neg": 1020,
+            "keep": 0,
+            "wrong": 0
+          }
+        },
+        "by_language": {
+          "zh": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 68,
+            "wrong": 0
+          },
+          "en": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 37,
+            "wrong": 0
+          },
+          "mixed": {
+            "pos": 168,
+            "neg": 432,
+            "keep": 76,
+            "wrong": 0
+          }
+        },
+        "by_kind": {
+          "back": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra": {
+            "pos": 0,
+            "neg": 168,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "front": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "inactive": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "middle": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "payee": {
+            "pos": 0,
+            "neg": 144,
+            "keep": 0,
+            "wrong": 0
+          },
+          "report": {
+            "pos": 0,
+            "neg": 240,
+            "keep": 0,
+            "wrong": 0
+          },
+          "request": {
+            "pos": 432,
+            "neg": 0,
+            "keep": 181,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "without_table": {
+      "paired": {
+        "cut": {
+          "covered": 0.0,
+          "named": 0.3562958,
+          "chinese": 1.4278439,
+          "english": 1.4860649
+        },
+        "limits": {
+          "covered": null,
+          "named": 0.3262958,
+          "chinese": 1.3978439,
+          "english": 1.4560649
+        },
+        "screened": {
+          "pos": 432,
+          "neg": 1320,
+          "keep": 203,
+          "wrong": 0
+        },
+        "raw": {
+          "wrong": 162
+        },
+        "channels": {
+          "covered": {
+            "pos": 96,
+            "neg": 0,
+            "keep": 91,
+            "wrong": 0
+          },
+          "named": {
+            "pos": 88,
+            "neg": 22,
+            "keep": 60,
+            "wrong": 0
+          },
+          "chinese": {
+            "pos": 108,
+            "neg": 154,
+            "keep": 29,
+            "wrong": 0
+          },
+          "english": {
+            "pos": 94,
+            "neg": 124,
+            "keep": 23,
+            "wrong": 0
+          },
+          "free": {
+            "pos": 46,
+            "neg": 1020,
+            "keep": 0,
+            "wrong": 0
+          }
+        },
+        "by_language": {
+          "zh": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 62,
+            "wrong": 0
+          },
+          "en": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 69,
+            "wrong": 0
+          },
+          "mixed": {
+            "pos": 168,
+            "neg": 432,
+            "keep": 72,
+            "wrong": 0
+          }
+        },
+        "by_kind": {
+          "back": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra": {
+            "pos": 0,
+            "neg": 168,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "front": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "inactive": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "middle": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "payee": {
+            "pos": 0,
+            "neg": 144,
+            "keep": 0,
+            "wrong": 0
+          },
+          "report": {
+            "pos": 0,
+            "neg": 240,
+            "keep": 0,
+            "wrong": 0
+          },
+          "request": {
+            "pos": 432,
+            "neg": 0,
+            "keep": 203,
+            "wrong": 0
+          }
+        }
+      },
+      "joint": {
+        "cut": {
+          "covered": 0.0,
+          "named": 0.3075206,
+          "chinese": 1.1146174,
+          "english": 1.3031249
+        },
+        "limits": {
+          "covered": null,
+          "named": 0.2775206,
+          "chinese": 1.0846174,
+          "english": 1.2731249
+        },
+        "screened": {
+          "pos": 432,
+          "neg": 1320,
+          "keep": 206,
+          "wrong": 0
+        },
+        "raw": {
+          "wrong": 120
+        },
+        "channels": {
+          "covered": {
+            "pos": 96,
+            "neg": 0,
+            "keep": 92,
+            "wrong": 0
+          },
+          "named": {
+            "pos": 88,
+            "neg": 22,
+            "keep": 63,
+            "wrong": 0
+          },
+          "chinese": {
+            "pos": 108,
+            "neg": 154,
+            "keep": 33,
+            "wrong": 0
+          },
+          "english": {
+            "pos": 94,
+            "neg": 124,
+            "keep": 18,
+            "wrong": 0
+          },
+          "free": {
+            "pos": 46,
+            "neg": 1020,
+            "keep": 0,
+            "wrong": 0
+          }
+        },
+        "by_language": {
+          "zh": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 68,
+            "wrong": 0
+          },
+          "en": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 63,
+            "wrong": 0
+          },
+          "mixed": {
+            "pos": 168,
+            "neg": 432,
+            "keep": 75,
+            "wrong": 0
+          }
+        },
+        "by_kind": {
+          "back": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra": {
+            "pos": 0,
+            "neg": 168,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "front": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "inactive": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "middle": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "payee": {
+            "pos": 0,
+            "neg": 144,
+            "keep": 0,
+            "wrong": 0
+          },
+          "report": {
+            "pos": 0,
+            "neg": 240,
+            "keep": 0,
+            "wrong": 0
+          },
+          "request": {
+            "pos": 432,
+            "neg": 0,
+            "keep": 206,
+            "wrong": 0
+          }
+        }
+      },
+      "lexical": {
+        "cut": {
+          "covered": 0.0,
+          "named": 0.3036179,
+          "chinese": 0.9402407,
+          "english": 0.9182297
+        },
+        "limits": {
+          "covered": null,
+          "named": 0.2736179,
+          "chinese": 0.9102407,
+          "english": 0.8882297
+        },
+        "screened": {
+          "pos": 432,
+          "neg": 1320,
+          "keep": 206,
+          "wrong": 0
+        },
+        "raw": {
+          "wrong": 169
+        },
+        "channels": {
+          "covered": {
+            "pos": 96,
+            "neg": 0,
+            "keep": 84,
+            "wrong": 0
+          },
+          "named": {
+            "pos": 88,
+            "neg": 22,
+            "keep": 53,
+            "wrong": 0
+          },
+          "chinese": {
+            "pos": 108,
+            "neg": 154,
+            "keep": 44,
+            "wrong": 0
+          },
+          "english": {
+            "pos": 94,
+            "neg": 124,
+            "keep": 25,
+            "wrong": 0
+          },
+          "free": {
+            "pos": 46,
+            "neg": 1020,
+            "keep": 0,
+            "wrong": 0
+          }
+        },
+        "by_language": {
+          "zh": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 64,
+            "wrong": 0
+          },
+          "en": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 63,
+            "wrong": 0
+          },
+          "mixed": {
+            "pos": 168,
+            "neg": 432,
+            "keep": 79,
+            "wrong": 0
+          }
+        },
+        "by_kind": {
+          "back": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra": {
+            "pos": 0,
+            "neg": 168,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "front": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "inactive": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "middle": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "payee": {
+            "pos": 0,
+            "neg": 144,
+            "keep": 0,
+            "wrong": 0
+          },
+          "report": {
+            "pos": 0,
+            "neg": 240,
+            "keep": 0,
+            "wrong": 0
+          },
+          "request": {
+            "pos": 432,
+            "neg": 0,
+            "keep": 206,
+            "wrong": 0
+          }
+        }
+      },
+      "vector": {
+        "cut": {
+          "covered": 0.0,
+          "named": 0.4326657,
+          "chinese": 1.0149124,
+          "english": 0.6781312
+        },
+        "limits": {
+          "covered": null,
+          "named": 0.4026657,
+          "chinese": 0.9849124,
+          "english": 0.6481312
+        },
+        "screened": {
+          "pos": 432,
+          "neg": 1320,
+          "keep": 122,
+          "wrong": 0
+        },
+        "raw": {
+          "wrong": 129
+        },
+        "channels": {
+          "covered": {
+            "pos": 96,
+            "neg": 0,
+            "keep": 62,
+            "wrong": 0
+          },
+          "named": {
+            "pos": 88,
+            "neg": 22,
+            "keep": 21,
+            "wrong": 0
+          },
+          "chinese": {
+            "pos": 108,
+            "neg": 154,
+            "keep": 15,
+            "wrong": 0
+          },
+          "english": {
+            "pos": 94,
+            "neg": 124,
+            "keep": 24,
+            "wrong": 0
+          },
+          "free": {
+            "pos": 46,
+            "neg": 1020,
+            "keep": 0,
+            "wrong": 0
+          }
+        },
+        "by_language": {
+          "zh": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 40,
+            "wrong": 0
+          },
+          "en": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 29,
+            "wrong": 0
+          },
+          "mixed": {
+            "pos": 168,
+            "neg": 432,
+            "keep": 53,
+            "wrong": 0
+          }
+        },
+        "by_kind": {
+          "back": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra": {
+            "pos": 0,
+            "neg": 168,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "front": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "inactive": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "middle": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "payee": {
+            "pos": 0,
+            "neg": 144,
+            "keep": 0,
+            "wrong": 0
+          },
+          "report": {
+            "pos": 0,
+            "neg": 240,
+            "keep": 0,
+            "wrong": 0
+          },
+          "request": {
+            "pos": 432,
+            "neg": 0,
+            "keep": 122,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "pooled": {
+      "paired": {
+        "cut": {
+          "pooled": 0.2981425
+        },
+        "limits": {
+          "pooled": 0.2681425
+        },
+        "screened": {
+          "pos": 432,
+          "neg": 1320,
+          "keep": 245,
+          "wrong": 0
+        },
+        "raw": {
+          "wrong": 162
+        },
+        "channels": {
+          "pooled": {
+            "pos": 432,
+            "neg": 1320,
+            "keep": 245,
+            "wrong": 0
+          },
+          "free": {
+            "pos": 0,
+            "neg": 0,
+            "keep": 0,
+            "wrong": 0
+          }
+        },
+        "by_language": {
+          "zh": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 78,
+            "wrong": 0
+          },
+          "en": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 74,
+            "wrong": 0
+          },
+          "mixed": {
+            "pos": 168,
+            "neg": 432,
+            "keep": 93,
+            "wrong": 0
+          }
+        },
+        "by_kind": {
+          "back": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra": {
+            "pos": 0,
+            "neg": 168,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "front": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "inactive": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "middle": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "payee": {
+            "pos": 0,
+            "neg": 144,
+            "keep": 0,
+            "wrong": 0
+          },
+          "report": {
+            "pos": 0,
+            "neg": 240,
+            "keep": 0,
+            "wrong": 0
+          },
+          "request": {
+            "pos": 432,
+            "neg": 0,
+            "keep": 245,
+            "wrong": 0
+          }
+        }
+      },
+      "joint": {
+        "cut": {
+          "pooled": 0.12
+        },
+        "limits": {
+          "pooled": 0.0791015
+        },
+        "screened": {
+          "pos": 432,
+          "neg": 1320,
+          "keep": 257,
+          "wrong": 0
+        },
+        "raw": {
+          "wrong": 120
+        },
+        "channels": {
+          "pooled": {
+            "pos": 432,
+            "neg": 1320,
+            "keep": 257,
+            "wrong": 0
+          },
+          "free": {
+            "pos": 0,
+            "neg": 0,
+            "keep": 0,
+            "wrong": 0
+          }
+        },
+        "by_language": {
+          "zh": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 83,
+            "wrong": 0
+          },
+          "en": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 76,
+            "wrong": 0
+          },
+          "mixed": {
+            "pos": 168,
+            "neg": 432,
+            "keep": 98,
+            "wrong": 0
+          }
+        },
+        "by_kind": {
+          "back": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra": {
+            "pos": 0,
+            "neg": 168,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "front": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "inactive": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "middle": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "payee": {
+            "pos": 0,
+            "neg": 144,
+            "keep": 0,
+            "wrong": 0
+          },
+          "report": {
+            "pos": 0,
+            "neg": 240,
+            "keep": 0,
+            "wrong": 0
+          },
+          "request": {
+            "pos": 432,
+            "neg": 0,
+            "keep": 257,
+            "wrong": 0
+          }
+        }
+      },
+      "lexical": {
+        "cut": {
+          "pooled": 0.8931503
+        },
+        "limits": {
+          "pooled": 0.8631503
+        },
+        "screened": {
+          "pos": 432,
+          "neg": 1320,
+          "keep": 131,
+          "wrong": 0
+        },
+        "raw": {
+          "wrong": 169
+        },
+        "channels": {
+          "pooled": {
+            "pos": 432,
+            "neg": 1320,
+            "keep": 131,
+            "wrong": 0
+          },
+          "free": {
+            "pos": 0,
+            "neg": 0,
+            "keep": 0,
+            "wrong": 0
+          }
+        },
+        "by_language": {
+          "zh": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 47,
+            "wrong": 0
+          },
+          "en": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 45,
+            "wrong": 0
+          },
+          "mixed": {
+            "pos": 168,
+            "neg": 432,
+            "keep": 39,
+            "wrong": 0
+          }
+        },
+        "by_kind": {
+          "back": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra": {
+            "pos": 0,
+            "neg": 168,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "front": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "inactive": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "middle": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "payee": {
+            "pos": 0,
+            "neg": 144,
+            "keep": 0,
+            "wrong": 0
+          },
+          "report": {
+            "pos": 0,
+            "neg": 240,
+            "keep": 0,
+            "wrong": 0
+          },
+          "request": {
+            "pos": 432,
+            "neg": 0,
+            "keep": 131,
+            "wrong": 0
+          }
+        }
+      },
+      "vector": {
+        "cut": {
+          "pooled": 0.5455416
+        },
+        "limits": {
+          "pooled": 0.5155416
+        },
+        "screened": {
+          "pos": 432,
+          "neg": 1320,
+          "keep": 107,
+          "wrong": 0
+        },
+        "raw": {
+          "wrong": 129
+        },
+        "channels": {
+          "pooled": {
+            "pos": 432,
+            "neg": 1320,
+            "keep": 107,
+            "wrong": 0
+          },
+          "free": {
+            "pos": 0,
+            "neg": 0,
+            "keep": 0,
+            "wrong": 0
+          }
+        },
+        "by_language": {
+          "zh": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 33,
+            "wrong": 0
+          },
+          "en": {
+            "pos": 132,
+            "neg": 444,
+            "keep": 23,
+            "wrong": 0
+          },
+          "mixed": {
+            "pos": 168,
+            "neg": 432,
+            "keep": 51,
+            "wrong": 0
+          }
+        },
+        "by_kind": {
+          "back": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra": {
+            "pos": 0,
+            "neg": 168,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "extra_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "front": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "inactive": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "middle": {
+            "pos": 0,
+            "neg": 120,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_first": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "noun_inside": {
+            "pos": 0,
+            "neg": 72,
+            "keep": 0,
+            "wrong": 0
+          },
+          "payee": {
+            "pos": 0,
+            "neg": 144,
+            "keep": 0,
+            "wrong": 0
+          },
+          "report": {
+            "pos": 0,
+            "neg": 240,
+            "keep": 0,
+            "wrong": 0
+          },
+          "request": {
+            "pos": 432,
+            "neg": 0,
+            "keep": 107,
+            "wrong": 0
+          }
+        }
+      }
+    }
+  },
+  "selected": "paired"
+}

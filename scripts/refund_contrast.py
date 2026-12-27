@@ -84,19 +84,7 @@ class Contrast:
                 )
                 lead = before(mask(normalize(message)))
                 item = self.catalog.find(ticket.order_id) if self.catalog is not None else None
-                channel = channel_for(lead, item)
-                x = signals(lead, item)
-                scores = {k: h.score(x, vector, channel) for k, h in self.heads.items()}
-                agree = supported(g["heads"], channel)
-                old = {k: d[k] for k in ("action", "reason")}
-                d["contrast"] = dict(
-                    initial=old,
-                    channel=channel,
-                    support=agree,
-                    scores=scores,
-                    selected=self.selected,
-                )
-                d.update(choose(old, agree, scores[self.selected]))
+                self.resolve(d, lead, item, vector)
             if d["action"] not in ("ask", "propose"):
                 return d
         except ERRORS:
@@ -111,3 +99,18 @@ class Contrast:
         except (ValueError, sqlite3.Error):
             return end("order_changed")
         return d
+
+    def resolve(self, d, lead, item, vector):
+        channel = channel_for(lead, item)
+        x = signals(lead, item)
+        scores = {k: h.score(x, vector, channel) for k, h in self.heads.items()}
+        agree = supported(d["grounding"]["heads"], channel)
+        old = {k: d[k] for k in ("action", "reason")}
+        d["contrast"] = dict(
+            initial=old,
+            channel=channel,
+            support=agree,
+            scores=scores,
+            selected=self.selected,
+        )
+        d.update(choose(old, agree, scores[self.selected]))

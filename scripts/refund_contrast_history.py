@@ -4,6 +4,7 @@ from collections import Counter
 
 from scripts.qwen_base import sha
 from scripts.refund_contrast import Contrast
+from scripts.refund_contrast_agent import Scoped
 from scripts.refund_eval import read
 from scripts.refund_grounding_data import groups as eleventh
 from scripts.refund_grounding_data import inventory as items11
@@ -34,7 +35,12 @@ def regression(model=None):
         require(
             doc["plan"] == sha(lock) and {r.key for r in rows} == set(old) == set(lengths), "source"
         )
-        agent = Contrast(Origin.CUSTOMER, catalog=bind(items, prefix), model=model)
+        catalog = bind(items, prefix)
+        agent = (
+            Scoped(Origin.CUSTOMER, catalog=catalog)
+            if model is None
+            else Contrast(Origin.CUSTOMER, catalog=catalog, model=model)
+        )
         data = {}
         for r in rows:
             rec = old[r.key]
