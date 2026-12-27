@@ -7,7 +7,6 @@ import json
 import sys
 from contextlib import ExitStack
 
-from scripts.qwen_base import sha
 from scripts.refund_advisor import ACTIONS, STATES
 from scripts.refund_assist import LIMIT, batch
 from scripts.refund_compare import FAILURES, BatchCPU, preview, trace, verify_files
@@ -18,6 +17,7 @@ from scripts.refund_components_services import CONFIGS, book, catalog
 from scripts.refund_components_source import FOLDER
 from scripts.refund_eval import read
 from scripts.refund_handoff import Origin
+from scripts.refund_lineage import study_sha as sha
 from scripts.refund_q8 import arguments
 from scripts.refund_shift_data import ROOT
 from scripts.refund_shift_eval import require
@@ -83,7 +83,8 @@ class Reader:
         if "component" in d:
 
             def same(x):
-                require(text == x and seq is not None, "changed text")
+                if text != x or seq is None:
+                    raise ValueError("changed text")
                 return list(seq)
 
             def reuse(ids):

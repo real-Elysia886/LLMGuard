@@ -25,7 +25,7 @@ def collect():
         seen.update(normalize(row[k]) for k in ("zh", "en"))
     seen.update(normalize(r.text) for group in groups().values() for r in group)
     before = digest([sorted(used), sorted(seen)])
-    counts = Counter()
+    counts: Counter[str] = Counter()
     rows = []
     for row in sorted(
         pairs().values(),

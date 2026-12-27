@@ -224,7 +224,7 @@ def native(models):
         }
         net.load_state_dict(decoded, strict=True)
         net.eval()
-        values = []
+        values: list[tuple[float, list[float]]] = []
         with torch.inference_mode():
             for i in range(0, len(rows), BATCH):
                 args, _, _ = batch(rows, range(i, min(i + BATCH, len(rows))))

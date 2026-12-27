@@ -1,5 +1,8 @@
 """Keep local data out of snapshots and make release checks independent of the host OS."""
 
+import os
+import subprocess
+import sys
 from zipfile import ZipFile
 
 import pytest
@@ -62,11 +65,41 @@ def test_snapshot_uses_the_delivery_list(tmp_path):
         "evidence/sequence/focus-race.json.gz",
         "evidence/sequence/focus-services.txt",
         "evidence/sequence/focus.json",
+        "docs/refund-focus.md",
+        "docs/refund-repair.md",
+        "docs/refund-field-plan.md",
+        "scripts/viewer/review.html",
+        "scripts/viewer/review.css",
+        "scripts/viewer/review.js",
+        "evidence/repair/past-reads.json.gz",
+        "evidence/repair/field-dev.json.gz",
+        "evidence/repair/field-hold.json.gz",
+        "evidence/repair/expanded-race.json.gz",
+        "evidence/repair/typing-revisions.json.gz",
+        "evidence/repair/route-controls.json.gz",
     ):
         assert (target / path).is_file()
     assert not any(p.is_dir() for p in (target / "reports", target / "output", target / ".venv"))
     for file in bundle.files(target):
         assert file.suffix not in {".pyc", ".gguf", ".db", ".sqlite", ".log", ".exe"}
+    # A manifest cannot detect a forgotten upstream dependency. Execute from the
+    # copy without the original tree on PYTHONPATH, then remove a required file.
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1")
+    env.pop("PYTHONPATH", None)
+    code = (
+        "from pathlib import Path; from scripts import refund_field_eval as ev; "
+        "assert Path(ev.__file__).resolve().parent.parent == Path.cwd(); ev.verified()"
+    )
+    subprocess.run([sys.executable, "-c", code], env=env, cwd=target, check=True)
+    reader = target / "scripts/refund_sequence_fit.py"
+    original = reader.read_bytes()
+    reader.write_bytes(original + b"\n# unreviewed change\n")
+    drift = subprocess.run([sys.executable, "-c", code], env=env, cwd=target, capture_output=True)
+    assert drift.returncode != 0 and b"refund_sequence_fit.py" in drift.stderr
+    reader.write_bytes(original)
+    (data / "sequence/focus-policy.json").unlink()
+    result = subprocess.run([sys.executable, "-c", code], env=env, cwd=target, capture_output=True)
+    assert result.returncode != 0 and b"focus-policy.json" in result.stderr
 
 
 @pytest.mark.parametrize("entry", ["../note.md", "/tmp/demo", "test/../case", "C:\\temp", "a//b"])
@@ -96,6 +129,26 @@ def test_archive_checks_every_byte_and_name(tmp_path, change):
     else:
         with pytest.raises(ValueError, match="checksum manifest"):
             bundle.verify_archive(path)
+
+
+@pytest.mark.parametrize("change", ["none", "missing", "extra", "modified", "second_root"])
+def test_standalone_matches_the_full_archive(tmp_path, change):
+    full, src = tmp_path / "all.zip", tmp_path / "src.zip"
+    with ZipFile(full, "w") as f:
+        f.writestr("all/guide.md", b"all")
+        f.writestr("all/source/app.py", b"same")
+        f.writestr("all/source/data/record.gz", b"data")
+    with ZipFile(src, "w") as f:
+        f.writestr("src/app.py", b"same" if change != "modified" else b"diff")
+        if change != "missing":
+            f.writestr("src/data/record.gz", b"data")
+        if change in ("extra", "second_root"):
+            f.writestr(("src" if change == "extra" else "other") + "/test.py", b"more")
+    if change == "none":
+        assert bundle.verify_sources(full, src) == 2
+    else:
+        with pytest.raises(ValueError, match="source"):
+            bundle.verify_sources(full, src)
 
 
 def test_archive_rejects_ambiguous_case(tmp_path):

@@ -206,7 +206,7 @@ def paired(rows, cases, base):
 
 
 def matched(parts, cases):
-    controls = {}
+    controls: dict[str, dict[str, str]] = {}
     for pos, names in PAIRS.items():
         for name in names:
             for good, bad in zip(parts[pos], parts[name], strict=True):

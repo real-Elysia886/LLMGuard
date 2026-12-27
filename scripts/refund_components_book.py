@@ -71,8 +71,8 @@ class Book:
 
     def __init__(self, approved=()):
         self._lock = Lock()
-        self._expected = {}
-        self._rows = {}
+        self._expected: dict[str, tuple[str, int, str]] = {}
+        self._rows: dict[str, Snapshot] = {}
         for listing in approved:
             require(
                 type(listing) is Listing and listing.order not in self._expected,
@@ -132,8 +132,11 @@ def locate(snapshot, focus, lang):
     """A named subject has to start the fault. The rest of the text stays visible."""
     if snapshot.status != "ready":
         return dict(hold="parts_" + snapshot.status)
-    start = SUBJECT[lang].match(focus).end()
-    matches = []
+    prefix = SUBJECT[lang].match(focus)
+    if prefix is None:
+        return dict(hold="unexplained_subject")
+    start = prefix.end()
+    matches: list[re.Match[str]] = []
     for name in snapshot.parts:
         pattern = re.escape(name)
         if lang == "en":

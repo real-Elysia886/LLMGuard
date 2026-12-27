@@ -11,7 +11,7 @@ from scripts.qwen_base import FILES, sha
 from scripts.refund_field import encoding
 from scripts.refund_field_eval import LIMIT, LOCK, brief, paths, run, verified
 from scripts.refund_intent_data import digest
-from scripts.refund_lineage import FOLDER
+from scripts.refund_lineage import FOLDER, field_sha
 from scripts.refund_q8 import arguments
 from scripts.refund_shift_data import Case
 from scripts.refund_shift_eval import compress, require
@@ -54,11 +54,11 @@ def examples():
             yield dict(row=asdict(row), label=label, category=category, frame="novel")
 
 
-def inputs():
+def inputs(fingerprint=sha):
     return dict(
         field=sha(LOCK),
-        code=sha(Path(__file__)),
-        files=paths(),
+        code=fingerprint(Path(__file__)),
+        files=paths(fingerprint),
         tokenizer=FILES["tokenizer.json"][1],
     )
 
@@ -82,14 +82,15 @@ def freeze(base):
         )
         encoding(r, items[r.key])
     require(len(items) == 560, "ticket inventory")
-    compress(PLAN, dict(inputs=inputs(), items=items))
+    compress(PLAN, dict(checkout=True, inputs=inputs(), items=items))
 
 
 def suite():
     verified()
     plan = unpack(PLAN)
     items = plan["items"]
-    require(plan["inputs"] == inputs() and len(items) == 560, "changed diagnostic inputs")
+    expected = inputs() if plan.get("checkout") is True else inputs(field_sha)
+    require(plan["inputs"] == expected and len(items) == 560, "changed diagnostic inputs")
     for k, item in zip(items, examples(), strict=True):
         r = Case(**item["row"])
         entry = items[k]

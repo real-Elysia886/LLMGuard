@@ -27,12 +27,15 @@ jobs:
         run: |
           ruff check llmguard scripts
           mypy llmguard
+          python -m scripts.research_types
           node --check llmguard/assets/lab.js
           node --check llmguard/assets/workbench.js
           node --check scripts/viewer/lab.js
           node --check scripts/viewer/agent.js
           node --check scripts/viewer/intent.js
           node --check scripts/viewer/sequence.js
+          node --check scripts/viewer/review.js
+          python -m scripts.refund_verify
           python -m scripts.refund_sequence_report
           python -m scripts.refund_agent_report
           python -m scripts.refund_report

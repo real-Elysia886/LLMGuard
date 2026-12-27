@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 
 from scripts.qwen_base import sha
-from scripts.refund_bridge_eval import OUTPUT, evaluate
+from scripts.refund_bridge_eval import OUTPUT, historical
 from scripts.refund_bridge_model import LIVE
 from scripts.refund_cooperation_eval import one
 from scripts.refund_eval import read
@@ -27,7 +27,9 @@ REPORT = FOLDER / "focus-history.json.gz"
 
 
 def history():
-    baseline = evaluate(details=True)
+    # This report compares the historical candidate approvals, not actual writes.
+    # Actual form outcomes are checked separately by refund_bridge_eval.evaluate().
+    baseline = historical(details=True)
     require({k: v for k, v in baseline.items() if k != "rows"} == read(OUTPUT), "changed baseline")
     reference = {r["key"]: r for r in baseline["rows"]}
     vectors = {r["key"]: r for r in unpack(LIVE, 16 * 1024**2)["rows"]}

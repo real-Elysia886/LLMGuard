@@ -243,7 +243,7 @@ def calibrate(rows):
 
 
 def localize(rows):
-    stats = {k: Counter() for k in LANGS}
+    stats: dict[str, Counter[str]] = {k: Counter() for k in LANGS}
     for d in rows.values():
         if d["edited"]:
             c = stats[d["lang"]]

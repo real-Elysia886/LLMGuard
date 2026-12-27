@@ -279,7 +279,7 @@ def paired(rows, cases):
 
 
 def paired_controls(parts, cases):
-    mapping = {}
+    mapping: dict[str, dict[str, str]] = {}
     for k, kinds in PAIRS.items():
         for kind in kinds:
             for pos, neg in zip(parts[k], parts[kind], strict=True):

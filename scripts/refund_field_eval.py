@@ -18,7 +18,7 @@ from scripts.refund_field_score import score, summarize
 from scripts.refund_focus_eval import sources
 from scripts.refund_handoff import Origin
 from scripts.refund_intent_data import digest
-from scripts.refund_lineage import FOLDER, ROOT
+from scripts.refund_lineage import FOLDER, ROOT, field_sha
 from scripts.refund_q8 import arguments
 from scripts.refund_sequence_eval import files
 from scripts.refund_shift_data import Case
@@ -36,7 +36,7 @@ LIMIT = 160 * 1024**2
 INPUTS = FOLDER / "field-inputs.txt"
 
 
-def paths():
+def paths(fingerprint=sha):
     """Pin exact checkout bytes, including imported readers and inherited resources."""
     names = INPUTS.read_text(encoding="utf8").splitlines()
     require(names == sorted(set(names)), "unstable dependency inventory")
@@ -51,7 +51,9 @@ def paths():
             "missing input " + name,
         )
         pinned.add(p)
-    return {p.relative_to(ROOT).as_posix(): sha(p) for p in sorted(pinned, key=Path.as_posix)}
+    return {
+        p.relative_to(ROOT).as_posix(): fingerprint(p) for p in sorted(pinned, key=Path.as_posix)
+    }
 
 
 def freeze(base, target):
@@ -76,6 +78,7 @@ def freeze(base, target):
         rows[fold] = items
     doc = dict(
         schema=SCHEMA,
+        checkout=True,
         files=paths(),
         model=read(FROZEN)["build"]["gguf"],
         tokenizer=sha(file),
@@ -114,7 +117,11 @@ def verified():
     doc = unpack(LOCK)
     require(
         doc["schema"] == SCHEMA
-        and check_revisions(doc["files"], paths())
+        and (
+            doc["files"] == paths()
+            if doc.get("checkout") is True
+            else check_revisions(doc["files"], paths(field_sha))
+        )
         and doc["model"] == read(FROZEN)["build"]["gguf"]
         and doc["tokenizer"] == FILES["tokenizer.json"][1]
         and doc["folds"].keys() == FOLDS.keys(),

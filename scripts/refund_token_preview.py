@@ -8,7 +8,6 @@ import sys
 from contextlib import ExitStack
 from pathlib import Path
 
-from scripts.qwen_base import sha
 from scripts.refund_advisor import ACTIONS, STATES
 from scripts.refund_assist import LIMIT, SharedCPU, batch
 from scripts.refund_compare import FAILURES, preview
@@ -16,6 +15,7 @@ from scripts.refund_components_book import Book
 from scripts.refund_components_preview import verify as previous
 from scripts.refund_eval import read
 from scripts.refund_handoff import Origin
+from scripts.refund_lineage import study_sha as sha
 from scripts.refund_q8 import arguments
 from scripts.refund_shift_data import ROOT
 from scripts.refund_shift_eval import require

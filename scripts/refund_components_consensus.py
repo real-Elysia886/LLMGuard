@@ -66,7 +66,10 @@ def risk(tail):
 
 def dataset():
     table = lookup()
-    rows = {"train": [], "dev": []}
+    rows: dict[str, list[tuple[first.Case, tuple, tuple, str | None, str]]] = {
+        "train": [],
+        "dev": [],
+    }
     for m in (first, polarity, context):
         sets = vectors(m.VECTORS, m.samples)
         tags = {r.key: (subject, tail.lower()) for _, r, _, subject, tail, *_ in m.pieces()}

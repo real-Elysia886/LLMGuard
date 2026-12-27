@@ -11,14 +11,13 @@ from scripts.refund_components_source import (
     FOLDER,
     TOPICS,
     Case,
-    collect,
-    headroom,
+    batch,
     inventory,
     split_check,
-    vectors,
 )
 from scripts.refund_components_source import samples as first
 from scripts.refund_intent_data import digest
+from scripts.refund_lineage import study_sha
 from scripts.refund_q8 import arguments
 from scripts.refund_shift_eval import require
 
@@ -77,8 +76,8 @@ def pieces():
                 yield split, r, title, subject, tail
 
 
-def samples():
-    cases = {"train": [], "dev": []}
+def samples(*, fingerprint=study_sha):
+    cases: dict[str, list[Case]] = {"train": [], "dev": []}
     names = {}
     tags = {}
     for split, r, title, subject, tail in pieces():
@@ -95,7 +94,7 @@ def samples():
         cases,
         names,
         dict(
-            source=sha(Path(__file__)),
+            source=fingerprint(Path(__file__)),
             titles=sha(TOPICS),
             base=sha(BANK),
             pairs=sha(PAIRS),
@@ -112,10 +111,4 @@ if __name__ == "__main__":
     p.add_argument("--path", type=Path, default=VECTORS)
     p.add_argument("--journal", type=Path, default=Path("reports/components-polarity.jsonl"))
     p.add_argument("--wait", type=int, default=0)
-    a = p.parse_args()
-    print({k: len(part) for k, part in samples()[0].items()}, flush=True)
-    if a.collect:
-        headroom(1880, a.wait)
-        collect(a, samples)
-    if a.path.exists():
-        print({k: len(part) for k, part in vectors(a.path, samples).items()}, sha(a.path))
+    batch(p.parse_args(), samples, VECTORS)

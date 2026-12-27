@@ -176,7 +176,7 @@ def extra(s, t, n):
 def material():
     records = services()
     data = bank()
-    parts = {k: [] for k in (*KINDS, *EXTERNAL)}
+    parts: dict[str, list[Case]] = {k: [] for k in (*KINDS, *EXTERNAL)}
     marks = {}
     for i, s in enumerate(records):
         n = 19 + (29 * s.number) % 62

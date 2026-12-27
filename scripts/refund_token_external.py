@@ -47,8 +47,8 @@ def prepare(folder=RAW):
     ids, used = exclusions()
     before = digest([sorted(ids), sorted(used)])
     selected = []
-    dropped = Counter()
-    counts = Counter()
+    dropped: Counter[str] = Counter()
+    counts: Counter[str] = Counter()
     for x in sorted(pairs(folder).values(), key=priority):
         keys = {normalize(x[k]) for k in ("zh", "en")}
         if x["id"] in ids:

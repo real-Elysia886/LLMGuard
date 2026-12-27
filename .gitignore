@@ -50,6 +50,7 @@ output/
 !scripts/viewer/assist.html
 !scripts/viewer/compare.html
 !scripts/viewer/sequence.html
+!scripts/viewer/review.html
 *.gguf
 *.npz
 *.parquet

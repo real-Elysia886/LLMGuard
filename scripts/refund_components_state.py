@@ -56,7 +56,7 @@ def features(tail, table):
 
 def dataset():
     table = lookup()
-    rows = {"train": [], "dev": []}
+    rows: dict[str, list[tuple[first.Case, tuple, tuple, str | None]]] = {"train": [], "dev": []}
     for m in (first, polarity):
         sets = vectors(m.VECTORS, m.samples)
         tags = {r.key: (subject, tail) for _, r, _, subject, tail in m.pieces()}

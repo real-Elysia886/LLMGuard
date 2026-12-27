@@ -2,19 +2,27 @@
 
 Agent 工单与复核队列研究版 · 内含 0.4.0 工作台 · 适用于 Agent 工程面试与实验复现
 
-**本轮最终构建**　完整交付包和纯源码包使用同一 `LLMGuard-Dual-<版本>` 前缀，均在本机完成 CRC 校验，完整包另通过包内清单校验。若重新生成，使用新的输出名，不覆盖已冻结的包。
+**修复版从这里开始**　解压 `LLMGuard-Repair.zip`，双击 `LLMGuard-Review.html`。在源码根目录也可执行 `python -m scripts.refund_repair_report` 生成同名离线页。此前的 Dual v6 包只供历史对照，请使用新包投递。
+
+<!-- begin: refund-review -->
+在 512 条复核消息上，把明确误问从 2 次降到 0 次，正确澄清维持在 12/128。另取 1,480 条合成消息验证故障筛查，1,240 条明确反例中的误问从 12 次降至 0 次，200 条正例中的正确澄清从 32 次降至 28 次。留出集实际读取 480 次，提案 0 次。中文保留率及反例覆盖未达标，研究路由未接入默认 Agent。
+<!-- end: refund-review -->
+
+[修复清单、模型环境和逐轮复验](docs/refund-repair.md) · [第 18 轮失败](docs/refund-focus.md) · [第 19 轮重算](docs/refund-dual.md) · [新业务验收约定](docs/refund-field-plan.md)
 
 **第十六轮入口**　从源码运行 `python -m scripts.refund_sequence_report`，打开 `output/LLMGuard-Sequence.html`，或直接打开完整交接包中的同名页面。对比 SQZ019-0、SQZ019-14 和 SQZ019-28。按[复核说明](docs/refund-sequence.md)分别重算模型、工单和并发结果。两个验收条件未过，保留研究分支，禁止将澄清建议计为退款。以下为此前的分段实验。
 
-**当前研究入口是第十九轮 Dual 路由。**　阅读 [双重协作说明](docs/refund-dual.md)，再运行 `python -m pytest -q llmguard/tests/test_refund_dual.py` 和 `python -m scripts.refund_dual_check`。`evidence/sequence/focus-fresh-dual.json.gz` 是 3,040 条冻结消息的第二版回放，`focus-fresh-dual-report.json.gz` 将 960 条外部反例单独拆出，`focus-fresh-dual-v1.json.gz` 保留第一版更保守的操作门槛，`focus-dual-host.json.gz` 是中英文各一条用例的故障、并发和账本边界检查。该路由是 opt-in 研究代码，不改变默认 Agent。
+**离线复验**　在已安装基础依赖的源码根目录运行 `python -m scripts.refund_verify`。加 `--full` 后还会逐条重放新旧业务并检查实际工单。退出成功仅表示实验和存档相符，未通过的研究门槛仍保留。
 
-**先打开 `LLMGuard-Spans.html`，看海盐研磨和只改一个名词的误问，再检查谁能发问、审批和入账。** [首测限制与复核](docs/refund-span.md) · [专项实验与逐条证据](docs/refund-agent.md) · [投递文案与 90 秒操作](INTERVIEW.md) · [历史实验](RESULTS.md) · [完整复现命令](DEVELOPMENT.md) · [模型和数据许可](THIRD_PARTY.md)
+**也可打开 `LLMGuard-Spans.html`，看海盐研磨和只改一个名词的误问，再检查谁能发问、审批和入账。** [首测限制与复核](docs/refund-span.md) · [专项实验与逐条证据](docs/refund-agent.md) · [投递文案与 90 秒操作](INTERVIEW.md) · [历史实验](RESULTS.md) · [完整复现命令](DEVELOPMENT.md) · [模型和数据许可](THIRD_PARTY.md)
 
 ## 交付了什么
 
 | 位置 | 内容与使用方式 |
 | --- | --- |
-| `LLMGuard-Spans.zip` | 完整包。先整体解压，打开 `START_HERE.md`。下列路径相对解压后的交付目录。 |
+| `LLMGuard-Repair.zip` | 完整包。先整体解压，打开 `START_HERE.md`。下列路径相对解压后的交付目录。 |
+| `LLMGuard-Review.html` | 修复前后对照、历史 Focus 与 Dual、独立业务和分支实到数量。支持查原文和工单编号。 |
+| `LLMGuard-Sequence.html` | 第 16 轮的 8,424 条历史建议、四个误问、审批和并发撤回。 |
 | `LLMGuard-Spans.html` | 第 10 至 13 轮共 11,870 条消息，23,740 次实测决定，20,088 个模拟分支，80 条双连接并发记录。只读回放入口。 |
 | `LLMGuard-Agent.html` | 回放 26 段工单对话、1,904 条路由决定和 480 张工单。复核页可逐条追溯到 1,332 个脚本场景的状态和账本。可实时运行内置四分类学生，回放的 Q8 分数不用于新输入。 |
 | `LLMGuard-Q8.html` | 双语只读回放，切换 352 条合成消息和五种策略。无网络、无权重、无工具调用。 |
@@ -24,7 +32,9 @@ Agent 工单与复核队列研究版 · 内含 0.4.0 工作台 · 适用于 Agen
 | `source/` | 完整的交付源码、测试、脚本、文档和精选证据。本手册在此处。可编辑的项目卡在 [docs/project-card.html](docs/project-card.html)。 |
 | `SHA256SUMS.txt` | 包内各文件的相对路径和 SHA-256，清单自身除外。 |
 
-开发机的 `output/` 还保留同名展开目录、单独的 `LLMGuard-Spans-source.zip` 和两个 ZIP 共用的 `LLMGuard-Spans.sha256`。纯源码包与完整包内的 `source/` 等价。检查副本时，请先从可信来源取得摘要。文件校验只能说明内容一致，不能证明操作者身份或实验发生时间。
+开发机的 `output/` 还保留同名展开目录、单独的 `LLMGuard-Repair-source.zip` 和两个 ZIP 共用的 `LLMGuard-Repair.sha256`。纯源码包与完整包内的 `source/` 等价。检查副本时，请先从可信来源取得摘要。文件校验只能说明内容一致，不能证明操作者身份或实验发生时间。
+
+两个 ZIP 放在同一目录时，可以在源码根目录运行 `python -m scripts.bundle --verify 路径/LLMGuard-Repair.zip --source 路径/LLMGuard-Repair-source.zip`，校验完整包内的摘要清单，再比较两包源码的相对路径和每个文件的内容。
 
 ## 五分钟接手
 

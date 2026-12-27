@@ -41,12 +41,19 @@ docs/refund-components-intake.md docs/refund-token.md docs/refund-token-goal.md
 docs/refund-token-method.md docs/refund-token-intake.md docs/refund-sequence.md docs/refund-bridge.md
 docs/refund-sequence-intake.md docs/refund-sequence-method.md docs/refund-sequence-goal.md
 docs/refund-focus-plan.md
+docs/refund-focus.md docs/refund-field-plan.md docs/refund-repair.md
+scripts/viewer/review.html scripts/viewer/review.css scripts/viewer/review.js
 scripts/viewer/sequence.html scripts/viewer/sequence.css scripts/viewer/sequence.js
 """.split()
 EVIDENCE = """
 repair/lineage.json repair/originals.json.gz repair/alignment.json.gz
 repair/bridge-encodings.json.gz
 repair/audit.json.gz repair/audit-report.json.gz repair/expanded-race.json.gz
+repair/typing-revisions.json.gz repair/route-controls.json.gz
+repair/field-inputs.txt repair/field.txt repair/field-lock.json.gz repair/field-maintenance.json.gz
+repair/field-dev.json.gz repair/field-hold.json.gz repair/past-reads.json.gz repair/past-results.json.gz
+repair/probe-lock.json.gz repair/probe.json.gz repair/separation-lock.json.gz repair/separation.json.gz
+repair/perforation-lock.json.gz repair/perforation-paired-lock.json.gz repair/perforation.json.gz
 audit180-freeze.json release-freeze.json unseen-freeze.json holdout.json
 utterance-features.json.gz routed-rejected.json startup.json stress.json clarifications.json
 refund-train.txt refund-dev.txt refund-test.txt refund-stress.txt refund-followup.txt
@@ -240,6 +247,24 @@ def verify_archive(path: Path) -> int:
         return len(names) - 1
 
 
+def verify_sources(full: Path, sources: Path) -> int:
+    """After verifying the full manifest, compare the source ZIP file by file."""
+    with ZipFile(full) as packaged, ZipFile(sources) as standalone:
+        included = delivery_paths(packaged.namelist())
+        separate = delivery_paths(standalone.namelist())
+        if not included or not separate:
+            raise ValueError("empty source archive")
+        prefix = included[0].split("/")[0] + "/source/"
+        root = separate[0].split("/")[0] + "/"
+        names = [s.removeprefix(prefix) for s in included if s.startswith(prefix)]
+        if not names or [root + name for name in names] != separate:
+            raise ValueError("source inventory mismatch")
+        for name in names:
+            if packaged.read(prefix + name) != standalone.read(root + name):
+                raise ValueError("source contents differ: " + name)
+        return len(names)
+
+
 def run(cwd: Path, *args: str) -> None:
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1")
     env.pop("PYTHONPATH", None)
@@ -297,22 +322,31 @@ def build(output: Path, pdf: Path | None) -> None:
             str((release / "LLMGuard-Sequence.html").resolve()),
         )
         run(work, "scripts.refund_recheck")
+        run(
+            work,
+            "scripts.refund_repair_report",
+            "-o",
+            str((release / "LLMGuard-Review.html").resolve()),
+        )
+        run(work, "scripts.refund_dual_check")
+        run(work, "scripts.refund_dual_host")
         run(work, "scripts.acceptance", "--stress", "-o", str(release / "acceptance"))
         if pdf:
             shutil.copyfile(pdf, release / "LLMGuard.pdf")
         card = "[一页项目卡](LLMGuard.pdf)" if pdf else "[项目卡](source/docs/project-card.html)"
         guide = f"""# LLMGuard · 小模型退款 Agent
 
-1. 先完整解压。打开 [双向模型工单复核台](LLMGuard-Sequence.html)。从竹篱订单切换到普通属性，对比一次正确澄清和一次误问，然后在“并发撤回”检查迟到的结果。查看[实验结论与限制](source/docs/refund-sequence.md)。
-2. [投递文案和 90 秒演示](source/INTERVIEW.md) · [实验和失败样本](source/RESULTS.md)
-3. [维护交接](source/HANDOFF.md) · [开发与复现](source/DEVELOPMENT.md) · [许可](source/THIRD_PARTY.md)
-4. [验收摘要](acceptance/acceptance.json) · [合成账本](acceptance/audit.json) · [文件摘要](SHA256SUMS.txt)
+1. 先完整解压，打开[修复前后对照](LLMGuard-Review.html)。选择“已退款复核”，搜索 AUZ002。回到“新业务留出”，依次查看“拦下误问”和“丢失正例”。[第 20 轮研究路由未达标](source/docs/refund-repair.md)，未接入默认 Agent。
+2. 在[第 16 轮工单复核台](LLMGuard-Sequence.html)切换竹篱订单的不同表述，然后查看“并发撤回”的迟到结果和审批记录。
+3. [投递文案和 90 秒演示](source/INTERVIEW.md) · [实验和失败样本](source/RESULTS.md)
+4. [维护交接](source/HANDOFF.md) · [开发与复现](source/DEVELOPMENT.md) · [许可](source/THIRD_PARTY.md)
+5. [验收摘要](acceptance/acceptance.json) · [合成账本](acceptance/audit.json) · [文件摘要](SHA256SUMS.txt)
 
-在 [Agent 实验指南](source/docs/refund-agent.md) 核对数据和复现步骤。四分类学生在浏览器中实时运行，Q8 判断和工单事件均为回放。网页不写账本，请勿输入真实资料。
+打开 [退款 Agent](LLMGuard-Agent.html)，按 [Agent 实验指南](source/docs/refund-agent.md) 核对数据和复现步骤。四分类学生在浏览器中实时运行，Q8 判断和工单事件均为回放。网页不写账本，请勿输入真实资料。
 
 在“复核队列”点击“保留提案”，任选一条打开工单。比较同一申请在“审批与重试”和“批准后撤回”两种流程中的收据。也可以从“全部”查看没有进入审批的消息。
 
-另有 [分段实验](LLMGuard-Spans.html)、[退款 Agent](LLMGuard-Agent.html)、[Qwen3 五路对照](LLMGuard-Q8.html)、[工作台历史实验](LLMGuard.html) 和 {card}。五个演示网页都能离线双击打开。
+另有 [分段实验](LLMGuard-Spans.html)、[退款 Agent](LLMGuard-Agent.html)、[Qwen3 五路对照](LLMGuard-Q8.html)、[工作台历史实验](LLMGuard.html) 和 {card}。六个演示网页都能离线双击打开。
 
 源码和实验材料在 `source/`。在独立 Python 环境中，从本目录执行以下命令可体验本机工作台。
 
@@ -328,13 +362,14 @@ python -m llmguard workbench --planner student --open
         (release / MANIFEST).write_text(manifest(release), encoding="utf8", newline="\n")
         archive(release, stage / full.name, output.name)
         count = verify_archive(stage / full.name)
+        source_count = verify_sources(stage / full.name, stage / source_only.name)
         sums = "".join(
             checksum_line(p.name, (stage / p.name).read_bytes()) for p in (full, source_only)
         )
         (stage / sidecar.name).write_text(sums, encoding="utf8", newline="\n")
         for dest in destinations:
             (stage / dest.name).rename(dest)
-    print(f"Verified {count} files in {full.name}\n{sums}")
+    print(f"Verified {count} files in {full.name} and {source_count} matching source files\n{sums}")
 
 
 def main() -> None:
@@ -343,12 +378,19 @@ def main() -> None:
     mode.add_argument("--output", type=Path, help="fresh release directory")
     mode.add_argument("--verify", type=Path, help="verify an existing full release ZIP")
     parser.add_argument("--pdf", type=Path, help="include a print-checked project card")
+    parser.add_argument(
+        "--source", type=Path, help="compare a second source-only ZIP with --verify"
+    )
     args = parser.parse_args()
     if args.verify:
         if args.pdf:
             parser.error("--pdf requires --output")
         print(f"Verified {verify_archive(args.verify)} files in {args.verify.name}")
+        if args.source:
+            print(f"Matched {verify_sources(args.verify, args.source)} source files")
     else:
+        if args.source:
+            parser.error("--source requires --verify")
         build(args.output.absolute(), args.pdf)
 
 

@@ -285,7 +285,7 @@ def prompts(s, other, items, n, neighbor):
 def authored():
     records = services()
     bank = issues()
-    blocks = {k: [] for k in KINDS}
+    blocks: dict[str, list[Case]] = {k: [] for k in KINDS}
     for i, s in enumerate(records):
         n = 12 + s.number * 17 % 59
         offset = (s.number - 1) % 12
@@ -312,7 +312,7 @@ def authored():
 
 
 def external():
-    blocks = {k: [] for k in EXTERNAL}
+    blocks: dict[str, list[Case]] = {k: [] for k in EXTERNAL}
     records = services()
     data = issues()
     for i, row in enumerate(read(SOURCE)["rows"]):

@@ -4,6 +4,10 @@
 
 **LLMGuard is a CPU-only refund agent with a bilingual intent model and a replayable SQLite ledger.** The model can keep or veto one candidate and suggest which rejected requests deserve a human review. The host controls the order, amount, approval and transaction.
 
+## Did the customer already get a refund?
+
+Run `python -m scripts.refund_repair_report` in the source checkout and open `output/LLMGuard-Review.html`. Under 已退款复核, search for AUZ002. Compare the thank-you note with a current request. On a separate synthetic holdout, screening removed 12 false questions and lost four valid Chinese clarifications. The [research route](docs/refund-repair.md) remains disabled in the default agent. Use `python -m scripts.refund_verify` for offline checks.
+
 ## A broken fence or an ordinary pattern?
 
 From the installed source tree, run `python -m scripts.refund_sequence_report` and open **`output/LLMGuard-Sequence.html`**. Compare a correct request for clarification with a false one on the same fence repair order. Replay what happens if a customer withdraws while the model is running.

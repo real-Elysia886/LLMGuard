@@ -190,4 +190,6 @@ if __name__ == "__main__":
     Focus(data)
     if args.fit and not args.path.exists():
         save(args.path, data)
-    require(digest(data) == digest(read(args.path)), "focus fit drift")
+    if args.fit:
+        require(digest(data) == digest(read(args.path)), "focus serialization drift")
+        require(digest(data) == digest(read(MODEL)), "focus refit differs from frozen model")

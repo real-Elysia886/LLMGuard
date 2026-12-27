@@ -355,7 +355,7 @@ def span(r, x):
 def material():
     records = services()
     data = bank()
-    parts = {k: [] for k in (*KINDS, *EXTERNAL)}
+    parts: dict[str, list[Case]] = {k: [] for k in (*KINDS, *EXTERNAL)}
     marks = {}
     for i, s in enumerate(records):
         n = 15 + (19 * s.number) % 64

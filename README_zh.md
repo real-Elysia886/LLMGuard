@@ -6,6 +6,10 @@
 
 **先看小模型实验，再做一笔合成退款。** [下载 v0.4.0](https://github.com/real-Elysia886/LLMGuard/releases/tag/v0.4.0) · [小模型专项训练计划](docs/small-model-adaptation.md) · [一页项目卡](docs/project-card.html) · [面试流程](INTERVIEW.md) · [实验结果](RESULTS.md) · [安装与复现](DEVELOPMENT.md) · [模型和数据许可](THIRD_PARTY.md) · [交接清单](HANDOFF.md)
 
+## 客户是在申请退款，还是感谢已退款？
+
+在源码根目录运行 `python -m scripts.refund_repair_report`，打开 `output/LLMGuard-Review.html`。在“已退款复核”搜索 AUZ002，然后去“新业务留出”查看拦下的误问和丢失的正例。新筛查消除了留出集的 12 次误问，也漏掉 4 条有效中文申请。保留只读研究，默认 Agent 和审批入账流程不变。[修复与复验](docs/refund-repair.md)中列出了每轮的失败、分支覆盖和复现命令。
+
 ## 同一笔竹篱订单，换句话会怎样？
 
 在已安装的源码根目录运行 `python -m scripts.refund_sequence_report`，打开 **`output/LLMGuard-Sequence.html`**。先看“竹条风一吹就整排脱落”，再点“普通属性”和“追加短句”。用“并发撤回”查看另一连接在模型返回前修改订单，宿主如何丢弃迟到的建议。

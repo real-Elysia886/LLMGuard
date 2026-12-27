@@ -45,8 +45,8 @@ def reserve(raw):
     ids, used = prior()
     before = digest([sorted(ids), sorted(used)])
     rows = []
-    counts = Counter()
-    skips = Counter()
+    counts: Counter[str] = Counter()
+    skips: Counter[str] = Counter()
     for x in sorted(pairs(raw).values(), key=rank):
         sigs = {normalize(x["zh"]), normalize(x["en"])}
         if x["id"] in ids:

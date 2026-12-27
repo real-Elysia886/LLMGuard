@@ -17,7 +17,7 @@ from scripts.refund_components_book import Listing
 from scripts.refund_field import Inventory, encoding
 from scripts.refund_field_eval import LIMIT, brief, paths, run
 from scripts.refund_intent_data import digest
-from scripts.refund_lineage import FOLDER
+from scripts.refund_lineage import FOLDER, field_sha
 from scripts.refund_q8 import arguments
 from scripts.refund_shift_data import Case
 from scripts.refund_shift_eval import compress, require
@@ -113,8 +113,12 @@ def build():
     return Inventory(tuple(entries)), items
 
 
-def sources():
-    return dict(inputs=paths(), script=sha(Path(__file__)), tokenizer=FILES["tokenizer.json"][1])
+def sources(fingerprint=sha):
+    return dict(
+        inputs=paths(fingerprint),
+        script=fingerprint(Path(__file__)),
+        tokenizer=FILES["tokenizer.json"][1],
+    )
 
 
 def freeze(base):
@@ -133,14 +137,15 @@ def freeze(base):
         e = tokenizer.encode(r.text)
         item.update(encoded=[e.ids, e.offsets], binding=digest([r.text, e.ids, e.offsets]))
         encoding(r, item)
-    compress(PLAN, dict(files=sources(), items=items))
+    compress(PLAN, dict(checkout=True, files=sources(), items=items))
 
 
 def suite():
     src = unpack(PLAN)
     inv, expected = build()
     items = src["items"]
-    require(src["files"] == sources() and list(items) == list(expected), "diagnostic inputs")
+    pinned = sources() if src.get("checkout") is True else sources(field_sha)
+    require(src["files"] == pinned and list(items) == list(expected), "diagnostic inputs")
     for key, entry in items.items():
         r = Case(**expected[key]["row"])
         require(

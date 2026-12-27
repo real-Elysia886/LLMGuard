@@ -91,7 +91,11 @@ def edits():
             tag = (src["id"], lang)
             require(src["id"] in assignments[split] and tag not in used, "source split")
             used.add(tag)
-            for k, (kind, tail, marked) in enumerate(scenarios(*values, src[lang], action, join)):
+            first, second, closed, other, neutral, noun = values
+            variants = scenarios(
+                first, second, closed, other, neutral, noun, src[lang], action, join
+            )
+            for k, (kind, tail, marked) in enumerate(variants):
                 r = Case(
                     f"{o}-{j}-{k}",
                     o + f"-{j}",

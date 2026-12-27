@@ -89,7 +89,7 @@ def calibrate():
     rows = doc["development"]
     signals = features_for_pair()
     require(rows.keys() == signals.keys(), "development keys")
-    board = {}
+    board: dict[str, dict[str, dict[str, object]]] = {}
     for mode in MODES:
         board[mode] = {}
         for lang in CHANNELS:

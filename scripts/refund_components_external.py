@@ -48,8 +48,8 @@ def priority(row):
 def prepare(folder=RAW):
     ids, used = prior()
     entries = pairs(folder)
-    counts = Counter()
-    skipped = Counter()
+    counts: Counter[str] = Counter()
+    skipped: Counter[str] = Counter()
     rows = []
     for r in sorted(entries.values(), key=priority):
         sigs = {normalize(r[k]) for k in ("zh", "en")}

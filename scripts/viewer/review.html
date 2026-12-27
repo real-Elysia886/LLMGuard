@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>LLMGuard · 退款工单复核</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<header><div class="wrap bar"><b><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#beeedc" d="m2 6 14-5 14 5v9c0 7-6 12-14 16C8 27 2 22 2 15Z"/><path d="m10 15 4 4 8-9" fill="none" stroke="#124c45" stroke-width="3"/></svg> LLMGuard <span> / 工单研究</span></b><small>本地回放　·　只读</small></div></header>
+<main class="wrap">
+<section class="intro">
+<div><p class="eyebrow">QWEN3 EMBEDDING　/　Q8_0　/　CPU × 2</p>
+<h1>这条申请，应该追问吗？</h1>
+<p>同一张合成工单，两种判断。查看哪些误问被拦下，以及哪些有效申请也被送去人工复核。</p></div>
+<div class="status">第 20 轮未通过研究验收</div>
+</section>
+<nav aria-label="对照范围" id="tabs"></nav>
+<section class="overview" aria-label="样本概况">
+<div id="metrics"></div>
+<div id="note"></div>
+</section>
+<div class="columns">
+<section class="cases">
+<h2>工单原文 <span id="total"></span></h2>
+<div class="filters">
+<label><span>搜索编号或原文</span><input id="query" type="search" placeholder="搜索编号或原文" autocomplete="off"></label>
+<select id="lang" aria-label="语言"><option value="">中英双语</option><option value="zh">中文</option><option value="en">英文</option></select>
+<select id="result" aria-label="按结果筛选"><option value="">全部结果</option><option value="caught">拦下误问</option><option value="lost">丢失正例</option><option value="wrong">仍有误问</option><option value="kept">正确澄清</option><option value="unclear">歧义单列</option><option value="miss">正例未澄清</option></select>
+</div>
+<div id="list" aria-label="候选工单"></div>
+<div class="pages"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+</section>
+<section class="case" id="detail" aria-live="polite">
+<div class="line"><code id="key"></code><span id="gold"></span></div>
+<blockquote id="message"></blockquote>
+<div class="compare" id="compare"></div>
+<div id="why"></div>
+<div id="extra"></div>
+<div id="related"></div>
+</section>
+</div>
+<section id="reach"></section>
+<footer><b>阅读提示</b>　澄清只会请求客户重新说明意图。提案、独立授权、人工审批和收据分开记录。网页只展示存档，不接收新业务请求，也不会发送表单或调用模型。所有结果均来自合成工单。</footer>
+</main>
+<script id="dataset" type="application/json">{{DATA}}</script>
+<script>{{JS}}</script>
+</body>
+</html>

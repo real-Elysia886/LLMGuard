@@ -187,7 +187,7 @@ def record(a):
     rows, live, _ = inputs()
     keys = selection(rows, live)
     agent = agents()[NEW]
-    out = {}
+    out: dict[str, dict[str, list[float]]] = {}
     with TemporaryDirectory() as tmp, encoder_for(a.cpu, a.base, a.server) as (enc, _):
         for k in keys:
             out[k] = {}

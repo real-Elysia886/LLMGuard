@@ -180,7 +180,7 @@ def pair(both, absent, r, n, old, new):
 
 
 def matched(parts, cases):
-    controls = {}
+    controls: dict[str, dict[str, str]] = {}
     for name, negatives in PAIRS.items():
         for k in negatives:
             for good, bad in zip(parts[name], parts[k], strict=True):
@@ -226,7 +226,7 @@ def bootstrap(rows, cases, match):
         )
 
     def count(base, lang=None, *, pairs=False):
-        counts = defaultdict(int)
+        counts: defaultdict[str, int] = defaultdict(int)
         for arm, sign in ((NEW, 1), (base, -1)):
             keys = set(match["all"][arm]["keys"])
             for r in rows:
