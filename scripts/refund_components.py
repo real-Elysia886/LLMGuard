@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sqlite3
 
+from scripts import refund_components_consensus as consensus
 from scripts import refund_components_fit as initial
 from scripts import refund_components_state as state_model
 from scripts.refund_components_book import Book, locate
@@ -16,6 +17,8 @@ from scripts.refund_shift_eval import require
 from scripts.refund_span import Spans, bound
 from scripts.refund_span_features import local
 from scripts.refund_span_rules import folded, slot_text
+
+METHODS = {"first": initial, "state": state_model, "consensus": consensus}
 
 
 def eligible(d):
@@ -39,18 +42,26 @@ def decide(base, head, snapshot, focus, lang, vector, table):
     scores = {}
     # The sentence-only diagnostic has no access to the catalog or the predicate.
     scores["sentence"] = head.heads["sentence"].score((0.0,) * 167, vector, lang)
+    details = {}
     if not reason:
         tail = focus[match["predicate"] :]
-        if head.first:
+        if head.strategy == "first":
             if CONTEST.search(tail):
                 reason = "competing_predicate"
             x = local(tail, table)
         else:
-            reason = predicate(tail, lang, table)
+            reason = (consensus.screen if head.strategy == "consensus" else predicate)(
+                tail, lang, table
+            )
             x = state_model.features(tail, table)
         scores.update(
             {k: h.score(x, vector, lang) for k, h in head.heads.items() if k != "sentence"}
         )
+        if head.strategy == "consensus":
+            band = consensus.risk(tail)
+            details.update(polarity=band, screen=reason)
+            for k in scores.keys() - {"sentence"}:
+                scores[k] = consensus.adjust(scores[k], head.cuts[k, lang, band])
         if not reason and not scores[head.selected]["passed"]:
             reason = "predicate_uncertain"
     return dict(
@@ -62,6 +73,7 @@ def decide(base, head, snapshot, focus, lang, vector, table):
         lang=lang,
         selected=head.selected,
         scores=scores,
+        **details,
         action="review" if reason else "ask",
         reason=reason or "confirmed_part",
     )
@@ -70,17 +82,27 @@ def decide(base, head, snapshot, focus, lang, vector, table):
 class Components:
     """Pin order-local evidence twice without holding either lock during model execution."""
 
-    def __init__(self, origin=Origin.UNKNOWN, *, catalog=None, book=None, model=None, first=False):
+    def __init__(
+        self, origin=Origin.UNKNOWN, *, catalog=None, book=None, model=None, strategy="consensus"
+    ):
         self.base = Spans(origin, catalog=catalog)
         self.catalog = catalog
         self.book = book if book is not None else Book()
         require(type(self.book) is Book, "host component book required")
-        require(type(first) is bool, "invalid calibration")
-        self.first = first
-        source = initial if first else state_model
+        require(strategy in METHODS, "invalid calibration")
+        self.strategy = strategy
+        source = METHODS[strategy]
         doc = read(source.MODEL) if model is None else model
         self.heads = source.load(doc)
         self.selected = doc["selected"]
+        if strategy == "consensus":
+            self.cuts = {
+                (k, lang, band): consensus.threshold(doc, k, lang, band)
+                for k in self.heads
+                if k != "sentence"
+                for lang in LANGS
+                for band in ("plain", "unclear")
+            }
 
     @property
     def origin(self):

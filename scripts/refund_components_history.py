@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 from scripts.qwen_base import sha
-from scripts.refund_components import Components, eligible
+from scripts.refund_components import METHODS, Components, eligible
 from scripts.refund_components_book import Book, Listing
 from scripts.refund_components_source import FOLDER
 from scripts.refund_eval import read
@@ -63,14 +63,16 @@ def fixed(d):
     return {k: d[k] for k in ("action", "reason", "calls", "tokens")}
 
 
-def evaluate(first=False):
+def evaluate(strategy="consensus"):
     results = {}
     for name, rows, records, lengths, titles, h in sources():
         current = name == "thirteenth"
         agent = Components(
-            Origin.CUSTOMER, catalog=titles, book=legacy() if current else None, first=first
+            Origin.CUSTOMER, catalog=titles, book=legacy() if current else None, strategy=strategy
         )
-        missing = Components(Origin.CUSTOMER, catalog=titles, first=first) if current else agent
+        missing = (
+            Components(Origin.CUSTOMER, catalog=titles, strategy=strategy) if current else agent
+        )
         data = {}
         for r in rows:
             k = r.key
@@ -128,8 +130,8 @@ def evaluate(first=False):
     return results
 
 
-def verify(path=ARCHIVE, *, write=False, first=False):
-    results = evaluate(first)
+def verify(path=ARCHIVE, *, write=False, strategy="consensus"):
+    results = evaluate(strategy)
     if write:
         require(not path.exists(), "new output required")
         compress(path, results)
@@ -141,11 +143,12 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--path", type=Path, default=ARCHIVE)
     p.add_argument("--save", action="store_true")
-    p.add_argument("--first", action="store_true")
+    p.add_argument("--strategy", choices=tuple(METHODS), default="consensus")
+    p.add_argument("--first", dest="strategy", action="store_const", const="first")
     args = p.parse_args()
-    if args.first and args.path == ARCHIVE:
-        args.path = FOLDER / "history-first.json.gz"
-    for k, v in verify(args.path, write=args.save, first=args.first).items():
+    if args.strategy != "consensus" and args.path == ARCHIVE:
+        args.path = FOLDER / f"history-{args.strategy}.json.gz"
+    for k, v in verify(args.path, write=args.save, strategy=args.strategy).items():
         print(
             k,
             v["n"],
