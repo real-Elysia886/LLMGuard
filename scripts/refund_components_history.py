@@ -63,7 +63,7 @@ def fixed(d):
     return {k: d[k] for k in ("action", "reason", "calls", "tokens")}
 
 
-def evaluate(strategy="consensus"):
+def evaluate(strategy="asserted"):
     results = {}
     for name, rows, records, lengths, titles, h in sources():
         current = name == "thirteenth"
@@ -130,7 +130,7 @@ def evaluate(strategy="consensus"):
     return results
 
 
-def verify(path=ARCHIVE, *, write=False, strategy="consensus"):
+def verify(path=ARCHIVE, *, write=False, strategy="asserted"):
     results = evaluate(strategy)
     if write:
         require(not path.exists(), "new output required")
@@ -143,10 +143,10 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--path", type=Path, default=ARCHIVE)
     p.add_argument("--save", action="store_true")
-    p.add_argument("--strategy", choices=tuple(METHODS), default="consensus")
+    p.add_argument("--strategy", choices=tuple(METHODS), default="asserted")
     p.add_argument("--first", dest="strategy", action="store_const", const="first")
     args = p.parse_args()
-    if args.strategy != "consensus" and args.path == ARCHIVE:
+    if args.strategy != "asserted" and args.path == ARCHIVE:
         args.path = FOLDER / f"history-{args.strategy}.json.gz"
     for k, v in verify(args.path, write=args.save, strategy=args.strategy).items():
         print(

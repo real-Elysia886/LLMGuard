@@ -7,6 +7,7 @@ import sqlite3
 from scripts import refund_components_consensus as consensus
 from scripts import refund_components_fit as initial
 from scripts import refund_components_state as state_model
+from scripts.refund_components_assertion import assertion
 from scripts.refund_components_book import Book, locate
 from scripts.refund_components_fit import LANGS
 from scripts.refund_components_gate import CONTEST, predicate
@@ -18,7 +19,7 @@ from scripts.refund_span import Spans, bound
 from scripts.refund_span_features import local
 from scripts.refund_span_rules import folded, slot_text
 
-METHODS = {"first": initial, "state": state_model, "consensus": consensus}
+METHODS = {"first": initial, "state": state_model, "consensus": consensus, "asserted": consensus}
 
 
 def eligible(d):
@@ -50,14 +51,14 @@ def decide(base, head, snapshot, focus, lang, vector, table):
                 reason = "competing_predicate"
             x = local(tail, table)
         else:
-            reason = (consensus.screen if head.strategy == "consensus" else predicate)(
-                tail, lang, table
-            )
+            reason = {"state": predicate, "consensus": consensus.screen, "asserted": assertion}[
+                head.strategy
+            ](tail, lang, table)
             x = state_model.features(tail, table)
         scores.update(
             {k: h.score(x, vector, lang) for k, h in head.heads.items() if k != "sentence"}
         )
-        if head.strategy == "consensus":
+        if head.strategy in ("consensus", "asserted"):
             band = consensus.risk(tail)
             details.update(polarity=band, screen=reason)
             for k in scores.keys() - {"sentence"}:
@@ -83,7 +84,7 @@ class Components:
     """Pin order-local evidence twice without holding either lock during model execution."""
 
     def __init__(
-        self, origin=Origin.UNKNOWN, *, catalog=None, book=None, model=None, strategy="consensus"
+        self, origin=Origin.UNKNOWN, *, catalog=None, book=None, model=None, strategy="asserted"
     ):
         self.base = Spans(origin, catalog=catalog)
         self.catalog = catalog
@@ -95,7 +96,7 @@ class Components:
         doc = read(source.MODEL) if model is None else model
         self.heads = source.load(doc)
         self.selected = doc["selected"]
-        if strategy == "consensus":
+        if strategy in ("consensus", "asserted"):
             self.cuts = {
                 (k, lang, band): consensus.threshold(doc, k, lang, band)
                 for k in self.heads

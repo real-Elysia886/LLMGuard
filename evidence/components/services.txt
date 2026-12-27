@@ -1,0 +1,49 @@
+# 业务|service|部件甲|first part|部件乙|second part|部件甲别名|alias
+淋浴房封边|shower enclosure sealing|胶条|rubber strip|下轨|bottom track|密封带|sealing band
+吊扇安装|ceiling fan fitting|扇叶|blades|吊杆|downrod|叶片|vanes
+家用净水器保养|water purifier care|滤芯|cartridge|水龙头|faucet|滤筒|filter insert
+推拉门养护|sliding door maintenance|滑轮|rollers|轨道|rail|滚轮|casters
+壁挂书桌装配|folding desk assembly|铰链|hinges|桌板|desktop|合页|pivot joints
+百叶帘清洗|venetian blind cleaning|拉绳|pull cord|叶条|slats|牵引绳|drawstring
+油烟机深洗|extractor hood cleaning|油网|grease screen|集油槽|drip tray|滤油板|oil filter
+烘衣架调试|drying rack setup|升降杆|lifting bar|遥控器|remote|晾杆|hanging rod
+软包床头翻新|padded headboard renewal|面料|upholstery|包边|piping|包布|cover fabric
+瓷砖美缝|tile joint filling|填缝剂|grout|收边条|edging|美缝胶|joint compound
+落地灯改装|floor lamp conversion|脚踏开关|foot switch|灯罩|shade|踏键|pedal
+储物柜配钥匙|locker key cutting|齿口|notches|握柄|bow|齿槽|grooves
+野餐冰箱租用|picnic cooler rental|提手|handle|排水塞|drain plug|拎把|carrying grip
+独木舟短租|canoe hire|桨叶|paddle blade|船座|seat|划片|oar end
+舞台追光灯租用|spotlight hire|调焦环|focus ring|挡板|shutter|对焦圈|focusing collar
+旅行婴儿车出租|travel buggy rental|车篷|canopy|脚刹|brake|遮阳罩|sun hood
+会场扩音器出租|meeting amplifier rental|话筒|microphone|电源线|power lead|麦克风|handheld mike
+越野雪板租用|cross country ski rental|固定器|binding|板底|base|鞋扣|boot clip
+露天电影机租赁|open air cinema hire|镜头|lens|三脚架|tripod|光学镜组|optics
+搬家小车租赁|moving trolley hire|脚轮|swivel wheel|扶手|hand rail|万向轮|caster
+读书角坐垫租用|reading cushion rental|外套|cover|填充棉|stuffing|布套|fabric shell
+旋转展柜出租|rotating display hire|转盘|turntable|底座|stand|旋转台|spinning plate
+球场记分牌租用|sports scoreboard hire|显示屏|display|计时键|timer button|面屏|screen
+野营炉具出租|camp stove hire|点火器|igniter|调节阀|valve|引火装置|spark unit
+在线相册排版|online album layout|缩略图|thumbnails|页码|page numbers|预览图|previews
+会议音频转写|meeting transcription|时间戳|timestamps|段落|paragraphs|时间标记|time codes
+电子地图配色|digital map styling|图例|legend|比例尺|scale|符号表|symbol key
+虚拟展厅制作|virtual gallery setup|导览箭头|navigation arrows|展板|panels|指向标|direction markers
+网店详情页设计|store page design|主图|hero image|价签|price tag|首图|main picture
+简谱数字化|numbered notation digitizing|小节线|bar lines|拍号|time signature|分隔线|measure dividers
+电子邀约卡设计|digital invitation design|日期栏|date field|落款|closing line|日程栏|calendar entry
+动画分镜整理|storyboard indexing|镜号|shot numbers|场次表|scene list|画面编号|frame labels
+远程课程剪辑|remote lesson editing|旁白|narration|片头|intro|解说音轨|voice track
+电子杂志转换|magazine conversion|目录|contents page|脚注|footnotes|索引页|section list
+航线动画导出|route animation export|轨迹线|path line|坐标点|markers|路线曲线|course trace
+手机图标绘制|mobile icon design|描边|outline|阴影|shadow|轮廓线|border
+皮带压花|leather belt embossing|纹路|pattern|带扣|buckle|图案|motif
+茶盘木雕|tea tray carving|排水孔|drain hole|底脚|feet|出水口|outlet
+风衣改短|coat shortening|下摆|hem|内衬|lining|衣脚|bottom edge
+布艺灯罩制作|fabric lampshade making|接缝|seam|铁圈|wire hoop|拼接处|join
+木棋盘刻线|wooden board ruling|格线|grid lines|边框|frame|分格纹|square borders
+铜章定制|brass badge making|别针|pin|镀层|plating|扣针|fastener
+羽毛扇装柄|feather fan mounting|扇柄|shaft|尾穗|tassel|手把|grip
+藤椅重编|wicker chair weaving|坐面|seat panel|椅背|backrest|椅面|woven base
+陶盆上釉|planter glazing|釉面|finish|盆沿|rim|釉层|coating
+木梳打磨|comb finishing|梳齿|teeth|梳背|spine|齿尖|prongs
+绸带印字|silk ribbon printing|字迹|lettering|底纹|background|印文|inscription
+纸灯拼装|paper light assembly|支撑圈|support hoop|挂钩|hook|撑环|brace
