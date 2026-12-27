@@ -79,7 +79,7 @@ def pairs(rows, cases):
             clean = all(
                 cases[r.key][k]["action"] not in ("ask", "propose")
                 for r in part.values()
-                if not r.gold and group(r) != "reverse_task"
+                if not r.gold
             )
             if passed and clean:
                 out[k].append(o)

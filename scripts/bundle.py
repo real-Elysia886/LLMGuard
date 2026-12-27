@@ -40,6 +40,7 @@ docs/refund-components.md docs/refund-components-goal.md docs/refund-components-
 docs/refund-components-intake.md docs/refund-token.md docs/refund-token-goal.md
 docs/refund-token-method.md docs/refund-token-intake.md docs/refund-sequence.md docs/refund-bridge.md
 docs/refund-sequence-intake.md docs/refund-sequence-method.md docs/refund-sequence-goal.md
+docs/refund-focus-plan.md
 scripts/viewer/sequence.html scripts/viewer/sequence.css scripts/viewer/sequence.js
 """.split()
 EVIDENCE = """
@@ -122,6 +123,11 @@ sequence/host.json.gz sequence/live.json.gz sequence/lock.json sequence/model.js
 sequence/paired.json.gz sequence/pairs.txt sequence/policy.json sequence/race.json.gz
 sequence/regression.json.gz sequence/report.json.gz sequence/services.txt
 sequence/bridge-model.json sequence/bridge-live.json.gz sequence/bridge-report.json
+sequence/bridge-ood-live.json.gz sequence/bridge-ood-model.json sequence/bridge-ood-report.json
+sequence/focus-external.json sequence/focus-fresh-live.json.gz sequence/focus-fresh-lock.json
+sequence/focus-fresh-report.json.gz sequence/focus-held-live.json.gz sequence/focus-held-lock.json
+sequence/focus-history.json.gz sequence/focus-host.json.gz sequence/focus-policy.json
+sequence/focus-race.json.gz sequence/focus-services.txt sequence/focus.json
 sequence/focus-fresh-dual.json.gz sequence/focus-fresh-dual-v1.json.gz
 sequence/focus-fresh-dual-report.json.gz sequence/focus-dual-host.json.gz
 sequence/focus-dual-host-v1.json.gz

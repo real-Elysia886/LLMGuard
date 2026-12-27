@@ -62,8 +62,7 @@ def main():
     if args.save:
         require(not args.output.exists(), "fresh dual host output required")
         compress(args.output, result)
-    if args.output.exists():
-        require(digest(unpack(args.output)) == digest(result), "dual host drift")
+    require(digest(unpack(args.output)) == digest(result), "dual host drift")
     print(
         {
             key: {kind: len(value) for kind, value in row.items()}

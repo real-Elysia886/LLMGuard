@@ -17,12 +17,11 @@ from scripts.refund_cooperation_eval import one
 from scripts.refund_dual import DualAgent
 from scripts.refund_focus_eval import archive, path, suite
 from scripts.refund_handoff import Origin
-from scripts.refund_intent_data import digest
 from scripts.refund_q8 import arguments
-from scripts.refund_shift_eval import compress, require
+from scripts.refund_shift_eval import require
 from scripts.refund_token_replay import callbacks
 from scripts.refund_token_runtime import encoder, pack
-from scripts.refund_transfer_check import unpack
+from scripts.refund_trial_verify import verify_run
 
 OUTPUT = path("fresh", "dual")
 
@@ -88,9 +87,6 @@ def run(args):
         records=output,
         counts=dict(stats),
     )
-    if args.save:
-        require(not args.output.exists(), "fresh dual output required")
-        compress(args.output, result)
     return result
 
 
@@ -100,11 +96,13 @@ def main():
     parser.add_argument("--save", action="store_true")
     parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
-    result = run(args)
     if args.save:
-        result = unpack(args.output)
+        require(not args.output.exists(), "fresh dual output required")
+    result = run(args)
     print(result["counts"], "new reads", len(result["new_reads"]), flush=True)
-    require(digest(result) == digest(unpack(args.output)), "dual output drift")
+    verify_run(result, OUTPUT, args.output if args.save else None)
+    if not args.save and args.output != OUTPUT:
+        verify_run(result, args.output)
 
 
 if __name__ == "__main__":

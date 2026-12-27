@@ -46,6 +46,22 @@ def test_snapshot_uses_the_delivery_list(tmp_path):
         "evidence/sequence/live.json.gz",
         "evidence/sequence/host.json.gz",
         "evidence/sequence/race.json.gz",
+        "docs/refund-focus-plan.md",
+        "evidence/sequence/bridge-ood-model.json",
+        "evidence/sequence/bridge-ood-live.json.gz",
+        "evidence/sequence/bridge-ood-report.json",
+        "evidence/sequence/focus-external.json",
+        "evidence/sequence/focus-fresh-live.json.gz",
+        "evidence/sequence/focus-fresh-lock.json",
+        "evidence/sequence/focus-fresh-report.json.gz",
+        "evidence/sequence/focus-held-live.json.gz",
+        "evidence/sequence/focus-held-lock.json",
+        "evidence/sequence/focus-history.json.gz",
+        "evidence/sequence/focus-host.json.gz",
+        "evidence/sequence/focus-policy.json",
+        "evidence/sequence/focus-race.json.gz",
+        "evidence/sequence/focus-services.txt",
+        "evidence/sequence/focus.json",
     ):
         assert (target / path).is_file()
     assert not any(p.is_dir() for p in (target / "reports", target / "output", target / ".venv"))

@@ -197,11 +197,15 @@ def payload():
     )
 
 
+def portable_gzip(data: bytes) -> bytes:
+    """CPython 3.11/3.12 can propagate a platform-dependent gzip OS byte."""
+    stream = gzip.compress(data, compresslevel=6, mtime=0)
+    return stream[:9] + bytes([255]) + stream[10:]
+
+
 def render(data):
     html = (VIEW / "sequence.html").read_text(encoding="utf8")
-    payload = base64.b64encode(
-        gzip.compress(safe_json(data).encode("utf8"), compresslevel=6, mtime=0)
-    ).decode("ascii")
+    payload = base64.b64encode(portable_gzip(safe_json(data).encode("utf8"))).decode("ascii")
     for k, value in (
         ("CSS", (VIEW / "sequence.css").read_text(encoding="utf8")),
         ("JS", (VIEW / "sequence.js").read_text(encoding="utf8")),
