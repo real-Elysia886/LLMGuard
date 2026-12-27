@@ -12,6 +12,7 @@ from scripts.qwen_base import sha
 from scripts.refund_alignment import before
 from scripts.refund_alignment_data import normalize
 from scripts.refund_contrast_features import LEX, SIZE, covered, signals
+from scripts.refund_contrast_length import MORE, examples
 from scripts.refund_contrast_source import FOLDER, VECTORS, vectors
 from scripts.refund_eval import read
 from scripts.refund_gguf import check_memory, limit_threads
@@ -24,15 +25,19 @@ from scripts.refund_shift_eval import require
 from scripts.refund_shift_fit import PACK
 from scripts.refund_transfer_data import save
 
-MODEL = FOLDER / "head.json"
+FIRST = FOLDER / "head.json"
+MODEL = FOLDER / "balanced.json"
 MODES = ("paired", "joint", "lexical", "vector")
 SLICES = ("zh", "en", "mixed")
 SCHEMA = "llmguard.contrast.v1"
 
 
-def population():
+def population(*, balanced=True):
     parts = combined()
     extra = vectors()
+    if balanced:
+        for k, part in vectors(MORE, examples).items():
+            extra[k].extend(part)
     used = set()
     for k, rows in parts.items():
         rows.extend(extra[k])
@@ -167,8 +172,9 @@ def pick(board):
     return min(MODES, key=loss)
 
 
-def training_info(data):
+def training_info(data, balanced):
     return dict(
+        **(dict(long=sha(MORE)) if balanced else {}),
         vectors=sha(VECTORS),
         grounding=sha(FORMER),
         population={
@@ -178,11 +184,11 @@ def training_info(data):
     )
 
 
-def fit():
+def fit(*, balanced=True):
     limit_threads()
     import numpy as np
 
-    data = population()
+    data = population(balanced=balanced)
     dev = list(development(data["dev"]))
     rows = data["train"]
     mat = np.zeros((len(rows), SIZE + 1024), dtype=np.float64)
@@ -196,7 +202,8 @@ def fit():
         if r.order.startswith("V"):
             matched[r.group].append(i)
     require(
-        len(matched) == 240 and all(len(g) == 5 and y[g].sum() == -3 for g in matched.values()),
+        len(matched) == (384 if balanced else 240)
+        and all(len(g) == 5 and y[g].sum() == -3 for g in matched.values()),
         "bad contrasts",
     )
     board = {}
@@ -235,7 +242,7 @@ def fit():
     return dict(
         schema=SCHEMA,
         numpy=np.__version__,
-        source=training_info(data),
+        source=training_info(data, balanced),
         heads=heads,
         board=board,
         selected=pick(board),
@@ -256,8 +263,9 @@ def load(obj):
 def verify(path=MODEL):
     obj = read(path)
     load(obj)
-    data = population()
-    require(obj["source"] == training_info(data), "population changed")
+    balanced = "long" in obj["source"]
+    data = population(balanced=balanced)
+    require(obj["source"] == training_info(data, balanced), "population changed")
     dev = list(development(data["dev"]))
     board = {m: calibrate(m, obj["heads"][m], dev) for m in MODES}
     require(digest(board) == digest(obj["board"]), "development drift")
@@ -267,10 +275,12 @@ def verify(path=MODEL):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--fit", action="store_true")
-    p.add_argument("--path", type=Path, default=MODEL)
+    p.add_argument("--first", action="store_true")
+    p.add_argument("--path", type=Path)
     a = p.parse_args()
+    a.path = a.path or (FIRST if a.first else MODEL)
     if a.fit:
-        result = fit()
+        result = fit(balanced=not a.first)
         if a.path.exists():
             require(digest(result) == digest(read(a.path)), "different weights")
         else:

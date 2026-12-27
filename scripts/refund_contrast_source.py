@@ -257,8 +257,8 @@ def samples():
     )
 
 
-def collect(a):
-    sets, _, meta = samples()
+def collect(a, source=samples):
+    sets, _, meta = source()
     require(not a.path.exists(), "new archive required")
     stamp = digest(meta)
     a.path.parent.mkdir(exist_ok=True, parents=True)
@@ -289,9 +289,9 @@ def collect(a):
     compress(a.path, dict(source=meta, records=records, runs=runs, interruptions=interruptions))
 
 
-def vectors(path=VECTORS):
+def vectors(path=VECTORS, source=samples):
     data = unpack(path)
-    sets, items, meta = samples()
+    sets, items, meta = source()
     records = data["records"]
     require(
         data["source"] == meta
