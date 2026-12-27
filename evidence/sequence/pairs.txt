@@ -1,0 +1,37 @@
+# 故障甲|fault A|故障乙|fault B|操作|additional action|属性|attribute|恢复|recovery
+一放大@就出现马赛克|turns grainy@ when enlarged|换个角度@全是灰斑|has grey blotches@ across the whole image|放大一些|enlarge it a bit|中间有一条横线|has a horizontal line in the middle|换纸后色差消失了|matches the original after reprinting
+一加热@就有腐味|smells rotten@ when heated|刚端上来@就冷透了|was ice cold@ on arrival|加热一下|heat it up|表面有香菜|has coriander on top|热过以后味道好多了|tastes right after reheating
+擦过@依然有水印|has water marks@ even after wiping|轻轻一碰@就起裂纹|cracks@ at the gentlest touch|擦干净点|wipe it clean|内层有细纹|has a textured inner surface|重贴后气泡没了|is clear after a second fitting
+刚喷点水@全粘一起了|stick together@ after spraying|才摆了半天@就打蔫了|wilted@ within hours|喷点水|spray some water|边上有金边|have a gold border|补了水都挺起来了|look fresh after watering
+一梳@就成团往下掉|come out in clumps@ when brushed|拿到时@都打成死结了|arrived@ in tight knots|梳理整齐|brush them straight|顶端有小珠子|have beads at the top|梳过之后不打结了|are free of knots after brushing
+往里推@也合不拢|won't shut@ even with a push|每次开启@都会刮地板|scrapes the floor@ whenever it opens|往里推一点|push it further in|正面有一只把手|has one handle on the front|调过铰链就合上了|closes after tightening the hinge
+音量调小@仍然破音|distorts@ even at low volume|刚听到一半@就没声了|cuts out@ halfway through|调小音量|reduce the volume|最后有一段独奏|has a solo at the end|重连以后可以听清了|is clear after reconnecting
+一冲洗@就掉色|loses colour@ during processing|洗出来@整张都曝光过度|came out@ badly overexposed|冲洗一张|process one copy|左边有编号|has a serial code on the left|补印后细节都回来了|looks sharp after reprinting
+一熨@就皱成一团|creases@ when ironed|再洗一次@还有油点|has oil spots@ after another wash|熨平点|iron it flat|下侧有花边|has lace underneath|重洗后油点全消了|is spotless after a second wash
+往上抬@就掉下来了|falls out@ when lifted|刚放东西@就塌下去|caves in@ under a light load|抬高一点|lift it higher|周围有包边|has a trim around it|钉牢以后撑得住了|holds up after reinforcement
+稍稍一扭@就裂开|split@ with a slight twist|才戴一会儿@耳朵就肿了|hurt my ears@ within minutes|扭紧一点|twist them tighter|上面有圆孔|have round openings|改过以后戴着很舒服|feel comfortable after alteration
+剪完@都是毛刺|are ragged@ after cutting|每张@都裁歪了|are crooked@ on every sheet|剪齐一点|trim them evenly|外沿有波浪纹|have a wavy border|补裁后齐整了|are even after trimming
+磨完@连纸都划不破|cannot slice paper@ after sharpening|轻轻刮了下@就崩了个口|chipped@ under slight pressure|磨锋利点|sharpen it more|两面有刻度|has graduations on both sides|磨过以后很锋利|cuts cleanly after honing
+一拉紧@就撕裂|tears@ under tension|刚撑开@就在往下滴水|drips@ as soon as it opens|拉紧点|pull it taut|四角有铜环|has brass loops at the corners|补过以后滴水停了|stays dry after patching
+握紧@也一直往下滑|slips@ even with a firm grip|一使劲@就发出脆响|creaks@ under pressure|握紧些|grip it firmly|中间有凹槽|has a groove in the middle|包了一层就不滑了|stays in place with the cover on
+拧到底@照样漏水|leaks@ even when tightened|倒过来@就自己打开了|pops open@ when inverted|再拧半圈|tighten it half a turn|上层有气孔|has a vent on top|换垫圈后再没漏过|seals after changing the washer
+按了好几次@都没通电|fails to power up@ after repeated presses|一松手@就陷下去了|sinks in@ as soon as released|按住一会|press it for a moment|下方有三角图案|has triangles underneath|清理后又能用了|responds after cleaning
+一拉到头@就脱开|comes apart@ at the top|没用几次@就掉齿了|lost teeth@ after a few uses|拉到头|pull it to the top|尾端有布条|has a fabric tab at the end|加了点蜡就顺了|slides easily with wax
+刚装上@就弯了|bent@ during assembly|一摆书@就左右摇晃|wobbles@ under the weight of a book|往上装一格|mount it higher|上方有一排孔|has a row of holes on top|重新装过很平稳|sits level after refitting
+擦了半天@还有霉味|smells musty@ after wiping|手指一摸@就划出血|cuts my finger@ at a touch|用力擦一下|scrub it harder|一侧有标志|has a logo on one side|打磨后摸起来很光滑|feels smooth after polishing
+一浇水@就有臭味|smell foul@ when watered|还没栽@就干枯了|dried out@ before planting|浇点水|water them lightly|旁边有苔藓|have moss around them|泡水后都活过来了|look healthy after soaking
+轻轻一踩@就松了|comes loose@ when pressed|才骑一小段@就折断了|snapped@ on the first ride|踩到底|press it to the floor|边缘有反光片|has a reflector on the edge|紧过螺丝就稳了|is steady after tightening
+接上电源@只亮了一瞬|went dark@ seconds after connection|亮起来@就发出嗡嗡声|buzzes@ while lit|接上电源试试|connect the power|左边有一圈蓝光|has a blue ring on the left|接好线以后亮了|lights up with the wiring corrected
+一挽起来@就露出破洞|reveal holes@ when rolled up|袖口一洗@全缩了|shrank@ on the first wash|挽上来一点|roll them up|两边有袖扣|have buttons on both sides|改过长短就合身了|fit after shortening
+往下压@也扣不住|won't engage@ under pressure|抬起来@弹簧就掉了|lost its spring@ on lifting|往下压到底|push it right down|背面有斜纹|has diagonal lines on the back|修过后又扣上了|fastens after repair
+一调大@就熄火|dies out@ at full power|一有风@就忽明忽暗|flickers@ in a light breeze|调大些|turn it up|外沿有蓝光|has a blue outer edge|清理喷口后稳定了|burns steadily after cleaning
+重新刷过@还在起皮|keeps peeling@ after painting|刚干@就冒出霉点|developed mould@ as it dried|刷厚些|paint a thicker coat|靠下有踢脚线|has skirting along the bottom|晾干后斑点全褪了|is spotless after drying
+捏两下@就散成粉|falls to dust@ when squeezed|沾点水@就变成稀泥了|dissolves@ in a little water|捏圆一点|squeeze it into a ball|中间有圆孔|has a round hole through it|揉几下就软了|is soft after kneading
+一转动@就发出怪响|rattle@ as they rotate|每次过坎@都会掉下来|fall off@ on every bump|转动几圈|rotate them a few times|两侧有辐条|have spokes on each side|上油后就安静了|run quietly after oiling
+拉直@就绷断了|snaps@ when stretched|一洗@到处是线头|frays@ in the wash|把它拉直|stretch it straight|外侧有双排小点|has two rows of dots outside|补过之后结实了|holds firmly after mending
+刚塞进去@就裂成两半|splits@ on insertion|拔到一半@就掉渣|crumbles@ halfway out|塞紧些|push it in tightly|顶端有圆印|has a round stamp on top|泡过之后能塞紧了|fits snugly after soaking
+调到最低@还在晃|shakes@ at its lowest setting|一放东西@就歪向左边|leans left@ under load|调到最低档|lower it all the way|底下有调节钮|has a dial underneath|加固后稳多了|is steady with the brace attached
+放大以后@还是扫不了|won't scan@ even when enlarged|一碰水@就看不清了|blurs@ on contact with water|放大一倍|double the size|下面有字母|has letters below it|重印后能扫出来了|scans after printing again
+归零后@又自己变了|drifts@ after a reset|隔几秒@就乱跳一次|jumps@ every few seconds|归零一次|zero it out|右边有单位|has a unit beside it|校准以后准确了|is accurate after calibration
+压紧了@没一会就翘边|lifts@ even after pressing|沾水@就失效了|fails@ when wet|用力压紧|press down firmly|上面有格子|has a grid pattern|加温后粘住了|sticks after warming
+空转@都会发烫|overheats@ even at idle|跑一小会儿@就发出焦味|smells burnt@ after a short run|空转一会儿|run it at idle|侧面有散热孔|has vents on the side|清灰后温度降下来了|runs cool after dust removal
