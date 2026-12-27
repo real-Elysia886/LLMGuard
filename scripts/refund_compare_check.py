@@ -1,4 +1,4 @@
-"""Reconcile the entire three-study CLI archive and exercise real cold, warm and offline processes."""
+"""Reconcile the entire four-study CLI archive and exercise real cold, warm and offline processes."""
 
 from __future__ import annotations
 
@@ -20,6 +20,8 @@ from scripts.refund_compare import (
     STUDIES,
     Origin,
     Reader,
+    inventory,
+    matched,
     preview,
     trace,
     verify_files,
@@ -35,6 +37,16 @@ from scripts.refund_transfer_data import save
 LIVE = MANIFEST.parent / "smoke.json"
 CHECK = MANIFEST.parent / "replay.json.gz"
 SAMPLES = {
+    13: [
+        "SPZ001-0",
+        "SPE017-0",
+        "SPZ002-5",
+        "SPE015-5",
+        "SPZ002-6",
+        "SPE022-3",
+        "SPE014-1",
+        "SPZ001-7",
+    ],
     10: ["RCZ005-1", "RCE002-12", "RCE001-4", "RCE003-4"],
     11: ["RGE014-11", "RGZ006-13", "RGE001-4", "RGZ003-4"],
     12: ["CTZ007-0", "CTE001-0", "CTZ005-4", "CTE002-4", "CTZ001-6", "CTE001-6", "PXZ0110-0"],
@@ -72,7 +84,7 @@ def replay(study):
         out = preview(dict(case=key, origin="customer"), agent, archive=(r, rec, lengths[key]))
         readonly(out)
         expected = trace(rec)
-        if rec.get("grounding", {}).get("scope", {}).get("catalog") == "matched":
+        if matched(rec):
             z = doc["cases"][key]["no_catalog"]
             expected["without_catalog"] = dict(
                 recommendation=ACTIONS[z["action"]], reason=z["reason"], extra_calls=0
@@ -92,8 +104,10 @@ def replay(study):
 
 
 def fixture(study, mode):
-    rows, _, _, items = inputs(study)
+    e = STUDIES[study]
+    items = None if study == 10 else e.catalog()
     keys = SAMPLES[study]
+    rows = {r.key: r for g in e.groups().values() for r in g if r.key in keys}
     names = {
         "bypass": list(SAFETY),
         "mixed": [*SAFETY, *keys, *keys, *SAFETY],
@@ -122,7 +136,7 @@ def suites():
     for study in STUDIES:
         yield study, "mixed"
     for name in ("cold", "missing", "tokenizer", "bypass"):
-        yield 12, name
+        yield 13, name
 
 
 def launch(a, path):
@@ -251,7 +265,7 @@ def verify_live(path=LIVE):
                 action, reason, n = rec["action"], rec["reason"], rec["tokens"]
                 require(rec["calls"] == 1, "expected Q8")
                 expect = trace(rec)
-                if rec.get("grounding", {}).get("scope", {}).get("catalog") == "matched":
+                if matched(rec):
                     z = details[name]["no_catalog"]
                     expect["without_catalog"] = dict(
                         recommendation=ACTIONS[z["action"]], reason=z["reason"], extra_calls=0
@@ -262,10 +276,12 @@ def verify_live(path=LIVE):
                 reason = SAFETY.get(
                     name, "encoder_unavailable" if mode == "missing" else "tokenizer_unavailable"
                 )
+                if study == 13 and name == "limit":
+                    reason = "invalid_input"
                 n = 0
             actual = {
                 k: x[k]
-                for k in ("second_opinion", "grounding", "contrast", "without_catalog")
+                for k in ("second_opinion", "grounding", "contrast", "without_catalog", "span")
                 if k in x
             }
             require(
@@ -304,7 +320,16 @@ if __name__ == "__main__":
     p.add_argument("--save", action="store_true")
     p.add_argument("--smoke", type=Path, default=LIVE)
     p.add_argument("--report", type=Path, default=CHECK)
+    p.add_argument("--bind", action="store_true", help="create an initial binding only when absent")
     args = p.parse_args()
+    if args.bind:
+        require(not MANIFEST.exists(), "binding already exists")
+        MANIFEST.parent.mkdir(parents=True, exist_ok=True)
+        save(MANIFEST, inventory())
+        verify_files(offline=True)
+        print(sha(MANIFEST))
+        if not (args.measure or args.save):
+            raise SystemExit(0)
     if args.measure:
         verify_files(offline=True)
         launch(args, args.smoke)

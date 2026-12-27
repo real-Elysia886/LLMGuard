@@ -1,0 +1,29 @@
+{
+  "schema": "llmguard.compare.v2",
+  "files": {
+    "scripts/refund_compare.py": "2a874e4eba301de9c37cf9f51543118a068bfc9a23b516b2468017c7ea1654da",
+    "llmguard/serde.py": "a5aaaf6a226c51c613e9de8859678ac6effd09d1b86fd75c851fa7a93954b113",
+    "llmguard/guard.py": "6d4f095ff7c4853fb07e89d7fa3d039e70eb8ce6016c92fd9084e4ed5c1942d4",
+    "llmguard/agent.py": "d722e0f30c401761357b50a9ab5599ec02e0cb086bcac2dda95bef546f14cb87",
+    "evidence/reconsider/lock.json": "be834112ba106feaa44f1f70218321f3973e00dc045a7763292fe24e30e98b49",
+    "evidence/reconsider/live.json.gz": "c6ff3c320fd7f45ff3b97ca4a5584c13e71c3b6b4ca8ca48b80100c571ff38f5",
+    "evidence/reconsider/host.json.gz": "dbc107230a38c28147cf888e9eba6343f643975965ae52cd3ba8e6da9ef156b7",
+    "evidence/reconsider/report.json.gz": "0b43295d826be0151ebc0ee3050d3b0b1c0422a43c150d3082d970a41ff977c4",
+    "evidence/reconsider/race.json": "603601ec2c8b434ec70047756c808c91d2b145eeca2a1d812debf7bca28c6466",
+    "evidence/grounding/lock.json": "cc8c946d74e9a3548143cba06d5515a9558fe68e329863413870a80ee4c130ac",
+    "evidence/grounding/live.json.gz": "65775c541bb6a6226e5986a7795326cd6083fec4c1ffaea5223d30907b2809bf",
+    "evidence/grounding/host.json.gz": "b3a9c6c2dbda51578be7a4d7a0a4d349d9a936d123df04d5b6a424df55ab00a9",
+    "evidence/grounding/report.json.gz": "d0350a71911e66de3a7e5f9ecc8a3713aeeed23e45da98dd36861cdabf8015f8",
+    "evidence/grounding/race.json": "444238f05e891fbfc64c46efa7bdd003ced6b7264f79d65fccf22332929da15e",
+    "evidence/contrast/lock.json": "7e651e891f4861165122f449d2736613b0a684a447c5f6aa705cf1ee19ad0baf",
+    "evidence/contrast/live.json.gz": "7988ecccbf5bc6e7f7e9d25ee1c199bbfb2c49c88ffd66cf30ce6d2576489575",
+    "evidence/contrast/host.json.gz": "b038011f4fdcbf8496bdd1fc4d7e43bd2d6159ce27db13c19713b9a816438f92",
+    "evidence/contrast/report.json.gz": "e25f8c136986e6d7df126cc3a422ef3d3a4dfd6cad9cc055e45883fe12aaa490",
+    "evidence/contrast/race.json": "156f4ce676bc9363669e54e5bdceb453ea1511c5a477cae70e82ac753a3e0f5f",
+    "evidence/span/lock.json": "4c8bc78006ea6a47e112a0021498d2fb02e4a08b7510c7566680c86608696ccb",
+    "evidence/span/live.json.gz": "af46b92959d9b30fa5c0ba1592a9a0179031cda2019de37218be79a9ac1d47f2",
+    "evidence/span/host.json.gz": "1db28fb2af1b8c8a8637ffedf6b01a90d2d38346be2b63164cefca27b75dae8e",
+    "evidence/span/report.json.gz": "5d51d102dfe2d39693b5a3fdd4484addec7786f96510040d7b8a4d410f0e2385",
+    "evidence/span/race.json": "a8f3fedf59f97b8c4f1641f1f2245918916f142e7e0a7e2b12dfb4b922a091e2"
+  }
+}

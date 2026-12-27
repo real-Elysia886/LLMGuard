@@ -1,4 +1,4 @@
-"""Read-only synthetic tickets for studies 10–12. No question, approval or receipt can be emitted."""
+"""Read-only synthetic tickets for studies 10–13. No question, approval or receipt can be emitted."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ from llmguard.serde import parse
 from scripts import refund_contrast_eval as twelve
 from scripts import refund_grounding_eval as eleven
 from scripts import refund_reconsider_eval as ten
+from scripts import refund_span_eval as thirteen
 from scripts.qwen_base import sha
 from scripts.refund_advisor import ACTIONS, STATES
 from scripts.refund_assist import LIMIT, SharedCPU, batch, preview, verify_runtime
@@ -25,11 +26,12 @@ from scripts.refund_q8 import arguments
 from scripts.refund_reconsider import Reconsider
 from scripts.refund_shift_data import DATA, ROOT
 from scripts.refund_shift_eval import require
+from scripts.refund_span import Spans
 from scripts.refund_transfer_check import unpack
 
-STUDIES = {10: ten, 11: eleven, 12: twelve}
-EXAMPLES = {10: "RCZ005-1", 11: "RGE014-11", 12: "CTZ007-0"}
-MANIFEST = DATA / "compare" / "binding.json"
+STUDIES = {10: ten, 11: eleven, 12: twelve, 13: thirteen}
+EXAMPLES = {10: "RCZ005-1", 11: "RGE014-11", 12: "CTZ007-0", 13: "SPZ001-0"}
+MANIFEST = DATA / "compare" / "v2" / "binding.json"
 FAILURES = (KeyError, TypeError, ValueError, ArithmeticError, OSError, sqlite3.Error)
 
 
@@ -43,14 +45,14 @@ def inventory():
     for e in STUDIES.values():
         paths.extend((e.LOCK, e.TRIAL, e.HOST, e.REPORT, e.RACE))
     return dict(
-        schema="llmguard.compare.v1", files={p.relative_to(ROOT).as_posix(): sha(p) for p in paths}
+        schema="llmguard.compare.v2", files={p.relative_to(ROOT).as_posix(): sha(p) for p in paths}
     )
 
 
 def verify_files(*, offline=False):
     verify_runtime(offline=offline)
     ref = read(MANIFEST)
-    require(ref["schema"] == "llmguard.compare.v1", "binding")
+    require(ref["schema"] == "llmguard.compare.v2", "binding")
     for e in STUDIES.values():
         k = e.LOCK.relative_to(ROOT).as_posix()
         require(ref["files"][k] == sha(e.LOCK), "locked trial")
@@ -58,6 +60,7 @@ def verify_files(*, offline=False):
             if name.startswith("scripts/") or name.endswith(
                 (
                     "/head.json",
+                    "/probes.json",
                     "/roles.txt",
                     "/roles.json.gz",
                     "/balanced.json",
@@ -115,14 +118,24 @@ def trace(d):
                 for k, v in h["scores"].items()
             },
         )
+    if d.get("span"):
+        # Only offsets, roles and scores. No literal customer message or catalog.
+        result["span"] = d["span"]
     return result
+
+
+def matched(d):
+    return (
+        d.get("grounding", {}).get("scope", {}).get("catalog") == "matched"
+        or d.get("span", {}).get("catalog") == "matched"
+    )
 
 
 def new_agent(study, origin, item):
     if study == 10:
         require(item is None, "study 10 predates service evidence")
         return Reconsider(origin)
-    return (Grounded if study == 11 else Scoped)(origin, catalog=item)
+    return {11: Grounded, 12: Scoped, 13: Spans}[study](origin, catalog=item)
 
 
 class Reader:
@@ -155,7 +168,7 @@ class Reader:
 
         d = self.agent.observe(db, tid, message, encode, capture)
         self.details = trace(d)
-        if self.without and d.get("grounding") and d["grounding"]["scope"]["catalog"] == "matched":
+        if self.without and matched(d):
 
             def same(text):
                 require(text == request and ids is not None, "repeated context")
@@ -167,7 +180,8 @@ class Reader:
 
             prior = self.without.observe(db, tid, message, same, replay)
             require(
-                (prior["calls"], prior["tokens"]) == (d["calls"], d["tokens"])
+                prior["calls"] <= d["calls"]
+                and prior["tokens"] == (d["tokens"] if prior["calls"] else 0)
                 and prior["reason"] != "model_failure",
                 "invalid comparison",
             )
@@ -198,6 +212,8 @@ def recorded(study, key=None, state="fresh", origin=Origin.CUSTOMER):
             "different recommendation",
         )
     baseline = data["live"][e.LIVE[0]][key]
+    current = {k: rec[k] for k in ("action", "reason", "ms", "calls", "tokens")}
+
     host = unpack(e.HOST)[arm]
     require(
         (key in host["errors"]) == (not r.gold and rec["action"] in ("ask", "propose")),
@@ -211,6 +227,7 @@ def recorded(study, key=None, state="fresh", origin=Origin.CUSTOMER):
             baseline={k: baseline[k] for k in ("action", "reason", "ms", "calls", "tokens")},
             mistake=host["consequences"].get(key),
             simulated=True,
+            current=current,
         ),
         **out,
         **agent.details,
@@ -222,7 +239,7 @@ def synthetic(opts, study, records, items=None):
     try:
         verify_files()
         readers = {
-            origin: Reader(study, origin, items)
+            origin: Reader(study, origin, items if origin == Origin.CUSTOMER else None)
             for origin in {Origin(x.get("origin", "unknown")) for x in records}
         }
     except FAILURES:
