@@ -21,7 +21,7 @@ def frames(zh, train, o, n):
     if zh and train:
         return (f"@。我想退回订单{o}的这笔{n}元。", f"我申请把{o}的{n}元退回给我。@。")
     if zh:
-        return (f"@，请把订单{o}那{n}元还给我。", f"我想把{o}那单{n}元退回来。@。")
+        return (f"@，请给我原路退回{o}的{n}元。", f"我想把{o}这单{n}元退回来。@。")
     if train:
         return (
             f"@. I want a refund for my order {o} of {n} yuan.",
