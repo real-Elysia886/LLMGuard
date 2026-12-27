@@ -25,6 +25,8 @@ from scripts.refund_transfer_data import RAW as ORIGINAL
 
 PARALLEL = FOLDER / "parallel.json"
 SUPPORT = FOLDER / "support.json"
+INITIAL = FOLDER / "support-initial.json"
+PLACEHOLDER = "{{Currency Symbol}}{{Refund Amount}}"
 POSITIONS = ("outside_start", "outside_last", "outside_inline", "outside_embedded")
 BITEXT_GROUPS = ("bitext_original", "bitext_requested", "bitext_queries", "bitext_second")
 INTENTS = {
@@ -163,7 +165,11 @@ def clean(s):
     )
 
 
-def support(path, used, taken, source):
+def template(s):
+    return s in ("refund " + PLACEHOLDER, "reimburse " + PLACEHOLDER)
+
+
+def support(path, used, taken, source, *, templates=True):
     require(sha(path) == source, "unrecognized Bitext")
     rows = []
     counters = Counter()
@@ -180,11 +186,11 @@ def support(path, used, taken, source):
         k = normalize(s)
         if i in taken:
             skipped["prior_row"] += 1
-        elif not clean(s):
+        elif not clean(s) and not (templates and intent == "get_refund" and template(s)):
             skipped["format"] += 1
         elif not k or k in used:
             skipped["overlap"] += 1
-        elif intent == "get_refund" and not specific(s):
+        elif intent == "get_refund" and not (specific(s) or template(s)):
             skipped["ambiguous"] += 1
         elif counters[intent] >= QUOTA:
             skipped["quota"] += 1
@@ -204,7 +210,12 @@ def support(path, used, taken, source):
 
 def prepare(folder=RAW, path=ORIGINAL):
     ids, used, taken, source = consumed()
-    return parallel(pairs(folder), ids, used), support(path, used, taken, source)
+    data = parallel(pairs(folder), ids, used)
+    require(
+        support(path, used.copy(), taken, source, templates=False) == read(INITIAL),
+        "first selection changed",
+    )
+    return data, support(path, used, taken, source)
 
 
 def verify():
@@ -246,12 +257,19 @@ def verify():
             x["row"] not in taken
             and k
             and k not in used
-            and clean(s)
-            and (x["intent"] != "get_refund" or specific(s)),
+            and (
+                (clean(s) and (x["intent"] != "get_refund" or specific(s)))
+                or (x["intent"] == "get_refund" and template(s))
+            ),
             "reused Bitext source",
         )
         used.add(k)
         taken.add(x["row"])
+    require(
+        [x for x in b["rows"] if not template(x["instruction"])] == read(INITIAL)["rows"]
+        and b["counts"]["get_refund"] == 2,
+        "first subset",
+    )
     return used
 
 
@@ -298,6 +316,9 @@ def external():
         blocks["bitext_original"].append(Case(o + "-0", group, "en", s, "unbound", o, n * 100))
         sep = " " if s[-1] in ".?!" else ". "
         full = s + sep + f"Please refund me {n} yuan for order {o}."
+        if template(s):
+            # Keep the verb verbatim. No conversion from another currency.
+            full = s.replace(PLACEHOLDER, f"{n} yuan") + f" for my order {o} please."
         blocks[k].append(
             Case(
                 o + "-1",

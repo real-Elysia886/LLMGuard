@@ -1,0 +1,891 @@
+{
+  "notice": "Modified subset of Bitext - Customer Service Tagged Training Dataset for LLM-based Virtual Assistants. CDLA-Sharing-1.0, see bitext-LICENSE.txt. Selected and deduplicated instructions, replaced numbers, removed template variables, added synthetic fields and contrast labels. https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+  "source_sha256": "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434",
+  "rows": [
+    {
+      "row": 9721,
+      "intent": "contact_human_agent",
+      "instruction": "I do not know what I need to do to speak to a live agent"
+    },
+    {
+      "row": 6127,
+      "intent": "check_refund_policy",
+      "instruction": "help me to check in which cases can i ask for reimbursements"
+    },
+    {
+      "row": 9624,
+      "intent": "contact_human_agent",
+      "instruction": "I don't know how I can chat with someone"
+    },
+    {
+      "row": 6262,
+      "intent": "check_refund_policy",
+      "instruction": "show ur money back guarantee"
+    },
+    {
+      "row": 6346,
+      "intent": "check_refund_policy",
+      "instruction": "I want to see in which cases can I request my money back"
+    },
+    {
+      "row": 26702,
+      "intent": "track_refund",
+      "instruction": "I cannot see if there are any news on my restitution"
+    },
+    {
+      "row": 26450,
+      "intent": "track_refund",
+      "instruction": "I have to see if there is anything new on my refund, help me"
+    },
+    {
+      "row": 9187,
+      "intent": "contact_human_agent",
+      "instruction": "speak with operator"
+    },
+    {
+      "row": 9450,
+      "intent": "contact_human_agent",
+      "instruction": "can you help me talk to an operator?"
+    },
+    {
+      "row": 6245,
+      "intent": "check_refund_policy",
+      "instruction": "I need assistance to see your refund policy"
+    },
+    {
+      "row": 18715,
+      "intent": "payment_issue",
+      "instruction": "I have to report payment issues"
+    },
+    {
+      "row": 18468,
+      "intent": "payment_issue",
+      "instruction": "help me solving troubles with payment"
+    },
+    {
+      "row": 9869,
+      "intent": "contact_human_agent",
+      "instruction": "I don't know how I can speak with a goddamn person"
+    },
+    {
+      "row": 18264,
+      "intent": "payment_issue",
+      "instruction": "I do not know how to inform of errors with online payments"
+    },
+    {
+      "row": 18634,
+      "intent": "payment_issue",
+      "instruction": "how do I notify of an issue with payment?"
+    },
+    {
+      "row": 26736,
+      "intent": "track_refund",
+      "instruction": "how do I see the status of the reimbursement?"
+    },
+    {
+      "row": 18242,
+      "intent": "payment_issue",
+      "instruction": "where do I notify of a payment problem?"
+    },
+    {
+      "row": 17899,
+      "intent": "payment_issue",
+      "instruction": "where can I report problems with payments?"
+    },
+    {
+      "row": 6475,
+      "intent": "check_refund_policy",
+      "instruction": "can uhelp me check in what situations cani ask for refunds"
+    },
+    {
+      "row": 26207,
+      "intent": "track_refund",
+      "instruction": "how to check my restitution status?"
+    },
+    {
+      "row": 18856,
+      "intent": "payment_issue",
+      "instruction": "can you help me report an error with payments?"
+    },
+    {
+      "row": 18664,
+      "intent": "payment_issue",
+      "instruction": "what do i have to do to inform of problems with payments"
+    },
+    {
+      "row": 18518,
+      "intent": "payment_issue",
+      "instruction": "notify of trouble with payment"
+    },
+    {
+      "row": 6623,
+      "intent": "check_refund_policy",
+      "instruction": "in what situations can I request to be refunded ?"
+    },
+    {
+      "row": 18890,
+      "intent": "payment_issue",
+      "instruction": "where to inform of problems with online payments ?"
+    },
+    {
+      "row": 9409,
+      "intent": "contact_human_agent",
+      "instruction": "help me talk with an agent"
+    },
+    {
+      "row": 6705,
+      "intent": "check_refund_policy",
+      "instruction": "wanna see inwhich cases can i ask to be refunded i need help"
+    },
+    {
+      "row": 26445,
+      "intent": "track_refund",
+      "instruction": "help me to check if there is anything new on the restitution"
+    },
+    {
+      "row": 26669,
+      "intent": "track_refund",
+      "instruction": "I want to know if there are any updates on my compensation"
+    },
+    {
+      "row": 6851,
+      "intent": "check_refund_policy",
+      "instruction": "want help to see in what situations can i ask to be refunded"
+    },
+    {
+      "row": 26497,
+      "intent": "track_refund",
+      "instruction": "I would like to see the status of the rebate"
+    },
+    {
+      "row": 9655,
+      "intent": "contact_human_agent",
+      "instruction": "is it possible to talk to a damn assistant?"
+    },
+    {
+      "row": 18394,
+      "intent": "payment_issue",
+      "instruction": "help to notify of payment issues"
+    },
+    {
+      "row": 26362,
+      "intent": "track_refund",
+      "instruction": "what do I have to do to check the status of my rebate?"
+    },
+    {
+      "row": 6876,
+      "intent": "check_refund_policy",
+      "instruction": "help to see in which cases can i request my money back"
+    },
+    {
+      "row": 9599,
+      "intent": "contact_human_agent",
+      "instruction": "I would like to speak with an assistant, how do I do it?"
+    },
+    {
+      "row": 6156,
+      "intent": "check_refund_policy",
+      "instruction": "I don't know how I can check your refund policy"
+    },
+    {
+      "row": 6161,
+      "intent": "check_refund_policy",
+      "instruction": "I want to see your money back guarantee, can you help me?"
+    },
+    {
+      "row": 6329,
+      "intent": "check_refund_policy",
+      "instruction": "can I see in which cases can I ask to be reimbursed?"
+    },
+    {
+      "row": 18878,
+      "intent": "payment_issue",
+      "instruction": "hgow can I inform of issues with payments?"
+    },
+    {
+      "row": 9559,
+      "intent": "contact_human_agent",
+      "instruction": "what do I have to do to talk to somebody?"
+    },
+    {
+      "row": 18223,
+      "intent": "payment_issue",
+      "instruction": "i dont know how to inform of paymentissues"
+    },
+    {
+      "row": 6467,
+      "intent": "check_refund_policy",
+      "instruction": "can i see in what situations can i ask for reimbursements"
+    },
+    {
+      "row": 6482,
+      "intent": "check_refund_policy",
+      "instruction": "I have got to see your refund policy, I need assistance"
+    },
+    {
+      "row": 26693,
+      "intent": "track_refund",
+      "instruction": "see if there are any news on the compensation"
+    },
+    {
+      "row": 17912,
+      "intent": "payment_issue",
+      "instruction": "I want help notifying of a payment problem"
+    },
+    {
+      "row": 9479,
+      "intent": "contact_human_agent",
+      "instruction": "i dont know what to do to chat with an agent"
+    },
+    {
+      "row": 18288,
+      "intent": "payment_issue",
+      "instruction": "can you help me to solve issues with online payment?"
+    },
+    {
+      "row": 26853,
+      "intent": "track_refund",
+      "instruction": "assistance to see if there are any news on the reimbursement"
+    },
+    {
+      "row": 18276,
+      "intent": "payment_issue",
+      "instruction": "i do not know what to do to report an issue withpayment"
+    },
+    {
+      "row": 6767,
+      "intent": "check_refund_policy",
+      "instruction": "could I check in what situations can I ask for a refund?"
+    },
+    {
+      "row": 6436,
+      "intent": "check_refund_policy",
+      "instruction": "want help checking ur reimbursement policy"
+    },
+    {
+      "row": 18494,
+      "intent": "payment_issue",
+      "instruction": "i do not know how to report a trouble with online payments"
+    },
+    {
+      "row": 9315,
+      "intent": "contact_human_agent",
+      "instruction": "how to contact soembody?"
+    },
+    {
+      "row": 18413,
+      "intent": "payment_issue",
+      "instruction": "I want ehlp to solve troubles with online payment"
+    },
+    {
+      "row": 9269,
+      "intent": "contact_human_agent",
+      "instruction": "assistance to speak to someone"
+    },
+    {
+      "row": 26147,
+      "intent": "track_refund",
+      "instruction": "I'm trying to see the rebate current status"
+    },
+    {
+      "row": 6425,
+      "intent": "check_refund_policy",
+      "instruction": "help to check in which cases can I ask for reimbursements"
+    },
+    {
+      "row": 6565,
+      "intent": "check_refund_policy",
+      "instruction": "want help seeing in what cases can i request a reimbursement"
+    },
+    {
+      "row": 18560,
+      "intent": "payment_issue",
+      "instruction": "I want to report payment errors"
+    },
+    {
+      "row": 18718,
+      "intent": "payment_issue",
+      "instruction": "need to reoprt problems with online payment"
+    },
+    {
+      "row": 6766,
+      "intent": "check_refund_policy",
+      "instruction": "I have got to see how long refunds take, will you help me?"
+    },
+    {
+      "row": 6357,
+      "intent": "check_refund_policy",
+      "instruction": "I need to see in which cases can I request refunds, help me"
+    },
+    {
+      "row": 9754,
+      "intent": "contact_human_agent",
+      "instruction": "i dont know what i need to do to speak to a person"
+    },
+    {
+      "row": 6755,
+      "intent": "check_refund_policy",
+      "instruction": "help checking in what cases can i ask to be reimbursed"
+    },
+    {
+      "row": 6684,
+      "intent": "check_refund_policy",
+      "instruction": "help checking in which situations can i ask to be refunded"
+    },
+    {
+      "row": 6212,
+      "intent": "check_refund_policy",
+      "instruction": "in what cases can I ask to be reimbursed?"
+    },
+    {
+      "row": 9543,
+      "intent": "contact_human_agent",
+      "instruction": "i do not know what i have to do to contac a live agent"
+    },
+    {
+      "row": 9728,
+      "intent": "contact_human_agent",
+      "instruction": "want assistance contacting an agent"
+    },
+    {
+      "row": 6304,
+      "intent": "check_refund_policy",
+      "instruction": "help me see in what cases can I request a refund"
+    },
+    {
+      "row": 9675,
+      "intent": "contact_human_agent",
+      "instruction": "could you help me speaking to a live agent?"
+    },
+    {
+      "row": 9473,
+      "intent": "contact_human_agent",
+      "instruction": "I want asisstance to speak with a person"
+    },
+    {
+      "row": 18454,
+      "intent": "payment_issue",
+      "instruction": "I need help to notify of troubles with payment"
+    },
+    {
+      "row": 18624,
+      "intent": "payment_issue",
+      "instruction": "I want assistance reporting a prbolem with payment"
+    },
+    {
+      "row": 18835,
+      "intent": "payment_issue",
+      "instruction": "need to inform of issues with payment"
+    },
+    {
+      "row": 6683,
+      "intent": "check_refund_policy",
+      "instruction": "I have got to check in which cases can I ask for refunds"
+    },
+    {
+      "row": 6424,
+      "intent": "check_refund_policy",
+      "instruction": "I have got to see how long refunds take, I need help"
+    },
+    {
+      "row": 9597,
+      "intent": "contact_human_agent",
+      "instruction": "I want help speaking with a human agent"
+    },
+    {
+      "row": 18040,
+      "intent": "payment_issue",
+      "instruction": "I want to report errors with payment, can I get some help?"
+    },
+    {
+      "row": 6306,
+      "intent": "check_refund_policy",
+      "instruction": "are charges of services refundable"
+    },
+    {
+      "row": 18858,
+      "intent": "payment_issue",
+      "instruction": "I need assistance to notify of an error with online payments"
+    },
+    {
+      "row": 18471,
+      "intent": "payment_issue",
+      "instruction": "I need assistance to inform of issues with payments"
+    },
+    {
+      "row": 26440,
+      "intent": "track_refund",
+      "instruction": "need to know if there are any updates on the ocmpensation"
+    },
+    {
+      "row": 6464,
+      "intent": "check_refund_policy",
+      "instruction": "I have to see in which cases can I request my money back"
+    },
+    {
+      "row": 26677,
+      "intent": "track_refund",
+      "instruction": "I try to know if there are any updates on my restitution"
+    },
+    {
+      "row": 9670,
+      "intent": "contact_human_agent",
+      "instruction": "i do not understand anything ya say direct tome someone"
+    },
+    {
+      "row": 6762,
+      "intent": "check_refund_policy",
+      "instruction": "I would like to see your damn refund policy, I need help"
+    },
+    {
+      "row": 6744,
+      "intent": "check_refund_policy",
+      "instruction": "I have to check in what cases can I ask for refunds"
+    },
+    {
+      "row": 9250,
+      "intent": "contact_human_agent",
+      "instruction": "talk to agent"
+    },
+    {
+      "row": 1806,
+      "intent": "change_order",
+      "instruction": "i canot correct the order i made"
+    },
+    {
+      "row": 9910,
+      "intent": "contact_human_agent",
+      "instruction": "contact someone"
+    },
+    {
+      "row": 9598,
+      "intent": "contact_human_agent",
+      "instruction": "help to chat with a damn operator"
+    },
+    {
+      "row": 26855,
+      "intent": "track_refund",
+      "instruction": "help to check the compensation current status"
+    },
+    {
+      "row": 9351,
+      "intent": "contact_human_agent",
+      "instruction": "assistance speaking with someone"
+    },
+    {
+      "row": 26105,
+      "intent": "track_refund",
+      "instruction": "I am trying to see the current status of the compensation"
+    },
+    {
+      "row": 6421,
+      "intent": "check_refund_policy",
+      "instruction": "I don't know how I can see your refund policy"
+    },
+    {
+      "row": 1755,
+      "intent": "change_order",
+      "instruction": "hep changing some products of an order"
+    },
+    {
+      "row": 18613,
+      "intent": "payment_issue",
+      "instruction": "want help reporting issues with online payments"
+    },
+    {
+      "row": 6595,
+      "intent": "check_refund_policy",
+      "instruction": "assistance seeing in what situations can I request a refund"
+    },
+    {
+      "row": 9171,
+      "intent": "contact_human_agent",
+      "instruction": "need help to speqk with an operator"
+    },
+    {
+      "row": 9557,
+      "intent": "contact_human_agent",
+      "instruction": "can I talk with someone?"
+    },
+    {
+      "row": 9798,
+      "intent": "contact_human_agent",
+      "instruction": "I want help to talk to somebody"
+    },
+    {
+      "row": 6218,
+      "intent": "check_refund_policy",
+      "instruction": "I need help to see in which cases can I request refunds"
+    },
+    {
+      "row": 9214,
+      "intent": "contact_human_agent",
+      "instruction": "I do not know what I have to do to speak with an operator"
+    },
+    {
+      "row": 9776,
+      "intent": "contact_human_agent",
+      "instruction": "i dont know what to do to chat with a human agent"
+    },
+    {
+      "row": 26427,
+      "intent": "track_refund",
+      "instruction": "I have to check the restitution status, how can I do it?"
+    },
+    {
+      "row": 6838,
+      "intent": "check_refund_policy",
+      "instruction": "i have to see ur reimbursement policy i need assistance"
+    },
+    {
+      "row": 18722,
+      "intent": "payment_issue",
+      "instruction": "how do I report a problem with payments?"
+    },
+    {
+      "row": 18105,
+      "intent": "payment_issue",
+      "instruction": "how to notify of issues with payment?"
+    },
+    {
+      "row": 6542,
+      "intent": "check_refund_policy",
+      "instruction": "show me in which situations can i request refunds"
+    },
+    {
+      "row": 18301,
+      "intent": "payment_issue",
+      "instruction": "I try to notify of an error with online payment"
+    },
+    {
+      "row": 9593,
+      "intent": "contact_human_agent",
+      "instruction": "help to talk with a person"
+    },
+    {
+      "row": 26188,
+      "intent": "track_refund",
+      "instruction": "I try to see if there are any news on the reimbursement"
+    },
+    {
+      "row": 9524,
+      "intent": "contact_human_agent",
+      "instruction": "i want help speaking to somebody"
+    },
+    {
+      "row": 6182,
+      "intent": "check_refund_policy",
+      "instruction": "help me checking in which situations can I ask for refunds"
+    },
+    {
+      "row": 26674,
+      "intent": "track_refund",
+      "instruction": "can you help me check the goddamn status of the rebate?"
+    },
+    {
+      "row": 18427,
+      "intent": "payment_issue",
+      "instruction": "help to notify of errors with online payments"
+    },
+    {
+      "row": 6524,
+      "intent": "check_refund_policy",
+      "instruction": "I have to see in which cases can I request a reimbursement"
+    },
+    {
+      "row": 26773,
+      "intent": "track_refund",
+      "instruction": "help to see if there is anything wrong with my restitution"
+    },
+    {
+      "row": 9887,
+      "intent": "contact_human_agent",
+      "instruction": "I wanty to contact an operator"
+    },
+    {
+      "row": 18346,
+      "intent": "payment_issue",
+      "instruction": "my credit card was declined, I have to report payment errors"
+    },
+    {
+      "row": 6707,
+      "intent": "check_refund_policy",
+      "instruction": "assistance checking in what cases can I ask for a refund"
+    },
+    {
+      "row": 9842,
+      "intent": "contact_human_agent",
+      "instruction": "could you help me talking to an assistant?"
+    },
+    {
+      "row": 6738,
+      "intent": "check_refund_policy",
+      "instruction": "I need to see in what cases can I request to be refunded"
+    },
+    {
+      "row": 26866,
+      "intent": "track_refund",
+      "instruction": "check the current status of my compensation"
+    },
+    {
+      "row": 18493,
+      "intent": "payment_issue",
+      "instruction": "need to report troubles with online payment"
+    },
+    {
+      "row": 18337,
+      "intent": "payment_issue",
+      "instruction": "how to notify of problems with payment?"
+    },
+    {
+      "row": 9225,
+      "intent": "contact_human_agent",
+      "instruction": "I would like to talk to a operator"
+    },
+    {
+      "row": 9490,
+      "intent": "contact_human_agent",
+      "instruction": "I want assistance to contact an operator"
+    },
+    {
+      "row": 18403,
+      "intent": "payment_issue",
+      "instruction": "help informing of an error with online payments"
+    },
+    {
+      "row": 6679,
+      "intent": "check_refund_policy",
+      "instruction": "wanna check in which cases can i ask for refunds"
+    },
+    {
+      "row": 9361,
+      "intent": "contact_human_agent",
+      "instruction": "need help to speak with somebody"
+    },
+    {
+      "row": 9194,
+      "intent": "contact_human_agent",
+      "instruction": "can I talk with an assistant?"
+    },
+    {
+      "row": 9468,
+      "intent": "contact_human_agent",
+      "instruction": "i dont know what to do to talk to an assistant"
+    },
+    {
+      "row": 9686,
+      "intent": "contact_human_agent",
+      "instruction": "I'd like to talk to an operatro"
+    },
+    {
+      "row": 18457,
+      "intent": "payment_issue",
+      "instruction": "is it possible to notify of troubles with online payment ?"
+    },
+    {
+      "row": 18396,
+      "intent": "payment_issue",
+      "instruction": "I can't pay, is it possible to report troubles with payment?"
+    },
+    {
+      "row": 17941,
+      "intent": "payment_issue",
+      "instruction": "where can I notify of problems with payent?"
+    },
+    {
+      "row": 17982,
+      "intent": "payment_issue",
+      "instruction": "need help to notify of an issue with payments"
+    },
+    {
+      "row": 26533,
+      "intent": "track_refund",
+      "instruction": "assistance seeing if there is anything new on the rebate"
+    },
+    {
+      "row": 26724,
+      "intent": "track_refund",
+      "instruction": "check if there is anything wrong with my damn restitution"
+    },
+    {
+      "row": 9677,
+      "intent": "contact_human_agent",
+      "instruction": "i do not know what to do to speak with a human agent"
+    },
+    {
+      "row": 18851,
+      "intent": "payment_issue",
+      "instruction": "help notifying of problems with payment"
+    },
+    {
+      "row": 9224,
+      "intent": "contact_human_agent",
+      "instruction": "can i talk with an agent"
+    },
+    {
+      "row": 26591,
+      "intent": "track_refund",
+      "instruction": "I don't know how to track my reimbursement"
+    },
+    {
+      "row": 26179,
+      "intent": "track_refund",
+      "instruction": "I am trying to see the current status of the rebate"
+    },
+    {
+      "row": 1787,
+      "intent": "change_order",
+      "instruction": "order change"
+    },
+    {
+      "row": 26757,
+      "intent": "track_refund",
+      "instruction": "assistance seeing the refund current status"
+    },
+    {
+      "row": 26710,
+      "intent": "track_refund",
+      "instruction": "check the current status of my rebate"
+    },
+    {
+      "row": 26319,
+      "intent": "track_refund",
+      "instruction": "assistance checking the restitution current status"
+    },
+    {
+      "row": 26585,
+      "intent": "track_refund",
+      "instruction": "assistance to see if there are any news on the compensation"
+    },
+    {
+      "row": 26190,
+      "intent": "track_refund",
+      "instruction": "I need help to know if there is anything new on my rebate"
+    },
+    {
+      "row": 26316,
+      "intent": "track_refund",
+      "instruction": "how to see the reimbursement current status"
+    },
+    {
+      "row": 26678,
+      "intent": "track_refund",
+      "instruction": "know if there is anything new on my rebate"
+    },
+    {
+      "row": 26490,
+      "intent": "track_refund",
+      "instruction": "I want to see if there are any news on my rebate"
+    },
+    {
+      "row": 26356,
+      "intent": "track_refund",
+      "instruction": "help me check the status of my reimbursement"
+    },
+    {
+      "row": 26074,
+      "intent": "track_refund",
+      "instruction": "I have got to see the refund current status, I need help"
+    },
+    {
+      "row": 1443,
+      "intent": "change_order",
+      "instruction": "could you help me to delete something?"
+    },
+    {
+      "row": 26117,
+      "intent": "track_refund",
+      "instruction": "I need assistance seeing the compensation current status"
+    },
+    {
+      "row": 26705,
+      "intent": "track_refund",
+      "instruction": "can you help me check the compensation current status?"
+    },
+    {
+      "row": 26146,
+      "intent": "track_refund",
+      "instruction": "help me checking the goddamn reimbursement current status"
+    },
+    {
+      "row": 26758,
+      "intent": "track_refund",
+      "instruction": "can you help me to see if there are any news on my refund?"
+    },
+    {
+      "row": 26788,
+      "intent": "track_refund",
+      "instruction": "I want to check the goddamn rebate status, how to do it?"
+    },
+    {
+      "row": 26404,
+      "intent": "track_refund",
+      "instruction": "I have got to check if there are any news on the restitution"
+    },
+    {
+      "row": 1839,
+      "intent": "change_order",
+      "instruction": "help with deleting some items from my last order"
+    },
+    {
+      "row": 16574,
+      "intent": "get_refund",
+      "instruction": "refund {{Currency Symbol}}{{Refund Amount}}"
+    },
+    {
+      "row": 1765,
+      "intent": "change_order",
+      "instruction": "change order"
+    },
+    {
+      "row": 1687,
+      "intent": "change_order",
+      "instruction": "remove item from order"
+    },
+    {
+      "row": 1511,
+      "intent": "change_order",
+      "instruction": "add something to order"
+    },
+    {
+      "row": 16781,
+      "intent": "get_refund",
+      "instruction": "reimburse {{Currency Symbol}}{{Refund Amount}}"
+    },
+    {
+      "row": 1676,
+      "intent": "change_order",
+      "instruction": "need help with switching some articles of an order"
+    },
+    {
+      "row": 1239,
+      "intent": "change_order",
+      "instruction": "i nmeed assistance removing some products"
+    },
+    {
+      "row": 1090,
+      "intent": "change_order",
+      "instruction": "add item to order"
+    },
+    {
+      "row": 1270,
+      "intent": "change_order",
+      "instruction": "I want to add a product to my order, could I get some help?"
+    }
+  ],
+  "counts": {
+    "contact_human_agent": 40,
+    "check_refund_policy": 40,
+    "track_refund": 40,
+    "payment_issue": 40,
+    "change_order": 12,
+    "get_refund": 2
+  },
+  "candidates": 5987,
+  "skipped": {
+    "format": 1384,
+    "prior_row": 1941,
+    "overlap": 63,
+    "quota": 2425
+  }
+}

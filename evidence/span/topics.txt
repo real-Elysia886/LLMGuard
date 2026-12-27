@@ -1,0 +1,49 @@
+# 业务|service|本人描述|complaint|附带操作|additional instruction|其他人|other person|名词|noun
+海盐研磨|sea salt milling|最细一档还全是大颗粒|The finest batch was still very coarse|调成粗档|switch to coarse|盐场领班|saltworks foreman|结晶池|crystal pond
+攀岩点位图|climbing hold map|最上面几个点全画反了|The top holds were drawn backwards|标出起点|mark the start|岩馆馆长|climbing gym director|登顶线|summit line
+手风琴风箱补漏|accordion bellows patch|每拉一下都能听见漏气声|I hear a hiss with every pull|试一下高音|test the high notes|琴房值班员|practice room attendant|低音扣|bass button
+土壤分层取样|soil profile sampling|深层的袋子全是空的|The deep sample bags were empty|补取表土|sample the surface|田间观察员|field observer|黏土层|clay layer
+航模喷漆|model aircraft spraying|尾翼上的漆一碰就掉|The paint came off the tail at a touch|换成亮漆|use gloss paint|飞行教员|flight instructor|升降舵|elevator hinge
+餐巾绣标|napkin monogramming|绣出来的首字母错了|The initials came out wrong|改成草体|use cursive|宴会总管|banquet captain|亚麻底|linen base
+气象站迁移|weather station relocation|移完以后一直没有读数|There have been no readings since the move|重连主机|reconnect the console|测风员|wind observer|百叶箱|instrument shelter
+木偶牵线装配|marionette rigging|抬左手的时候右脚也跟着动|The right foot moves with the left hand|拉紧头线|tighten the head string|操偶师|puppet stage operator|十字板|control bar
+海报分色|poster separation|浅蓝色那版完全是白的|The cyan plate is completely blank|再印一份|run another copy|印前技师|prepress technician|套准线|register mark
+茶壶配盖|teapot lid matching|一倒水盖就掉下来|The lid falls off whenever I pour|配个红盖|fit a red lid|茶席主持|tea ceremony host|紫砂料|purple clay
+谷物去壳|grain hulling|袋底还有很多硬壳|There were hard husks at the bottom|过一遍筛|sift the batch|磨坊学徒|grain mill trainee|碎米袋|grain sack
+轮椅坡道勘测|ramp slope survey|交来的图根本没有坡度|The drawing has no gradient on it|标出宽度|label the width|场地勘测员|site surveyor|平台净宽|landing width
+庭院滴灌调试|garden drip setup|最远那排一点水都没有|The last row never got any water|打开支路|open the branch valve|灌溉工长|irrigation supervisor|支管阀|lateral valve
+装饰绳编结|decorative cord braiding|结尾的地方已经全散开了|The ends have all come loose|编个双结|tie a double knot|编绳助教|braiding tutor|中国结|decorative knot
+玻璃珠退火|glass bead annealing|有一半从正中间裂开了|Half the beads cracked down the middle|测一下炉温|measure the kiln heat|灯工师傅|lampworker|坩埚架|crucible stand
+高山摄影向导|alpine photo guiding|到了山顶已经错过日出了|I missed sunrise at the summit|订好下山车|book a ride down|山屋管理员|hut warden|清晨云海|dawn mist
+水彩纸裱板|watercolour paper mounting|纸张还没干边缘就翘了|The edges lifted before the paper dried|修窄白边|trim the margins|绘画课代表|studio class rep|胶带痕|tape marks
+击剑服改腰|fencing uniform alteration|腰围还是大了整整一圈|The waist is still much too wide|收紧裤脚|take in the cuffs|佩剑教练|sabre coach|护胸片|chest plate
+野外录音整理|field audio indexing|每个文件都少了开头|Every clip is missing the beginning|合并声道|merge the channels|采音助理|sound recordist|环境底噪|room tone
+自行车坐垫翻皮|bike saddle recovering|刚骑一回表面就裂了|The cover split on the first ride|缝上边条|stitch the trim|骑游领骑|ride leader|鞍座弓|saddle rails
+针织样片定型|knit swatch blocking|样片晾干后还是卷边|The sample curled up again when dry|拉宽一点|stretch it wider|针织指导|knitting tutor|针脚数|stitch count
+雪景模型制作|miniature snowscape|屋顶白色的部分都变黄了|The white roofs have turned yellow|加一棵树|add a tree|布景主管|scenery manager|粉雪层|snow powder
+风铃调音|wind chime tuning|最长那根完全不响|The longest tube makes no sound|挂高一点|hang it higher|音律教师|tuning teacher|黄铜管|brass tubing
+邮戳图样复原|postmark restoration|日期那一块还是糊的|The date is still a blur|放大日期|enlarge the date|集邮社长|stamp club president|首日封|first day cover
+雨水桶接管|rain barrel plumbing|接头一到下雨就漏水|The joint leaks every time it rains|接上软管|attach the hose|屋面工长|roofing foreman|溢流管|overflow pipe
+铅笔硬度分拣|pencil grade sorting|每盒都混着不同硬度|Every box has mixed grades|分开装箱|pack them separately|美术仓管|art storekeeper|石墨芯|graphite core
+拉坯轮检修|pottery wheel servicing|转快一点就一直抖|The wheel wobbles at speed|固定底座|secure the base|拉坯师傅|wheel throwing instructor|转盘轴|spindle shaft
+洞箫校音|bamboo flute voicing|低音还是吹不出来|The low notes still won't sound|扩大尾孔|widen the end hole|箫社领队|flute ensemble leader|竹节纹|bamboo grain
+照片拼接全景|panorama stitching|中间那个人出现了两次|The person in the centre appears twice|导出原图|export the original|旅拍摄影师|travel photographer|拼接缝|stitch line
+露营地铺砂|campsite sand spreading|最里面一块根本没铺|The back corner was left bare|平整入口|level the entrance|营位经理|campsite manager|帐篷区|tent area
+定制沙发套|fitted sofa cover|套好后拉链根本拉不上|The zip won't close over the cushions|换个拉链|replace the zip|软装顾问|furnishing adviser|靠背套|back cover
+苗圃标签刻印|nursery label engraving|品种名少了最后一个字|The last letter of the variety is missing|另刻一组|engrave a spare set|育苗负责人|nursery supervisor|移栽盘|seedling tray
+冰壶刷头翻新|curling brush renewal|刷头用了一局就脱落了|The pad fell off after one game|换成黄垫|fit a yellow pad|冰壶领队|curling skip|刷柄套|brush sleeve
+灯光走位编排|stage cue design|灯每次都跟不上演员|The lights keep missing the performers|提前亮灯|bring the lights up early|舞台监督员|stage supervisor|侧光灯|side light
+古钟走时检测|clock accuracy test|每天还是会慢好几分钟|It still loses several minutes a day|上紧发条|wind the spring|钟楼看守|clock tower keeper|摆锤轴|pendulum pivot
+拼布被绗缝|patchwork quilting|里面的棉全挤到边角了|All the filling ended up in the corners|加道缝线|sew another row|拼布社主理人|quilt guild leader|填充棉|cotton batting
+花车装饰布置|parade float dressing|还没出发花就掉了一地|The flowers fell off before the parade|移走花架|remove the flower stand|巡游领队|parade marshal|纸花墙|paper flower wall
+车窗密封条更换|window seal fitting|关紧窗户仍然能听到风声|I still hear wind with the window shut|贴上胶条|stick on a strip|车间调度员|workshop dispatcher|导水槽|drain channel
+陶瓷刀磨刃|ceramic blade honing|刀口有好几个缺口|The edge came back chipped|套上刀鞘|put on the sheath|后厨领班|kitchen shift leader|刀背纹|spine pattern
+温室卷帘维护|greenhouse blind service|卷到一半总是卡住|It always jams halfway up|调低帘子|lower the shade|温室种植员|greenhouse grower|限位器|limit switch
+导览字幕校时|tour caption synchronisation|字幕比声音慢了好多|The captions are well behind the audio|切到字幕版|switch to captions|馆藏解说员|collection interpreter|时间轴|time scale
+竹篱笆编造|woven bamboo fencing|底下的缝隙太宽了|The gaps at the bottom are too wide|补一根竹条|insert another slat|园艺设计师|garden designer|竹篾条|bamboo strip
+压花滚筒翻刻|embossing roller recut|花纹在接头处对不上|The pattern doesn't line up at the join|调慢转速|slow the roller|制版员|plate maker|压纹深度|relief depth
+单车道里程标记|cycleway distance marking|后半段完全没有标识|The second half has no signs|加个箭头|paint an arrow|路线规划师|route planner|转弯标|turn marker
+木窗配重维修|sash weight repair|窗扇松手就自己往下掉|The sash drops as soon as I let go|装上插销|install a latch|木工班长|joinery lead|铸铁锤|iron weight
+皮靴筒围撑大|boot shaft stretching|小腿那块还是紧得疼|The calf is still painfully tight|换双鞋带|swap the laces|马场骑师|stable rider|靴筒围|boot girth
+水族缸造流布置|aquarium current setup|角落里的水根本不动|The water in the corner never moves|开大水泵|turn up the pump|水景设计师|aquascape designer|出水口|outlet nozzle
+木盒内衬裁切|wooden case liner cutting|四个角都短了一截|All four corners were cut too short|垫层绒布|line it with velvet|装盒工人|packing operator|绒布垫|felt insert
