@@ -13,8 +13,10 @@ from pathlib import Path
 from llmguard.utterance import bag
 from scripts.qwen_base import sha
 from scripts.refund_alignment import before
+from scripts.refund_alignment_data import normalize
 from scripts.refund_eval import read
 from scripts.refund_gguf import check_memory, limit_threads
+from scripts.refund_grounding_omissions import MORE
 from scripts.refund_grounding_rules import inspect_scope, tag
 from scripts.refund_grounding_source import CLASSES, FOLDER, VECTORS, vectors
 from scripts.refund_intent_data import digest
@@ -173,11 +175,24 @@ def pick(board):
     return min(MODES, key=loss)
 
 
+def combined():
+    data = vectors()
+    add = vectors(MORE, extra=True)
+    seen = set()
+    for k, part in data.items():
+        part.extend(add[k])
+        for r, _item, _ in part:
+            sig = normalize(before(r.text))
+            require(sig not in seen, "repeated lead " + r.key)
+            seen.add(sig)
+    return data
+
+
 def fit():
     limit_threads()
     import numpy as np
 
-    data = vectors()
+    data = combined()
     train = data["train"]
     x = np.zeros((len(train), DIM + 1024), dtype=np.float64)
     y = np.zeros((len(train), len(CLASSES)), dtype=np.float64)
@@ -228,6 +243,7 @@ def fit():
         schema=SCHEMA,
         numpy=np.__version__,
         vectors=sha(VECTORS),
+        omitted=sha(MORE),
         sizes={k: len(v) for k, v in data.items()},
         heads=heads,
         board=board,
@@ -249,9 +265,11 @@ def load_heads(obj):
 def verify(path=MODEL):
     doc = read(path)
     load_heads(doc)
-    data = vectors()
+    data = combined()
     require(
-        doc["vectors"] == sha(VECTORS) and doc["sizes"] == {k: len(v) for k, v in data.items()},
+        doc["vectors"] == sha(VECTORS)
+        and doc["omitted"] == sha(MORE)
+        and doc["sizes"] == {k: len(v) for k, v in data.items()},
         "training data",
     )
     actual = {k: calibrate(k, doc["heads"][k], data["dev"]) for k in MODES}

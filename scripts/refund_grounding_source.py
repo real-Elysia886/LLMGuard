@@ -12,6 +12,7 @@ from pathlib import Path
 from scripts.qwen_base import sha
 from scripts.refund_alignment import before
 from scripts.refund_alignment_data import normalize
+from scripts.refund_grounding_omissions import FAULTS, MORE, omitted
 from scripts.refund_intent_data import digest
 from scripts.refund_q8 import arguments
 from scripts.refund_resolver_source import TOPICS
@@ -249,7 +250,7 @@ def inventory():
                 yield split, i, lang, *line.split("|")[j::2]
 
 
-def samples():
+def samples(extra=False):
     groups = {"train": [], "dev": []}
     items = {}
     seen = set()
@@ -267,12 +268,12 @@ def samples():
                 else f". Please refund me {price} yuan on {oid}."
             )
         )
-        block = phrases(i, t, s, p, d, zh, split == "train")
+        block = (omitted if extra else phrases)(i, t, s, p, d, zh, split == "train")
         require(tuple(block) == CLASSES, "missing classes")
         for kind, part in block.items():
             for j, lead in enumerate(part):
                 r = Case(
-                    f"{oid}-{kind}-{j}",
+                    ("O" if extra else "") + f"{oid}-{kind}-{j}",
                     oid[:2] + oid[3:],
                     lang,
                     lead + tail,
@@ -296,11 +297,13 @@ def samples():
         items=digest(items),
         sets={k: digest([vars(r) for r in part]) for k, part in groups.items()},
     )
+    if extra:
+        meta["omitted"] = sha(FAULTS)
     return groups, items, meta
 
 
 def collect(a):
-    sets, _, meta = samples()
+    sets, _, meta = samples(a.omitted)
     require(not a.path.exists(), "new archive required")
     stamp = digest(meta)
     a.path.parent.mkdir(exist_ok=True, parents=True)
@@ -331,9 +334,9 @@ def collect(a):
     compress(a.path, dict(source=meta, records=records, runs=runs, interruptions=interruptions))
 
 
-def vectors(path=VECTORS):
+def vectors(path=VECTORS, *, extra=False):
     data = unpack(path)
-    sets, items, meta = samples()
+    sets, items, meta = samples(extra)
     records = data["records"]
     require(
         data["source"] == meta
@@ -367,11 +370,19 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     arguments(p)
     p.add_argument("--collect", action="store_true")
-    p.add_argument("--path", type=Path, default=VECTORS)
-    p.add_argument("--journal", type=Path, default=Path("reports/grounding-vectors.jsonl"))
+    p.add_argument("--path", type=Path)
+    p.add_argument("--omitted", action="store_true")
+    p.add_argument("--journal", type=Path)
     a = p.parse_args()
+    a.path = a.path or (MORE if a.omitted else VECTORS)
+    a.journal = a.journal or Path("reports") / (
+        a.path.name + ".jsonl" if a.omitted else "grounding-vectors.jsonl"
+    )
     if a.collect:
         collect(a)
     print(
-        {k: Counter((r.lang, r.kind) for r, item, v in part) for k, part in vectors(a.path).items()}
+        {
+            k: Counter((r.lang, r.kind) for r, item, v in part)
+            for k, part in vectors(a.path, extra=a.omitted).items()
+        }
     )
