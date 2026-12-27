@@ -1,0 +1,13 @@
+# 故障|fault|否认|denial|修复|resolved|附带动作|other action|属性|property
+稍微一压就裂了|cracks under light pressure|没有裂过|has never cracked|裂痕已经补平了|cracked once then got patched|添个挂钩|throw in a hook|上面有个小圆圈|has a ring on top
+一直忽明忽暗的|flickers badly in the wind|一点也不暗|is not dim at all|亮度已经调好了|is bright enough now|火力再大点|boost the heat|看起来是橙色的|looks orange to me
+边上起了好多泡|has bubbles all along the edge|压根没起泡|never had any bubbles|气泡都消了|has cleared up by itself|沿着边缘封一下|seal the edges|贴着白色的纸|is covered in white paper
+才捏了几下就裂开了|splits after a few squeezes|没有裂开的地方|has not split anywhere|裂开的部分接回去了|was joined back together|多配些颜料|throw in some paint|摸起来是凉的|feels cool to the touch
+滑起来就响个不停|rattle every time I skate|一次都没有响过|have never rattled|已经调到不响了|are quiet again|往里收一点|bring them closer in|全是黑色的|are all black
+才拉了一下就断了|snapped at the slightest pull|明明没有断|is not snapped|断的部分缝回去了|has been stitched back together|针脚再密些|double the stitches|是在背后缝的|is sewn at the back
+一碰就掉渣|sheds bits when touched|一丁点渣都没掉|did not shed a thing|松掉后已经塞紧了|is tight again|瓶子也收走|collect the bottle too|下边还有个标记|has a mark underneath
+整个向左歪了|leans badly to the left|从来不歪|has never leaned|歪掉后已扶正|is upright again|两边绑紧|tie both ends|是靠左装的|is mounted on the left
+中间印糊了|is smudged in the middle|根本就没有糊掉|has not been smudged|模糊的地方已经清楚了|is clear once again|票也作废吧|void the pass too|一共有好几行|has several rows
+跟实际差太远了|is wildly inaccurate|没出过偏差|has never been wrong|偏差已经校正|is accurate again|上限再高些|raise the limit|是用红字显示的|is shown in red
+贴上马上就脱落了|peels off straight away|从没脱落|has never peeled off|脱落后重新贴牢了|is holding again|多附一张|toss in a spare sheet|上边是透明的|is clear on top
+用一回就烧坏了|burned out on first use|完全没烧坏|did not burn out|故障已经排除了|is running smoothly again|功率升一级|increase the power|藏在底下|is hidden underneath
