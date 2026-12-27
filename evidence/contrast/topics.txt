@@ -1,0 +1,49 @@
+# 业务|title|故障|fault|第三人|role|同域额外请求|second request|游离名词|unrelated noun
+灯塔夜访|lighthouse night tour|灯屋一到天黑就锁上了|The lantern room was locked at dusk|守塔队长|beacon keeper|安排白天登塔|organize a daylight visit|车速|velocity
+乐谱翻页器租用|score turner hire|踏板按下去总跳过两页|The pedal skips two pages|钢琴伴奏员|accompanist|给我多留个脚踏|hold a spare pedal|生姜|ginger
+双语速记|bilingual shorthand|记录里外语部分全空了|The foreign passages were left blank|会议召集人|convenor|发份录音|forward the audio|红绿灯|traffic light
+跑鞋落地分析|stride evaluation|脚跟的图完全看不清|The heel image is unreadable|跑团领队|running captain|测一次足弓|measure my arch|金星|Venus
+木屐换齿|clog riser fitting|穿上以后走路一高一低|One foot sits higher than the other|鞋楦学徒|last maker|两边都垫高一点|raise both sides|影史|cinema history
+颜料分装|pigment repacking|开盖才看到好几种颜色都混了|Three colours had mixed in the jars|调色工长|colour supervisor|每种再装一管|fill a spare tube of each|菜价|vegetable prices
+海图塑封|nautical chart lamination|经线附近都是气泡|The grid is covered in bubbles|随船领航员|ship navigator|裁掉白边|trim the white border|面包屑|crumbs
+沙盘植景|diorama planting|树木还没摆好就倒了|The trees fell off the base|造景顾问|scenery consultant|保留那套小房子|reserve the tiny houses|时区|time zone
+露营水箱清洗|camping tank flush|底下仍然有很多淤泥|There is mud at the bottom|营地后勤员|camp steward|给我灌满净水|fill it with fresh water|棋谱|chess notation
+货运称重|freight weighing|同一箱上秤每回读数都不一样|The same crate gets a different weight every time|货场理货员|cargo clerk|开一张称重证明|issue a weight certificate|体能|fitness
+云台校准|gimbal calibration|镜头还是往下垂|The lens keeps dropping|跟焦助理|focus puller|帮忙装个底座|mount a base plate|建筑史|architecture
+蚊帐裁制|mosquito net tailoring|挂起来发现下摆离地太远|The hem is far above the floor|裁床领班|cutting supervisor|再缝一条拉链|sew in a zipper|实时新闻|current affairs
+方言采录|dialect recording|录出来全是风声|All I hear is wind|方言采访人|language interviewer|给我翻成普通话|translate into Mandarin|马力|horsepower
+原木切条|timber ripping|每根一头粗一头细|Every strip is tapered|锯木学徒|sawmill apprentice|余料给我留好|keep the offcuts|秋分|equinox
+象棋刻字|chess piece engraving|好多棋子上的字歪了|The lettering came out crooked|棋社会长|chess club president|另刻两个备用|engrave a spare pair|发型|haircut
+播客切章|podcast chaptering|时间轴从半截开始就错位了|The timestamps drift after the midpoint|访谈策划人|interview planner|上传到播客平台|publish the episode|桂花|osmanthus
+风向袋架设|windsock installation|风一吹杆子就倒了|The pole fell in a light breeze|跑道巡检员|runway inspector|定期给我测风|log the wind daily|美术馆|art museum
+天窗贴膜|skylight tinting|膜的边沿全起皱了|The film is wrinkled along the edges|阁楼承租人|loft tenant|楼下窗户也贴上|tint the downstairs windows|花菜|cauliflower
+犬牌定制|dog tag stamping|刻上去的姓写错了|My surname was spelled wrong|犬舍接待员|kennel attendant|给我配条皮绳|include a leather cord|星座|zodiac
+滑轮轴承清洁|pulley degreasing|轴心还在冒黑油|The hub is oozing black grease|吊装班长|rigging foreman|卖我一支润滑油|sell me a tube of oil|国歌|national anthem
+茶具描边|teacup striping|洗过以后细线都掉了|The stripes washed away|瓷器画工|porcelain painter|包成礼盒|wrap them as a gift|高速路|expressway
+灯笼骨架修复|lantern frame restoration|撑开时竹圈全断了|The bamboo hoops snapped on opening|花灯摊主|lantern vendor|帮着糊层红纸|attach a red cover|股指|stock index
+展柜控湿|showcase humidity control|柜门里面挂满了水珠|The doors are wet inside|巡展保管员|travelling curator|同步记录温度|monitor the temperature|餐券|meal voucher
+沙漏补砂|hourglass refilling|细砂挤在中间不往下掉|The grains are jammed in the neck|计时裁判员|race timekeeper|取出一半的沙|remove half the sand|空运|air freight
+木简拓印课|bamboo slip rubbing class|纸一沾水就烂掉了|The paper tore as soon as it got wet|简牍馆研究员|manuscript researcher|售给我一本图册|sell me a guidebook|火星|Mars
+羊皮鼓绷面|drumhead stretching|还没上台鼓面就松了|The skin went slack before the show|打击乐领班|percussion leader|给我挑副鼓槌|pick out a pair of sticks|海拔|altitude
+阳台防鸟网|balcony bird netting|鸟还是从侧边钻进来了|The birds still get in at the side|物业巡楼员|block caretaker|封住空调旁的洞|seal the gap near the vent|点心|pastry
+卷轴装杆|scroll rod mounting|摊开一看两头装反了|The top and bottom were reversed|书画经纪人|art broker|挂绳调短一点|shorten the hanging cord|歌手|vocalist
+骑行路线勘查|cycle route survey|路线里好几座桥都拆了|The listed bridges are gone|自行车俱乐部经理|cycle club manager|标出所有厕所|mark every restroom|棉花糖|candy floss
+屋顶隔热层|roof insulation|下午楼上照样很热|It gets just as hot upstairs|顶层住户|penthouse resident|把排水管也清掉|clear the drains|钟点|clock time
+玻璃刻度蚀刻|glass scale etching|刻线中间空了一大段|A long section of the scale is missing|仪器领用人|equipment custodian|把盖子刻上编号|number the lids|地震|earthquake
+户外电源租赁|portable battery rental|电量掉得特别快|The battery lost its charge in minutes|露营向导|camping guide|延长租期|extend the rental|白菜|cabbage
+方桌改圆|round tabletop conversion|桌边摸起来有好几处突起|The edge has sharp bumps|家具展销员|furniture exhibitor|将桌脚刷白|paint the legs white|口语|spoken language
+公路路书排版|roadbook layout|里程和插图都没对齐|The distances are out of alignment|领航训练员|navigation instructor|寄给我一册样书|post a proof copy|南极洲|Antarctica
+行李膜打包|luggage wrapping|到登机口膜就散了|The wrap unravelled at the gate|地勤协调员|ground coordinator|帮我叫辆行李车|call a baggage cart|网速|bandwidth
+树脂封花|resin flower casting|里面的花瓣全变黑了|Every petal turned black|婚庆督导|wedding supervisor|做个小吊坠|make a pendant|香料|spices
+折扇穿钉|fan riveting|扇骨一展开就卡住|The ribs jam when opened|戏服主管|costume supervisor|配上蓝色扇坠|fit a blue tassel|动画片|cartoon
+琴盒加衬|instrument case lining|盒盖合起来还是会晃|The instrument rattles with the lid shut|乐器托管员|instrument custodian|加个提手|add a handle|网络|network
+自行车编轮|wheel building|骑起来轮子一直往左偏|The wheel pulls to the left|公路车技师|road bike mechanic|给后轮充气|inflate my rear tyre|年表|timeline
+潜水表试压|dive watch pressure test|下水一次表里全是雾|The dial fogged on the first dip|潜店合伙人|dive shop partner|换块表带|replace the strap|交通|traffic
+软木墙铺贴|cork wall fitting|第一晚就掉了好几片|Several tiles fell off overnight|装修监工|renovation foreman|其余的料给我送过来|bring me the remaining material|温度|temperature
+织物防泼水处理|fabric waterproofing|沾一点水就渗透了|Water went straight through the cloth|户外用品代理|outdoor outfitter|染成深绿色|dye it dark green|新闻台|news channel
+陶笛开孔|ocarina drilling|高音全都吹不准|The high notes are out of tune|民乐社指导|folk ensemble director|给我一张指法表|provide a fingering chart|双子座|Gemini
+户外幕布搭建|outdoor screen setup|风把整块布都掀掉了|The screen blew down|放映志愿者|projection volunteer|挂两盏工作灯|hang two work lights|番茄酱|ketchup
+书脊覆金|book spine gilding|封皮一弯金粉就往下落|The gold flakes off when bent|装帧设计师|binding designer|压印一个徽标|emboss a logo|降雨量|rainfall
+桌游插画扫描|board game art scanning|画面右下角都被截掉了|The bottom right corner is cropped out|游戏原画师|concept illustrator|把底色去掉|remove the background|周末|weekend
+茶园夜间照明|tea garden lighting|整条步道只有入口亮了|Only the entrance lights up|茶场值班员|plantation warden|点亮南边那排灯|switch on the south row|菜谱|recipe
+观鸟镜清洁|spotting scope cleaning|目镜正中还有个油印|There is a greasy mark on the eyepiece|鸟类记录员|bird recorder|把镜架固定好|secure the tripod|杂志|magazine
