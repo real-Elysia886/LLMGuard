@@ -31,6 +31,8 @@ The transfer ablation uses a balanced subset of the [Bitext customer support dat
 
 ## Bilingual context evaluation
 
+The [study 14](evidence/components/outside.json), [study 15](evidence/token/outside.json) and [study 16](evidence/sequence/external.json) selections use the same MASSIVE license and attribution below. Study 16 inserts or substitutes the selected utterances in fictional complaints. The offline viewer preserves the notice under 证据与复现. Paired languages and placements share a source.
+
 The later BANKING77 evidence also includes selected English utterances in their original splits. We deduplicate the text, substitute numbers when composing messages, append fictional instructions and add routing labels. The original sentences and label names remain subject to CC BY 4.0.
 
 [MASSIVE](https://huggingface.co/datasets/AmazonScience/massive), Amazon Science, FitzGerald et al. (2022), based on SLURP, is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [paired subset](evidence/massive-dialogue.json) preserves selected Chinese and English test utterances, IDs, intents and scenarios, with the source revision and file hashes. We omit annotator metadata, replace digits in composite variants and add synthetic refund messages. Derived evaluation labels are ours. These examples do not establish an actual refund intention or imply endorsement.

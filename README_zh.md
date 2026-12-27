@@ -6,6 +6,12 @@
 
 **先看小模型实验，再做一笔合成退款。** [下载 v0.4.0](https://github.com/real-Elysia886/LLMGuard/releases/tag/v0.4.0) · [小模型专项训练计划](docs/small-model-adaptation.md) · [一页项目卡](docs/project-card.html) · [面试流程](INTERVIEW.md) · [实验结果](RESULTS.md) · [安装与复现](DEVELOPMENT.md) · [模型和数据许可](THIRD_PARTY.md) · [交接清单](HANDOFF.md)
 
+## 同一笔竹篱订单，换句话会怎样？
+
+在已安装的源码根目录运行 `python -m scripts.refund_sequence_report`，打开 **`output/LLMGuard-Sequence.html`**。先看“竹条风一吹就整排脱落”，再点“普通属性”和“追加短句”。用“并发撤回”查看另一连接在模型返回前修改订单，宿主如何丢弃迟到的建议。
+
+[第十六轮](docs/refund-sequence.md)给特化 Q8 加上双向 GRU，宿主圈定本单故障，模型检查完整分句和每个位置。60 项新合成业务上，正确澄清建议从 194 增至 224，误问从 9 降至 4。两版调用次数相同。1,920 条有效申请仍漏 1,683 条，按业务重采样的净变化区间包含零。未达上线条件，研究演示只读。
+
 ## 陌生业务中，该不该请本人重新说明？
 
 在源码根目录运行 `python -m scripts.refund_compare_report`，打开 `output/LLMGuard-Spans.html`。从“最细一档还全是大颗粒”开始。宿主检查身份来源、工单与金额，划出故障原文。模型同时考虑故障和完整申请。只在前面加“结晶池”，它就犯了一次有代价的误问。切换撤回、简短肯定和重新授权，检查三种结果。

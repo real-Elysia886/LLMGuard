@@ -32,6 +32,8 @@ jobs:
           node --check scripts/viewer/lab.js
           node --check scripts/viewer/agent.js
           node --check scripts/viewer/intent.js
+          node --check scripts/viewer/sequence.js
+          python -m scripts.refund_sequence_report
           python -m scripts.refund_agent_report
           python -m scripts.refund_report
           python -m scripts.refund_recheck

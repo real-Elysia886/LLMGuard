@@ -36,6 +36,16 @@ def test_snapshot_uses_the_delivery_list(tmp_path):
         "evidence/span/report.json.gz",
         "evidence/contrast/roles.json.gz",
         "evidence/bitext-LICENSE.txt",
+        "docs/refund-sequence.md",
+        "scripts/viewer/sequence.js",
+        "scripts/viewer/sequence.css",
+        "scripts/viewer/sequence.html",
+        "evidence/components/binding.json",
+        "evidence/token/edits.json.gz",
+        "evidence/sequence/binding.json",
+        "evidence/sequence/live.json.gz",
+        "evidence/sequence/host.json.gz",
+        "evidence/sequence/race.json.gz",
     ):
         assert (target / path).is_file()
     assert not any(p.is_dir() for p in (target / "reports", target / "output", target / ".venv"))

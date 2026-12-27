@@ -1,0 +1,880 @@
+{
+  "files": {
+    "zh-CN": "7eca92a47e6bffeec3fc7de751948b82904680353a42eef7e8c6fdbe89adb2db",
+    "en-US": "c418da9a5f3a7425b5cf44941bcea032a31040dbda2da85e0dd9323785c7731e"
+  },
+  "notice": "MASSIVE, Amazon Science, FitzGerald et al. (2022), based on SLURP. https://huggingface.co/datasets/AmazonScience/massive . CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . Selected test pairs only, without worker metadata. Digits replaced and fictional order instructions appended or wrapped around the utterance in composite tests.",
+  "revision": "ed58ac423a2f4121720918bf5301577edce4ffd3",
+  "before": "238957efdba1fa7cb7cc1c93359f65868534ad8e9f9119c08bddfe4bb92b91ee",
+  "excluded": 1519,
+  "counts": {
+    "play_music": 6,
+    "general_quirky": 6,
+    "datetime_query": 6,
+    "weather_query": 6,
+    "qa_definition": 6,
+    "calendar_query": 6,
+    "news_query": 6,
+    "calendar_set": 6,
+    "qa_factoid": 6,
+    "email_sendemail": 6,
+    "play_radio": 4,
+    "email_query": 6,
+    "calendar_remove": 6,
+    "transport_query": 1,
+    "recommendation_events": 4,
+    "cooking_recipe": 6,
+    "lists_remove": 6,
+    "social_post": 6,
+    "play_podcasts": 5,
+    "lists_query": 6,
+    "iot_hue_lightoff": 4,
+    "lists_createoradd": 2,
+    "iot_coffee": 1,
+    "alarm_query": 1,
+    "play_audiobook": 1,
+    "music_query": 1
+  },
+  "rows": [
+    {
+      "id": "5413",
+      "intent": "play_music",
+      "scenario": "play",
+      "zh": "播音乐",
+      "en": "play the music"
+    },
+    {
+      "id": "6301",
+      "intent": "general_quirky",
+      "scenario": "general",
+      "zh": "有什么新鲜事",
+      "en": "what's shakin bacon"
+    },
+    {
+      "id": "1870",
+      "intent": "datetime_query",
+      "scenario": "datetime",
+      "zh": "今天是什么月份",
+      "en": "what month is today"
+    },
+    {
+      "id": "1549",
+      "intent": "weather_query",
+      "scenario": "weather",
+      "zh": "这周下雨吗",
+      "en": "will it rain this week"
+    },
+    {
+      "id": "9706",
+      "intent": "play_music",
+      "scenario": "play",
+      "zh": "播放难忘今宵",
+      "en": "play jingle bells"
+    },
+    {
+      "id": "6616",
+      "intent": "general_quirky",
+      "scenario": "general",
+      "zh": "你几岁",
+      "en": "what is your age"
+    },
+    {
+      "id": "2007",
+      "intent": "play_music",
+      "scenario": "play",
+      "zh": "请播放十三",
+      "en": "please play thirteen"
+    },
+    {
+      "id": "614",
+      "intent": "play_music",
+      "scenario": "play",
+      "zh": "开启播放列表",
+      "en": "start playlist"
+    },
+    {
+      "id": "15563",
+      "intent": "general_quirky",
+      "scenario": "general",
+      "zh": "解决问题",
+      "en": "clear out the problem"
+    },
+    {
+      "id": "3513",
+      "intent": "play_music",
+      "scenario": "play",
+      "zh": "只播放我的歌单",
+      "en": "play only my list"
+    },
+    {
+      "id": "473",
+      "intent": "play_music",
+      "scenario": "play",
+      "zh": "背对背拥抱",
+      "en": "play the weekend"
+    },
+    {
+      "id": "6248",
+      "intent": "general_quirky",
+      "scenario": "general",
+      "zh": "你今年多大",
+      "en": "how old are you"
+    },
+    {
+      "id": "6093",
+      "intent": "weather_query",
+      "scenario": "weather",
+      "zh": "该打开遮阳板吗",
+      "en": "should i open the sun roof"
+    },
+    {
+      "id": "6039",
+      "intent": "weather_query",
+      "scenario": "weather",
+      "zh": "明天是雨天吗",
+      "en": "will it be rainy day tomorrow"
+    },
+    {
+      "id": "6426",
+      "intent": "general_quirky",
+      "scenario": "general",
+      "zh": "科技",
+      "en": "technology"
+    },
+    {
+      "id": "6710",
+      "intent": "general_quirky",
+      "scenario": "general",
+      "zh": "你是真的吗",
+      "en": "are you real"
+    },
+    {
+      "id": "4362",
+      "intent": "datetime_query",
+      "scenario": "datetime",
+      "zh": "上海现在几点",
+      "en": "what time is it in cleveland"
+    },
+    {
+      "id": "14378",
+      "intent": "qa_definition",
+      "scenario": "qa",
+      "zh": "速度的定义",
+      "en": "definition of velocity"
+    },
+    {
+      "id": "738",
+      "intent": "weather_query",
+      "scenario": "weather",
+      "zh": "今天外面多冷啊",
+      "en": "how cold is it outside today"
+    },
+    {
+      "id": "6992",
+      "intent": "calendar_query",
+      "scenario": "calendar",
+      "zh": "显示未来事项",
+      "en": "show future events"
+    },
+    {
+      "id": "5590",
+      "intent": "weather_query",
+      "scenario": "weather",
+      "zh": "打开温度",
+      "en": "open temperature"
+    },
+    {
+      "id": "12957",
+      "intent": "qa_definition",
+      "scenario": "qa",
+      "zh": "定义阐述",
+      "en": "define elaborate"
+    },
+    {
+      "id": "15213",
+      "intent": "news_query",
+      "scenario": "news",
+      "zh": "现在流行什么",
+      "en": "what is the trending now"
+    },
+    {
+      "id": "2917",
+      "intent": "weather_query",
+      "scenario": "weather",
+      "zh": "每周的天气预报",
+      "en": "weekly weather report"
+    },
+    {
+      "id": "14701",
+      "intent": "qa_definition",
+      "scenario": "qa",
+      "zh": "描述炉石传说",
+      "en": "describe the heart stone card game"
+    },
+    {
+      "id": "4580",
+      "intent": "datetime_query",
+      "scenario": "datetime",
+      "zh": "郑州几点",
+      "en": "what is the time in chicago"
+    },
+    {
+      "id": "7762",
+      "intent": "calendar_query",
+      "scenario": "calendar",
+      "zh": "我有什么提醒",
+      "en": "what reminders do i have"
+    },
+    {
+      "id": "128",
+      "intent": "datetime_query",
+      "scenario": "datetime",
+      "zh": "日期是多少",
+      "en": "what's the date"
+    },
+    {
+      "id": "7316",
+      "intent": "calendar_query",
+      "scenario": "calendar",
+      "zh": "我有任何预约吗",
+      "en": "do i have any appointments"
+    },
+    {
+      "id": "14272",
+      "intent": "qa_definition",
+      "scenario": "qa",
+      "zh": "嘿什么是书",
+      "en": "hey what's a book"
+    },
+    {
+      "id": "1252",
+      "intent": "datetime_query",
+      "scenario": "datetime",
+      "zh": "告诉我现在时间",
+      "en": "tell me the current time"
+    },
+    {
+      "id": "14023",
+      "intent": "qa_definition",
+      "scenario": "qa",
+      "zh": "描述地狱",
+      "en": "describe hell"
+    },
+    {
+      "id": "8084",
+      "intent": "calendar_query",
+      "scenario": "calendar",
+      "zh": "事件日程是什么",
+      "en": "what is the event agenda"
+    },
+    {
+      "id": "4336",
+      "intent": "datetime_query",
+      "scenario": "datetime",
+      "zh": "中国现在几点",
+      "en": "what is the time in china"
+    },
+    {
+      "id": "9198",
+      "intent": "calendar_query",
+      "scenario": "calendar",
+      "zh": "请查看我的提醒",
+      "en": "please check my reminders"
+    },
+    {
+      "id": "451",
+      "intent": "news_query",
+      "scenario": "news",
+      "zh": "帮我查一下东方财富的股价",
+      "en": "get me the latest stock price for costco"
+    },
+    {
+      "id": "7628",
+      "intent": "calendar_set",
+      "scenario": "calendar",
+      "zh": "当我在图书馆的时候提醒我去办一张新的图书馆卡",
+      "en": "remind me when i am at the library to get a new library card"
+    },
+    {
+      "id": "15094",
+      "intent": "qa_factoid",
+      "scenario": "qa",
+      "zh": "查找居住在佛罗里达州迈阿密的人数",
+      "en": "look up the number of people living in miami florida"
+    },
+    {
+      "id": "16518",
+      "intent": "email_sendemail",
+      "scenario": "email",
+      "zh": "为郑小美添加一个新电子邮件",
+      "en": "add a new email for julie smith"
+    },
+    {
+      "id": "9577",
+      "intent": "play_radio",
+      "scenario": "play",
+      "zh": "换成八十二点四电台",
+      "en": "change the station to eighty two point four"
+    },
+    {
+      "id": "16170",
+      "intent": "email_query",
+      "scenario": "email",
+      "zh": "打开收件箱检查未读邮件",
+      "en": "open inbox to check unread mails"
+    },
+    {
+      "id": "17179",
+      "intent": "email_query",
+      "scenario": "email",
+      "zh": "李雷给我发电子邮件了吗",
+      "en": "has john sent me an email"
+    },
+    {
+      "id": "7289",
+      "intent": "calendar_remove",
+      "scenario": "calendar",
+      "zh": "去掉和杰夫有关的所有事项",
+      "en": "get rid of all events with jeff"
+    },
+    {
+      "id": "12240",
+      "intent": "transport_query",
+      "scenario": "transport",
+      "zh": "在我五点回家的时候路上交通怎么样",
+      "en": "what is the traffic like on my commute home at five"
+    },
+    {
+      "id": "8916",
+      "intent": "calendar_query",
+      "scenario": "calendar",
+      "zh": "今天有什么安排",
+      "en": "what is my schedule for the day"
+    },
+    {
+      "id": "8978",
+      "intent": "calendar_set",
+      "scenario": "calendar",
+      "zh": "让我在一周内知道与我老板的重要会议",
+      "en": "just let me know the important meetings with my boss over the week"
+    },
+    {
+      "id": "7209",
+      "intent": "calendar_set",
+      "scenario": "calendar",
+      "zh": "你能提醒我周二把垃圾拿出去吗",
+      "en": "can you remind me to take the garbage out on tuesday"
+    },
+    {
+      "id": "7461",
+      "intent": "calendar_set",
+      "scenario": "calendar",
+      "zh": "邀请人们参加日历活动",
+      "en": "invite people to the calendar event"
+    },
+    {
+      "id": "6732",
+      "intent": "calendar_set",
+      "scenario": "calendar",
+      "zh": "增加星期日与我的公婆的会议提醒、",
+      "en": "add meeting reminder for sunday with my parents in law"
+    },
+    {
+      "id": "8694",
+      "intent": "calendar_set",
+      "scenario": "calendar",
+      "zh": "老王和老张将参加这次活动",
+      "en": "the event will include walter and gemma"
+    },
+    {
+      "id": "11616",
+      "intent": "recommendation_events",
+      "scenario": "recommendation",
+      "zh": "今晚市中心会举办什么活动吗",
+      "en": "are there any events going on downtown tonight"
+    },
+    {
+      "id": "13255",
+      "intent": "qa_factoid",
+      "scenario": "qa",
+      "zh": "请给我关于孙中山的信息",
+      "en": "please give me information about john abraham lincon"
+    },
+    {
+      "id": "14585",
+      "intent": "qa_factoid",
+      "scenario": "qa",
+      "zh": "从韩国到日本需要多长时间",
+      "en": "how long will it take to travel to japan from south korea"
+    },
+    {
+      "id": "16924",
+      "intent": "email_query",
+      "scenario": "email",
+      "zh": "请检查我的网易邮箱以获取新邮件",
+      "en": "please check my gmail for new mail"
+    },
+    {
+      "id": "14857",
+      "intent": "qa_definition",
+      "scenario": "qa",
+      "zh": "你能解释一下过高的意思吗",
+      "en": "could you explain the meaning of exorbitant for me please"
+    },
+    {
+      "id": "7993",
+      "intent": "calendar_remove",
+      "scenario": "calendar",
+      "zh": "从我的日程表上删除所有的事件",
+      "en": "delete all events from my calendar"
+    },
+    {
+      "id": "16677",
+      "intent": "email_query",
+      "scenario": "email",
+      "zh": "今天在我的收件箱中我有任何新的电子邮件吗",
+      "en": "do i have any new emails in my inbox today"
+    },
+    {
+      "id": "14608",
+      "intent": "qa_factoid",
+      "scenario": "qa",
+      "zh": "詹妮弗·劳伦斯正在拍什么新电影",
+      "en": "what new movie is jennifer lawrence working on"
+    },
+    {
+      "id": "17116",
+      "intent": "email_query",
+      "scenario": "email",
+      "zh": "显示近期电子邮件列表",
+      "en": "display list of recent emails"
+    },
+    {
+      "id": "10077",
+      "intent": "cooking_recipe",
+      "scenario": "cooking",
+      "zh": "找一份今晚晚饭的食谱",
+      "en": "find a recipe for dinner tonight"
+    },
+    {
+      "id": "10755",
+      "intent": "lists_remove",
+      "scenario": "lists",
+      "zh": "删掉我的待办清单",
+      "en": "throw away my to do list please"
+    },
+    {
+      "id": "4767",
+      "intent": "news_query",
+      "scenario": "news",
+      "zh": "关于中越边境问题有什么新消息吗",
+      "en": "is there any new information regarding the mexican american border wall"
+    },
+    {
+      "id": "13078",
+      "intent": "qa_factoid",
+      "scenario": "qa",
+      "zh": "告诉我黄渤的地址",
+      "en": "tell me billy crytals address"
+    },
+    {
+      "id": "17043",
+      "intent": "email_sendemail",
+      "scenario": "email",
+      "zh": "发送电子邮件给 tim at hotmail dot com",
+      "en": "send email to tim at hotmail dot com"
+    },
+    {
+      "id": "17135",
+      "intent": "email_query",
+      "scenario": "email",
+      "zh": "有关于照明新闻的新邮件吗",
+      "en": "any lighting news emails"
+    },
+    {
+      "id": "10497",
+      "intent": "qa_factoid",
+      "scenario": "qa",
+      "zh": "可以给我一份巴黎五星级酒店的名单吗",
+      "en": "may i have a list of five star hotels in paris"
+    },
+    {
+      "id": "8182",
+      "intent": "calendar_remove",
+      "scenario": "calendar",
+      "zh": "你能删除牙医预约吗",
+      "en": "can you delete the dentist appointment"
+    },
+    {
+      "id": "15548",
+      "intent": "social_post",
+      "scenario": "social",
+      "zh": "发微博关于腾讯的投诉",
+      "en": "tweet mobile complaint to samsung"
+    },
+    {
+      "id": "5196",
+      "intent": "news_query",
+      "scenario": "news",
+      "zh": "我想知道脱欧的事",
+      "en": "i want to know about the brexit"
+    },
+    {
+      "id": "2594",
+      "intent": "news_query",
+      "scenario": "news",
+      "zh": "给我讲讲最新的环境新闻",
+      "en": "tell me about the latest environmental news"
+    },
+    {
+      "id": "11162",
+      "intent": "lists_remove",
+      "scenario": "lists",
+      "zh": "我想从清单中删除苹果",
+      "en": "i want to remove apples from list"
+    },
+    {
+      "id": "9941",
+      "intent": "cooking_recipe",
+      "scenario": "cooking",
+      "zh": "我如何烹饪黄油鸡肉",
+      "en": "how do i cook butter chicken"
+    },
+    {
+      "id": "11458",
+      "intent": "play_podcasts",
+      "scenario": "play",
+      "zh": "转到下一个播客",
+      "en": "move on to the next podcast episode"
+    },
+    {
+      "id": "9931",
+      "intent": "cooking_recipe",
+      "scenario": "cooking",
+      "zh": "olly 鸡蛋应该煮多长时间",
+      "en": "olly how long should i boil the egg"
+    },
+    {
+      "id": "9524",
+      "intent": "play_radio",
+      "scenario": "play",
+      "zh": "打开大小电台程序",
+      "en": "turn program on xmtune"
+    },
+    {
+      "id": "15553",
+      "intent": "social_post",
+      "scenario": "social",
+      "zh": "请对大金服务的推特作出否定的回应",
+      "en": "please negative response tweet on daikin service"
+    },
+    {
+      "id": "10957",
+      "intent": "lists_query",
+      "scenario": "lists",
+      "zh": "提醒我我有多少个列表",
+      "en": "remind me of how many lists i have"
+    },
+    {
+      "id": "11844",
+      "intent": "recommendation_events",
+      "scenario": "recommendation",
+      "zh": "海湾附近有什么有趣的活动吗",
+      "en": "anything interesting going on in the bay area"
+    },
+    {
+      "id": "7294",
+      "intent": "calendar_remove",
+      "scenario": "calendar",
+      "zh": "从我的日历中删除与乔治亚当斯的预约",
+      "en": "remove the appointment with george adams from my calendar"
+    },
+    {
+      "id": "16398",
+      "intent": "email_sendemail",
+      "scenario": "email",
+      "zh": "请把这封电子邮件发送给李雷",
+      "en": "please send the email to jeff"
+    },
+    {
+      "id": "10759",
+      "intent": "lists_query",
+      "scenario": "lists",
+      "zh": "给我朗读购物清单",
+      "en": "read me my list for shopping"
+    },
+    {
+      "id": "10931",
+      "intent": "lists_query",
+      "scenario": "lists",
+      "zh": "我的播放清单上有什么",
+      "en": "what is on my playlist"
+    },
+    {
+      "id": "7680",
+      "intent": "calendar_remove",
+      "scenario": "calendar",
+      "zh": "在我的日历中删除我本月所有的高尔夫事件",
+      "en": "in my calendar delete all of my golf events for the current month"
+    },
+    {
+      "id": "767",
+      "intent": "news_query",
+      "scenario": "news",
+      "zh": "你能帮我从一个我不常去的地方找到最新的消息吗",
+      "en": "could you please find me the latest news from a source that i do not usually go to"
+    },
+    {
+      "id": "11125",
+      "intent": "lists_query",
+      "scenario": "lists",
+      "zh": "给我有关采购订单的详细信息",
+      "en": "give me the details on purchase order"
+    },
+    {
+      "id": "11681",
+      "intent": "recommendation_events",
+      "scenario": "recommendation",
+      "zh": "请查看我附近的马拉松比赛",
+      "en": "please show me marathon nearby me"
+    },
+    {
+      "id": "10171",
+      "intent": "cooking_recipe",
+      "scenario": "cooking",
+      "zh": "鱼汤的食谱是什么",
+      "en": "what's the recipe for fish soup"
+    },
+    {
+      "id": "10430",
+      "intent": "lists_remove",
+      "scenario": "lists",
+      "zh": "从清单上删除第一个项目",
+      "en": "delete the first item on the list"
+    },
+    {
+      "id": "16630",
+      "intent": "email_sendemail",
+      "scenario": "email",
+      "zh": "回复最近的一封电子邮件",
+      "en": "send a reply to the last email"
+    },
+    {
+      "id": "9962",
+      "intent": "cooking_recipe",
+      "scenario": "cooking",
+      "zh": "做有嚼劲的意大利面最好的方法是什么",
+      "en": "what is the best way to cook pasta al dente"
+    },
+    {
+      "id": "15350",
+      "intent": "social_post",
+      "scenario": "social",
+      "zh": "我不满意淘宝请帮我",
+      "en": "i'm unhappy with tesco please help me"
+    },
+    {
+      "id": "19",
+      "intent": "iot_hue_lightoff",
+      "scenario": "iot",
+      "zh": "小王关闭了卧室里的灯",
+      "en": "olly turn the lights off in the bedroom"
+    },
+    {
+      "id": "15796",
+      "intent": "email_sendemail",
+      "scenario": "email",
+      "zh": "发电子邮件给家明",
+      "en": "email chelsea"
+    },
+    {
+      "id": "11875",
+      "intent": "recommendation_events",
+      "scenario": "recommendation",
+      "zh": "那个地区有美食节吗",
+      "en": "is there a food festival in the area"
+    },
+    {
+      "id": "16377",
+      "intent": "email_sendemail",
+      "scenario": "email",
+      "zh": "现在给妈妈发送一封邮件",
+      "en": "send mom an email now"
+    },
+    {
+      "id": "10049",
+      "intent": "cooking_recipe",
+      "scenario": "cooking",
+      "zh": "告诉我怎样做一个大三明治",
+      "en": "tell me how to make a poor boy sandwich"
+    },
+    {
+      "id": "5156",
+      "intent": "iot_hue_lightoff",
+      "scenario": "iot",
+      "zh": "把客厅的灯关上",
+      "en": "turn the light off in the living room"
+    },
+    {
+      "id": "11409",
+      "intent": "play_podcasts",
+      "scenario": "play",
+      "zh": "请跳到下一个播客节目",
+      "en": "please skip to the next podcast episode"
+    },
+    {
+      "id": "5157",
+      "intent": "iot_hue_lightoff",
+      "scenario": "iot",
+      "zh": "把卧室的灯关掉",
+      "en": "olly turn the light off in the living room"
+    },
+    {
+      "id": "11085",
+      "intent": "lists_remove",
+      "scenario": "lists",
+      "zh": "从购物清单里去掉牛奶",
+      "en": "take out the milk from the shopping list"
+    },
+    {
+      "id": "8670",
+      "intent": "calendar_remove",
+      "scenario": "calendar",
+      "zh": "从日历中删除事件",
+      "en": "remove events from calendar"
+    },
+    {
+      "id": "10855",
+      "intent": "lists_query",
+      "scenario": "lists",
+      "zh": "需要检查我的清单",
+      "en": "need to check my list"
+    },
+    {
+      "id": "3167",
+      "intent": "iot_hue_lightoff",
+      "scenario": "iot",
+      "zh": "关闭我的卧室灯光",
+      "en": "turn my bedroom lights off"
+    },
+    {
+      "id": "10503",
+      "intent": "lists_createoradd",
+      "scenario": "lists",
+      "zh": "给我周六要干的活加上邮局",
+      "en": "add the post office to my list of errands for saturday"
+    },
+    {
+      "id": "10815",
+      "intent": "lists_createoradd",
+      "scenario": "lists",
+      "zh": "把牙膏加入我的购物清单",
+      "en": "add toothpaste to my shopping list"
+    },
+    {
+      "id": "9569",
+      "intent": "play_radio",
+      "scenario": "play",
+      "zh": "好的谷歌播放八八点零",
+      "en": "ok google play one hundred and six point seven"
+    },
+    {
+      "id": "15554",
+      "intent": "social_post",
+      "scenario": "social",
+      "zh": "发微博饿得快迟到",
+      "en": "please tweet on dell service for delay services"
+    },
+    {
+      "id": "9471",
+      "intent": "play_radio",
+      "scenario": "play",
+      "zh": "打开乡村音乐电台",
+      "en": "turn on a country music station"
+    },
+    {
+      "id": "10579",
+      "intent": "lists_remove",
+      "scenario": "lists",
+      "zh": "重设我的位置清单",
+      "en": "reset my locations list"
+    },
+    {
+      "id": "10687",
+      "intent": "lists_remove",
+      "scenario": "lists",
+      "zh": "如果有表演活动请删除它",
+      "en": "if there is event of show then remove it"
+    },
+    {
+      "id": "11914",
+      "intent": "iot_coffee",
+      "scenario": "iot",
+      "zh": "olly 我需要喝一杯饮料",
+      "en": "olly i need a drink"
+    },
+    {
+      "id": "796",
+      "intent": "alarm_query",
+      "scenario": "alarm",
+      "zh": "确认我的闹钟设置",
+      "en": "confirm my alarm settings"
+    },
+    {
+      "id": "11266",
+      "intent": "play_podcasts",
+      "scenario": "play",
+      "zh": "从我的音乐库播放一段播客",
+      "en": "play a podcast from my library"
+    },
+    {
+      "id": "11361",
+      "intent": "play_podcasts",
+      "scenario": "play",
+      "zh": "播放播客姐妹悄悄話",
+      "en": "shadi special podcast play it"
+    },
+    {
+      "id": "9754",
+      "intent": "play_audiobook",
+      "scenario": "play",
+      "zh": "奥利让我们听书剑恩仇录",
+      "en": "olly let's listen to hunt for read october"
+    },
+    {
+      "id": "10588",
+      "intent": "lists_query",
+      "scenario": "lists",
+      "zh": "告诉我清单的内容",
+      "en": "show me the contents of the list"
+    },
+    {
+      "id": "15487",
+      "intent": "social_post",
+      "scenario": "social",
+      "zh": "用微博发关于百联世纪的店铺清洁度",
+      "en": "tweet kohls about the cleanliness of their store"
+    },
+    {
+      "id": "11505",
+      "intent": "play_podcasts",
+      "scenario": "play",
+      "zh": "重播我上次播放的播客",
+      "en": "replay my last played podcast"
+    },
+    {
+      "id": "15401",
+      "intent": "social_post",
+      "scenario": "social",
+      "zh": "打开推特发送信息",
+      "en": "open twitter send message"
+    },
+    {
+      "id": "3741",
+      "intent": "music_query",
+      "scenario": "music",
+      "zh": "现在正在播放什么歌曲",
+      "en": "what song is playing right now"
+    }
+  ]
+}

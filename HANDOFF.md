@@ -2,6 +2,12 @@
 
 Agent 工单与复核队列研究版 · 内含 0.4.0 工作台 · 适用于 Agent 工程面试与实验复现
 
+**本轮最终构建**　完整交付包和纯源码包使用同一 `LLMGuard-Dual-<版本>` 前缀，均在本机完成 CRC 校验，完整包另通过包内清单校验。若重新生成，使用新的输出名，不覆盖已冻结的包。
+
+**第十六轮入口**　从源码运行 `python -m scripts.refund_sequence_report`，打开 `output/LLMGuard-Sequence.html`，或直接打开完整交接包中的同名页面。对比 SQZ019-0、SQZ019-14 和 SQZ019-28。按[复核说明](docs/refund-sequence.md)分别重算模型、工单和并发结果。两个验收条件未过，保留研究分支，禁止将澄清建议计为退款。以下为此前的分段实验。
+
+**当前研究入口是第十九轮 Dual 路由。**　阅读 [双重协作说明](docs/refund-dual.md)，再运行 `python -m pytest -q llmguard/tests/test_refund_dual.py` 和 `python -m scripts.refund_dual_check`。`evidence/sequence/focus-fresh-dual.json.gz` 是 3,040 条冻结消息的第二版回放，`focus-fresh-dual-report.json.gz` 将 960 条外部反例单独拆出，`focus-fresh-dual-v1.json.gz` 保留第一版更保守的操作门槛，`focus-dual-host.json.gz` 是中英文各一条用例的故障、并发和账本边界检查。该路由是 opt-in 研究代码，不改变默认 Agent。
+
 **先打开 `LLMGuard-Spans.html`，看海盐研磨和只改一个名词的误问，再检查谁能发问、审批和入账。** [首测限制与复核](docs/refund-span.md) · [专项实验与逐条证据](docs/refund-agent.md) · [投递文案与 90 秒操作](INTERVIEW.md) · [历史实验](RESULTS.md) · [完整复现命令](DEVELOPMENT.md) · [模型和数据许可](THIRD_PARTY.md)
 
 ## 交付了什么

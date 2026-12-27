@@ -1,0 +1,41 @@
+# 业务|service|部件|part|故障|fault|次部件|other|第二故障|second fault|正常属性|attribute|额外操作|command
+触读图册压印|tactile atlas embossing|凸点|raised dots|才翻两页@就全压扁了|went flat @on the second page|索引片|index tabs|摸了一下就掉了|came off at a touch|分成左右两列|run along both margins|压深点|press harder
+实时速记席位|live stenography booth|断句符|phrase marks|从开播起@就一直错位|were misplaced @from the opening line|滚动栏|scroll pane|滚到末尾就卡住了|freezes at the last line|放在短语末尾|appear after each phrase|跳过片头|skip the intro
+无障碍导览笔|accessible tour wand|触感键|tactile key|按下去@再也弹不起来|got stuck @on the first press|耳塞线|earbud cable|拿到手就断了|arrived snapped in half|摸起来有道凹槽|has a ridge along the edge|声音放轻些|soften the sound
+盲文菜单装帧|braille menu finishing|凸字|embossed letters|一沾水@就模糊了|became unreadable @after one splash|活页扣|binder rings|一合就裂开了|cracked on closing|每列高度相同|have equal height|挤紧些|pack tighter
+手语画中画制作|signing inset production|手势框|signing frame|一到问答@就消失了|vanishes @during questions|背景层|backdrop layer|开头几秒一直闪烁|flickers through the intro|位于画面右侧|sits on the right side|往左挪点|shift left
+会议助听接收器|hearing loop receiver rental|感应线圈|pickup coil|刚接通@就没声音了|fell silent @on connection|腰夹|belt clasp|夹上就散开了|fell apart when clipped on|绕了好几匝|has several windings|另配耳塞|supply earbuds
+大字版乐谱誊写|large print chart copying|小节线|bar lines|打印出来@全断了|came out broken @on every sheet|谱号|clef|每页都缺了一半|is half missing on every page|从上排连到下排|connect the two staves|排成双列|use two columns
+高对比路标制作|contrast wayfinding panels|指向箭头|direction arrow|才晒半天@就掉色了|faded badly @after one morning|反光边|reflective rim|边角都翘起来了|has peeled off at the corners|朝着主入口|points towards the entrance|刷成绿色|paint green
+冰壶场地套装|curling lane kit|滑垫|slider pad|滑了一趟@就磨穿了|wore through @on the first slide|壶刷|broom head|刷毛一碰就掉|sheds bristles on contact|两头都是圆的|has rounded ends|磨薄些|sand thinner
+射箭靶道包场|archery lane booking|靶芯|target core|打过一轮@就塌了|collapsed @after one round|挡箭布|backstop cloth|摊开就看见裂口|was torn on arrival|表面印着圆圈|has rings on the surface|垫厚点|double the padding
+帆板课器材租赁|windsurf lesson gear|帆窗|sail window|一受风@就撕裂了|tore apart @in the first gust|脚套|foot loop|穿进去就脱落了|came loose on the first try|边上有蓝框|has a blue border|收短点|shorten slightly
+障碍跑计时套件|obstacle race timing kit|感应垫|timing mat|通过终点@就读不出成绩|misses every runner @at the finish|号码贴|bib sticker|汗一浸就掉了|peels off with sweat|铺在终点线外|lies beyond the finish|延长读数|extend the reading
+越野滑雪调板|nordic ski tuning|滑行蜡|glide wax|遇到新雪@就结块了|clumped @on fresh snow|固定器|binding|稍微用力就松了|slips under light pressure|涂在中间区域|covers the middle section|抛光两遍|polish twice
+沙滩网球场租用|beach tennis court hire|中网|center net|风稍大@就整片倒下了|fell over @in a light breeze|边界绳|boundary cord|碰到就断开了|snapped at the slightest touch|两边一样高|has equal height at both ends|拉低点|pull lower
+洞穴探访装备|cavern exploration outfit|头灯|headlamp|才进洞@就不亮了|went dark @at the cave entrance|电池仓|battery bay|用手压也合不住|will not stay shut|灯面朝前|faces forward|调亮一级|brighten one step
+野外定向活动|orienteering event pack|指北针|compass needle|停下来@还在乱抖|keeps shaking @at rest|打卡钳|control punch|按到底也打不出孔|cannot punch through the card|两端颜色不同|has contrasting ends|校准方向|calibrate north
+显微切片封装|microscopy slide sealing|盖玻片|coverslip|轻轻一推@就碎了|shattered @under slight pressure|封边胶|edge sealant|放了一晚还是粘手|stays sticky overnight|外形是正方形|is square in shape|压平气泡|smooth bubbles
+光谱仪配件租借|spectrometer accessory hire|狭缝片|slit plate|一装上@就弯了|bent @during installation|光栅|grating|开箱就有深划痕|arrived deeply scratched|靠着出光口|sits beside the aperture|旋转半圈|rotate halfway
+恒湿展示箱调试|humidity cabinet tuning|湿度探针|humidity probe|刚开机@就一直报错|keeps failing @at startup|密封圈|gasket|一拉就裂开了|split with one tug|外面有层涂膜|has a coated tip|往里推点|push inward
+地质标本抛磨|mineral specimen finishing|切面|cut face|一擦@就全是划痕|became scratched @after one wipe|标本托|sample holder|一放上去就翻倒|tips over under load|有两层纹理|shows two layers|打磨成圆形|polish round
+沙盘地形建模|relief map fabrication|等高线|contours|从山腰起@就全歪了|went crooked @halfway up the hill|河道槽|river groove|底面出现好几处断裂|has cracked along the base|沿山脊分布|follow the ridge|补上刻度|include scales
+望远镜驻场体验|observatory eyepiece session|目镜|eyepiece|对焦后@还是模糊不清|remains blurry @after focusing|调焦轮|focus knob|一拧就卡死了|jams on the first twist|外面包着橡胶|has a rubber sleeve|换高倍的|use higher magnification
+潮位监测设备短租|tidal gauge rental|浮标|float|一入水@就沉底了|sank @as soon as it touched water|刻度尺|scale rod|刻度已经磨没了|has lost all markings|外壳涂成橙色|has an orange shell|挂到右边|hang on right
+植物标本压制课|herbarium pressing class|吸水纸|blotter|刚摊开@就破了|tore @as soon as it unfolded|压框|press frame|拧紧就变形了|warped under tension|每张厚度一样|has a uniform thickness|裁窄点|cut narrower
+手摇咖啡磨租借|coffee mill rental|磨芯|burr|一摇@就松脱了|came loose @on the first grind|接粉杯|grounds cup|放平了也扣不上|will not lock in place|有两圈齿纹|has two rows of teeth|磨粗些|grind coarser
+小型烘焙房时租|pastry studio hire|发酵柜|proofing cabinet|刚放进去@就断电了|lost power @during proofing|烘盘|baking sheet|加热后整个翘起来了|warped badly when heated|里面分成三层|has three shelves|预热一会|preheat briefly
+冰淇淋摊位设备|gelato stall equipment|搅拌桨|mixing paddle|一启动@就断成两半|snapped @at startup|出料阀|dispensing valve|关紧了还一直漏|leaks even when closed|有两片叶子|has two blades|调慢点|run slower
+便携茶席套件|portable tea ceremony set|茶滤|tea strainer|才冲一壶@就裂开了|cracked @after the first pot|公道杯|serving jug|装满就往下漏|leaks when filled|边缘有一圈花纹|shows a band of flowers at the rim|添双茶筷|include tongs
+果汁吧台日租|juice counter rental|压榨头|press cone|刚压了半个@就卡住了|got stuck @halfway through a lime|接汁槽|juice channel|一直往外漏水|leaks all over the worktop|竖着好几道棱|has vertical ridges|切成薄片|slice thinly
+拉面工坊材料|noodle workshop tools|切面辊|noodle roller|刚放面团@就转不动了|stalled @under the first batch|面筛|flour sieve|网眼都破了|was torn across the mesh|两侧各有一道槽|has a groove on each side|多撒面粉|dust with flour
+巧克力模具定做|custom praline mould|模腔|mould cavity|倒入温浆@就变形了|warped @on the first pour|刮板|scraper|一用就断了|broke on first use|底面有条纹|has a striped base|刻上名字|engrave initials
+奶酪制作器具|cheesemaking supplies|凝乳刀|curd knife|第一次下刀@就弯了|bent @on the first cut|滤布|cheesecloth|泡过水就散了|fell apart when soaked|有横向刀丝|has horizontal wires|切小块|dice finely
+小剧场道具出租|theatre prop rental|假门|stage door|轻轻一推@就整扇掉了|fell off @with a gentle push|门栓|door bolt|用力也拉不开|is stuck shut|外侧贴着木纹|has a wood finish|改成内开|reverse the swing
+展会胸卡套印|conference badge printing|二维码|matrix code|刚进场@就扫不出来|failed @on the first scan|挂绳扣|lanyard clip|戴上就断了|broke immediately when worn|印在右上角|appears in the top corner|放大两倍|enlarge twice
+婚礼花墙搭建|ceremony floral wall|花环|wreath|碰到一点风@就散架了|fell apart @in a slight breeze|支脚|support leg|撑开就往下滑|slips as soon as it opens|中间是空的|has an open centre|挪近些|bring closer
+赛事奖牌刻字|medallion engraving|落款|inscription|稍微一擦@就看不清了|rubbed off @on the first wipe|吊环|suspension ring|一拉就开裂了|cracked with a slight pull|分两行排布|runs across two lines|往下移些|shift down
+露天放映布搭设|open air screen rigging|幕布|projection fabric|刚升起来@就裂了道口子|ripped @as it first rose|拉索|tension cable|拉紧后马上断了|snapped under tension|四周包着黑边|has black edging|升高点|lift higher
+展台灯箱安装|exhibition lightbox fitting|导光板|diffuser|刚点亮@就出现黑斑|developed dark spots @at startup|电源线|power lead|接头已经松掉了|came loose at the plug|边沿有刻纹|has grooves along the edge|换暖光|use warmer light
+舞台提词设备|stage prompting system|反射片|reflector|稍微倾斜@就脱落了|came off @at a slight angle|翻页器|page remote|按键完全没反应|does not respond to presses|倾斜装在支架上|rests at a slant on the mount|滚快些|scroll faster
+巡展运输箱订制|touring exhibit trunk|箱角|corner guard|刚落地@就撞裂了|cracked @on the first landing|万向轮|swivel caster|推起来一直卡住|jams on every turn|外面有层包边|has an outer trim|套个护垫|fit a cushion

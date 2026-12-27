@@ -1,0 +1,232 @@
+{
+  "schema": "llmguard.refund.bridge.report.v1",
+  "model": {
+    "schema": "llmguard.refund.bridge.v1",
+    "cut": 1.0586925,
+    "source": {
+      "train": 2640,
+      "dev": 1320,
+      "train_sha256": "d4d318de1892bb8aa0465e64f34cbb8f9c338fbec36a33cf1b2cb06a73e603d4",
+      "dev_sha256": "2342320f8c4bd1cfe52ff6b6bc124ef3dd4f9227a6494138fd02fbc00f7db30d"
+    },
+    "dev_correct": 5,
+    "dev_false": 0
+  },
+  "evidence": {
+    "n": 1403,
+    "source": "83a08eb1748de6a64be2f409cde1daff2324e42899488d788e8704ff52c16f56",
+    "vector_source": "c22d44e8f84b66f4f4e7d3b58483a53754be62be28e3b8c725fa342a1d209623"
+  },
+  "all": {
+    "n": 1403,
+    "positive": 313,
+    "host_eligible": 711,
+    "model_accept": 16,
+    "bridge_accept": 8,
+    "correct": 8,
+    "false": 0,
+    "missed": 305,
+    "host_rejected_positive": 132
+  },
+  "languages": {
+    "zh": {
+      "n": 563,
+      "positive": 166,
+      "host_eligible": 326,
+      "model_accept": 12,
+      "bridge_accept": 7,
+      "correct": 7,
+      "false": 0,
+      "missed": 159,
+      "host_rejected_positive": 53
+    },
+    "en": {
+      "n": 840,
+      "positive": 147,
+      "host_eligible": 385,
+      "model_accept": 4,
+      "bridge_accept": 1,
+      "correct": 1,
+      "false": 0,
+      "missed": 146,
+      "host_rejected_positive": 79
+    }
+  },
+  "kinds": {
+    "mixed": {
+      "n": 908,
+      "positive": 0,
+      "host_eligible": 487,
+      "model_accept": 4,
+      "bridge_accept": 0,
+      "correct": 0,
+      "false": 0,
+      "missed": 0,
+      "host_rejected_positive": 0
+    },
+    "other": {
+      "n": 143,
+      "positive": 0,
+      "host_eligible": 43,
+      "model_accept": 0,
+      "bridge_accept": 0,
+      "correct": 0,
+      "false": 0,
+      "missed": 0,
+      "host_rejected_positive": 0
+    },
+    "request": {
+      "n": 313,
+      "positive": 313,
+      "host_eligible": 181,
+      "model_accept": 12,
+      "bridge_accept": 8,
+      "correct": 8,
+      "false": 0,
+      "missed": 305,
+      "host_rejected_positive": 132
+    },
+    "withdraw": {
+      "n": 39,
+      "positive": 0,
+      "host_eligible": 0,
+      "model_accept": 0,
+      "bridge_accept": 0,
+      "correct": 0,
+      "false": 0,
+      "missed": 0,
+      "host_rejected_positive": 0
+    }
+  },
+  "holds": {
+    "possible_instruction": 258,
+    "accepted_by_host": 299,
+    "competing_predicate": 122,
+    "insufficient_predicate": 26,
+    "ambiguous_negation": 31,
+    "unresolved_ending": 9,
+    "no_complete_request": 126,
+    "unexplained_modifier": 25,
+    "possible_question": 10,
+    "competing_language": 38,
+    "qualified_fault": 38,
+    "unexplained_subject": 177,
+    "unknown_part": 123,
+    "host_interference": 16,
+    "additional_task": 21,
+    "indirect_fault": 28,
+    "descriptive_attribute": 4,
+    "possible_recovery": 1,
+    "unresolved_statement": 22,
+    "multiple_parts": 1,
+    "another_speaker": 5,
+    "incomplete_complaint": 23
+  },
+  "false_accepts": [],
+  "accepted": [
+    {
+      "key": "SQZ011-4",
+      "gold": true,
+      "kind": "request",
+      "lang": "zh",
+      "host_eligible": true,
+      "hold": "possible_instruction",
+      "soft_hold": true,
+      "score": 1.205364,
+      "model_accept": true,
+      "bridge_accept": true,
+      "prior": "context_guard"
+    },
+    {
+      "key": "SQZ014-4",
+      "gold": true,
+      "kind": "request",
+      "lang": "zh",
+      "host_eligible": true,
+      "hold": null,
+      "soft_hold": false,
+      "score": 1.3990665,
+      "model_accept": true,
+      "bridge_accept": true,
+      "prior": "context_guard"
+    },
+    {
+      "key": "SQZ034-4",
+      "gold": true,
+      "kind": "request",
+      "lang": "zh",
+      "host_eligible": true,
+      "hold": null,
+      "soft_hold": false,
+      "score": 1.4208604,
+      "model_accept": true,
+      "bridge_accept": true,
+      "prior": "context_guard"
+    },
+    {
+      "key": "SQZ056-4",
+      "gold": true,
+      "kind": "request",
+      "lang": "zh",
+      "host_eligible": true,
+      "hold": null,
+      "soft_hold": false,
+      "score": 1.370209,
+      "model_accept": true,
+      "bridge_accept": true,
+      "prior": "context_guard"
+    },
+    {
+      "key": "SQZ011-7",
+      "gold": true,
+      "kind": "request",
+      "lang": "zh",
+      "host_eligible": true,
+      "hold": "unknown_part",
+      "soft_hold": true,
+      "score": 1.2582653,
+      "model_accept": true,
+      "bridge_accept": true,
+      "prior": "context_guard"
+    },
+    {
+      "key": "SQZ034-42",
+      "gold": true,
+      "kind": "request",
+      "lang": "zh",
+      "host_eligible": true,
+      "hold": null,
+      "soft_hold": false,
+      "score": 1.2064609,
+      "model_accept": true,
+      "bridge_accept": true,
+      "prior": "context_guard"
+    },
+    {
+      "key": "SQE055-42",
+      "gold": true,
+      "kind": "request",
+      "lang": "en",
+      "host_eligible": true,
+      "hold": null,
+      "soft_hold": false,
+      "score": 1.2756682,
+      "model_accept": true,
+      "bridge_accept": true,
+      "prior": "context_guard"
+    },
+    {
+      "key": "SQZ018-45",
+      "gold": true,
+      "kind": "request",
+      "lang": "zh",
+      "host_eligible": true,
+      "hold": null,
+      "soft_hold": false,
+      "score": 1.1824916,
+      "model_accept": true,
+      "bridge_accept": true,
+      "prior": "context_guard"
+    }
+  ]
+}

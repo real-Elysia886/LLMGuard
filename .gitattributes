@@ -4,3 +4,7 @@
 *.jpg binary
 *.zip binary
 *.whl binary
+# Preserve the original byte-level inputs of the pre-repair experiment locks.
+evidence/sequence/bridge-model.json -text
+evidence/sequence/bridge-ood-model.json -text
+evidence/sequence/bridge-report.json -text

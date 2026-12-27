@@ -4,6 +4,12 @@
 
 **LLMGuard is a CPU-only refund agent with a bilingual intent model and a replayable SQLite ledger.** The model can keep or veto one candidate and suggest which rejected requests deserve a human review. The host controls the order, amount, approval and transaction.
 
+## A broken fence or an ordinary pattern?
+
+From the installed source tree, run `python -m scripts.refund_sequence_report` and open **`output/LLMGuard-Sequence.html`**. Compare a correct request for clarification with a false one on the same fence repair order. Replay what happens if a customer withdraws while the model is running.
+
+In [study 16](docs/refund-sequence.md), a bidirectional GRU checked the complaint span selected by the agent using one local Q8 read. On 60 new synthetic services, correct clarification suggestions rose from 194 to 224 and false suggestions fell from 9 to 4. The paired interval included zero, 1,683 of 1,920 eligible requests were missed, and two study criteria failed. The read-only experiment leaves the default agent and approval path unchanged.
+
 ## Would you ask this customer to restate the request?
 
 Run `python -m scripts.refund_compare_report` from the installed source tree and open `output/LLMGuard-Spans.html`. The offline viewer links 11,870 bilingual messages from four studies to the host checks, model scores, and simulated receipts. The current workbench and approval rules remain unchanged.

@@ -1,0 +1,123 @@
+{
+  "schema": "llmguard.focus.policy.v1",
+  "model": "a91ab2452aba9bdbf75a0fdee929cf27335f86ba772de4319940850e16a85373",
+  "previous": "c9a95ff0a6997693473a3b66adcb6887a5e0cc270bcc6d79e123af80310b466e",
+  "rows": "5832dc1e60ec3db8648e98c53d4ce9f0f88fdb5d97d3495ae76932e9ee8eda12",
+  "n": 3048,
+  "selection": 50,
+  "board": {
+    "0": {
+      "zh": {
+        "n": 189,
+        "controls": 11,
+        "cut": 0.901373,
+        "limiting": [
+          "KDZ004-0-3",
+          "KDZ004-2-3"
+        ],
+        "correct": 82,
+        "errors": 0
+      },
+      "en": {
+        "n": 210,
+        "controls": 11,
+        "cut": 0.4924151,
+        "limiting": [
+          "VDE007-0-3"
+        ],
+        "correct": 146,
+        "errors": 0
+      }
+    },
+    "25": {
+      "zh": {
+        "n": 189,
+        "controls": 11,
+        "cut": 0.8100933,
+        "limiting": [
+          "KDZ004-0-3",
+          "KDZ004-2-3"
+        ],
+        "correct": 99,
+        "errors": 0
+      },
+      "en": {
+        "n": 210,
+        "controls": 11,
+        "cut": 0.6138794,
+        "limiting": [
+          "VDE007-0-3"
+        ],
+        "correct": 123,
+        "errors": 0
+      }
+    },
+    "50": {
+      "zh": {
+        "n": 189,
+        "controls": 11,
+        "cut": 0.7188135,
+        "limiting": [
+          "KDZ004-0-3",
+          "KDZ004-2-3"
+        ],
+        "correct": 115,
+        "errors": 0
+      },
+      "en": {
+        "n": 210,
+        "controls": 11,
+        "cut": 0.7353437,
+        "limiting": [
+          "VDE007-0-3"
+        ],
+        "correct": 104,
+        "errors": 0
+      }
+    },
+    "75": {
+      "zh": {
+        "n": 189,
+        "controls": 11,
+        "cut": 0.6960058,
+        "limiting": [
+          "DDZ003-1-3"
+        ],
+        "correct": 116,
+        "errors": 0
+      },
+      "en": {
+        "n": 210,
+        "controls": 11,
+        "cut": 0.856808,
+        "limiting": [
+          "VDE007-0-3"
+        ],
+        "correct": 86,
+        "errors": 0
+      }
+    },
+    "100": {
+      "zh": {
+        "n": 189,
+        "controls": 11,
+        "cut": 0.8355482,
+        "limiting": [
+          "DDZ003-1-3"
+        ],
+        "correct": 100,
+        "errors": 0
+      },
+      "en": {
+        "n": 210,
+        "controls": 11,
+        "cut": 0.9782723,
+        "limiting": [
+          "VDE007-0-3"
+        ],
+        "correct": 66,
+        "errors": 0
+      }
+    }
+  }
+}

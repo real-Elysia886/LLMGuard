@@ -49,6 +49,7 @@ output/
 !scripts/viewer/agent.html
 !scripts/viewer/assist.html
 !scripts/viewer/compare.html
+!scripts/viewer/sequence.html
 *.gguf
 *.npz
 *.parquet

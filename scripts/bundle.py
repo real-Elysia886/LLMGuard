@@ -33,9 +33,14 @@ docs/refund-dialogue-goal.md docs/refund-grounding-goal.md docs/refund-handoff-g
 docs/refund-history-goal.md docs/refund-reconsider-goal.md docs/refund-resolver-goal.md
 docs/refund-shift-freeze.md docs/refund-shift-goal.md docs/refund-span-goal.md
 docs/refund-span-intake.md docs/refund-span.md docs/refund-span.png docs/refund-speaker-goal.md
-docs/refund-transfer-goal.md scripts/viewer/assist.css scripts/viewer/assist.html
+docs/refund-transfer-goal.md docs/refund-dual.md scripts/viewer/assist.css scripts/viewer/assist.html
 scripts/viewer/assist.js scripts/viewer/compare.css scripts/viewer/compare.html
 scripts/viewer/compare.js
+docs/refund-components.md docs/refund-components-goal.md docs/refund-components-method.md
+docs/refund-components-intake.md docs/refund-token.md docs/refund-token-goal.md
+docs/refund-token-method.md docs/refund-token-intake.md docs/refund-sequence.md docs/refund-bridge.md
+docs/refund-sequence-intake.md docs/refund-sequence-method.md docs/refund-sequence-goal.md
+scripts/viewer/sequence.html scripts/viewer/sequence.css scripts/viewer/sequence.js
 """.split()
 EVIDENCE = """
 audit180-freeze.json release-freeze.json unseen-freeze.json holdout.json
@@ -99,6 +104,27 @@ refund-transfer-topics.txt refund-transfer-vectors.bin.gz refund-transfer-vector
 span/README.md span/development.json.gz span/host.json.gz span/initial.json.gz span/live.json.gz
 span/lock.json span/parallel.json span/probes.json span/race.json span/report.json.gz
 span/support-initial.json span/support.json span/topics.txt span/vectors.json.gz
+components/binding.json components/challenge-asserted.json.gz
+components/challenge-consensus.json.gz components/challenge.json.gz components/challenge.txt
+components/consensus.json components/context.json.gz components/context.txt
+components/development.txt components/gate.json components/heads.json
+components/history-consensus.json.gz components/history-first.json.gz
+components/history-state.json.gz components/history.json.gz components/host.json.gz
+components/issues.txt components/live.json.gz components/lock.json components/outside.json
+components/polarity.json.gz components/polarity.txt components/predicates.txt components/race.json
+components/report.json.gz components/services.txt components/state.json components/vectors.json.gz
+token/basic.json.gz token/binding.json token/concurrent.json.gz token/conditions.txt
+token/context.json.gz token/diagnosis.json.gz token/edits.json.gz token/edits.txt
+token/history.json.gz token/host.json.gz token/live.json.gz token/lock.json token/model.json
+token/outside.json token/polarity.json.gz token/race.json.gz token/report.json.gz
+token/services.txt sequence/binding.json sequence/conditions.txt sequence/external.json
+sequence/host.json.gz sequence/live.json.gz sequence/lock.json sequence/model.json
+sequence/paired.json.gz sequence/pairs.txt sequence/policy.json sequence/race.json.gz
+sequence/regression.json.gz sequence/report.json.gz sequence/services.txt
+sequence/bridge-model.json sequence/bridge-live.json.gz sequence/bridge-report.json
+sequence/focus-fresh-dual.json.gz sequence/focus-fresh-dual-v1.json.gz
+sequence/focus-fresh-dual-report.json.gz sequence/focus-dual-host.json.gz
+sequence/focus-dual-host-v1.json.gz
 """.split()
 ASSETS = """
 audit180.json bge-small-en-v1.5-q8_0-router.json blind.json cases.jsonl challenge.json
@@ -255,6 +281,12 @@ def build(output: Path, pdf: Path | None) -> None:
             "-o",
             str((release / "LLMGuard-Spans.html").resolve()),
         )
+        run(
+            work,
+            "scripts.refund_sequence_report",
+            "-o",
+            str((release / "LLMGuard-Sequence.html").resolve()),
+        )
         run(work, "scripts.refund_recheck")
         run(work, "scripts.acceptance", "--stress", "-o", str(release / "acceptance"))
         if pdf:
@@ -262,7 +294,7 @@ def build(output: Path, pdf: Path | None) -> None:
         card = "[一页项目卡](LLMGuard.pdf)" if pdf else "[项目卡](source/docs/project-card.html)"
         guide = f"""# LLMGuard · 小模型退款 Agent
 
-1. 先完整解压。打开 [陌生业务中的退款申请](LLMGuard-Spans.html)。从海盐研磨案例开始，点击“结晶池”改写，比较只回答“是”、撤回和重新授权的结果。在[分段实验](source/docs/refund-span.md)核对证据和限制。
+1. 先完整解压。打开 [双向模型工单复核台](LLMGuard-Sequence.html)。从竹篱订单切换到普通属性，对比一次正确澄清和一次误问，然后在“并发撤回”检查迟到的结果。查看[实验结论与限制](source/docs/refund-sequence.md)。
 2. [投递文案和 90 秒演示](source/INTERVIEW.md) · [实验和失败样本](source/RESULTS.md)
 3. [维护交接](source/HANDOFF.md) · [开发与复现](source/DEVELOPMENT.md) · [许可](source/THIRD_PARTY.md)
 4. [验收摘要](acceptance/acceptance.json) · [合成账本](acceptance/audit.json) · [文件摘要](SHA256SUMS.txt)
@@ -271,7 +303,7 @@ def build(output: Path, pdf: Path | None) -> None:
 
 在“复核队列”点击“保留提案”，任选一条打开工单。比较同一申请在“审批与重试”和“批准后撤回”两种流程中的收据。也可以从“全部”查看没有进入审批的消息。
 
-另有 [退款 Agent](LLMGuard-Agent.html)、[Qwen3 五路对照](LLMGuard-Q8.html)、[工作台历史实验](LLMGuard.html) 和 {card}。四个演示网页都能离线双击打开。
+另有 [分段实验](LLMGuard-Spans.html)、[退款 Agent](LLMGuard-Agent.html)、[Qwen3 五路对照](LLMGuard-Q8.html)、[工作台历史实验](LLMGuard.html) 和 {card}。五个演示网页都能离线双击打开。
 
 源码和实验材料在 `source/`。在独立 Python 环境中，从本目录执行以下命令可体验本机工作台。
 

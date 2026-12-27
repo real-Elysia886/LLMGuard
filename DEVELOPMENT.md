@@ -4,6 +4,10 @@
 
 以下命令从解压后的源码根目录运行。Python 3.10 至 3.13 在 Windows 上实际跑过测试。控制台示例采用 PowerShell。输出目录请使用新名字，避免覆盖历史实验。安装依赖可能需要网络。已有环境可直接运行离线命令。
 
+双向模型实验请看[第十六轮逐步复现](docs/refund-sequence.md)。已安装项目后运行 `python -m scripts.refund_sequence_report` 生成离线页面，`python -m scripts.refund_sequence_preview --case SQZ019-0` 只用存档。另有[逐词实验](docs/refund-token.md)和[部件目录实验](docs/refund-components.md)。每轮单独核验，避免串用不同批次的题面与阈值。
+
+第十九轮 Dual 路由的只读证据和边界说明见[双重协作](docs/refund-dual.md)。它不改变默认 Agent。已有证据可用 `python -m pytest -q llmguard/tests/test_refund_dual.py` 和 `python -m scripts.refund_dual_host` 复核。重跑新增 Q8 读取时必须使用新的输出路径，避免覆盖冻结结果。
+
 ## Qwen3 专项实验
 
 从项目根目录运行 `python -m scripts.refund_compare_report`，在 `output/LLMGuard-Spans.html` 打开四轮复查页面。运行 `python -m scripts.refund_compare_check` 从源码比对 11,870 条回放和本机试句证据。逐项重建、可选的本地模型和离线浏览器验证见[分段实验](docs/refund-span.md)和[前三轮](docs/refund-compare.md)。重新拟合线性层需要 `experiments` 依赖和对应模型材料。
