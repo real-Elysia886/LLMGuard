@@ -13,6 +13,7 @@ from scripts.refund_focus_data import EXTERNAL, FAMILIES, GROUPS, group, service
 from scripts.refund_focus_eval import ARMS, NEW, PRIOR, archive, path, suite
 from scripts.refund_intent_data import digest
 from scripts.refund_sequence_replay import changes, stats
+from scripts.refund_shift_data import Case
 from scripts.refund_shift_eval import compress, require
 from scripts.refund_token_replay import stub
 from scripts.refund_transfer_check import unpack
@@ -66,11 +67,11 @@ def decisions(old, new):
 
 
 def pairs(rows, cases):
-    orders = defaultdict(dict)
+    orders: dict[str, dict[str, Case]] = defaultdict(dict)
     for r in rows:
         orders[r.order][group(r)] = r
     require(len(orders) == 80, "service coverage")
-    out = {}
+    out: dict[str, list[str]] = {}
     for k in ABLATIONS:
         out[k] = []
         for o, part in orders.items():
@@ -88,7 +89,7 @@ def pairs(rows, cases):
 
 def interval(rows, cases, plan, matched):
     """Resample the 40 services, never the many near-duplicates derived from each."""
-    delta = defaultdict(Counter)
+    delta: dict[str, Counter[str]] = defaultdict(Counter)
     for r in rows:
         if r.gold:
             col = cases[r.key]
@@ -102,7 +103,7 @@ def interval(rows, cases, plan, matched):
     n = len(delta)
     require(n == 40, "bad cluster count")
     rng = random.Random(plan["seed"])
-    res = {k: [] for k in ("all", "zh", "en", "matched")}
+    res: dict[str, list[int]] = {k: [] for k in ("all", "zh", "en", "matched")}
     values = list(delta.values())
     for _ in range(plan["draws"]):
         draw = [values[rng.randrange(n)] for _ in range(n)]
@@ -156,7 +157,7 @@ def report(src=None):
         ),
         bounded=all(d["calls"] in (0, 1) and d["tokens"] <= 128 for d in live.values()),
     )
-    reach = Counter()
+    reach: Counter[str] = Counter()
     for r in rows:
         d = live[NEW + "/" + r.key]
         f = d.get("focus", {})

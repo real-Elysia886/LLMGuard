@@ -3,18 +3,16 @@
 from __future__ import annotations
 
 import re
-import sqlite3
 
 from llmguard.utterance import mask, normalize
 from scripts.refund_bridge_agent import INTERFERENCE
 from scripts.refund_components_book import locate
-from scripts.refund_cooperation import ERRORS, CooperativeLedger
 from scripts.refund_focus_policy import PERMITTED, Joint
 from scripts.refund_handoff import Origin
 from scripts.refund_intent_data import digest
+from scripts.refund_research_host import observe
 from scripts.refund_sequence import SequenceAgent, entitled
 from scripts.refund_shift_eval import require
-from scripts.refund_span import bound, valid
 from scripts.refund_span_rules import (
     BANNED,
     CONFLICT,
@@ -28,7 +26,7 @@ from scripts.refund_span_rules import (
     invalid,
     protection,
 )
-from scripts.refund_token_agent import check_scope, validate
+from scripts.refund_token_agent import check_scope
 from scripts.refund_token_replay import stub
 from scripts.refund_token_scope import inspect_tail
 
@@ -168,85 +166,25 @@ class FocusAgent(SequenceAgent):
             d.update(action="ask", reason="focus_request")
 
     def observe(self, db, tid, message, tokenize, infer, *, ask=False):
-        if type(ask) is not bool or not isinstance(db, CooperativeLedger):
-            raise ValueError("invalid host")
-        calls = tokens = 0
+        return observe(self, super().observe, db, tid, message, tokenize, infer, ask)
 
-        def stop(reason, action="discard"):
-            return dict(action=action, reason=reason, calls=calls, tokens=tokens)
-
-        try:
-            blocked, why, start = db.inspect(tid)
-            if blocked:
-                return stop(why, blocked)
-            if self.origin is not Origin.CUSTOMER:
-                return stop("unverified_channel", "review")
-            state = next(s for s in start["states"] if s.ticket.ticket_id == tid)
-            ticket = state.ticket
-            oid = ticket.order_id
-            title = self.catalog.find(oid) if self.catalog else None
-            snap = self.book.get(oid, title)
-        except (ValueError, sqlite3.Error, StopIteration):
-            return stop("history_unavailable")
-
-        def once(ids):
-            nonlocal calls, tokens
-            block, _, now = db.inspect(tid)
-            require(
-                not calls
-                and not block
-                and start == now
-                and self.book.get(oid, title) == snap
-                and valid(ids),
-                "stale or duplicate read",
-            )
-            calls, tokens = 1, len(ids)
-            return infer(ids)
-
-        try:
-            # Defer even a pre-existing form until both checks and the final lock.
-            d = super().observe(db, tid, message, tokenize, once if infer is not None else None)
-            require((calls, tokens) == (d["calls"], d["tokens"]), "usage mismatch")
-            if d["reason"] == "supported_defect" and d["action"] == "ask":
-                scope = d["position"]["scope"]
-                tail = folded(mask(normalize(message)))[scope["start"] : scope["end"]]
-                why = event_guard(tail, scope["lang"])
-                d["focus"] = dict(prior=stub(d), veto=why)
-                if why:
-                    d.update(action="review", reason=why)
-            elif d["reason"] == "context_guard" and d["action"] == "review" and not calls:
-                scope = scope_for(message, snap, self.base.table)
-                if not scope["hold"] and not bound(state, message):
-                    scope = dict(hold="unbound_request")
-                d["focus"] = dict(prior=stub(d), scope=scope, veto=scope["hold"])
-                if not scope["hold"]:
-                    text = mask(normalize(message))
-                    if infer is None:
-                        d["focus"]["veto"] = "unavailable"
-                    elif (ids := tokenize(text)) == []:
-                        d["focus"]["veto"] = "token_limit"
-                    else:
-                        require(valid(ids), "invalid tokens")
-                        seq = tuple(ids)
-                        data = once(list(seq))
-                        validate(data, text, seq, self.offline)
-                        d.update(calls=calls, tokens=tokens)
-                        self.decide(d, scope, text, data)
-        except ERRORS:
-            d = stop("model_failure", "review")
-        except sqlite3.Error:
-            return stop("history_unavailable")
-
-        try:
-            with self.book.stable(oid, title, snap) as same:
-                blocked, _, end = db.inspect(tid)
-                if blocked or end != start:
-                    return stop("order_changed")
-                if not same:
-                    return stop("catalog_changed")
-                if ask and d["action"] == "ask":
-                    db.ask(ticket, "intent")
-                    d["question"] = "intent"
-                return d
-        except (ValueError, sqlite3.Error):
-            return stop("order_changed")
+    def refine(self, ctx, d):
+        if d["reason"] == "supported_defect" and d["action"] == "ask":
+            scope = d["position"]["scope"]
+            tail = folded(ctx.text)[scope["start"] : scope["end"]]
+            why = event_guard(tail, scope["lang"])
+            d["focus"] = dict(prior=stub(d), veto=why)
+            if why:
+                d.update(action="review", reason=why)
+        elif d["reason"] == "context_guard" and d["action"] == "review" and not ctx.calls:
+            scope = scope_for(ctx.message, ctx.snapshot, self.base.table)
+            if not scope["hold"] and not ctx.eligible():
+                scope = dict(hold="unbound_request")
+            d["focus"] = dict(prior=stub(d), scope=scope, veto=scope["hold"])
+            if not scope["hold"]:
+                if ctx.infer is None:
+                    d["focus"]["veto"] = "unavailable"
+                elif (data := ctx.extend(d)) is None:
+                    d["focus"]["veto"] = "token_limit"
+                else:
+                    self.decide(d, scope, ctx.text, data)

@@ -27,6 +27,7 @@ from scripts.refund_sequence_check import check_live
 from scripts.refund_sequence_data import groups
 from scripts.refund_sequence_eval import RACE, TRIAL, verified
 from scripts.refund_sequence_replay import LIMIT, NEW, OLD, body, rerun
+from scripts.refund_shift_data import Case
 from scripts.refund_shift_eval import compress, require
 from scripts.refund_token_history import HISTORY
 from scripts.refund_token_host import CACHE_MODES, refresh
@@ -37,7 +38,7 @@ from scripts.refund_transfer_check import runtime, unpack
 
 @dataclass(frozen=True)
 class Sample:
-    row: object
+    row: Case
     record: dict
     group: str
     source: str = "trial"
@@ -110,7 +111,7 @@ def update(book, item, mode):
         refresh(book, item, mode)
 
 
-def overlap(path, reader, sample, mode):
+def overlap(path, reader, sample, mode, *, refresh_inventory=update):
     r, agent, item = sample.row, sample.agent(), sample.item()
     before = agent.book.get(r.order, item.title)
     ts = {}
@@ -139,7 +140,7 @@ def overlap(path, reader, sample, mode):
         if mode in MODES:
             change(other, r, mode)
         else:
-            update(agent.book, item, mode)
+            refresh_inventory(agent.book, item, mode)
         ts["committed"] = time.perf_counter_ns()
         outcome = future.result(timeout=60)
         doc = dict(ns={k: v - ts["start"] for k, v in ts.items()}, vectors=vectors, outcome=outcome)
@@ -161,7 +162,7 @@ def overlap(path, reader, sample, mode):
         )
 
 
-def validate_cache(sample, mode, row):
+def validate_cache(sample, mode, row, *, refresh_inventory=update):
     r, rec = sample.row, sample.record
     ns = row["ns"]
     require(
@@ -171,7 +172,7 @@ def validate_cache(sample, mode, row):
     )
     agent, item = sample.agent(), sample.item()
     before = agent.book.get(r.order, item.title)
-    update(agent.book, item, mode)
+    refresh_inventory(agent.book, item, mode)
     after = agent.book.get(r.order, item.title)
     require(
         (before == after) == (mode == "other_order")

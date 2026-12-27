@@ -23,7 +23,7 @@ def recover(path, clean, incident=INCIDENT):
     stamp = digest(manifest("context", rows, old, None))
     keys = [x.row.key for x in rows]
     raw = sha(path)
-    first = {}
+    first: dict[str, bytes] = {}
     second = []
     with path.open("rb") as f:
         for i, line in enumerate(f):

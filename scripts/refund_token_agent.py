@@ -9,6 +9,7 @@ from llmguard.utterance import mask, normalize
 from scripts.refund_components import Components
 from scripts.refund_cooperation import ERRORS, CooperativeLedger
 from scripts.refund_eval import read
+from scripts.refund_form_guard import finish
 from scripts.refund_handoff import Origin
 from scripts.refund_intent_data import digest
 from scripts.refund_shift_eval import require
@@ -40,9 +41,10 @@ class Stored:
     def evidence(self, start, end):
         self.verify()
         ev = self.saved
+        if type(ev) is not dict:
+            raise ValueError("missing saved evidence")
         require(
-            type(ev) is dict
-            and set(ev) == {"span", "index", "binding", "hidden"}
+            set(ev) == {"span", "index", "binding", "hidden"}
             and tuple(ev["span"]) == (start, end)
             and tuple(ev["index"]) == span_ids(self.offsets, start, end)
             and all(type(i) is int for i in ev["index"])
@@ -187,18 +189,4 @@ class Tokens:
         except sqlite3.Error:
             return closed("history_unavailable")
 
-        try:
-            with self.book.stable(oid, title, snapshot) as same:
-                blocked, _, end = db.inspect(tid)
-                if blocked or end != start:
-                    return closed("order_changed")
-                if not same and (
-                    calls or d["action"] in ("ask", "propose") or d["reason"] == "model_failure"
-                ):
-                    return closed("catalog_changed")
-                if ask and d["action"] == "ask":
-                    db.ask(ticket, "intent")
-                    d["question"] = "intent"
-                return d
-        except (ValueError, sqlite3.Error):
-            return closed("order_changed")
+        return finish(db, tid, message, d, ask, state, start, self.book, title, snapshot)

@@ -45,6 +45,8 @@ scripts/viewer/sequence.html scripts/viewer/sequence.css scripts/viewer/sequence
 """.split()
 EVIDENCE = """
 repair/lineage.json repair/originals.json.gz repair/alignment.json.gz
+repair/bridge-encodings.json.gz
+repair/audit.json.gz repair/audit-report.json.gz repair/expanded-race.json.gz
 audit180-freeze.json release-freeze.json unseen-freeze.json holdout.json
 utterance-features.json.gz routed-rejected.json startup.json stress.json clarifications.json
 refund-train.txt refund-dev.txt refund-test.txt refund-stress.txt refund-followup.txt

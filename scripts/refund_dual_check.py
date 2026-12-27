@@ -27,10 +27,10 @@ def report(trial: Path = TRIAL):
     prior = unpack(path("fresh"))
     require(len(rows) == dual["rows"] == 3040, "dual row count")
     require(set(dual["records"]) == {r.key for r in rows}, "dual row keys")
-    counts = Counter()
-    deltas = Counter()
+    counts: Counter[tuple[str, str, str, str]] = Counter()
+    deltas: Counter[tuple[str, str, str]] = Counter()
     families = {service.order: service.family for service in services()}
-    family_counts = Counter()
+    family_counts: Counter[tuple[str, str, str]] = Counter()
     for row in rows:
         source = "external" if group(row) in EXTERNAL else "main"
         key = (source, row.lang, "positive" if row.gold else "negative")

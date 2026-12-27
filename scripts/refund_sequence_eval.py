@@ -175,7 +175,7 @@ def agents(*, offline=False):
 
 def order():
     for j, (name, rows) in enumerate(groups().items()):
-        seen = {}
+        seen: dict[str, int] = {}
         for r in rows:
             i = seen.get(r.lang, 0)
             seen[r.lang] = i + 1

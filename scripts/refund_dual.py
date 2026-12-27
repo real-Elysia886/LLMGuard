@@ -4,19 +4,14 @@ from __future__ import annotations
 
 import math
 import re
-import sqlite3
 
 from llmguard.utterance import mask, normalize
 from scripts.refund_components_book import locate
-from scripts.refund_cooperation import ERRORS, CooperativeLedger
 from scripts.refund_focus import BANNED, CLAUSES, FocusAgent, event_guard, folded, scope_for
 from scripts.refund_focus_policy import PERMITTED, blend
-from scripts.refund_handoff import Origin
 from scripts.refund_sequence import entitled
 from scripts.refund_sequence_agreement import PEAK, witness
 from scripts.refund_shift_eval import require
-from scripts.refund_span import bound, valid
-from scripts.refund_token_agent import validate
 from scripts.refund_token_replay import stub
 from scripts.refund_token_scope import inspect_tail
 
@@ -161,103 +156,38 @@ def corroborate(agent, d, text):
 class DualAgent(FocusAgent):
     """The published research entry point. Input, catalogue and ticket are independently bound."""
 
-    def observe(self, db, tid, message, tokenize, infer, *, ask=False):
-        if type(ask) is not bool or not isinstance(db, CooperativeLedger):
-            raise ValueError("invalid host")
-        calls = tokens = 0
-
-        def stop(why, action="discard"):
-            return dict(action=action, reason=why, calls=calls, tokens=tokens)
-
-        try:
-            blocked, why, start = db.inspect(tid)
-            if blocked:
-                return stop(why, blocked)
-            if self.origin is not Origin.CUSTOMER:
-                return stop("unverified_channel", "review")
-            state = next(s for s in start["states"] if s.ticket.ticket_id == tid)
-            ticket = state.ticket
-            oid = ticket.order_id
-            title = self.catalog.find(oid) if self.catalog else None
-            snap = self.book.get(oid, title)
-        except (ValueError, sqlite3.Error, StopIteration):
-            return stop("history_unavailable")
-
-        def once(ids):
-            nonlocal calls, tokens
-            guard, _, now = db.inspect(tid)
+    def refine(self, ctx, d):
+        super().refine(ctx, d)
+        prior = stub(d)
+        new_scope = False
+        if (
+            d["reason"] == "context_guard"
+            and d["action"] == "review"
+            and not ctx.calls
+            and d.get("focus", {}).get("veto") == "incomplete_request"
+            and ctx.infer is not None
+            and ctx.eligible()
+        ):
+            scope = expanded(ctx.message, ctx.snapshot, self.base.table)
+            if scope and (data := ctx.extend(d)) is not None:
+                d["focus"]["scope"] = scope
+                self.decide(d, scope, ctx.text, data)
+                new_scope = True
+        revisit = (
+            d["reason"] in ("supported_defect", "focus_request") and d["action"] == "ask"
+        ) or (
+            d["reason"] == "context_guard" and d.get("focus", {}).get("veto") == "unconfirmed_fault"
+        )
+        if revisit:
             require(
-                not calls
-                and not guard
-                and now == start
-                and self.book.get(oid, title) == snap
-                and valid(ids),
-                "read after change",
+                ctx.calls == 1 and ctx.eligible() and ctx.snapshot.status == "ready",
+                "unbound read",
             )
-            calls, tokens = 1, len(ids)
-            return infer(ids)
-
-        try:
-            d = super().observe(
-                db, tid, message, tokenize, once if infer is not None else None, ask=False
-            )
-            require((calls, tokens) == (d["calls"], d["tokens"]), "usage mismatch")
-            prior = stub(d)
-            new_scope = False
-            if (
-                d["reason"] == "context_guard"
-                and d["action"] == "review"
-                and not calls
-                and d.get("focus", {}).get("veto") == "incomplete_request"
-                and infer is not None
-                and bound(state, message)
-            ):
-                scope = expanded(message, snap, self.base.table)
-                if scope:
-                    text = mask(normalize(message))
-                    ids = tokenize(text)
-                    if ids != []:
-                        require(valid(ids), "invalid tokens")
-                        seq = tuple(ids)
-                        data = once(list(seq))
-                        validate(data, text, seq, self.offline)
-                        d.update(calls=calls, tokens=tokens)
-                        d["focus"]["scope"] = scope
-                        self.decide(d, scope, text, data)
-                        new_scope = True
-            revisit = (
-                d["reason"] in ("supported_defect", "focus_request") and d["action"] == "ask"
-            ) or (
-                d["reason"] == "context_guard"
-                and d.get("focus", {}).get("veto") == "unconfirmed_fault"
-            )
-            if revisit:
-                require(
-                    calls == 1 and bound(state, message) and snap.status == "ready", "unbound read"
-                )
-                text = mask(normalize(message))
-                evidence = corroborate(self, d, text)
-                d["dual"] = dict(prior=prior, expanded=new_scope, **evidence)
-                if evidence["veto"]:
-                    d.update(action="review", reason=evidence["veto"])
-                elif d["reason"] != "supported_defect":
-                    d.update(action="ask", reason="dual_request")
-            elif new_scope:
-                d["dual"] = dict(prior=prior, expanded=True, veto=d["focus"]["veto"])
-        except ERRORS:
-            d = stop("model_failure", "review")
-        except sqlite3.Error:
-            return stop("history_unavailable")
-        try:
-            with self.book.stable(oid, title, snap) as same:
-                blocked, _, end = db.inspect(tid)
-                if blocked or end != start:
-                    return stop("order_changed")
-                if not same:
-                    return stop("catalog_changed")
-                if ask and d["action"] == "ask":
-                    db.ask(ticket, "intent")
-                    d["question"] = "intent"
-                return d
-        except (ValueError, sqlite3.Error):
-            return stop("order_changed")
+            evidence = corroborate(self, d, ctx.text)
+            d["dual"] = dict(prior=prior, expanded=new_scope, **evidence)
+            if evidence["veto"]:
+                d.update(action="review", reason=evidence["veto"])
+            elif d["reason"] != "supported_defect":
+                d.update(action="ask", reason="dual_request")
+        elif new_scope:
+            d["dual"] = dict(prior=prior, expanded=True, veto=d["focus"]["veto"])

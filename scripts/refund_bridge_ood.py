@@ -18,7 +18,7 @@ from llmguard.utterance import mask, normalize
 from scripts import refund_sequence_data as sequence
 from scripts.qwen_base import sha
 from scripts.refund_alignment_data import normalize as signature
-from scripts.refund_bridge_eval import evaluate as cross
+from scripts.refund_bridge_eval import historical as cross
 from scripts.refund_bridge_model import features, vector_features
 from scripts.refund_eval import read
 from scripts.refund_intent_data import digest

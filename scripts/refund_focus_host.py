@@ -7,6 +7,7 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import ModuleType
 
 from scripts.qwen_base import sha
 from scripts.refund_casework import bad_grant, history
@@ -23,6 +24,7 @@ from scripts.refund_sequence_host import CORRUPT, POST, corrupt_head, failed, la
 from scripts.refund_sequence_race import overlap, validate_cache
 from scripts.refund_sequence_replay import body
 from scripts.refund_sequence_source import FOLDER
+from scripts.refund_shift_data import Case
 from scripts.refund_shift_eval import compress, require
 from scripts.refund_token_host import CACHE_MODES, ERRORS, Replay
 from scripts.refund_token_pipeline import exclusive
@@ -36,9 +38,9 @@ RACE = FOLDER / "focus-race.json.gz"
 
 @dataclass(frozen=True)
 class Sample:
-    row: object
+    row: Case
     record: dict
-    data: object
+    data: ModuleType
     agent_type: type = FocusAgent
 
     def agent(self, offline=False):
@@ -107,7 +109,7 @@ def simulate(name):
     host = agent(Origin.CUSTOMER)
     reader = Replay(host, {r.key: r for r in rows}, records, lengths)
     other = {o.value: agent(o) for o in Origin if o is not Origin.CUSTOMER}
-    counts = Counter()
+    counts: Counter[str] = Counter()
     items = {}
     for r in rows:
         rec = records[r.key]

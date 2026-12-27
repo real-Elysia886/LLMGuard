@@ -109,6 +109,7 @@ def fit(path=MODEL):
     # Keep the threshold finite and auditable. It is intentionally set by the
     # worst negative, never by the positive distribution.
     cut = cuts["all"]
+    hits = sum(g and s >= cut for s, (_, _, _, g) in zip(dev_scores, dev, strict=True))
     report = dict(
         schema=SCHEMA,
         source=dict(
@@ -123,15 +124,19 @@ def fit(path=MODEL):
         train_negative=sum(not g for _, _, _, g in train),
         dev_positive=sum(g for _, _, _, g in dev),
         dev_negative=sum(not g for _, _, _, g in dev),
-        dev_correct=sum(g and s >= cut for s, (_, _, _, g) in zip(dev_scores, dev, strict=True)),
+        dev_correct=hits,
         dev_false=sum(
             (not g) and s >= cut for s, (_, _, _, g) in zip(dev_scores, dev, strict=True)
         ),
         weights=[float(v) for v in w],
         bias=float(bias),
     )
-    require(report["dev_false"] == 0 and report["dev_correct"] > 0, "unsafe bridge cut")
-    path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+    require(report["dev_false"] == 0 and hits > 0, "unsafe bridge cut")
+    if path.exists():
+        require(digest(report) == digest(read(path)), "bridge fit drift")
+    else:
+        with path.open("x", encoding="utf8", newline="\n") as output:
+            output.write(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(
         dict(
             train=len(train),
@@ -172,8 +177,9 @@ def collect(a):
             if i % 100 == 0:
                 print(i, len(selected), enc.stats["minimum_available_mib"], flush=True)
     doc = dict(schema=SCHEMA, count=len(rows), runtime=enc.stats, rows=rows)
-    journal.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf8")
-    with gzip.open(LIVE, "wb", compresslevel=9) as out:
+    with journal.open("x", encoding="utf8") as output:
+        json.dump(doc, output, ensure_ascii=False)
+    with gzip.open(LIVE, "xb", compresslevel=9) as out:
         out.write(json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode())
     print("saved", len(rows), LIVE, flush=True)
 

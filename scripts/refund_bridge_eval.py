@@ -1,4 +1,4 @@
-"""Evaluate the bridge as a host-and-model pipeline on frozen blind evidence.
+"""Evaluate the bridge on the previously inspected study-16 cases.
 
 The bridge is allowed to return only a fixed clarification route. This report
 separates host eligibility, model acceptance and the final safety veto so a
@@ -14,8 +14,15 @@ import math
 from collections import Counter
 from pathlib import Path
 
-from scripts.refund_bridge_agent import SOFT_HOLDS, SOFT_MARGIN, locate_complaint
+from scripts.refund_bridge_agent import (
+    INTERFERENCE,
+    SOFT_HOLDS,
+    SOFT_MARGIN,
+    describe,
+    request_prefix,
+)
 from scripts.refund_bridge_model import MODEL, vector_features
+from scripts.refund_bridge_verify import verify
 from scripts.refund_eval import read
 from scripts.refund_handoff import Origin
 from scripts.refund_intent_data import digest
@@ -23,8 +30,10 @@ from scripts.refund_sequence import SequenceAgent
 from scripts.refund_sequence_data import groups
 from scripts.refund_sequence_services import book, catalog
 from scripts.refund_shift_eval import require
+from scripts.refund_span_rules import folded
 from scripts.refund_token_runtime import decode
 from scripts.refund_transfer_check import unpack
+from scripts.refund_transfer_data import save
 
 ROOT = Path(__file__).resolve().parents[1]
 LIVE = ROOT / "evidence" / "sequence" / "bridge-live.json.gz"
@@ -32,7 +41,7 @@ OLD_LIVE = ROOT / "evidence" / "sequence" / "live.json.gz"
 OUTPUT = ROOT / "evidence" / "sequence" / "bridge-report.json"
 
 
-def evaluate(
+def historical(
     model_path=MODEL, live_path=LIVE, old_path=OLD_LIVE, *, diagnostic=False, details=False
 ):
     model = read(model_path)
@@ -58,12 +67,14 @@ def evaluate(
     for key, prior in old.items():
         row = rows[key]
         item = by_key[key]
-        scope = locate_complaint(
-            row.message,
-            cat.find(row.order),
-            bk.get(row.order, cat.find(row.order)),
-            table,
+        found = request_prefix(folded(row.text))
+        scope = (
+            describe(found, bk.get(row.order, cat.find(row.order)), table)
+            if found
+            else dict(hold="no_complete_request")
         )
+        if scope["hold"] is None and INTERFERENCE.search(scope["prefix"]):
+            scope["hold"] = "host_interference"
         vector = decode(item["vector"])
         require(
             item["text"] == row.text
@@ -79,7 +90,7 @@ def evaluate(
             + model["bias"],
             7,
         )
-        soft_hold = scope.get("hold") in SOFT_HOLDS
+        soft_hold = scope.get("hold") in SOFT_HOLDS | {"unknown_part"}
         eligible = scope["hold"] is None or soft_hold
         effective_cut = cut + (SOFT_MARGIN if soft_hold else 0.0)
         accepted = eligible and score >= effective_cut
@@ -143,12 +154,35 @@ def evaluate(
     return report
 
 
+def evaluate():
+    old = historical()
+    require(digest(old) == digest(read(OUTPUT)), "historical candidates changed")
+    held = verify()
+    rows = held["rows"]
+    summary = held["counts"]
+    summary.update(
+        n=len(rows),
+        positive=sum(r["gold"] for r in rows),
+        correct=sum(r["written"] and r["gold"] for r in rows),
+        false=summary["false_questions"],
+        missed=sum(r["gold"] and not r["written"] for r in rows),
+    )
+    return dict(
+        schema="llmguard.bridge.forms.v2",
+        all=summary,
+        historical_candidates=old["all"],
+        rows=rows,
+        false_accepts=[r for r in rows if r["written"] and not r["gold"]],
+    )
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--output", type=Path, default=OUTPUT)
+    p.add_argument("--output", type=Path, help="optional fresh report, never overwrite an archive")
     args = p.parse_args()
     report = evaluate()
-    args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+    if args.output is not None:
+        save(args.output, report)
     print(json.dumps(report["all"], ensure_ascii=False, indent=2))
 
 

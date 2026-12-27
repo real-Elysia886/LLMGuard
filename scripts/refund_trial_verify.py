@@ -18,7 +18,9 @@ def semantic(trial: dict[str, Any]) -> str:
     comparable = {}
     for key, obs in rows.items():
         ms = obs.get("ms") if type(obs) is dict else None
-        require(type(ms) in (float, int) and math.isfinite(ms) and ms > 0, f"bad timing {key}")
+        if not isinstance(ms, (float, int)) or isinstance(ms, bool):
+            raise ValueError(f"bad timing {key}")
+        require(math.isfinite(ms) and ms > 0, f"bad timing {key}")
         comparable[key] = {k: v for k, v in obs.items() if k != "ms"}
     return digest(dict(trial, records=comparable))
 

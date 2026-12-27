@@ -115,6 +115,12 @@ def mutate(result, mode):
         result["reason"] = "propose"
     elif mode == "wrong_vote":
         row["reason"] = "propose"
+    elif mode == "list_readouts":
+        result["readouts"] = list(result["readouts"])
+    elif mode == "null_head":
+        result["readouts"]["forward"] = None
+    elif mode == "null_readouts":
+        result["readouts"] = None
     else:
         raise ValueError("bad mode")
     return result
@@ -144,7 +150,7 @@ def corrupt_head(sample, mode):
         return dict(outcome=outcome, audit=check_audit(db, r))
 
 
-def late(path, sample, at):
+def late(path, sample, at, *, refresh_inventory=update):
     """Deterministic interleavings. The later one is inside db.ask, before its SQL transaction."""
     r, rec = sample.row, sample.record
     agent = sample.agent(True)
@@ -159,7 +165,7 @@ def late(path, sample, at):
             if mode in MODES:
                 change(other, r, mode)
             else:
-                update(agent.book, item, mode)
+                refresh_inventory(agent.book, item, mode)
 
         real_evaluate = agent.model.evaluate
         real_ask = db.ask

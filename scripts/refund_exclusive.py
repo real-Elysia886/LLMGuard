@@ -1,6 +1,6 @@
 """One process may own a research journal directory at a time."""
 
-import os
+import sys
 from contextlib import contextmanager
 
 
@@ -10,7 +10,7 @@ def exclusive(folder):
     with (folder / "token-pipeline.lock").open("a+b") as f:
         f.seek(0)
         try:
-            if os.name == "nt":
+            if sys.platform == "win32":
                 import msvcrt
 
                 msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)

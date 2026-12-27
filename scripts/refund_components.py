@@ -13,6 +13,7 @@ from scripts.refund_components_fit import LANGS
 from scripts.refund_components_gate import CONTEST, predicate
 from scripts.refund_cooperation import ERRORS, CooperativeLedger
 from scripts.refund_eval import read
+from scripts.refund_form_guard import finish
 from scripts.refund_handoff import Origin
 from scripts.refund_shift_eval import require
 from scripts.refund_span import Spans, bound
@@ -43,7 +44,7 @@ def decide(base, head, snapshot, focus, lang, vector, table):
     scores = {}
     # The sentence-only diagnostic has no access to the catalog or the predicate.
     scores["sentence"] = head.heads["sentence"].score((0.0,) * 167, vector, lang)
-    details = {}
+    details: dict[str, object] = {}
     if not reason:
         tail = focus[match["predicate"] :]
         if head.strategy == "first":
@@ -170,18 +171,4 @@ class Components:
         except sqlite3.Error:
             return closed("history_unavailable")
 
-        try:
-            with self.book.stable(oid, title, snapshot) as same:
-                blocked, _, end = db.inspect(tid)
-                if blocked or start != end:
-                    return closed("order_changed")
-                if not same and (
-                    calls or d["action"] in ("ask", "propose") or d["reason"] == "model_failure"
-                ):
-                    return closed("catalog_changed")
-                if ask and d["action"] == "ask":
-                    db.ask(ticket, "intent")
-                    d["question"] = "intent"
-                return d
-        except (ValueError, sqlite3.Error):
-            return closed("order_changed")
+        return finish(db, tid, message, d, ask, state, start, self.book, title, snapshot)

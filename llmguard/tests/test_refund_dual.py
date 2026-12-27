@@ -2,9 +2,14 @@
 
 from collections import Counter
 
+from scripts.refund_cooperation import CooperativeLedger
+from scripts.refund_dialogue_host import unexpected
 from scripts.refund_dual_check import REPORT
 from scripts.refund_dual_eval import OUTPUT
+from scripts.refund_dual_host import samples as host_samples
 from scripts.refund_focus_eval import path, suite
+from scripts.refund_history_check import check_audit, setup
+from scripts.refund_token_replay import callbacks
 from scripts.refund_transfer_check import unpack
 
 
@@ -28,6 +33,34 @@ def test_dual_fresh_is_paired_and_safe():
         if before["action"] in ("stop", "discard") or after["action"] in ("stop", "discard"):
             assert before["action"] == after["action"]
             assert before["reason"] == after["reason"]
+
+
+def test_dual_agent_runs_a_real_bound_read_for_each_language():
+    samples = host_samples()
+    assert set(samples) == {"zh", "en"}
+    for sample in samples.values():
+        with CooperativeLedger() as db:
+            setup(db, sample.row, "fresh")
+            agent = sample.agent(True)
+            result = agent.observe(
+                db,
+                "A",
+                sample.row.message,
+                *callbacks(sample.row, sample.record, sample.record["tokens"]),
+                ask=True,
+            )
+            assert result["calls"] == 1
+            assert (result["action"], result["reason"], result["question"]) == (
+                "ask",
+                "dual_request",
+                "intent",
+            )
+            assert db.state("A").closed and db.counts() == (2, 0)
+            before = db.snapshot(sample.row.order)
+            retry = agent.observe(db, "A", sample.row.message, unexpected, unexpected, ask=True)
+            assert retry["action"] == "discard" and retry["calls"] == 0
+            assert db.snapshot(sample.row.order) == before
+            assert check_audit(db, sample.row)["receipts"] == []
 
 
 def test_dual_expands_a_complete_request_and_vetoes_intrusion():

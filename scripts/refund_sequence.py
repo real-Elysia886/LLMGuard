@@ -8,6 +8,7 @@ import sqlite3
 from llmguard.utterance import mask, normalize
 from scripts.refund_cooperation import ERRORS, CooperativeLedger
 from scripts.refund_eval import read
+from scripts.refund_form_guard import REQUEST_HOLDS, finish
 from scripts.refund_handoff import Origin
 from scripts.refund_sequence_agreement import Agreement
 from scripts.refund_sequence_fit import MODEL
@@ -123,7 +124,7 @@ class SequenceAgent:
             )
             require(d["calls"] == calls and d["tokens"] == tokens, "call drift")
             note = d.get("position", {})
-            if "prediction" in note:
+            if "prediction" in note and d["reason"] not in REQUEST_HOLDS:
                 require(
                     calls == 1
                     and bound(state, message)
@@ -151,20 +152,4 @@ class SequenceAgent:
         except sqlite3.Error:
             return stop("history_unavailable")
 
-        try:
-            with self.book.stable(oid, title, snap) as same:
-                blocked, _, end = db.inspect(tid)
-                if blocked or start != end:
-                    return stop("order_changed")
-                if not same and (
-                    calls
-                    or d["action"] in ("ask", "propose")
-                    or d["reason"] in ("model_failure", "catalog_changed")
-                ):
-                    return stop("catalog_changed")
-                if ask and d["action"] == "ask":
-                    db.ask(ticket, "intent")
-                    d["question"] = "intent"
-                return d
-        except (ValueError, sqlite3.Error):
-            return stop("order_changed")
+        return finish(db, tid, message, d, ask, state, start, self.book, title, snap)

@@ -78,9 +78,9 @@ def sources(name):
 
 def suite(name):
     if name == "held":
-        from scripts import refund_sequence_services as data
+        from scripts import refund_sequence_services as held
 
-        return [r for r, _ in context_rows()], data
+        return [r for r, _ in context_rows()], held
     from scripts import refund_focus_data as data
 
     return data.cases(), data
@@ -89,7 +89,7 @@ def suite(name):
 def agents(name, *, offline):
     _, data = suite(name)
     opts = dict(catalog=data.catalog(), book=data.book(), offline=offline)
-    result = {NEW: FocusAgent(Origin.CUSTOMER, **opts)}
+    result: dict[str, FocusAgent | BridgeAgent] = {NEW: FocusAgent(Origin.CUSTOMER, **opts)}
     if name == "fresh":
         result[PRIOR] = BridgeAgent(Origin.CUSTOMER, **opts)
     return result
@@ -212,7 +212,14 @@ def check(name, rows, src=None):
     doc, raw = archive(name, rows, src)
     hosts = agents(name, offline=True)
     for k, arm, r in order(name, rows):
-        replay(hosts[arm], r, raw["records"][k], doc["bindings"][r.key][0])
+        rec = raw["records"][k]
+        n = doc["bindings"][r.key][0]
+        if arm == PRIOR and rec.get("bridge", {}).get("scope", {}).get("hold") == "unknown_part":
+            from scripts.refund_bridge_verify import historical_unknown
+
+            historical_unknown(hosts[arm], r, rec, n)
+        else:
+            replay(hosts[arm], r, rec, n)
     print(name, len(raw["records"]), "replayed", flush=True)
 
 

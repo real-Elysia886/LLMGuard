@@ -16,6 +16,7 @@ from scripts.refund_eval import read
 from scripts.refund_handoff import Origin
 from scripts.refund_handoff_eval import measured
 from scripts.refund_intent_data import digest
+from scripts.refund_lineage import study_sha
 from scripts.refund_q8 import arguments
 from scripts.refund_shift_data import ROOT
 from scripts.refund_shift_eval import compress, require
@@ -107,7 +108,7 @@ def files():
         *(ROOT / f"scripts/refund_components{x}.py" for x in SCRIPTS),
         *(ROOT / f"docs/refund-components-{x}.md" for x in ("goal", "method", "intake")),
     )
-    return {p.relative_to(ROOT).as_posix(): sha(p) for p in paths}
+    return {p.relative_to(ROOT).as_posix(): study_sha(p) for p in paths}
 
 
 def manifest(lengths, *, full=True):
@@ -172,7 +173,7 @@ def agents():
 
 def order():
     for j, (name, part) in enumerate(groups().items()):
-        counts = {}
+        counts: dict[str, int] = {}
         for r in part:
             i = counts.get(r.lang, 0)
             counts[r.lang] = i + 1

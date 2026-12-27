@@ -71,7 +71,7 @@ def stub(rec):
 def callbacks(r, rec, n):
     # Freeze the input before either callback can run. Verified v2 datasets supply
     # an independent span fingerprint as well as the original terminal binding.
-    seal = None
+    seal = ""
     if "sequence" in rec:
         t = rec["sequence"]
         seal = digest(

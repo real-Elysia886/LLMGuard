@@ -1,0 +1,33 @@
+# split|业务|service|部件|component|故障|fault|属性|description|附加操作|additional request
+dev|装裱角花定制|decorative mount corners|铜角花|bronze rosette|刚贴紧就崩成小片了|crumbled on the very first mount|正面分成四瓣|is divided into four petals|贴低些|sit lower
+dev|地球仪描线|globe meridian tracing|赤道贴带|equator tape|碰到赤道那头就翘起来了|peeled off near the equator|每隔一格就有白点|is dotted along both edges|贴紧些|wrap tighter
+dev|树叶拓印体验|leaf rubbing session|纹理托板|texture cradle|手一按就塌到桌面了|collapsed under my palm|做成弯月形了|is curved like a crescent|垫软些|pad softly
+dev|窗花剪纸套装|festival paper cutting set|剪花样板|cutout stencil|还没描完就折断了|snapped halfway through tracing|外圈都是尖角|is pointed at the rim|剪圆些|cut rounder
+dev|集邮册护页|stamp album protectors|邮票夹层|stamp sleeve|刚塞进邮票就开裂了|tore as the first stamp slid in|侧面留了开口|opens on one side|裁窄些|trim narrower
+dev|钟楼手绘纪念品|bell tower keepsake painting|塔窗镶片|tower inlay|刚取出来就裂出一道缝|cracked on unpacking the tower|只装了左右两块|comes in two panels|嵌深些|push deeper
+dev|鞋楦测量台|shoe last sizing station|趾长标尺|toe ruler|刚拉到脚尖就卡死了|jammed before reaching my toe|只标了整码|is marked in whole sizes|划密些|mark closer
+dev|木版印章雕刻|woodblock seal carving|印面木芯|stamp core|蘸上印泥就裂开了|split on touching the ink pad|上面刻了横线|has horizontal grooves|刻浅些|carve shallower
+dev|拼布靠枕制作|patchwork cushion studio|绣面拼片|quilt patch|靠了一下就脱线了|unravelled after one use|都是菱形的|comes in diamonds|缝细些|sew finer
+dev|鸟笼清洁套件|aviary cleaning kit|羽屑刷头|feather brush|才刷了两下就掉毛了|shed bristles on the second stroke|两侧刷毛都很短|has short outer bristles|刷快些|brush faster
+dev|编码打孔服务|pattern card punching|孔距滑块|punch slider|刚移到第二孔就卡住了|stuck at the second hole|能分成两段|is split into two segments|挤近些|press inward
+dev|船模拼装工坊|model boat assembly|船艉接榫|stern joint|刚拼上船身就折了|broke on joining the hull|接头是斜的|is cut on a slant|磨薄些|sand thinner
+hold|琥珀抛光工位|amber polishing bench|磨光转垫|buffing mat|开机那一刻就撕开了|ripped on the first spin|中心是浅褐色|is pale brown inside|转慢些|spin slower
+hold|沙画小剧场|sand animation theatre|落沙筛片|sand sieve|晃了两下就裂成三块|split in three after two shakes|有两圈小孔|is pierced in two rings|撒细些|sift finer
+hold|传统纸伞绘制|parasol painting booth|撑伞木扣|parasol latch|才撑到一半就断掉了|snapped halfway through opening|刻着两朵花|is carved with flowers|撑开些|stretch wider
+hold|夜光浮标装配|luminous buoy assembly|浮标灯罩|buoy lens|刚放进水里就进水了|leaked on the first dip|外面刷了绿漆|is painted green outside|涂亮些|paint brighter
+hold|古籍虫洞修补|antique folio mending|补页棉纸|folio tissue|才贴好就全都起泡了|blistered before the paste dried|横竖纹路交替|has crossed grain lines|糊平些|smooth flatter
+hold|屋脊兽拓模|roof ornament casting|兽首模壳|finial mould|脱模时猛地碎掉了|shattered during the first release|边上有凸纹|is ribbed at the sides|压实些|pack firmer
+hold|桑蚕茧抽丝|cocoon reeling workshop|抽丝梭头|silk shuttle|刚缠了半圈就崩断了|broke after half a turn of silk|绕了两种线|comes wound in two colours|抽快些|draw faster
+hold|矿石陈列柜租用|mineral display cabinet hire|晶簇底座|crystal plinth|轻轻搁上晶石就塌了|collapsed beneath one small crystal|表面是磨砂的|is frosted on top|摆直些|stand straighter
+hold|玻璃珠绕制|lampwork bead making|绕珠芯棒|bead mandrel|第一次上火就弯掉了|bent on the first flame pass|尾端分成两股|splits into two prongs|绕紧些|wind tighter
+hold|藏书票刻版|bookplate engraving class|版画压条|engraving cleat|才压上第一张就松脱了|came loose on the first print|是两端固定的|is secured at each end|压低些|press lower
+hold|竹编鱼篓体验|woven creel workshop|篓盖插销|creel pin|刚扣上篓盖就崩开了|popped apart on closing the lid|顶上有浅色圈|has pale rings on top|扣紧些|fasten tighter
+hold|指偶剧道具制作|finger puppet props|偶头布套|puppet hood|才套上手指就破了洞|tore on slipping over my finger|中间缝了蓝线|is stitched in blue|套深些|pull deeper
+hold|气象风向标校对|weather vane alignment|风向尾板|vane fin|第一阵微风就吹折了|snapped in the first breeze|末端是三角形|is triangular at the end|扳正些|bend upright
+hold|制砚研磨套件|inkstone honing kit|砚池石衬|inkstone liner|刚碰到水就裂了好几道|cracked in several places when damp|背面全是细纹|is veined along the back|研细些|grind finer
+hold|骨瓷描金课堂|porcelain gilding class|描金细笔|gilding nib|只描了一道就秃了|wore flat after a single stroke|笔尖是斜切的|is angled at the tip|描粗些|trace thicker
+hold|木偶提线装配|string puppet balancing|提线横杆|puppet crossbar|才提起木偶就从中间断了|split while lifting the puppet|交叉成十字|is shaped like a cross|提高些|lift higher
+hold|古法造纸体验|handmade paper vat|抄纸竹帘|paper screen|捞第一张纸时就破了|tore on lifting the first sheet|竹面有条状纹路|has narrow parallel stripes|铺匀些|spread evenly
+hold|戏曲头冠试戴|opera headdress fitting|珠翠钗头|jade hairpin|戴上还没站起来就折了|broke before I stood up|簪上垂了两串珠子|comes with two bead strings|簪牢些|pin tighter
+hold|拓碑用具租赁|stone rubbing supplies|上墨扑包|ink dabber|扑到第三下就散架了|fell apart on the third dab|表面包了层布|is covered in cloth|拍轻些|tap lighter
+hold|木旋陀螺体验|wooden top turning|陀尖铁钉|spindle tack|刚转起来就飞出来了|flew out on the first rotation|只有顶端露出来|shows only at the tip|钉深些|drive deeper

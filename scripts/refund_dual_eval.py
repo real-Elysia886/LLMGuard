@@ -20,7 +20,7 @@ from scripts.refund_handoff import Origin
 from scripts.refund_q8 import arguments
 from scripts.refund_shift_eval import require
 from scripts.refund_token_replay import callbacks
-from scripts.refund_token_runtime import encoder, pack
+from scripts.refund_token_runtime import Read, encoder, pack
 from scripts.refund_trial_verify import verify_run
 
 OUTPUT = path("fresh", "dual")
@@ -52,7 +52,7 @@ def run(args):
                 tokenize, infer = callbacks(r, rec, lengths[r.key])
                 value = run_one(r, rec, tokenize, infer)
             else:
-                values = []
+                values: list[Read] = []
 
                 def tokenize(text, row=r, reader=enc):
                     require(text == row.text, "changed message")

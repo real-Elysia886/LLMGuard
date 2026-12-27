@@ -16,7 +16,7 @@ from scripts.refund_sequence_fit import MODEL as NETWORK
 from scripts.refund_sequence_fit import binding, groups
 from scripts.refund_sequence_source import FOLDER
 from scripts.refund_shift_eval import require
-from scripts.refund_token_collect import manifest, validate
+from scripts.refund_token_collect import Example, manifest, validate
 from scripts.refund_token_runtime import HALF, decode, pack
 from scripts.refund_transfer_check import unpack
 from scripts.refund_transfer_data import save
@@ -112,7 +112,8 @@ def fit():
 
     x = np.empty((6096, 2048), dtype="f8")
     dev = np.empty((3048, 2048), dtype="f8")
-    train, development = [], []
+    train: list[Example] = []
+    development: list[Example] = []
     for ex, values in samples():
         a, keys = (x, train) if ex.split == "train" else (dev, development)
         a[len(keys)] = values
@@ -133,7 +134,7 @@ def fit():
     # Balanced ridge with an extra squared loss on the clean-minus-inserted difference.
     # The shared intercept cancels in each difference. No service identifier is a feature.
     y = np.array([1.0 if ex.row.gold else -1.0 for ex in train])
-    wt = np.where(y > 0, (y < 0).sum() / (y > 0).sum(), 1.0)
+    wt = np.where(y > 0, float((y < 0).sum()) / float((y > 0).sum()), 1.0)
     mu = np.average(x, axis=0, weights=wt)
     x -= mu
     i, j = np.asarray(pairs).T
@@ -143,7 +144,7 @@ def fit():
     w = np.linalg.solve(gram, x.T @ (wt * y) + 2.0 * delta.sum(axis=0))
     raw = pack(w, LAYOUT)
     bias = round(float(-mu @ w), 11)
-    w = LAYOUT.unpack(base64.b64decode(raw))
+    rounded = LAYOUT.unpack(base64.b64decode(raw))
     prior = read(NETWORK)["development"]
     signals = features_for_pair()
     rule = Agreement()
@@ -159,7 +160,7 @@ def fit():
         )
         # Include even dev controls rejected by the parser. Their scores remain visible.
         entries[r.key] = dict(
-            lang=r.lang, gold=r.gold, agreed=pred is None, score=score(w, bias, row)
+            lang=r.lang, gold=r.gold, agreed=pred is None, score=score(rounded, bias, row)
         )
     require(len(entries) == len(prior) == len(signals), "focus dev inventory")
     return dict(
