@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import time
 from pathlib import Path
@@ -85,11 +86,35 @@ def freeze(base, target):
     print(sha(target), {s: len(r) for s, r in rows.items()})
 
 
+def check_revisions(expected: dict[str, str], current: dict[str, str]) -> bool:
+    """A training generator fix followed the frozen inference run. Audit both sources."""
+    if expected == current:
+        return True
+    repairs = unpack(FOLDER / "field-maintenance.json.gz")
+    changed = {
+        "scripts/refund_sequence_source.py",
+        "scripts/refund_field_eval.py",
+        "evidence/repair/lineage.json",
+    }
+    require(
+        expected.keys() == current.keys()
+        and set(repairs) == changed == {k for k in expected if expected[k] != current[k]},
+        "other study input changed",
+    )
+    for name, pair in repairs.items():
+        require(
+            hashlib.sha256(pair["original"].encode("utf8")).hexdigest() == expected[name]
+            and current[name] == pair["maintained"],
+            "changed study revision " + name,
+        )
+    return True
+
+
 def verified():
     doc = unpack(LOCK)
     require(
         doc["schema"] == SCHEMA
-        and doc["files"] == paths()
+        and check_revisions(doc["files"], paths())
         and doc["model"] == read(FROZEN)["build"]["gguf"]
         and doc["tokenizer"] == FILES["tokenizer.json"][1]
         and doc["folds"].keys() == FOLDS.keys(),

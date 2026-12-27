@@ -73,10 +73,10 @@ def source():
         o = f"Y{split[0].upper()}{lang[0].upper()}{i:03}"
         n = 14 + pos * 11 % 43
         prefix = subject if zh else "The " + subject + " "
-        a, b, action, attribute, resolved = tags
+        first, second, action, attribute, resolved = tags
         for j, f in enumerate(frames(zh, train, o, n)):
             for k, (kind, tail, mark) in enumerate(
-                examples(a, b, action, attribute, resolved, "" if zh else " ")
+                examples(first, second, action, attribute, resolved, "" if zh else " ")
             ):
                 r = Case(
                     f"{o}-{j}-{k}",
