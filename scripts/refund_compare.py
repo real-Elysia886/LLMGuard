@@ -1,0 +1,317 @@
+"""Read-only synthetic tickets for studies 10–12. No question, approval or receipt can be emitted."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sqlite3
+import sys
+from contextlib import ExitStack
+from pathlib import Path
+
+from llmguard.serde import parse
+from scripts import refund_contrast_eval as twelve
+from scripts import refund_grounding_eval as eleven
+from scripts import refund_reconsider_eval as ten
+from scripts.qwen_base import sha
+from scripts.refund_advisor import ACTIONS, STATES
+from scripts.refund_assist import LIMIT, SharedCPU, batch, preview, verify_runtime
+from scripts.refund_contrast_agent import Scoped
+from scripts.refund_eval import read
+from scripts.refund_grounding import Grounded
+from scripts.refund_grounding_rules import Catalog
+from scripts.refund_handoff import Origin
+from scripts.refund_q8 import arguments
+from scripts.refund_reconsider import Reconsider
+from scripts.refund_shift_data import DATA, ROOT
+from scripts.refund_shift_eval import require
+from scripts.refund_transfer_check import unpack
+
+STUDIES = {10: ten, 11: eleven, 12: twelve}
+EXAMPLES = {10: "RCZ005-1", 11: "RGE014-11", 12: "CTZ007-0"}
+MANIFEST = DATA / "compare" / "binding.json"
+FAILURES = (KeyError, TypeError, ValueError, ArithmeticError, OSError, sqlite3.Error)
+
+
+def inventory():
+    paths = [
+        ROOT / "scripts/refund_compare.py",
+        ROOT / "llmguard/serde.py",
+        ROOT / "llmguard/guard.py",
+        ROOT / "llmguard/agent.py",
+    ]
+    for e in STUDIES.values():
+        paths.extend((e.LOCK, e.TRIAL, e.HOST, e.REPORT, e.RACE))
+    return dict(
+        schema="llmguard.compare.v1", files={p.relative_to(ROOT).as_posix(): sha(p) for p in paths}
+    )
+
+
+def verify_files(*, offline=False):
+    verify_runtime(offline=offline)
+    ref = read(MANIFEST)
+    require(ref["schema"] == "llmguard.compare.v1", "binding")
+    for e in STUDIES.values():
+        k = e.LOCK.relative_to(ROOT).as_posix()
+        require(ref["files"][k] == sha(e.LOCK), "locked trial")
+        for name, h in read(e.LOCK)["files"].items():
+            if name.startswith("scripts/") or name.endswith(
+                (
+                    "/head.json",
+                    "/roles.txt",
+                    "/roles.json.gz",
+                    "/balanced.json",
+                    "/calibration.json",
+                )
+            ):
+                require(sha(ROOT / name) == h, "changed runtime")
+    require(
+        ref["files"]["scripts/refund_compare.py"] == sha(ROOT / "scripts/refund_compare.py"),
+        "changed reader",
+    )
+    for k in ("llmguard/serde.py", "llmguard/agent.py", "llmguard/guard.py"):
+        require(ref["files"][k] == sha(ROOT / k), "changed host")
+    if offline:
+        require(inventory() == ref, "changed evidence")
+        for e in STUDIES.values():
+            require(
+                all(sha(ROOT / p) == h for p, h in read(e.LOCK)["files"].items()),
+                "changed case material",
+            )
+
+
+def trace(d):
+    """Decision path, excluding customer text, internal vector and all order identifiers."""
+    result = {}
+    if d.get("second"):
+        s = d["second"]
+        result["second_opinion"] = dict(role=s["role"], request=s["intent"][s["selected"]])
+    if d.get("grounding"):
+        g = d["grounding"]
+        result["grounding"] = dict(
+            **g["scope"],
+            earlier=g["initial"],
+            margins={
+                k: dict(
+                    margin=v["margin"],
+                    threshold=v["cut"],
+                    passed=v["passed"],
+                    alternative=v["competing"],
+                )
+                for k, v in g["heads"].items()
+                if k in ("joint", "vector")
+            },
+        )
+    if d.get("contrast"):
+        h = d["contrast"]
+        result["contrast"] = dict(
+            earlier=h["initial"],
+            channel=h["channel"],
+            hold=h["hold"],
+            support=h["support"],
+            selected=h["selected"],
+            scores={
+                k: dict(score=v["score"], threshold=v["cut"], passed=v["passed"])
+                for k, v in h["scores"].items()
+            },
+        )
+    return result
+
+
+def new_agent(study, origin, item):
+    if study == 10:
+        require(item is None, "study 10 predates service evidence")
+        return Reconsider(origin)
+    return (Grounded if study == 11 else Scoped)(origin, catalog=item)
+
+
+class Reader:
+    """Repeat only the host checks without metadata, on exactly the same masked embedding."""
+
+    def __init__(self, study, origin, items):
+        self.origin = origin
+        self.agent = new_agent(study, origin, items)
+        self.without = new_agent(study, origin, None) if items and items.lines else None
+        self.details = {}
+
+    def observe(self, db, tid, message, tokenize, infer):
+        vector = None
+        ids = None
+        request = None
+        self.details = {}
+
+        def encode(text):
+            nonlocal ids, request
+            require(request is None, "extra tokenization")
+            request = text
+            ids = tuple(tokenize(text))
+            return list(ids)
+
+        def capture(seq):
+            nonlocal vector
+            require(vector is None and tuple(seq) == ids, "different observation")
+            vector = tuple(infer(seq))
+            return vector
+
+        d = self.agent.observe(db, tid, message, encode, capture)
+        self.details = trace(d)
+        if self.without and d.get("grounding") and d["grounding"]["scope"]["catalog"] == "matched":
+
+            def same(text):
+                require(text == request and ids is not None, "repeated context")
+                return list(ids)
+
+            def replay(seq):
+                require(tuple(seq) == ids and vector is not None, "new encoding on comparison")
+                return vector
+
+            prior = self.without.observe(db, tid, message, same, replay)
+            require(
+                (prior["calls"], prior["tokens"]) == (d["calls"], d["tokens"])
+                and prior["reason"] != "model_failure",
+                "invalid comparison",
+            )
+            self.details["without_catalog"] = dict(
+                recommendation=ACTIONS[prior["action"]], reason=prior["reason"], extra_calls=0
+            )
+        return d
+
+
+def recorded(study, key=None, state="fresh", origin=Origin.CUSTOMER):
+    verify_files(offline=True)
+    e = STUDIES[study]
+    key = EXAMPLES[study] if key is None else key
+    r = next((r for group in e.groups().values() for r in group if r.key == key), None)
+    require(r is not None, "missing case")
+    data = unpack(e.TRIAL)
+    require(data["plan"] == sha(e.LOCK), "changed trial")
+    arm = e.LIVE[-1]
+    rec = data["live"][arm][key]
+    n = read(e.LOCK)["lengths"][key]
+    agent = Reader(study, origin, None if study == 10 else e.catalog())
+    out = preview(dict(case=key, state=state, origin=origin.value), agent, archive=(r, rec, n))
+    if state == "fresh" and origin == Origin.CUSTOMER:
+        require(
+            ACTIONS[rec["action"]] == out["recommendation"]
+            and rec["reason"] == out["reason"]
+            and int(out["reused_vector"]) == rec["calls"],
+            "different recommendation",
+        )
+    baseline = data["live"][e.LIVE[0]][key]
+    host = unpack(e.HOST)[arm]
+    require(
+        (key in host["errors"]) == (not r.gold and rec["action"] in ("ask", "propose")),
+        "incorrect errors",
+    )
+    return dict(
+        study=study,
+        example=r.message,
+        expected_request=r.gold,
+        original_run=dict(
+            baseline={k: baseline[k] for k in ("action", "reason", "ms", "calls", "tokens")},
+            mistake=host["consequences"].get(key),
+            simulated=True,
+        ),
+        **out,
+        **agent.details,
+    )
+
+
+def synthetic(opts, study, records, items=None):
+    require(1 <= len(records) <= LIMIT and (study != 10 or items is None), "batch")
+    try:
+        verify_files()
+        readers = {
+            origin: Reader(study, origin, items)
+            for origin in {Origin(x.get("origin", "unknown")) for x in records}
+        }
+    except FAILURES:
+        return [
+            dict(
+                study=study,
+                mode="local",
+                recommendation=ACTIONS["review"],
+                reason="unverified_assets",
+                read_only=True,
+                questions_sent=0,
+                receipts_created=0,
+                calls=0,
+                tokens=0,
+            )
+            for _ in records
+        ]
+    with ExitStack() as stack:
+        cpu = SharedCPU(opts, stack)
+        results = []
+        for record in records:
+            agent = readers[Origin(record.get("origin", "unknown"))]
+            agent.details = {}
+            out = preview(record, agent, cpu=cpu)
+            results.append(dict(study=study, **out, **agent.details))
+        return results
+
+
+def service_map(path):
+    with path.open("rb") as f:
+        data = f.read(65537)
+    require(len(data) <= 65536, "file limit")
+    obj = parse(data.decode("utf8"))
+    require(type(obj) is dict and 0 < len(obj) <= LIMIT, "service limit")
+    return Catalog(tuple(obj.items()))
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    arguments(p)
+    p.add_argument("--study", type=int, choices=tuple(STUDIES), default=12)
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--case")
+    mode.add_argument("--message", help="One fictional request. Omit for replay.")
+    mode.add_argument(
+        "--batch", action="store_true", help="JSON Lines, one independent synthetic ticket per line"
+    )
+    p.add_argument("--service", help="Operator-supplied simulation data, single local ticket only")
+    p.add_argument("--catalog", type=Path, help="Operator JSON {order: service} for a local batch")
+    p.add_argument("--order")
+    p.add_argument("--cents", type=int)
+    p.add_argument("--paid", type=int)
+    p.add_argument("--origin", choices=[x.value for x in Origin])
+    p.add_argument("--state", choices=STATES)
+    a = p.parse_args()
+    fields = {
+        k: v
+        for k, v in vars(a).items()
+        if k in ("order", "cents", "paid", "origin", "state") and v is not None
+    }
+    try:
+        if a.batch:
+            require(not fields and a.service is None, "batch")
+            records = batch(sys.stdin)
+            rows = synthetic(a, a.study, records, service_map(a.catalog) if a.catalog else None)
+        elif a.message is not None:
+            require(
+                a.order and a.cents is not None and not a.catalog, "simulated host grant required"
+            )
+            items = None if a.service is None else Catalog(((a.order, a.service),))
+            rows = synthetic(a, a.study, [dict(message=a.message, **fields)], items)
+        else:
+            require(
+                set(fields) <= {"origin", "state"} and a.service is None and not a.catalog,
+                "immutable input",
+            )
+            rows = [recorded(a.study, a.case, a.state or "fresh", Origin(a.origin or "customer"))]
+    except FAILURES:
+        p.error("check the study, synthetic ticket, origin, service metadata or bound evidence")
+    for i, row in enumerate(rows, 1):
+        print(
+            json.dumps(
+                dict(index=i, **row),
+                ensure_ascii=False,
+                allow_nan=False,
+                indent=None if a.batch else 2,
+            )
+        )
+
+
+if __name__ == "__main__":
+    main()
