@@ -11,7 +11,6 @@ from scripts.refund_shift_data import DATA, Case, split_check
 from scripts.refund_shift_eval import require
 from scripts.refund_token_collect import SOURCES, Example, job, material, settings
 from scripts.refund_token_edits import edits, insert
-from scripts.refund_token_pipeline import exclusive
 
 FOLDER = DATA / "sequence"
 PAIRS = FOLDER / "pairs.txt"
@@ -119,5 +118,4 @@ if __name__ == "__main__":
     rows = checked()
     print(Counter((x.split, x.row.lang, x.row.kind) for x in rows), flush=True)
     if not args.audit:
-        with exclusive(args.journals):
-            job(args, "paired", rows, source=Path(__file__))
+        job(args, "paired", rows, source=Path(__file__))

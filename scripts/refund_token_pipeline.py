@@ -3,38 +3,18 @@
 from __future__ import annotations
 
 import argparse
-import os
-from contextlib import contextmanager
 from pathlib import Path
 
 from llmguard.serde import parse
 from scripts import refund_token_edits as extra
 from scripts.qwen_base import sha
+from scripts.refund_exclusive import exclusive as exclusive
 from scripts.refund_intent_data import digest
 from scripts.refund_shift_eval import compress, require
 from scripts.refund_token_collect import FOLDER, SOURCES, job, manifest, material, settings
 from scripts.refund_transfer_check import unpack
 
 INCIDENT = FOLDER / "concurrent.json.gz"
-
-
-@contextmanager
-def exclusive(folder):
-    folder.mkdir(exist_ok=True, parents=True)
-    with (folder / "token-pipeline.lock").open("a+b") as f:
-        f.seek(0)
-        try:
-            if os.name == "nt":
-                import msvcrt
-
-                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
-            else:
-                import fcntl
-
-                fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except OSError as e:
-            raise RuntimeError("collector already running") from e
-        yield
 
 
 def recover(path, clean, incident=INCIDENT):
@@ -101,15 +81,15 @@ def audit(incident=INCIDENT):
 
 
 def collect(a):
-    with exclusive(a.journals):
-        if a.recover:
-            require(a.source == "context" and a.collect, "context collection required")
+    if a.recover:
+        require(a.source == "context" and a.collect, "context collection required")
+        with exclusive(a.journals):
             recover(a.recover, a.journals / "tokens-context.jsonl", a.folder / INCIDENT.name)
-        for k in [a.source] if a.source else (*SOURCES, "edits"):
-            if k == "edits":
-                job(a, k, extra.checked(), source=Path(extra.__file__))
-            else:
-                job(a, k, *material(k))
+    for k in [a.source] if a.source else (*SOURCES, "edits"):
+        if k == "edits":
+            job(a, k, extra.checked(), source=Path(extra.__file__))
+        else:
+            job(a, k, *material(k))
     if a.folder == FOLDER and INCIDENT.exists() and a.source in (None, "context"):
         print("excluded duplicate reads", audit())
 

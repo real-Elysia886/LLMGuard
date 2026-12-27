@@ -12,6 +12,7 @@ from scripts.refund_components_services import book, catalog
 from scripts.refund_eval import read
 from scripts.refund_handoff import Origin
 from scripts.refund_intent_data import digest
+from scripts.refund_lineage import study_sha
 from scripts.refund_q8 import arguments
 from scripts.refund_shift_data import ROOT
 from scripts.refund_shift_eval import compress, require
@@ -47,7 +48,7 @@ def stamp():
             sha(TRIAL),
             sha(REPORT),
             sha(MODEL),
-            *[sha(ROOT / f"scripts/refund_token_{k}.py") for k in GUARDS],
+            *[study_sha(ROOT / f"scripts/refund_token_{k}.py") for k in GUARDS],
         ]
     )
 

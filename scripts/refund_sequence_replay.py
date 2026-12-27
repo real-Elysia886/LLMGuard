@@ -17,6 +17,7 @@ from scripts.refund_cooperation_eval import one
 from scripts.refund_eval import read
 from scripts.refund_handoff import Origin
 from scripts.refund_intent_data import digest
+from scripts.refund_lineage import study_sha
 from scripts.refund_sequence import SequenceAgent, previous
 from scripts.refund_sequence_agreement import POLICY
 from scripts.refund_sequence_fit import MODEL
@@ -207,7 +208,7 @@ def check(path=REGRESSION, *, write=False):
         policy=sha(POLICY),
         model=sha(MODEL),
         code={
-            k: sha(ROOT / ("scripts/refund_sequence" + k + ".py"))
+            k: study_sha(ROOT / ("scripts/refund_sequence" + k + ".py"))
             for k in ("", "_model", "_agreement", "_fit", "_replay")
         },
         fourteen=history(14),

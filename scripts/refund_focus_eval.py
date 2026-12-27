@@ -15,6 +15,7 @@ from scripts.refund_focus_model import MODEL
 from scripts.refund_focus_policy import POLICY
 from scripts.refund_handoff import Origin
 from scripts.refund_intent_data import digest
+from scripts.refund_lineage import study_sha
 from scripts.refund_q8 import arguments
 from scripts.refund_sequence_eval import LOCK as OLD_PLAN
 from scripts.refund_sequence_eval import TRIAL
@@ -72,7 +73,7 @@ def sources(name):
         from scripts.refund_focus_data import BANK
 
         files.extend([BANK, ROOT / "scripts/refund_focus_data.py"])
-    return {p.relative_to(ROOT).as_posix(): sha(p) for p in files}
+    return {p.relative_to(ROOT).as_posix(): study_sha(p) for p in files}
 
 
 def suite(name):

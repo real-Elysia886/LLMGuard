@@ -69,6 +69,22 @@ def stub(rec):
 
 
 def callbacks(r, rec, n):
+    # Freeze the input before either callback can run. Verified v2 datasets supply
+    # an independent span fingerprint as well as the original terminal binding.
+    seal = None
+    if "sequence" in rec:
+        t = rec["sequence"]
+        seal = digest(
+            [
+                r.text,
+                t["ids"],
+                t["offsets"],
+                decode(rec["vector"]),
+                rec.get("position", {}).get("evidence"),
+            ]
+        )
+        require(rec.get("position_binding", seal) == seal, "changed saved positions")
+
     def tokenize(text):
         require(text == r.text, "wrong message")
         if "sequence" not in rec:
@@ -88,7 +104,7 @@ def callbacks(r, rec, n):
             and trace["binding"] == digest([r.text, ids, offsets, v]),
             "detached sequence",
         )
-        return Stored(r.text, tuple(ids), offsets, v, rec.get("position", {}).get("evidence"))
+        return Stored(r.text, tuple(ids), offsets, v, rec.get("position", {}).get("evidence"), seal)
 
     return tokenize, infer
 

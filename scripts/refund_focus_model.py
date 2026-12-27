@@ -184,9 +184,9 @@ if __name__ == "__main__":
     parser.add_argument("--fit", action="store_true")
     parser.add_argument("--path", type=Path, default=MODEL)
     args = parser.parse_args()
-    data = fit()
+    data = fit() if args.fit else read(args.path)
     print(data["board"], flush=True)
     Focus(data)
-    if args.fit:
+    if args.fit and not args.path.exists():
         save(args.path, data)
     require(digest(data) == digest(read(args.path)), "focus fit drift")

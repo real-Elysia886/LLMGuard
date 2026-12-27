@@ -13,7 +13,9 @@ from scripts import refund_components_polarity as second
 from scripts import refund_components_source as first
 from scripts import refund_token_runtime as rt
 from scripts.qwen_base import sha
+from scripts.refund_exclusive import exclusive
 from scripts.refund_intent_data import digest
+from scripts.refund_lineage import study_sha
 from scripts.refund_q8 import arguments
 from scripts.refund_shift_data import DATA, Case
 from scripts.refund_shift_eval import compress, require
@@ -63,13 +65,14 @@ def material(name):
     return [Example(*x[:5]) for x in m.pieces()], m.VECTORS
 
 
-def manifest(name, rows, old, source):
+def manifest(name, rows, old, source, *, historical=True):
     require(rows and len({x.row.key for x in rows}) == len(rows), "duplicate training key")
+    identify = study_sha if historical else sha
     return dict(
         name=name,
-        code=sha(Path(__file__)),
-        runtime=sha(Path(rt.__file__)),
-        source=sha(source) if source else None,
+        code=identify(Path(__file__)),
+        runtime=identify(Path(rt.__file__)),
+        source=identify(source) if source else None,
         reference=sha(old) if old else None,
         samples=digest([x.summary() for x in rows]),
     )
@@ -129,12 +132,20 @@ def check(meta, rows, old, path):
 
 
 def collect(a, meta, rows, old, path, journal):
+    # This boundary is also used by direct collector, edits and paired-data CLIs.
+    with exclusive(journal.parent):
+        _collect(a, meta, rows, old, path, journal)
+
+
+def _collect(a, meta, rows, old, path, journal):
     require(not path.exists(), "choose a new archive")
     path.parent.mkdir(exist_ok=True, parents=True)
     journal.parent.mkdir(exist_ok=True, parents=True)
     stamp = digest(meta)
     seq = [x.row.key for x in rows]
     n, run = prefix(journal, stamp, seq)
+    if getattr(a, "recover", False):
+        require(n == len(seq), "never append current reads to a recovered study")
     if n < len(seq):
         headroom(2024, a.wait)
         refs = unpack(old)["records"] if old else None
@@ -170,8 +181,13 @@ def collect(a, meta, rows, old, path, journal):
 
 
 def job(a, name, rows, old=None, source=None):
-    meta = manifest(name, rows, old, source)
     path = a.folder / (name + ".json.gz")
+    original = (
+        path.resolve()
+        == (DATA / ("sequence" if name == "paired" else "token") / path.name).resolve()
+    )
+    recovered = bool(getattr(a, "recover", False))
+    meta = manifest(name, rows, old, source, historical=(original and path.exists()) or recovered)
     if a.collect and not path.exists():
         collect(a, meta, rows, old, path, a.journals / ("tokens-" + name + ".jsonl"))
     return check(meta, rows, old, path)

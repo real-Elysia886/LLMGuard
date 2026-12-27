@@ -29,17 +29,29 @@ class Stored:
     offsets: tuple
     last: tuple
     saved: dict | None
+    seal: str = ""
+
+    def verify(self):
+        require(
+            self.seal == digest([self.text, self.ids, self.offsets, self.last, self.saved]),
+            "detached archive read",
+        )
 
     def evidence(self, start, end):
+        self.verify()
         ev = self.saved
         require(
-            ev
+            type(ev) is dict
+            and set(ev) == {"span", "index", "binding", "hidden"}
             and tuple(ev["span"]) == (start, end)
             and tuple(ev["index"]) == span_ids(self.offsets, start, end)
+            and all(type(i) is int for i in ev["index"])
             and len(ev["index"]) == len(ev["hidden"])
             and ev["binding"] == digest([self.text, self.ids, self.offsets, start, end, self.last]),
             "evidence mismatch",
         )
+        for value in ev["hidden"]:
+            decode(value, HALF)
         return dict(ev, ids=self.ids, offsets=self.offsets)
 
 
@@ -47,13 +59,16 @@ def validate(data, text, ids, offline):
     require(
         (type(data) is Read or offline and type(data) is Stored)
         and data.text == text
+        and type(data.ids) is tuple
+        and type(data.offsets) is tuple
+        and all(type(pair) is tuple for pair in data.offsets)
         and data.ids == ids
         and good_vector(data.last),
         "unbound response",
     )
-    checked_offsets(text, list(ids), data.offsets)
+    checked_offsets(text, list(data.ids), data.offsets)
+    data.verify()
     if type(data) is Read:
-        require(type(data.body) is tuple and len(data.body) == len(ids) - 1, "incomplete body")
         for code in data.body:
             decode(code, HALF)
     return data.last

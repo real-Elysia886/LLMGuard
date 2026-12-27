@@ -89,11 +89,26 @@ def pack(values, fmt=PACK):
 
 
 def decode(value, fmt=PACK):
+    require(type(value) is str, "encoded position required")
     data = base64.b64decode(value, validate=True)
     require(len(data) == fmt.size, "vector size")
     row = fmt.unpack(data)
     require(abs(math.hypot(*row) - 1) < (0.001 if fmt == HALF else 0.0001), "invalid norm")
     return row
+
+
+@dataclass(frozen=True)
+class Encoding:
+    """Independent, immutable tokenizer result captured before calling the reader."""
+
+    text: str
+    ids: tuple[int, ...]
+    offsets: tuple[tuple[int, int], ...]
+
+    @classmethod
+    def capture(cls, text, ids, offsets):
+        spans = checked_offsets(text, ids, [tuple(pair) for pair in offsets])
+        return cls(text, tuple(ids), spans)
 
 
 @dataclass(frozen=True)
@@ -105,8 +120,31 @@ class Read:
     offsets: tuple
     body: tuple
     last: tuple
+    encoding: Encoding | None = None
+    seal: str = ""
+
+    @classmethod
+    def capture(cls, encoding, vectors):
+        """Freeze the normalized reader output once, before any Agent callbacks."""
+        require(type(encoding) is Encoding and len(vectors) == len(encoding.ids), "bad capture")
+        body = tuple(pack(v, HALF) for v in vectors[:-1])
+        last = PACK.unpack(PACK.pack(*vectors[-1]))
+        seal = digest([encoding.text, encoding.ids, encoding.offsets, body, last])
+        return cls(encoding.text, encoding.ids, encoding.offsets, body, last, encoding, seal)
+
+    def verify(self):
+        require(
+            type(self.encoding) is Encoding
+            and self.encoding == Encoding(self.text, self.ids, self.offsets)
+            and type(self.body) is tuple
+            and len(self.body) == len(self.ids) - 1
+            and type(self.last) is tuple
+            and self.seal == digest([self.text, self.ids, self.offsets, self.body, self.last]),
+            "detached positional response",
+        )
 
     def evidence(self, start, end):
+        self.verify()
         positions = span_ids(self.offsets, start, end)
         return dict(
             offsets=self.offsets,
@@ -133,8 +171,7 @@ class TokenReader:
         if len(enc.ids) > 128:
             return []
         ids = enc.ids
-        offsets = checked_offsets(text, ids, enc.offsets)
-        self.pending = (text, tuple(ids), offsets)
+        self.pending = Encoding.capture(text, ids, enc.offsets)
         return ids
 
     def embed(self, ids):
@@ -142,8 +179,7 @@ class TokenReader:
 
         pending = self.pending
         self.pending = None
-        require(pending and valid(ids) and pending[1] == tuple(ids), "detached request")
-        text, tokens, offsets = pending
+        require(pending and valid(ids) and pending.ids == tuple(ids), "detached request")
         self.stats["minimum_available_mib"] = min(
             check_memory(), self.stats["minimum_available_mib"]
         )
@@ -172,13 +208,7 @@ class TokenReader:
                 self.stats[field] = max(
                     self.stats.get(field, 0), getattr(info, "peak_wset", info.rss) // 1024**2
                 )
-        return Read(
-            text,
-            tokens,
-            offsets,
-            tuple(pack(v, HALF) for v in vectors[:-1]),
-            PACK.unpack(PACK.pack(*vectors[-1])),
-        )
+        return Read.capture(pending, vectors)
 
 
 @contextmanager

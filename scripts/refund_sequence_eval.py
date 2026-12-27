@@ -9,6 +9,7 @@ from scripts.qwen_base import FILES, sha
 from scripts.refund_eval import read
 from scripts.refund_handoff import Origin
 from scripts.refund_intent_data import digest
+from scripts.refund_lineage import study_sha
 from scripts.refund_q8 import arguments
 from scripts.refund_sequence import SequenceAgent
 from scripts.refund_sequence_agreement import POLICY, check
@@ -101,7 +102,7 @@ def files():
         *(ROOT / f"scripts/refund_sequence{k}.py" for k in CODES),
         *(ROOT / f"scripts/{k}.py" for k in OTHERS),
     )
-    return {p.relative_to(ROOT).as_posix(): sha(p) for p in paths}
+    return {p.relative_to(ROOT).as_posix(): study_sha(p) for p in paths}
 
 
 def inventory(base):

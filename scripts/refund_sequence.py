@@ -25,10 +25,12 @@ def entitled(context, lang, ev, trace, prediction):
         type(prediction) is dict
         and set(prediction) == {"model", "readouts", "reason"}
         and prediction["model"] == context.selected
+        and type(prediction["readouts"]) is dict
         and set(prediction["readouts"]) == set(MODES),
         "unexpected readout",
     )
     for key, record in prediction["readouts"].items():
+        require(type(record) is dict, "invalid readout")
         limits = context.cuts[key][lang]
         value, tags = record["score"], record["tags"]
         require(
@@ -36,13 +38,18 @@ def entitled(context, lang, ev, trace, prediction):
             and type(tags) is list
             and len(tags) == len(ev["index"]) > 0
             and all(type(z) is float and math.isfinite(z) for z in [value, *tags])
+            and type(record["cut"]) is type(limits["cut"])
+            and type(record["maximum"]) is type(limits["maximum"])
             and record["cut"] == limits["cut"]
             and record["maximum"] == limits["maximum"],
             "bad score",
         )
         peak = ev["index"][tags.index(max(tags))]
         require(
-            record["peak"] == peak
+            type(record["peak"]) is int
+            and record["peak"] == peak
+            and type(record["peak_span"]) in (list, tuple)
+            and all(type(x) is int for x in record["peak_span"])
             and record["peak_span"] == trace["offsets"][peak]
             and record["reason"] == vote(value, max(tags), limits),
             "invalid vote",
