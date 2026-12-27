@@ -1,0 +1,41 @@
+# 业务|item|故障|fault|第三人|person|出处|source
+盲文压印|braille embossing|凸点给压平了|The raised dots feel flat|校读员|braille proofreader|压印清单|embossing checklist
+露台除苔|patio moss removal|台阶上还是滑的|The steps are as slippery as before|园艺管家|groundskeeper|养护便条|garden memo
+低温寄存|chilled storage|取回时奶油都化了|The cream had melted by pickup|烘焙助理|pastry assistant|冷柜标签|cooler label
+矿石鉴别|mineral identification|报告把石英认成了盐|They called my quartz rock salt|找矿员|prospector|化验附页|assay insert
+竖琴搬运|harp transport|共鸣箱被磕凹了|There is a dent in the soundbox|乐器保管员|harp custodian|搬运交接簿|moving log
+穹顶投影|dome projection|星空正中黑了一片|A black patch covered the stars|星象讲师|astronomy lecturer|解说底稿|narrator draft
+滑道打蜡|slide waxing|孩子根本滑不动|The kids couldn't slide at all|乐园领班|playground supervisor|清洁签条|cleaning slip
+老井清淤|well dredging|打出来的水全是泥|I drew a bucket of mud|水井看守|well keeper|取水手册|pump handbook
+腰带打孔|belt punching|孔位全偏到边上了|Every hole is off centre|皮具学徒|leather apprentice|孔位示意|hole diagram
+声场测绘|acoustic mapping|图上少了后排座位|The back row is missing on the map|剧院经理|venue manager|声学附表|acoustics appendix
+海藻标本|seaweed specimen|到手叶片全发霉了|The fronds arrived covered in mould|藻类学家|phycologist|分类卡片|species card
+焙茶体验|tea roasting session|进教室时茶叶都焙好了|The leaves were roasted before class|品茗领队|tea host|冲泡说明|brewing guide
+风筝配重|kite balancing|一松手就往左栽|It dives left on release|放飞教练|kite instructor|试飞手记|test flight journal
+投壶租赁|pitch pot hire|壶口整个裂开了|The neck of the jar is cracked|礼仪引导员|ritual guide|器材借用条|equipment chit
+镜筒消光|lens barrel blackening|对着光一片白雾|All I see is glare in the light|光学技工|optical technician|镜头套纸|lens sleeve
+干花封装|dried flower sealing|花瓣进了水汽|There is moisture on every petal|婚礼统筹|wedding planner|花艺存档|floral record
+潮汐讲解|tide briefing|开讲的时候潮都退完了|The tide had gone out when the talk began|观潮向导|tidal guide|海边立牌|shore placard
+磁带倒录|cassette dubbing|第二面一片静音|Side B is completely silent|音像管理员|audio librarian|曲目索引|tape index
+马鞍填充|saddle flocking|没骑多远就塌了|The padding collapsed on my first ride|马术陪练|riding partner|试骑表格|ride review sheet
+树洞修补|tree cavity repair|下过雨填料掉光了|The filler washed out in the rain|树木医生|tree surgeon|树木档案|tree register
+剃须刀研磨|razor honing|刀刃上全是小豁口|The edge is covered in nicks|理容顾问|grooming adviser|磨刀流程单|honing chart
+粮仓通风|granary aeration|谷子摸着还在发热|The grain feels hot to the touch|谷物采购员|grain buyer|粮温记录|grain temperature log
+面具上彩|mask painting|颜料蹭到脸上了|The paint rubbed off on my face|巡游策划|parade designer|道具收条|costume slip
+芭蕾鞋缝带|pointe shoe stitching|脚踝的带子跳开了|The ribbon came loose at my ankle|舞团排练员|rehearsal coach|演出备忘|performance reminder
+水下拾物|underwater retrieval|捞上来的表不是我的|They brought up the wrong watch|打捞队员|salvage diver|打捞简报|salvage bulletin
+货架找平|shelf levelling|瓶子都往一边滚|Every bottle rolls downhill|仓储主管|stockroom lead|验收回执|acceptance stub
+星轨合成|star trail stacking|天上全是断断续续的线|The sky is full of broken streaks|天文摄影师|night photographer|图层注解|layer annotation
+岩芯切片|rock core slicing|切面有很多深划痕|The slices have deep scratches|勘探技师|core driller|切样表|section sheet
+蚕丝被翻新|silk quilt renewal|内芯全缩到角上|The filling is bunched in one corner|织物修复师|textile restorer|晒被指南|quilt guide
+弓弦绕护|bowstring serving|护线从中间散开了|The winding split in the middle|靶场教头|archery coach|箭具清单|archery list
+石阶防滑|stone step treatment|鞋底照样打滑|My shoes keep sliding|古建维护员|heritage caretaker|施工日志|worksite log
+花窗描金|window gilding|边上的金箔起皮了|The gold leaf peeled at the edge|彩窗画师|stained glass artist|装饰草图|ornament sketch
+球拍穿线|racket stringing|才打几下线就断了|A string snapped on my first serve|陪打员|sparring coach|穿线明细|stringing report
+花粉检测|pollen testing|给的结果没有品种|The result lists no species|蜂场主|apiary owner|检样标签|sample sticker
+鱼池增氧|pond aeration|出气口没一个泡|No bubbles come from the outlet|水产管护员|pond attendant|巡塘记录|pond inspection log
+铅字复刻|type block casting|每个字都是反的|Every letter prints backwards|排字工|compositor|印样背面|proof backing
+车棚遮阳|carport shade fitting|正午阳光直晒车顶|The roof gets full sun at noon|车场值守|lot attendant|安装联单|fitting docket
+橱窗造雪|window snow display|上午就化成一滩了|It turned into a puddle by morning|陈列设计师|display designer|布景清册|decor inventory
+口琴调簧|harmonica reed tuning|吹高音的时候全哑了|The upper notes make no sound|巡演助理|tour assistant|维修小票|repair voucher
+水印嵌入|watermark embedding|导出的图完全没标记|My exported image has no mark|版权编辑|rights editor|图片说明|image description

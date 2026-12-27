@@ -1,0 +1,1227 @@
+{
+  "source_sha256": "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434",
+  "notice": "Modified subset of Bitext - Customer Service Tagged Training Dataset for LLM-based Virtual Assistants. CDLA-Sharing-1.0, see bitext-LICENSE.txt. Selected and deduplicated instructions, replaced numbers, removed template variables, added synthetic fields and contrast labels. https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+  "counts": {
+    "change_order": 40,
+    "delivery_period": 40,
+    "contact_human_agent": 40,
+    "payment_issue": 40,
+    "check_invoice": 40,
+    "track_refund": 40
+  },
+  "pool": {
+    "track_refund": 998,
+    "change_order": 997,
+    "delivery_period": 999,
+    "contact_human_agent": 999,
+    "payment_issue": 999,
+    "check_invoice": 1000
+  },
+  "skipped": {
+    "overlap": 377,
+    "used_row": 578,
+    "quota": 4797
+  },
+  "rows": [
+    {
+      "row": 1949,
+      "intent": "change_order",
+      "instruction": "edit order detail"
+    },
+    {
+      "row": 12973,
+      "intent": "delivery_period",
+      "instruction": "I need to see how soon can I expect my shipment, help me"
+    },
+    {
+      "row": 1116,
+      "intent": "change_order",
+      "instruction": "want help deleting something from order detail"
+    },
+    {
+      "row": 9587,
+      "intent": "contact_human_agent",
+      "instruction": "how can i contact a operator"
+    },
+    {
+      "row": 17909,
+      "intent": "payment_issue",
+      "instruction": "I need help to notify of a trouble with payment"
+    },
+    {
+      "row": 9852,
+      "intent": "contact_human_agent",
+      "instruction": "want assistance to contact an person"
+    },
+    {
+      "row": 4375,
+      "intent": "check_invoice",
+      "instruction": "look for bill #number"
+    },
+    {
+      "row": 1129,
+      "intent": "change_order",
+      "instruction": "help me delete an article from purchase detail"
+    },
+    {
+      "row": 1721,
+      "intent": "change_order",
+      "instruction": "have problems with editing purchase detail"
+    },
+    {
+      "row": 17963,
+      "intent": "payment_issue",
+      "instruction": "I need assistance solving payment errors"
+    },
+    {
+      "row": 1719,
+      "intent": "change_order",
+      "instruction": "i need help to switch a product of purchase detail"
+    },
+    {
+      "row": 9328,
+      "intent": "contact_human_agent",
+      "instruction": "can ya help me contact an operator"
+    },
+    {
+      "row": 1969,
+      "intent": "change_order",
+      "instruction": "ineed help adding an item to order detail"
+    },
+    {
+      "row": 4148,
+      "intent": "check_invoice",
+      "instruction": "I need assistance giving a quick look at my invoice #number"
+    },
+    {
+      "row": 13624,
+      "intent": "delivery_period",
+      "instruction": "can you help em check when will my article arrive"
+    },
+    {
+      "row": 4008,
+      "intent": "check_invoice",
+      "instruction": "help to give a quick look at my invoices from detail"
+    },
+    {
+      "row": 18618,
+      "intent": "payment_issue",
+      "instruction": "can you help me solve issues with online payments"
+    },
+    {
+      "row": 9724,
+      "intent": "contact_human_agent",
+      "instruction": "I need assistance speaking to an assistant"
+    },
+    {
+      "row": 17901,
+      "intent": "payment_issue",
+      "instruction": "I try to inform of a payment issue"
+    },
+    {
+      "row": 26607,
+      "intent": "track_refund",
+      "instruction": "seeing reimbursement status"
+    },
+    {
+      "row": 26142,
+      "intent": "track_refund",
+      "instruction": "need assistance to see my restitution current status"
+    },
+    {
+      "row": 18345,
+      "intent": "payment_issue",
+      "instruction": "I need to notify of issues with online payment"
+    },
+    {
+      "row": 9341,
+      "intent": "contact_human_agent",
+      "instruction": "how can I speak with an agent"
+    },
+    {
+      "row": 18521,
+      "intent": "payment_issue",
+      "instruction": "could you help me solving troubles with online payment"
+    },
+    {
+      "row": 26638,
+      "intent": "track_refund",
+      "instruction": "how to see if there is anything new on my compensation"
+    },
+    {
+      "row": 4575,
+      "intent": "check_invoice",
+      "instruction": "want help chceking invoice #number"
+    },
+    {
+      "row": 26599,
+      "intent": "track_refund",
+      "instruction": "I'm waiting for a rebate of detail dollars"
+    },
+    {
+      "row": 4908,
+      "intent": "check_invoice",
+      "instruction": "where do I locate my invoices from detail"
+    },
+    {
+      "row": 26252,
+      "intent": "track_refund",
+      "instruction": "help to see the status of my rebate"
+    },
+    {
+      "row": 1778,
+      "intent": "change_order",
+      "instruction": "i nerd help to add some items to purchase detail"
+    },
+    {
+      "row": 1431,
+      "intent": "change_order",
+      "instruction": "I have to modify purchase detail, I need assistance"
+    },
+    {
+      "row": 9300,
+      "intent": "contact_human_agent",
+      "instruction": "I cannot understand you, I want to speak to a person"
+    },
+    {
+      "row": 1032,
+      "intent": "change_order",
+      "instruction": "need help to edit order detail"
+    },
+    {
+      "row": 4846,
+      "intent": "check_invoice",
+      "instruction": "want assistance to take a quick look at the invoice #number"
+    },
+    {
+      "row": 3996,
+      "intent": "check_invoice",
+      "instruction": "how can i see the bill #number"
+    },
+    {
+      "row": 13530,
+      "intent": "delivery_period",
+      "instruction": "how soon can I expect my article"
+    },
+    {
+      "row": 9612,
+      "intent": "contact_human_agent",
+      "instruction": "how do I talk with a agent"
+    },
+    {
+      "row": 26298,
+      "intent": "track_refund",
+      "instruction": "want help to check my reimbursement current status"
+    },
+    {
+      "row": 9496,
+      "intent": "contact_human_agent",
+      "instruction": "assistance to contact an agent"
+    },
+    {
+      "row": 4504,
+      "intent": "check_invoice",
+      "instruction": "I need help taking a quick look at invoice #number"
+    },
+    {
+      "row": 4245,
+      "intent": "check_invoice",
+      "instruction": "I need assistance checking my bills from detail"
+    },
+    {
+      "row": 9478,
+      "intent": "contact_human_agent",
+      "instruction": "talk to assistant"
+    },
+    {
+      "row": 1262,
+      "intent": "change_order",
+      "instruction": "wanna remove some items from order detail"
+    },
+    {
+      "row": 4627,
+      "intent": "check_invoice",
+      "instruction": "can i see my invoices from detail"
+    },
+    {
+      "row": 26543,
+      "intent": "track_refund",
+      "instruction": "I have to see my compensation status, help me"
+    },
+    {
+      "row": 4746,
+      "intent": "check_invoice",
+      "instruction": "i dont know how i can locate bill #number"
+    },
+    {
+      "row": 1900,
+      "intent": "change_order",
+      "instruction": "swap an item of purchase detail"
+    },
+    {
+      "row": 26756,
+      "intent": "track_refund",
+      "instruction": "where could I check the rebate status"
+    },
+    {
+      "row": 13356,
+      "intent": "delivery_period",
+      "instruction": "wanna check whne my package is gonna arrive i need help"
+    },
+    {
+      "row": 4308,
+      "intent": "check_invoice",
+      "instruction": "want assistance to give an quick look at my bill #number"
+    },
+    {
+      "row": 4552,
+      "intent": "check_invoice",
+      "instruction": "i dont know what i need to do to look for my bill #number"
+    },
+    {
+      "row": 9306,
+      "intent": "contact_human_agent",
+      "instruction": "I don't know how to speak with a fucking assistant"
+    },
+    {
+      "row": 4310,
+      "intent": "check_invoice",
+      "instruction": "find the bills from detail"
+    },
+    {
+      "row": 9625,
+      "intent": "contact_human_agent",
+      "instruction": "i want assistance to speak to an agentt"
+    },
+    {
+      "row": 1383,
+      "intent": "change_order",
+      "instruction": "I'd like to add a prdouct to purchase detail will uhelp me"
+    },
+    {
+      "row": 13892,
+      "intent": "delivery_period",
+      "instruction": "I have to see when will my product arrive, how to do it"
+    },
+    {
+      "row": 9266,
+      "intent": "contact_human_agent",
+      "instruction": "I do not know how I can talk with a human agent"
+    },
+    {
+      "row": 18805,
+      "intent": "payment_issue",
+      "instruction": "help reporting troubles with online payments"
+    },
+    {
+      "row": 1516,
+      "intent": "change_order",
+      "instruction": "want assistance to edit purchase detail"
+    },
+    {
+      "row": 1576,
+      "intent": "change_order",
+      "instruction": "i need information about correcting purchase detail"
+    },
+    {
+      "row": 13798,
+      "intent": "delivery_period",
+      "instruction": "can you show me how soon can I expect my purchase"
+    },
+    {
+      "row": 4354,
+      "intent": "check_invoice",
+      "instruction": "I need assistance locating my fucking bill from detail"
+    },
+    {
+      "row": 1200,
+      "intent": "change_order",
+      "instruction": "modify purchase detail"
+    },
+    {
+      "row": 1416,
+      "intent": "change_order",
+      "instruction": "want assistance deleting some items from order detail"
+    },
+    {
+      "row": 1612,
+      "intent": "change_order",
+      "instruction": "change order detail"
+    },
+    {
+      "row": 18653,
+      "intent": "payment_issue",
+      "instruction": "I try to inform of troubles with payment"
+    },
+    {
+      "row": 9309,
+      "intent": "contact_human_agent",
+      "instruction": "how can I talk to somebody"
+    },
+    {
+      "row": 1336,
+      "intent": "change_order",
+      "instruction": "i need help to add several product to order detail"
+    },
+    {
+      "row": 9455,
+      "intent": "contact_human_agent",
+      "instruction": "need assistance talking to someone"
+    },
+    {
+      "row": 4733,
+      "intent": "check_invoice",
+      "instruction": "I don't know how I could see the invoice #number"
+    },
+    {
+      "row": 4538,
+      "intent": "check_invoice",
+      "instruction": "where to find bill #number"
+    },
+    {
+      "row": 9512,
+      "intent": "contact_human_agent",
+      "instruction": "can uhelp me to chat with somebody"
+    },
+    {
+      "row": 18044,
+      "intent": "payment_issue",
+      "instruction": "my card was declined, inform of an error with payments"
+    },
+    {
+      "row": 4466,
+      "intent": "check_invoice",
+      "instruction": "i do not know how i can look for the invoice from detail"
+    },
+    {
+      "row": 3942,
+      "intent": "check_invoice",
+      "instruction": "I need help giving an quick look at my bill #number"
+    },
+    {
+      "row": 13086,
+      "intent": "delivery_period",
+      "instruction": "i dont know how i could see when my shipment is gonna arrive"
+    },
+    {
+      "row": 1524,
+      "intent": "change_order",
+      "instruction": "help switching some products of order detail"
+    },
+    {
+      "row": 9774,
+      "intent": "contact_human_agent",
+      "instruction": "need assistance to contcat an assistant"
+    },
+    {
+      "row": 4823,
+      "intent": "check_invoice",
+      "instruction": "can you help me to locate the invoice from detail"
+    },
+    {
+      "row": 18602,
+      "intent": "payment_issue",
+      "instruction": "i cant makr a transfer help me report a payment error"
+    },
+    {
+      "row": 1297,
+      "intent": "change_order",
+      "instruction": "help me add an item to purchase detail"
+    },
+    {
+      "row": 9535,
+      "intent": "contact_human_agent",
+      "instruction": "I want help contacting a person"
+    },
+    {
+      "row": 26801,
+      "intent": "track_refund",
+      "instruction": "how could I track the compensation"
+    },
+    {
+      "row": 13045,
+      "intent": "delivery_period",
+      "instruction": "I try to check how long it takes for the parcel to arrive"
+    },
+    {
+      "row": 13431,
+      "intent": "delivery_period",
+      "instruction": "can you help me see how soon can I expect my item"
+    },
+    {
+      "row": 18006,
+      "intent": "payment_issue",
+      "instruction": "I need help informing of payment issues"
+    },
+    {
+      "row": 13681,
+      "intent": "delivery_period",
+      "instruction": "i dont know how to see when will my item arrive"
+    },
+    {
+      "row": 9461,
+      "intent": "contact_human_agent",
+      "instruction": "I'm trying to speak with a human agent"
+    },
+    {
+      "row": 18462,
+      "intent": "payment_issue",
+      "instruction": "where to notify of a trouble with online payments"
+    },
+    {
+      "row": 9382,
+      "intent": "contact_human_agent",
+      "instruction": "you are not helpful at all, help me to chat with somebody"
+    },
+    {
+      "row": 9470,
+      "intent": "contact_human_agent",
+      "instruction": "I want help speaking to a live agent"
+    },
+    {
+      "row": 9835,
+      "intent": "contact_human_agent",
+      "instruction": "I need assistance chatting with somebody"
+    },
+    {
+      "row": 26864,
+      "intent": "track_refund",
+      "instruction": "I have got to see my compensation current status"
+    },
+    {
+      "row": 9363,
+      "intent": "contact_human_agent",
+      "instruction": "I try to speak to a person"
+    },
+    {
+      "row": 18523,
+      "intent": "payment_issue",
+      "instruction": "can you help me to report a problem with online payment"
+    },
+    {
+      "row": 26171,
+      "intent": "track_refund",
+      "instruction": "assistance to see the refund current status"
+    },
+    {
+      "row": 9297,
+      "intent": "contact_human_agent",
+      "instruction": "can I speak with an agent"
+    },
+    {
+      "row": 13224,
+      "intent": "delivery_period",
+      "instruction": "I have got to see when will my aprcel arrive"
+    },
+    {
+      "row": 4056,
+      "intent": "check_invoice",
+      "instruction": "see invoicefrom detail"
+    },
+    {
+      "row": 18509,
+      "intent": "payment_issue",
+      "instruction": "i try to notify of troubles with online payment"
+    },
+    {
+      "row": 13330,
+      "intent": "delivery_period",
+      "instruction": "I want assistance to check when will my purchase arrive"
+    },
+    {
+      "row": 18227,
+      "intent": "payment_issue",
+      "instruction": "I can't pay, I need help to inform of problems with payment"
+    },
+    {
+      "row": 12965,
+      "intent": "delivery_period",
+      "instruction": "I call to check when my delivery is going to arrive"
+    },
+    {
+      "row": 18350,
+      "intent": "payment_issue",
+      "instruction": "where can I notify of a trouble with payment"
+    },
+    {
+      "row": 26156,
+      "intent": "track_refund",
+      "instruction": "I am waiting for a restitution of detail dollars"
+    },
+    {
+      "row": 9560,
+      "intent": "contact_human_agent",
+      "instruction": "is it possible toi chat with somebody"
+    },
+    {
+      "row": 13841,
+      "intent": "delivery_period",
+      "instruction": "I need to check how long the shipment takes"
+    },
+    {
+      "row": 18281,
+      "intent": "payment_issue",
+      "instruction": "I'm trying to inform of an issue with payments"
+    },
+    {
+      "row": 9859,
+      "intent": "contact_human_agent",
+      "instruction": "i need help speaking to an agent"
+    },
+    {
+      "row": 1251,
+      "intent": "change_order",
+      "instruction": "help me modifying order detail"
+    },
+    {
+      "row": 13500,
+      "intent": "delivery_period",
+      "instruction": "want help to check when will my article arrive"
+    },
+    {
+      "row": 4349,
+      "intent": "check_invoice",
+      "instruction": "see bill #number"
+    },
+    {
+      "row": 4607,
+      "intent": "check_invoice",
+      "instruction": "can you help me to locate the bill from detail"
+    },
+    {
+      "row": 13069,
+      "intent": "delivery_period",
+      "instruction": "can you help me seeing how soon can I expect my purchase"
+    },
+    {
+      "row": 9481,
+      "intent": "contact_human_agent",
+      "instruction": "need assistance to speak to somebody"
+    },
+    {
+      "row": 26665,
+      "intent": "track_refund",
+      "instruction": "can you help me check the status of my compensation"
+    },
+    {
+      "row": 4352,
+      "intent": "check_invoice",
+      "instruction": "need help giving a quick look at the invoice from detail"
+    },
+    {
+      "row": 13516,
+      "intent": "delivery_period",
+      "instruction": "how can I see how soon can I expect my article"
+    },
+    {
+      "row": 4793,
+      "intent": "check_invoice",
+      "instruction": "find ionvoice #number"
+    },
+    {
+      "row": 9884,
+      "intent": "contact_human_agent",
+      "instruction": "I need help to contact an assistant"
+    },
+    {
+      "row": 1118,
+      "intent": "change_order",
+      "instruction": "i want help to update order detail"
+    },
+    {
+      "row": 13846,
+      "intent": "delivery_period",
+      "instruction": "wanna know about delivery periods give me some informtion"
+    },
+    {
+      "row": 26597,
+      "intent": "track_refund",
+      "instruction": "help me know if there are any news on my compensation"
+    },
+    {
+      "row": 18843,
+      "intent": "payment_issue",
+      "instruction": "i need help solving an error with online payments"
+    },
+    {
+      "row": 1571,
+      "intent": "change_order",
+      "instruction": "I try to correct order detail"
+    },
+    {
+      "row": 13662,
+      "intent": "delivery_period",
+      "instruction": "how couldi see how long it takes for my package to arrive"
+    },
+    {
+      "row": 4167,
+      "intent": "check_invoice",
+      "instruction": "i want assistance giving a quick look at bill #number"
+    },
+    {
+      "row": 1289,
+      "intent": "change_order",
+      "instruction": "i need help to delete an article from order detail"
+    },
+    {
+      "row": 9421,
+      "intent": "contact_human_agent",
+      "instruction": "help mke chatting with a person"
+    },
+    {
+      "row": 18469,
+      "intent": "payment_issue",
+      "instruction": "I want help to inform of an error with payments"
+    },
+    {
+      "row": 26688,
+      "intent": "track_refund",
+      "instruction": "I need to see my rebate current status, will you help me"
+    },
+    {
+      "row": 13320,
+      "intent": "delivery_period",
+      "instruction": "I am looking for the shipping periods, will you help me"
+    },
+    {
+      "row": 4463,
+      "intent": "check_invoice",
+      "instruction": "ser the bill #number"
+    },
+    {
+      "row": 1187,
+      "intent": "change_order",
+      "instruction": "need help deleting some articles from order detail"
+    },
+    {
+      "row": 1026,
+      "intent": "change_order",
+      "instruction": "I have problems with deleting an item from order detail"
+    },
+    {
+      "row": 1038,
+      "intent": "change_order",
+      "instruction": "I can't swap an article of order detail"
+    },
+    {
+      "row": 1307,
+      "intent": "change_order",
+      "instruction": "I want assistance editing purchase detail"
+    },
+    {
+      "row": 18332,
+      "intent": "payment_issue",
+      "instruction": "I don't know how to inform of issues wth online payments"
+    },
+    {
+      "row": 9601,
+      "intent": "contact_human_agent",
+      "instruction": "I don't know how I can chat with a damn assistant"
+    },
+    {
+      "row": 12957,
+      "intent": "delivery_period",
+      "instruction": "i want assistance to check how soon can i expect my item"
+    },
+    {
+      "row": 26089,
+      "intent": "track_refund",
+      "instruction": "I am trying to check my compensation current status"
+    },
+    {
+      "row": 1485,
+      "intent": "change_order",
+      "instruction": "I have got to edit order detail"
+    },
+    {
+      "row": 3932,
+      "intent": "check_invoice",
+      "instruction": "i want help seeing the bill from detail"
+    },
+    {
+      "row": 1358,
+      "intent": "change_order",
+      "instruction": "I need to switch several items of order detail"
+    },
+    {
+      "row": 26096,
+      "intent": "track_refund",
+      "instruction": "can uhelp me see my reimbursement current status"
+    },
+    {
+      "row": 4546,
+      "intent": "check_invoice",
+      "instruction": "is it possible to check invoice #number"
+    },
+    {
+      "row": 1499,
+      "intent": "change_order",
+      "instruction": "is it possible to update order detail"
+    },
+    {
+      "row": 26457,
+      "intent": "track_refund",
+      "instruction": "I need assistance seeing my reimbursement current status"
+    },
+    {
+      "row": 9772,
+      "intent": "contact_human_agent",
+      "instruction": "you aren't helpful at all, assistance to talk to somebody"
+    },
+    {
+      "row": 18107,
+      "intent": "payment_issue",
+      "instruction": "I need help to report issues with payment"
+    },
+    {
+      "row": 26163,
+      "intent": "track_refund",
+      "instruction": "I am waiting for a rebate fo detail dollars"
+    },
+    {
+      "row": 18312,
+      "intent": "payment_issue",
+      "instruction": "assistance to solve troubles with payments"
+    },
+    {
+      "row": 1421,
+      "intent": "change_order",
+      "instruction": "i made a mistake help me change order detail"
+    },
+    {
+      "row": 4803,
+      "intent": "check_invoice",
+      "instruction": "find my bill from detail"
+    },
+    {
+      "row": 4666,
+      "intent": "check_invoice",
+      "instruction": "i have got to give a quick look at the invoice #number"
+    },
+    {
+      "row": 18481,
+      "intent": "payment_issue",
+      "instruction": "help me report problems with online payment"
+    },
+    {
+      "row": 13024,
+      "intent": "delivery_period",
+      "instruction": "I am looking for the shipping periods, how can I find them"
+    },
+    {
+      "row": 18710,
+      "intent": "payment_issue",
+      "instruction": "notify of payment issue"
+    },
+    {
+      "row": 4106,
+      "intent": "check_invoice",
+      "instruction": "see invoice #number"
+    },
+    {
+      "row": 9848,
+      "intent": "contact_human_agent",
+      "instruction": "i have got to talk with an agent could uhelp me"
+    },
+    {
+      "row": 4072,
+      "intent": "check_invoice",
+      "instruction": "i lost the invoices from detail can ufind them for me"
+    },
+    {
+      "row": 9206,
+      "intent": "contact_human_agent",
+      "instruction": "I am trying to speak to an agent"
+    },
+    {
+      "row": 18262,
+      "intent": "payment_issue",
+      "instruction": "the payment failed, assistance informing of an issue"
+    },
+    {
+      "row": 4259,
+      "intent": "check_invoice",
+      "instruction": "i have to find the biol #number how to do it"
+    },
+    {
+      "row": 18796,
+      "intent": "payment_issue",
+      "instruction": "i dont know how i can inform of payment issues"
+    },
+    {
+      "row": 18610,
+      "intent": "payment_issue",
+      "instruction": "what do I need to do to inform of isues with payments"
+    },
+    {
+      "row": 1983,
+      "intent": "change_order",
+      "instruction": "i have made a mistake i need help changing purchase detail"
+    },
+    {
+      "row": 18866,
+      "intent": "payment_issue",
+      "instruction": "can ya help me to solve a payment problem"
+    },
+    {
+      "row": 18031,
+      "intent": "payment_issue",
+      "instruction": "I need help to report a bloody error with payment"
+    },
+    {
+      "row": 3929,
+      "intent": "check_invoice",
+      "instruction": "want assistance to find the bills from detail"
+    },
+    {
+      "row": 13557,
+      "intent": "delivery_period",
+      "instruction": "i need information about delivery periods"
+    },
+    {
+      "row": 1935,
+      "intent": "change_order",
+      "instruction": "assistance to delete an item from purchase detail"
+    },
+    {
+      "row": 13821,
+      "intent": "delivery_period",
+      "instruction": "what do I have to do to checkhow soon can I expect my order"
+    },
+    {
+      "row": 26232,
+      "intent": "track_refund",
+      "instruction": "i expect a compensation ofnumber dollars has it been processed"
+    },
+    {
+      "row": 9652,
+      "intent": "contact_human_agent",
+      "instruction": "what do i need to do to chat with somebody"
+    },
+    {
+      "row": 9646,
+      "intent": "contact_human_agent",
+      "instruction": "I do not know what I need to do to talk to an assistant"
+    },
+    {
+      "row": 13649,
+      "intent": "delivery_period",
+      "instruction": "where to check how soon can I expect the shipment"
+    },
+    {
+      "row": 9847,
+      "intent": "contact_human_agent",
+      "instruction": "how acn I chat with somebody"
+    },
+    {
+      "row": 18590,
+      "intent": "payment_issue",
+      "instruction": "I do not know howq to report an error with online payments"
+    },
+    {
+      "row": 4913,
+      "intent": "check_invoice",
+      "instruction": "I don't know what to do to look for bill #number"
+    },
+    {
+      "row": 13262,
+      "intent": "delivery_period",
+      "instruction": "I need assistance checking how soon can I expect my product"
+    },
+    {
+      "row": 13010,
+      "intent": "delivery_period",
+      "instruction": "could you help me seeing how soon can I expect the article"
+    },
+    {
+      "row": 4282,
+      "intent": "check_invoice",
+      "instruction": "would it be possible to find the bill #number"
+    },
+    {
+      "row": 4547,
+      "intent": "check_invoice",
+      "instruction": "i dont kmow how i can locate bill #number"
+    },
+    {
+      "row": 13172,
+      "intent": "delivery_period",
+      "instruction": "I'm trying to see how long it takes for my product to arrive"
+    },
+    {
+      "row": 18553,
+      "intent": "payment_issue",
+      "instruction": "I can't pay, help to inform of issues with payment"
+    },
+    {
+      "row": 18688,
+      "intent": "payment_issue",
+      "instruction": "I cannot make a payment, I need help notifying of errors"
+    },
+    {
+      "row": 4896,
+      "intent": "check_invoice",
+      "instruction": "help me find my invoices from detail"
+    },
+    {
+      "row": 13028,
+      "intent": "delivery_period",
+      "instruction": "where can I find information about shipping periods"
+    },
+    {
+      "row": 13655,
+      "intent": "delivery_period",
+      "instruction": "assistancxe checking how soon can I expect my product"
+    },
+    {
+      "row": 4675,
+      "intent": "check_invoice",
+      "instruction": "I don't know how to check my fucking invoices from detail"
+    },
+    {
+      "row": 9594,
+      "intent": "contact_human_agent",
+      "instruction": "i need assistance to speak with a human agent"
+    },
+    {
+      "row": 9391,
+      "intent": "contact_human_agent",
+      "instruction": "help me speaking to a live agent"
+    },
+    {
+      "row": 1793,
+      "intent": "change_order",
+      "instruction": "need to eddit order detail"
+    },
+    {
+      "row": 13322,
+      "intent": "delivery_period",
+      "instruction": "can i check how long it takes for the deilvery to arrive"
+    },
+    {
+      "row": 13762,
+      "intent": "delivery_period",
+      "instruction": "help me checking how long it takes for the product to arrive"
+    },
+    {
+      "row": 13532,
+      "intent": "delivery_period",
+      "instruction": "where to check how soon can I expect my shipment"
+    },
+    {
+      "row": 1545,
+      "intent": "change_order",
+      "instruction": "want help to swap several items of purchase detail"
+    },
+    {
+      "row": 18820,
+      "intent": "payment_issue",
+      "instruction": "can ya help me notify of an issue with payment"
+    },
+    {
+      "row": 13421,
+      "intent": "delivery_period",
+      "instruction": "help me to check how long it takes for my delivery to arrive"
+    },
+    {
+      "row": 9727,
+      "intent": "contact_human_agent",
+      "instruction": "I need to speak with a live agent"
+    },
+    {
+      "row": 1759,
+      "intent": "change_order",
+      "instruction": "assistance to edit order detail"
+    },
+    {
+      "row": 9223,
+      "intent": "contact_human_agent",
+      "instruction": "can you help me talking with someone"
+    },
+    {
+      "row": 13030,
+      "intent": "delivery_period",
+      "instruction": "need help to see when my product is gonna arrive"
+    },
+    {
+      "row": 18391,
+      "intent": "payment_issue",
+      "instruction": "I try to inform of a trouble with online payment"
+    },
+    {
+      "row": 9537,
+      "intent": "contact_human_agent",
+      "instruction": "how to speak to someone"
+    },
+    {
+      "row": 13672,
+      "intent": "delivery_period",
+      "instruction": "I have got to check how soon can I expect my order, help me"
+    },
+    {
+      "row": 26452,
+      "intent": "track_refund",
+      "instruction": "where do I check the reimbursement current status"
+    },
+    {
+      "row": 26601,
+      "intent": "track_refund",
+      "instruction": "I try to know if there is anything new on my refund"
+    },
+    {
+      "row": 26080,
+      "intent": "track_refund",
+      "instruction": "need help to see my rebate current status"
+    },
+    {
+      "row": 1495,
+      "intent": "change_order",
+      "instruction": "is it possible tomodify order detail"
+    },
+    {
+      "row": 18466,
+      "intent": "payment_issue",
+      "instruction": "how could I inform of issues with payment"
+    },
+    {
+      "row": 13106,
+      "intent": "delivery_period",
+      "instruction": "I want help seeing how soonj can I expect my parcel"
+    },
+    {
+      "row": 1522,
+      "intent": "change_order",
+      "instruction": "could I swap a bloody item of purchase detail"
+    },
+    {
+      "row": 18327,
+      "intent": "payment_issue",
+      "instruction": "can ya help me to notify of an error with online payment"
+    },
+    {
+      "row": 18589,
+      "intent": "payment_issue",
+      "instruction": "where can i report problems with online payment"
+    },
+    {
+      "row": 18742,
+      "intent": "payment_issue",
+      "instruction": "reporting issue with payment"
+    },
+    {
+      "row": 18197,
+      "intent": "payment_issue",
+      "instruction": "I need assistance to report troubles with online payment"
+    },
+    {
+      "row": 1298,
+      "intent": "change_order",
+      "instruction": "wanna delete some items from purchase detail"
+    },
+    {
+      "row": 18689,
+      "intent": "payment_issue",
+      "instruction": "I donot know what I have to do to inform of payment issues"
+    },
+    {
+      "row": 26266,
+      "intent": "track_refund",
+      "instruction": "I expect a fucking ocmpensation of detaildetail, was it processed"
+    },
+    {
+      "row": 26339,
+      "intent": "track_refund",
+      "instruction": "i need help to see my compensation status"
+    },
+    {
+      "row": 13499,
+      "intent": "delivery_period",
+      "instruction": "help me check how soon can I expect the fucking purchase"
+    },
+    {
+      "row": 13599,
+      "intent": "delivery_period",
+      "instruction": "delivery period"
+    },
+    {
+      "row": 26334,
+      "intent": "track_refund",
+      "instruction": "I have to see the damn compensation status, can you help me"
+    },
+    {
+      "row": 12970,
+      "intent": "delivery_period",
+      "instruction": "wanna see how long it usually takes for the order to arrive"
+    },
+    {
+      "row": 26686,
+      "intent": "track_refund",
+      "instruction": "I'm waiting for an refund of detaildetail has it been processed"
+    },
+    {
+      "row": 26694,
+      "intent": "track_refund",
+      "instruction": "can I see if there are any updates on my rebate"
+    },
+    {
+      "row": 26085,
+      "intent": "track_refund",
+      "instruction": "i need help seeing the status of my compensation"
+    },
+    {
+      "row": 26595,
+      "intent": "track_refund",
+      "instruction": "help me seeing if there are any updates on my compensation"
+    },
+    {
+      "row": 26291,
+      "intent": "track_refund",
+      "instruction": "i expect a damn restitution of detail dollars was it processed"
+    },
+    {
+      "row": 26667,
+      "intent": "track_refund",
+      "instruction": "I'd like to see if there is anything new on the refund"
+    },
+    {
+      "row": 26233,
+      "intent": "track_refund",
+      "instruction": "help me checking if there are any news on my refund"
+    },
+    {
+      "row": 26775,
+      "intent": "track_refund",
+      "instruction": "i expect a compensation of detail dollars was it processed"
+    },
+    {
+      "row": 26282,
+      "intent": "track_refund",
+      "instruction": "I am waiting for a refund of detaildetail, has it been porocessed"
+    },
+    {
+      "row": 26424,
+      "intent": "track_refund",
+      "instruction": "i dont know how i can see the restitution status"
+    },
+    {
+      "row": 26144,
+      "intent": "track_refund",
+      "instruction": "I don't know how I can check the rebate status"
+    },
+    {
+      "row": 26258,
+      "intent": "track_refund",
+      "instruction": "i dont know how i can check my refund current status"
+    },
+    {
+      "row": 26284,
+      "intent": "track_refund",
+      "instruction": "how to see if there is anything wrong with the restitution"
+    },
+    {
+      "row": 26245,
+      "intent": "track_refund",
+      "instruction": "there is anything new on the reimbursement"
+    }
+  ]
+}
