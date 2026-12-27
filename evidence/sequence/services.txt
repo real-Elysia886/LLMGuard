@@ -1,0 +1,61 @@
+# 业务|service|主部件|primary|次部件|secondary|另称|alias
+脚踏陶轮租用|pottery wheel hire|转轴|spindle|调速踏板|speed pedal|中心轴|axle
+扎染课材料包|shibori workshop kit|染料|dye|扎绳|twine|色粉|pigment
+铜版画试印|etching proof service|墨线|ink lines|版边|plate edge|刻线|etched lines
+篆刻体验课|seal carving session|印泥|paste|印石|stone|印色|ink pad
+手织围巾课程|scarf weaving class|梭子|shuttle|经线|warp|引线器|bobbin carrier
+皮艺入门套装|leathercraft starter kit|打孔器|punch|蜡线|waxed thread|冲子|hole cutter
+羊毛毡体验|felting workshop|戳针|needle|泡沫垫|foam pad|刺针|felting pin
+拼布课程用具|quilting workshop supplies|裁布刀|rotary cutter|垫板|cutting mat|滚刀|fabric wheel
+玻璃彩绘体验|glass painting lesson|勾线笔|outliner|颜料|paints|描边笔|liner pen
+手抄纸体验|paper making session|抄网|mesh|纸浆|pulp|捞纸网|screen
+温室苗床日租|greenhouse bench rental|喷头|sprayer|托盘|tray|喷嘴|nozzle
+盆景造型服务|bonsai styling|主枝|main branch|绑线|training wire|骨干枝|leading limb
+草坪补植|turf patching|草皮|sod|接茬|joins|草块|grass rolls
+庭院小径铺装|garden path paving|石板|slab|砂层|sand bed|铺面石|flagstone
+阳台菜圃搭建|balcony allotment setup|种植箱|planter|排水管|drainpipe|花槽|growing box
+微景观制作|terrarium design|苔藓|moss|玻璃罩|dome|青苔|ground cover
+花池护栏安装|flower bed fencing|栏杆|railings|立柱|post|围栏|barrier
+果树嫁接服务|fruit tree grafting|接穗|scion|接口|union|芽枝|cutting
+竹篱修整|bamboo screen trimming|竹条|slats|扎带|ties|篱条|strips
+小池塘清理|pond cleaning|池底|pond floor|滤网|filter|底面|bottom
+棋赛直播剪辑|chess broadcast editing|棋谱|moves|计时条|timer bar|着法记录|move list
+菜谱排印|recipe typesetting|配料表|ingredients list|分量|quantities|用料表|ingredient panel
+旧磁带转录|cassette conversion|左声道|left channel|人声|vocals|左轨|left track
+古籍校勘|rare book collation|批注|comments|卷号|volume numbers|评注|remarks
+产品手册翻译|manual translation|警示语|warnings|术语|terms|注意事项|cautions
+电子名片生成|contact card production|头像|portrait|邮箱栏|email field|头图|profile photo
+方格本定制|graph notebook binding|格子|squares|书脊|spine|网格|grid
+展品标签印制|exhibit label printing|馆藏号|accession number|作者名|artist name|藏品编号|inventory code
+线上讲座字幕|webinar captioning|字幕条|captions|标点符号|punctuation|对白文字|subtitles
+调研问卷录入|survey entry|选项|options|总分|total score|候选答案|choices
+民宿加床服务|guesthouse extra bed|床垫|mattress|枕头|pillow|睡垫|sleeping pad
+温泉储物间|spa cubicle booking|柜锁|lock|手环|wristband|锁芯|latch
+海滨遮阳套租|beach shade package|伞骨|ribs|躺椅|lounger|撑条|spokes
+观光车包场|sightseeing cart charter|车窗|window|座椅|seat|车玻璃|pane
+公寓厨具租借|apartment cookware hire|锅底|pan base|锅柄|handle|底盘|underside
+游船茶点预订|river cruise refreshments|茶水|tea|酥饼|pastry|茶汤|brew
+车站行李托管|station baggage storage|封签|seal|提取牌|claim tag|封贴|sticker
+乡间骑游向导|country cycle tour|领骑耳机|headset|路线卡|route card|耳麦|earpiece
+客栈洗衣服务|inn laundry service|衬衫|shirt|长裤|trousers|上衣|top
+山间木屋预订|mountain cabin stay|屋顶|roof|窗框|window frame|顶棚|ceiling
+猫爬架装配|cat tower assembly|抓柱|scratching post|跳台|platform|磨爪柱|sisal pole
+狗屋翻修|kennel renovation|门帘|flap|木板|boards|挡帘|curtain
+鱼缸造景|aquarium landscaping|水草|plants|沉木|driftwood|水生植物|greenery
+鸟笼配件订制|aviary accessory order|栖木|perch|食杯|feeding cup|站杆|roost
+宠物外出包清洗|pet carrier cleaning|网面|netting|肩带|strap|透气网|mesh panel
+兔舍上门搭建|rabbit hutch setup|栅门|gate|食槽|trough|小门|door
+幼犬牵引装具|puppy walking set|胸带|chest strap|卡环|clip|胸背带|harness
+龟缸晒台定做|turtle dock construction|斜坡|ramp|吸盘|suction cups|爬坡板|incline
+猫窝换芯|cat cushion refill|内胆|insert|底布|base cloth|垫芯|inner pad
+仓鼠笼改造|hamster cage upgrade|跑轮|wheel|隧道|tunnel|滚筒|spinner
+自动铅笔保养|mechanical pencil service|笔尖|tip|按帽|cap|笔头|point
+印章补油|stamp reinking|印面|stamp face|墨垫|ink pad|字面|printing surface
+唱盘调试|record player setup|唱针|stylus|唱臂|tonearm|拾音针|needle
+订书机整修|stapler refurbishment|推簧|spring|压板|lever|弹簧|coil
+台钳养护|bench vise servicing|钳口|jaws|丝杆|lead screw|夹口|grips
+算盘修复|abacus restoration|算珠|beads|横梁|crossbar|珠子|counters
+沙漏定制|hourglass commission|细沙|sand|玻璃管|tube|沙粒|grains
+手摇八音盒检修|music box overhaul|摇柄|crank|音梳|comb|把手|handle
+打字机保养|typewriter care|字锤|typebars|色带|ribbon|击杆|strikers
+投币箱组装|coin box assembly|投币口|slot|底盖|cover|入口|opening
