@@ -1,0 +1,16 @@
+{
+  "schema": "llmguard.positions.preview.v1",
+  "files": {
+    "evidence/token/lock.json": "aca8e2fdec7d15f0471a811b86f864e906a6472fe9e9a041081f8697639feb11",
+    "evidence/token/live.json.gz": "40665993232a2a3e0580fa162a79c619233f9402f69069dd9144917bd66efeed",
+    "evidence/token/report.json.gz": "b896b1c56e424a7275062fc12e05437725a73d7edbdd77c2d819978339674b05",
+    "evidence/token/host.json.gz": "bf098914c46182701c9e369954f408b0b2df7bd10c5e1de1cb3403240276fd57",
+    "evidence/token/race.json.gz": "4ec74169c86847cf3b5d50e3089bdd1f53667f38048778ce816792766da7b17c",
+    "scripts/refund_token_preview.py": "d9a3b8a70bee662202d7a757cb757074e5bb77835b184cd7d4f33efd3dd30b0d",
+    "scripts/refund_token_host.py": "ce7c6c6846b27e7e366322aff480787955a1a195cb0db987e94533b72bf60c37",
+    "scripts/refund_token_check.py": "a6a1e91f544380028e4147cc22ef0c6527cf87a784e035fbfa25dbcd59a341da",
+    "scripts/refund_dialogue_race.py": "b8a6263611cba3b2da1f9a780664f0adfe0fc673f9160d8aa0d694c956e84761",
+    "scripts/refund_dialogue_host.py": "d4f2919c132502a409d91656a3be66a3d43f0246d671bffa6ec80ee4a22ffd00",
+    "scripts/refund_handoff_host.py": "b1f40c5c309926a9cf1bfd6662ad3a30b8ea2ad89de4c34f1377b98850be2ee2"
+  }
+}
