@@ -9,6 +9,7 @@ from llmguard.utterance import mask, normalize
 from scripts.refund_cooperation import ERRORS, CooperativeLedger
 from scripts.refund_eval import read
 from scripts.refund_handoff import Origin
+from scripts.refund_sequence_agreement import Agreement
 from scripts.refund_sequence_fit import MODEL
 from scripts.refund_sequence_model import MODES, Context, vote
 from scripts.refund_shift_eval import require
@@ -59,12 +60,11 @@ def previous(d):
 
 
 class SequenceAgent:
-    def __init__(
-        self, origin=Origin.UNKNOWN, *, catalog=None, book=None, model=None, offline=False
-    ):
+    def __init__(self, origin=Origin.UNKNOWN, *, catalog=None, book=None, offline=False):
         self.base = Tokens(origin, catalog=catalog, book=book, offline=offline)
         self.offline = offline
-        self.model = Context(read(MODEL) if model is None else model)
+        self.rule = Agreement()
+        self.model = Context(read(MODEL))
 
     @property
     def book(self):
@@ -129,10 +129,13 @@ class SequenceAgent:
                     "predicate outside scope",
                 )
                 trace = d["sequence"]
-                pred = self.model.evaluate(mask(normalize(message)), trace, note, self.base.table)
-                why = entitled(self.model, note["scope"]["lang"], note["evidence"], trace, pred)
+                text = mask(normalize(message))
+                pred = self.model.evaluate(text, trace, note, self.base.table)
+                entitled(self.model, note["scope"]["lang"], note["evidence"], trace, pred)
+                agreement = self.rule.judge(text, note, pred)
+                why = agreement["reason"]
                 d.update(
-                    contextual=dict(initial=stub(d), **pred),
+                    contextual=dict(initial=stub(d), standalone=pred, agreement=agreement),
                     action="review" if why else "ask",
                     reason=why or "supported_defect",
                 )
