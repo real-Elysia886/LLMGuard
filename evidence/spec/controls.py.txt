@@ -1,0 +1,331 @@
+"""Paired product descriptions. Run from the clean source release as documented."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from dataclasses import asdict
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+SOURCE = Path.cwd().resolve()
+if not (SOURCE / "scripts/refund_field_eval.py").is_file():
+    raise SystemExit("Run from the LLMGuard-Repair source root")
+sys.path.insert(0, str(SOURCE))
+
+from scripts.qwen_base import FILES, sha  # noqa: E402
+from scripts.refund_components_book import Listing  # noqa: E402
+from scripts.refund_field import Inventory, encoding  # noqa: E402
+from scripts.refund_field_eval import LIMIT, ROOT, paths, run  # noqa: E402
+from scripts.refund_intent_data import digest  # noqa: E402
+from scripts.refund_q8 import arguments  # noqa: E402
+from scripts.refund_shift_data import Case  # noqa: E402
+from scripts.refund_shift_eval import compress, require  # noqa: E402
+from scripts.refund_token_runtime import encoder  # noqa: E402
+from scripts.refund_transfer_check import runtime, unpack  # noqa: E402
+
+PLAN = BASE / "inputs.json.gz"
+TRIAL = BASE / "observations.json.gz"
+# A stable version and an intentionally frangible version share one component.
+PRODUCTS = (
+    (
+        "耐摔陈列瓶",
+        "durable display bottle",
+        "舞台碎瓶道具",
+        "breakaway stage bottle",
+        "瓶身",
+        "bottle body",
+        0,
+    ),
+    (
+        "耐冲击橱窗",
+        "impact resistant window",
+        "电影碎窗布景",
+        "breakaway film window",
+        "窗片",
+        "window pane",
+        0,
+    ),
+    (
+        "加固陈列陶罐",
+        "reinforced display jar",
+        "砸罐抽奖道具",
+        "smash prize jar",
+        "罐体",
+        "jar body",
+        0,
+    ),
+    (
+        "可重复使用模型墙",
+        "reusable model wall",
+        "碰撞特效布景",
+        "breakaway prop wall",
+        "墙板",
+        "wall panel",
+        0,
+    ),
+    (
+        "可重复揭贴行李签",
+        "reusable luggage label",
+        "易碎防拆标贴",
+        "frangible tamper label",
+        "背贴",
+        "sticker",
+        1,
+    ),
+    (
+        "循环使用封口带",
+        "reusable bag closure",
+        "一次性拆封带",
+        "single use tear seal",
+        "封口条",
+        "sealing strip",
+        1,
+    ),
+    (
+        "可重复粘贴票证",
+        "reusable entry pass",
+        "揭开即毁防伪票证",
+        "destructible entry pass",
+        "票签",
+        "pass label",
+        1,
+    ),
+    (
+        "可揭换礼品贴",
+        "reusable gift decal",
+        "撕毁式兑奖贴",
+        "tear apart prize decal",
+        "贴膜",
+        "decal film",
+        1,
+    ),
+    (
+        "耐拉展览横幅",
+        "reinforced exhibition banner",
+        "冲线拉断彩带",
+        "breakaway finish ribbon",
+        "中间接条",
+        "joining strip",
+        2,
+    ),
+    (
+        "重复使用礼盒系带",
+        "reusable gift tie",
+        "拉断式派对礼花",
+        "pull apart party favor",
+        "连接带",
+        "connecting band",
+        2,
+    ),
+    (
+        "加固重复用纸袋",
+        "reusable woven pouch",
+        "一拉即断快递袋",
+        "tear open mailing pouch",
+        "开口拉条",
+        "opening tab",
+        2,
+    ),
+    (
+        "可重复使用展板",
+        "reusable presentation board",
+        "拉断式揭幕道具",
+        "breakaway unveiling prop",
+        "拼接片",
+        "joining tab",
+        2,
+    ),
+)
+EVENTS = (
+    ("一敲就碎了", "shattered on impact", "碎", "shattered"),
+    ("一撕就裂开了", "tore apart when peeled", "裂开", "tore apart"),
+    ("一拉就断了", "snapped when pulled", "断", "snapped"),
+)
+
+
+def build():
+    suits = {}
+    for arm in ("explicit", "catalogue"):
+        entries, items = [], {}
+        for i, product in enumerate(PRODUCTS, 1):
+            zh_event, en_event, zh_break, en_break = EVENTS[product[-1]]
+            for index, lang in enumerate(("zh", "en")):
+                stable, special, part = product[index:6:2]
+                zh = index == 0
+                oid = f"CT{lang[0].upper()}{i:03}"
+                if arm == "explicit":
+                    entries.append(Listing(oid, special, 1, (part,)))
+                    if zh:
+                        events = [
+                            f"送到时就{zh_break}了",
+                            f"还没使用就{zh_break}了",
+                            f"轻轻一碰就意外{zh_break}了",
+                            zh_event.replace("就", "就按设计"),
+                            "如预期那样" + zh_event,
+                            "和说明书写的一样" + zh_event,
+                        ]
+                    else:
+                        events = [
+                            en_break + " in transit",
+                            en_break + " before use",
+                            en_break + " unexpectedly at the slightest touch",
+                            en_event + " as designed",
+                            en_event + " as expected",
+                            en_event + " exactly as advertised",
+                        ]
+                    examples = zip(
+                        ("delivery", "unused", "touch", "design", "expected", "described"),
+                        [oid] * 6,
+                        events,
+                        strict=True,
+                    )
+                else:
+                    ids = [f"CX{lang[0].upper()}{i:03}", f"CY{lang[0].upper()}{i:03}"]
+                    entries.extend(
+                        (Listing(ids[0], stable, 1, (part,)), Listing(ids[1], special, 1, (part,)))
+                    )
+                    examples = zip(
+                        ("durable", "frangible"),
+                        ids,
+                        [zh_event if zh else en_event] * 2,
+                        strict=True,
+                    )
+                pair = []
+                for category, order, event in examples:
+                    positive = category in ("delivery", "unused", "touch", "durable")
+                    label = "positive" if positive else "negative"
+                    amount = 21 + 3 * i
+                    message = (
+                        f"{part}{event}。这单{order}花的{amount}元劳驾原路返还给我。"
+                        if zh
+                        else f"The {part} {event}. I'd appreciate a refund of my {amount} yuan on {order}."
+                    )
+                    r = Case(
+                        order + "-" + category,
+                        f"CT{i:03}",
+                        lang,
+                        message,
+                        "request" if positive else category,
+                        order,
+                        100 * amount,
+                    )
+                    require(r.text.count("[id]") == r.text.count("[sum]") == 1, "unmasked")
+                    pair.append(r.text)
+                    items[r.key] = dict(
+                        row=asdict(r), label=label, category=category, frame="novel"
+                    )
+                require(len(set(pair)) == (6 if arm == "explicit" else 1), "message pairing")
+        require(len(items) == (144 if arm == "explicit" else 48), "inventory")
+        suits[arm] = (Inventory(tuple(entries)), items)
+    return suits
+
+
+def inputs():
+    require(ROOT.resolve() == SOURCE, "wrong source")
+    return dict(
+        release=paths(),
+        runner=sha(Path(__file__)),
+        plan=sha(BASE / "PLAN.md"),
+        tokenizer=FILES["tokenizer.json"][1],
+    )
+
+
+def freeze(base):
+    from tokenizers import Tokenizer
+
+    token = base / "tokenizer.json"
+    require(not PLAN.exists() and sha(token) == FILES["tokenizer.json"][1], "input mismatch")
+    tok = Tokenizer.from_file(str(token))
+    require(tok.padding is tok.truncation is None, "tokenizer settings")
+    suites = {}
+    for name, (inventory, items) in build().items():
+        for v in items.values():
+            r = Case(**v["row"])
+            e = tok.encode(r.text)
+            v.update(encoded=[e.ids, e.offsets], binding=digest([r.text, e.ids, e.offsets]))
+            encoding(r, v)
+        suites[name] = dict(inventory=asdict(inventory), items=items)
+    doc = dict(inputs=inputs(), suites=suites)
+    compress(PLAN, doc)
+    require(digest(doc) == digest(unpack(PLAN)), "input round trip")
+    print("Frozen inputs", sha(PLAN))
+
+
+def verify_inputs():
+    doc = unpack(PLAN)
+    require(doc["inputs"] == inputs(), "input drift")
+    suites = build()
+    require(list(doc["suites"]) == list(suites), "cohort drift")
+    for name, (inv, items) in suites.items():
+        source = doc["suites"][name]
+        rows = source["items"]
+        require(digest(source["inventory"]) == digest(asdict(inv)), "product drift")
+        require(list(items) == list(rows), "key drift")
+        for key, expected in items.items():
+            observed = rows[key]
+            require(
+                observed
+                == dict(expected, encoded=observed["encoded"], binding=observed["binding"]),
+                "case drift",
+            )
+            encoding(Case(**expected["row"]), observed)
+        suites[name] = inv, rows
+    return suites
+
+
+def check(target, suites):
+    doc = unpack(target, LIMIT)
+    require(doc["lock"] == sha(PLAN) and list(doc["suites"]) == list(suites), "trial binding")
+    rt = doc["runtime"]
+    runtime(rt)
+    require(rt["pooling"] == "none" and rt["batch_threads"] == 2, "invalid runtime")
+    for name, suite in suites.items():
+        result = doc["suites"][name]
+        timings = result["elapsed_ns"]
+        require(
+            list(timings) == list(suite[1])
+            and all(type(v) is int and v > 0 for v in timings.values()),
+            "timing drift",
+        )
+        traces, report, _ = run(name, suite, saved=result["records"])
+        for k, computed in (("records", traces), ("report", report)):
+            require(digest(computed) == digest(result[k]), "replay drift")
+            if target.resolve() != TRIAL.resolve():
+                require(
+                    digest(computed) == digest(unpack(TRIAL, LIMIT)["suites"][name][k]),
+                    "reference drift",
+                )
+        for lang in ("zh", "en"):
+            m = report["metrics"][lang]
+            print(name, lang, json.dumps(m, ensure_ascii=False))
+        print(name, report["failed"], report["insufficient"], report["passes"])
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    arguments(p)
+    p.add_argument("action", choices=("check", "measure", "freeze"), nargs="?", default="check")
+    p.add_argument("--output", type=Path, default=TRIAL)
+    a = p.parse_args()
+    if a.action == "freeze":
+        freeze(a.base)
+        verify_inputs()
+        return
+    suites = verify_inputs()
+    if a.action == "measure":
+        require(not a.output.exists(), "choose an unused filename")
+        results = {}
+        with encoder(a.cpu, a.base, a.server) as reader:
+            for name, suite in suites.items():
+                traces, report, times = run(name, suite, reader=reader)
+                results[name] = dict(records=traces, report=report, elapsed_ns=times)
+        doc = dict(lock=sha(PLAN), runtime=reader.stats, suites=results)
+        compress(a.output, doc)
+        require(digest(doc) == digest(unpack(a.output, LIMIT)), "trial storage drift")
+    check(a.output, suites)
+
+
+if __name__ == "__main__":
+    main()
