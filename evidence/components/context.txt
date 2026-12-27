@@ -1,0 +1,37 @@
+# 故障|failure|否认或修复|unconfirmed|客观属性|description|额外操作|second action
+有块颜色跟周围完全不同|has a patch of the wrong colour|颜色没有偏过|has never had a colour cast|一直是蓝色的|is blue by design|边上再加个框|put a border round it
+有股奇怪的苦味|tastes bitter now|一点都没馊|has never gone sour|是用蘑菇熬的|was made with mushrooms|多放点盐|put more salt in it
+里面进了好多灰|has dust trapped inside|没有一点气泡|has no trapped air|是透明的|is made to be clear|右边也贴一下|cover the other side
+全都枯萎了|have wilted already|没有枯萎的|have not wilted|是手工粘的|were glued by hand|再配些叶子|include some leaves
+少了好几条|are missing in several places|明明一根都没少|are all accounted for|全是紫色的|are purple by design|剪短点|shorten them a bit
+一开就蹭地|scrapes the floor when it swings|再也不蹭地了|no longer scrapes the floor|是朝左开的|opens to the left|两面也刷白|paint both sides white
+到副歌就停了|stops at the chorus|没有再中断过|has not stopped since|是昨天录好的|was recorded yesterday|把前奏去掉|cut out the introduction
+一大片过曝了|came back overexposed|其实没有划痕|was free of scratches|用信封装着|was in an envelope|留一份备份|keep another copy
+洗过一次就褪色了|lost its colour after one wash|现在没有污渍了|is spotless now|是手工缝的|was stitched by hand|熨平一点|press it flat
+中间破了个洞|has a hole in the middle|没有一点凹痕|was not dented|是用纸板做的|is made of cardboard|底下加层塑料|put plastic under it
+压得头疼|put too much pressure on my head|现在不会压痛了|no longer hurt|原来是小号的|are the small size|送大号过来|supply a bigger pair
+湿了以后全裂了|split while drying|以前也没有卷起来|were never curled|已经染成红色了|are dyed red|烫上金箔|apply gold foil
+连纸都切不动|cannot cut through paper|一点都没变钝|is as sharp as ever|一直是钢的|was made from steel|磨薄一点|grind it thinner
+好多地方往下滴水|lets water through in several places|现在不透水了|stopped leaking|是两层的|has two layers|缝几个带子|sew on some straps
+刚拿起来就掉了|came off on the first use|并没有断过|has never snapped|是木头做的|is made of wood|把它漆成红的|paint it red
+边上总是渗水|keeps dripping round the edge|现在完全不漏了|is no longer leaking|有个小圆标志|has a small logo|配根吸管|include a straw
+一碰就掉下来了|came out when touched|完全没有松动|is not at all loose|是在背面的|is mounted at the back|装到左边去|put it on the left
+一下就扯断了|split apart right away|一直都能拉上|closes without effort|是金属做的|is made of metal|再缝个口袋|sew in another pocket
+没放东西就往下弯了|sags even without a load|从来没弯过|has never sagged|是白色的|was painted white|下面也钉个板|nail one under it
+边缘缺了好大一截|has a large chip on it|没有破损的地方|is undamaged|是尖的|has a pointed lip|裹上一层软布|pad it with cloth
+袋子里已经烂掉了|rotted during delivery|没烂掉过|have not rotted|是用报纸包的|were wrapped in newspaper|埋深一点|bury them deeper
+踩下去没法回位|will not spring up|现在不卡住了|does not stick anymore|就在右边|is mounted on the right|调高一些|raise it a little
+没用多久就熄了|went out after a minute|一次都没闪过|has never flickered|是横着装的|was installed sideways|安上灯罩|put a shade on it
+全都缩水了|shrank after washing|并没有缩水|have not shrunk|是分开包好的|were wrapped separately|绣上名字|embroider the name
+稍微用力就弹开了|pops open under light pressure|到手也没断过|has not snapped once|一直装在外面|was fitted on the outside|配个皮环|supply a leather loop
+点起来没多久就灭了|goes out almost immediately|从来没有熄灭过|has never gone out|是淡蓝色的|is pale blue|升高一点|raise it a bit
+贴完又翘起来了|started peeling almost immediately|目前没有起翘|is no longer peeling|是在门边的|is next to the door|涂成灰色|paint it grey
+一捏就全散了|falls to bits in my hands|并没散开|has not fallen apart|刚刚才取出来|was taken out just now|洒点水上去|sprinkle some water over it
+推起来一直响|make a rattling sound|没有再跑偏|have stopped wobbling|已经装到前面去了|are mounted on the front|抹点油|oil the hubs
+没穿就开了|split before I wore it|至今没松开过|has never come apart|用的是深色的线|was sewn with dark thread|里面也缝上|stitch the inside too
+使劲都拔不出来|is wedged in tight|没有一点裂纹|has no cracks at all|是从里面塞进去的|was put in from inside|配个开瓶器|supply an opener
+压根撑不住重量|folds under the weight|根本没弯|is completely straight|是折叠式的|was designed to fold|底下垫块板子|put a board under it
+印出来是反的|was printed backwards|没被水泡坏|was not ruined by water|是在背后印的|was printed on the back|缩到原来那么大|shrink it to the old size
+每天都相差很大|varies wildly from day to day|目前都没有偏差|has no error now|是自动保存的|is stored automatically|多存几天|retain it a bit longer
+拿到的时候就干了|was already dry on arrival|没有干透的地方|did not dry out|全是浅黄色的|is pale yellow|撒点亮粉|sprinkle glitter over it
+空转也烫得厉害|gets very hot while idling|再也没有发热了|has stopped overheating|是刚刚装上的|was just installed|配根电线|include a cable
