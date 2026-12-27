@@ -21,7 +21,8 @@ from scripts.refund_shift_eval import compress, require
 from scripts.refund_token_runtime import encoder
 from scripts.refund_transfer_check import runtime, unpack
 
-PLAN = FOLDER / "perforation-lock.json.gz"
+INITIAL = FOLDER / "perforation-lock.json.gz"
+PLAN = FOLDER / "perforation-paired-lock.json.gz"
 RESULT = FOLDER / "perforation.json.gz"
 
 
@@ -31,6 +32,7 @@ def build():
     for k, entry in prior.items():
         r = Case(**entry["row"])
         if r.lang != "zh":
+            items[k] = {key: entry[key] for key in ("category", "frame", "label", "row")}
             continue
         text = (
             r.message.replace("分开了", "断开了")
@@ -45,12 +47,12 @@ def build():
             row=asdict(replace(r, message=text)),
             **{key: entry[key] for key in ("category", "frame", "label")},
         )
-    require(len(items) == 108, "changed Chinese inventory")
+    require(len(items) == 216, "changed bilingual inventory")
     return inv, items
 
 
 def binding():
-    return dict(parent=sha(source.PLAN), script=sha(Path(__file__)))
+    return dict(parent=sha(source.PLAN), initial=sha(INITIAL), script=sha(Path(__file__)))
 
 
 def freeze(base):
@@ -72,6 +74,9 @@ def freeze(base):
 def suite():
     data = unpack(PLAN)
     inv, expected = build()
+    initial = unpack(INITIAL)["items"]
+    original = unpack(source.PLAN)["items"]
+    require(len(initial) == 108, "incomplete original controls")
     require(
         data["files"] == binding() and list(data["items"]) == list(expected), "control inventory"
     )
@@ -81,6 +86,9 @@ def suite():
             "case drift",
         )
         encoding(Case(**item["row"]), item)
+        require(
+            item == (initial if item["row"]["lang"] == "zh" else original)[key], "changed control"
+        )
     return inv, data["items"]
 
 
@@ -120,7 +128,11 @@ def main():
     require(digest(doc["report"]) == digest(report), "report drift")
     if args.output.resolve() != RESULT.resolve():
         require(digest(doc["records"]) == digest(unpack(RESULT, LIMIT)["records"]), "trial drift")
-    brief("Chinese diagnostic only", report)
+    parent = unpack(source.RESULT, LIMIT)["records"]
+    for key, item in data[1].items():
+        if item["row"]["lang"] == "en" or item["label"] == "positive":
+            require(doc["records"][key] == parent[key], "changed reference " + key)
+    brief("Chinese controls with repeated English references", report)
 
 
 if __name__ == "__main__":
