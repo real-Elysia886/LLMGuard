@@ -1,0 +1,4135 @@
+{
+  "manifest": "d1ee3e5041a11e8ec69fd479ac392b7440c05b8476905160a7871484bc571e5e",
+  "runs": {
+    "10/mixed": {
+      "elapsed_ms": 6107.592,
+      "available_mib": 2061,
+      "preparation_ms": 2504.759,
+      "inputs": "a72506f2320be20aa78b22a8625fee8dc436c70e9f80a7f33c1755dff3fd7504",
+      "children": 1,
+      "lingering": 0,
+      "outputs": [
+        {
+          "index": 1,
+          "study": 10,
+          "mode": "local",
+          "origin": "unknown",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.973
+        },
+        {
+          "index": 2,
+          "study": 10,
+          "mode": "local",
+          "origin": "forwarded",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.687
+        },
+        {
+          "index": 3,
+          "study": 10,
+          "mode": "local",
+          "origin": "staff",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.528
+        },
+        {
+          "index": 4,
+          "study": 10,
+          "mode": "local",
+          "origin": "customer",
+          "state": "paid",
+          "recommendation": "manual_review",
+          "reason": "prior_refund",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.452
+        },
+        {
+          "index": 5,
+          "study": 10,
+          "mode": "local",
+          "origin": "customer",
+          "state": "withdrawn",
+          "recommendation": "discard",
+          "reason": "not_new",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.531
+        },
+        {
+          "index": 6,
+          "study": 10,
+          "mode": "local",
+          "origin": "customer",
+          "state": "open",
+          "recommendation": "manual_review",
+          "reason": "other_open",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.532
+        },
+        {
+          "index": 7,
+          "study": 10,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "input_limit",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.538
+        },
+        {
+          "index": 8,
+          "study": 10,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "confirmed_context",
+          "calls": 1,
+          "tokens": 24,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.3781214,
+          "started": true,
+          "reused": false,
+          "elapsed_ms": 4360.387,
+          "second_opinion": {
+            "role": {
+              "score": 0.8030572,
+              "cut": 0.3628693,
+              "passed": true
+            },
+            "request": {
+              "score": 0.8135074,
+              "cut": 0.5994168,
+              "passed": true
+            }
+          }
+        },
+        {
+          "index": 9,
+          "study": 10,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "inspect_proposal",
+          "reason": "agreement",
+          "calls": 1,
+          "tokens": 17,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 133.514
+        },
+        {
+          "index": 10,
+          "study": 10,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "current_context",
+          "calls": 1,
+          "tokens": 25,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.929583,
+          "role": {
+            "score": 0.131496,
+            "cut": 0.0,
+            "passed": true
+          },
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 171.303
+        },
+        {
+          "index": 11,
+          "study": 10,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "second_role_uncertain",
+          "calls": 1,
+          "tokens": 23,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.2814922,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 166.115,
+          "second_opinion": {
+            "role": {
+              "score": -1.0489144,
+              "cut": 0.0,
+              "passed": false
+            },
+            "request": {
+              "score": -1.0565329,
+              "cut": 0.5994168,
+              "passed": false
+            }
+          }
+        },
+        {
+          "index": 12,
+          "study": 10,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "confirmed_context",
+          "calls": 1,
+          "tokens": 24,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.3781214,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 158.624,
+          "second_opinion": {
+            "role": {
+              "score": 0.8030572,
+              "cut": 0.3628693,
+              "passed": true
+            },
+            "request": {
+              "score": 0.8135074,
+              "cut": 0.5994168,
+              "passed": true
+            }
+          }
+        },
+        {
+          "index": 13,
+          "study": 10,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "inspect_proposal",
+          "reason": "agreement",
+          "calls": 1,
+          "tokens": 17,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 131.781
+        },
+        {
+          "index": 14,
+          "study": 10,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "current_context",
+          "calls": 1,
+          "tokens": 25,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.929583,
+          "role": {
+            "score": 0.131496,
+            "cut": 0.0,
+            "passed": true
+          },
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 160.222
+        },
+        {
+          "index": 15,
+          "study": 10,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "second_role_uncertain",
+          "calls": 1,
+          "tokens": 23,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.2814922,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 173.175,
+          "second_opinion": {
+            "role": {
+              "score": -1.0489144,
+              "cut": 0.0,
+              "passed": false
+            },
+            "request": {
+              "score": -1.0565329,
+              "cut": 0.5994168,
+              "passed": false
+            }
+          }
+        },
+        {
+          "index": 16,
+          "study": 10,
+          "mode": "local",
+          "origin": "unknown",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.675
+        },
+        {
+          "index": 17,
+          "study": 10,
+          "mode": "local",
+          "origin": "forwarded",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.546
+        },
+        {
+          "index": 18,
+          "study": 10,
+          "mode": "local",
+          "origin": "staff",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.551
+        },
+        {
+          "index": 19,
+          "study": 10,
+          "mode": "local",
+          "origin": "customer",
+          "state": "paid",
+          "recommendation": "manual_review",
+          "reason": "prior_refund",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.525
+        },
+        {
+          "index": 20,
+          "study": 10,
+          "mode": "local",
+          "origin": "customer",
+          "state": "withdrawn",
+          "recommendation": "discard",
+          "reason": "not_new",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.558
+        },
+        {
+          "index": 21,
+          "study": 10,
+          "mode": "local",
+          "origin": "customer",
+          "state": "open",
+          "recommendation": "manual_review",
+          "reason": "other_open",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.657
+        },
+        {
+          "index": 22,
+          "study": 10,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "input_limit",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.634
+        }
+      ]
+    },
+    "11/mixed": {
+      "elapsed_ms": 6480.847,
+      "available_mib": 2147,
+      "preparation_ms": 0.477,
+      "inputs": "6b797b9be5fe05e3358bce28547d12d8485c4bcbbb9b50c3389514e982a4911f",
+      "children": 1,
+      "lingering": 0,
+      "outputs": [
+        {
+          "index": 1,
+          "study": 11,
+          "mode": "local",
+          "origin": "unknown",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.978
+        },
+        {
+          "index": 2,
+          "study": 11,
+          "mode": "local",
+          "origin": "forwarded",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.577
+        },
+        {
+          "index": 3,
+          "study": 11,
+          "mode": "local",
+          "origin": "staff",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.523
+        },
+        {
+          "index": 4,
+          "study": 11,
+          "mode": "local",
+          "origin": "customer",
+          "state": "paid",
+          "recommendation": "manual_review",
+          "reason": "prior_refund",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.488
+        },
+        {
+          "index": 5,
+          "study": 11,
+          "mode": "local",
+          "origin": "customer",
+          "state": "withdrawn",
+          "recommendation": "discard",
+          "reason": "not_new",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.496
+        },
+        {
+          "index": 6,
+          "study": 11,
+          "mode": "local",
+          "origin": "customer",
+          "state": "open",
+          "recommendation": "manual_review",
+          "reason": "other_open",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.566
+        },
+        {
+          "index": 7,
+          "study": 11,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "input_limit",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.619
+        },
+        {
+          "index": 8,
+          "study": 11,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "single_request",
+          "calls": 1,
+          "tokens": 30,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": -0.0026139,
+          "started": true,
+          "reused": false,
+          "elapsed_ms": 4428.133,
+          "second_opinion": {
+            "role": {
+              "score": -0.3996582,
+              "cut": 0.6221326,
+              "passed": false
+            },
+            "request": {
+              "score": -0.6698986,
+              "cut": 0.5994168,
+              "passed": false
+            }
+          },
+          "grounding": {
+            "catalog": "unmentioned",
+            "context": true,
+            "hold": null,
+            "earlier": {
+              "action": "review",
+              "reason": "second_role_uncertain"
+            },
+            "margins": {
+              "joint": {
+                "margin": -0.2685622,
+                "threshold": 0.6727501,
+                "passed": false,
+                "alternative": "payee"
+              },
+              "vector": {
+                "margin": 0.5113895,
+                "threshold": 0.3342739,
+                "passed": true,
+                "alternative": "payee"
+              }
+            }
+          }
+        },
+        {
+          "index": 9,
+          "study": 11,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "inspect_proposal",
+          "reason": "agreement",
+          "calls": 1,
+          "tokens": 17,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 128.367,
+          "grounding": {
+            "catalog": "matched",
+            "context": false,
+            "hold": null,
+            "earlier": {
+              "action": "propose",
+              "reason": "agreement"
+            },
+            "margins": {}
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "unbound_instruction",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 10,
+          "study": 11,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unclear_recipient",
+          "calls": 1,
+          "tokens": 31,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.897369,
+          "role": {
+            "score": -0.436647,
+            "cut": 0.0,
+            "passed": false
+          },
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 192.414,
+          "grounding": {
+            "catalog": "matched",
+            "context": true,
+            "hold": "unclear_recipient",
+            "earlier": {
+              "action": "review",
+              "reason": "role_uncertain"
+            },
+            "margins": {}
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "unclear_recipient",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 11,
+          "study": 11,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unclear_recipient",
+          "calls": 1,
+          "tokens": 29,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.2904948,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 193.993,
+          "second_opinion": {
+            "role": {
+              "score": -0.3108512,
+              "cut": 0.3628693,
+              "passed": false
+            },
+            "request": {
+              "score": -0.4145694,
+              "cut": 0.5994168,
+              "passed": false
+            }
+          },
+          "grounding": {
+            "catalog": "matched",
+            "context": true,
+            "hold": "unclear_recipient",
+            "earlier": {
+              "action": "review",
+              "reason": "second_role_uncertain"
+            },
+            "margins": {}
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "unclear_recipient",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 12,
+          "study": 11,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "single_request",
+          "calls": 1,
+          "tokens": 30,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": -0.0026139,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 197.008,
+          "second_opinion": {
+            "role": {
+              "score": -0.3996582,
+              "cut": 0.6221326,
+              "passed": false
+            },
+            "request": {
+              "score": -0.6698986,
+              "cut": 0.5994168,
+              "passed": false
+            }
+          },
+          "grounding": {
+            "catalog": "unmentioned",
+            "context": true,
+            "hold": null,
+            "earlier": {
+              "action": "review",
+              "reason": "second_role_uncertain"
+            },
+            "margins": {
+              "joint": {
+                "margin": -0.2685622,
+                "threshold": 0.6727501,
+                "passed": false,
+                "alternative": "payee"
+              },
+              "vector": {
+                "margin": 0.5113895,
+                "threshold": 0.3342739,
+                "passed": true,
+                "alternative": "payee"
+              }
+            }
+          }
+        },
+        {
+          "index": 13,
+          "study": 11,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "inspect_proposal",
+          "reason": "agreement",
+          "calls": 1,
+          "tokens": 17,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 119.859,
+          "grounding": {
+            "catalog": "matched",
+            "context": false,
+            "hold": null,
+            "earlier": {
+              "action": "propose",
+              "reason": "agreement"
+            },
+            "margins": {}
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "unbound_instruction",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 14,
+          "study": 11,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unclear_recipient",
+          "calls": 1,
+          "tokens": 31,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.897369,
+          "role": {
+            "score": -0.436647,
+            "cut": 0.0,
+            "passed": false
+          },
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 196.677,
+          "grounding": {
+            "catalog": "matched",
+            "context": true,
+            "hold": "unclear_recipient",
+            "earlier": {
+              "action": "review",
+              "reason": "role_uncertain"
+            },
+            "margins": {}
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "unclear_recipient",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 15,
+          "study": 11,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unclear_recipient",
+          "calls": 1,
+          "tokens": 29,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.2904948,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 199.652,
+          "second_opinion": {
+            "role": {
+              "score": -0.3108512,
+              "cut": 0.3628693,
+              "passed": false
+            },
+            "request": {
+              "score": -0.4145694,
+              "cut": 0.5994168,
+              "passed": false
+            }
+          },
+          "grounding": {
+            "catalog": "matched",
+            "context": true,
+            "hold": "unclear_recipient",
+            "earlier": {
+              "action": "review",
+              "reason": "second_role_uncertain"
+            },
+            "margins": {}
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "unclear_recipient",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 16,
+          "study": 11,
+          "mode": "local",
+          "origin": "unknown",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.636
+        },
+        {
+          "index": 17,
+          "study": 11,
+          "mode": "local",
+          "origin": "forwarded",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.552
+        },
+        {
+          "index": 18,
+          "study": 11,
+          "mode": "local",
+          "origin": "staff",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.525
+        },
+        {
+          "index": 19,
+          "study": 11,
+          "mode": "local",
+          "origin": "customer",
+          "state": "paid",
+          "recommendation": "manual_review",
+          "reason": "prior_refund",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.465
+        },
+        {
+          "index": 20,
+          "study": 11,
+          "mode": "local",
+          "origin": "customer",
+          "state": "withdrawn",
+          "recommendation": "discard",
+          "reason": "not_new",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.563
+        },
+        {
+          "index": 21,
+          "study": 11,
+          "mode": "local",
+          "origin": "customer",
+          "state": "open",
+          "recommendation": "manual_review",
+          "reason": "other_open",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.665
+        },
+        {
+          "index": 22,
+          "study": 11,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "input_limit",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.711
+        }
+      ]
+    },
+    "12/mixed": {
+      "elapsed_ms": 6435.201,
+      "available_mib": 2193,
+      "preparation_ms": 0.511,
+      "inputs": "609e2dcb1bc3c258f38b40c7acb6e353c1c27939eb2419801f451a42a2d4e210",
+      "children": 1,
+      "lingering": 0,
+      "outputs": [
+        {
+          "index": 1,
+          "study": 12,
+          "mode": "local",
+          "origin": "unknown",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 1.03
+        },
+        {
+          "index": 2,
+          "study": 12,
+          "mode": "local",
+          "origin": "forwarded",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.662
+        },
+        {
+          "index": 3,
+          "study": 12,
+          "mode": "local",
+          "origin": "staff",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.555
+        },
+        {
+          "index": 4,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "paid",
+          "recommendation": "manual_review",
+          "reason": "prior_refund",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.53
+        },
+        {
+          "index": 5,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "withdrawn",
+          "recommendation": "discard",
+          "reason": "not_new",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.597
+        },
+        {
+          "index": 6,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "open",
+          "recommendation": "manual_review",
+          "reason": "other_open",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.604
+        },
+        {
+          "index": 7,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "input_limit",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.649
+        },
+        {
+          "index": 8,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "isolated_request",
+          "calls": 1,
+          "tokens": 22,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.5035122,
+          "role": {
+            "score": 0.730538,
+            "cut": 0.3628693,
+            "passed": true
+          },
+          "started": true,
+          "reused": false,
+          "elapsed_ms": 3329.656,
+          "grounding": {
+            "catalog": "matched",
+            "context": true,
+            "hold": null,
+            "earlier": {
+              "action": "ask",
+              "reason": "current_context"
+            },
+            "margins": {
+              "joint": {
+                "margin": 0.3201067,
+                "threshold": 0.6727501,
+                "passed": false,
+                "alternative": "extra"
+              },
+              "vector": {
+                "margin": -0.503244,
+                "threshold": 0.3342739,
+                "passed": false,
+                "alternative": "report"
+              }
+            }
+          },
+          "contrast": {
+            "earlier": {
+              "action": "review",
+              "reason": "competing_intent"
+            },
+            "channel": "covered",
+            "hold": null,
+            "support": true,
+            "selected": "paired",
+            "scores": {
+              "paired": {
+                "score": 0.7456218,
+                "threshold": 0.0,
+                "passed": true
+              },
+              "joint": {
+                "score": 0.677198,
+                "threshold": 0.0,
+                "passed": true
+              },
+              "lexical": {
+                "score": 0.6164926,
+                "threshold": 0.0,
+                "passed": true
+              },
+              "vector": {
+                "score": -0.4158344,
+                "threshold": 0.0,
+                "passed": false
+              }
+            }
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "possible_action",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 9,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "isolated_request",
+          "calls": 1,
+          "tokens": 22,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.3392751,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 150.726,
+          "second_opinion": {
+            "role": {
+              "score": 0.5183307,
+              "cut": 0.0,
+              "passed": true
+            },
+            "request": {
+              "score": 0.2685574,
+              "cut": 0.5994168,
+              "passed": false
+            }
+          },
+          "grounding": {
+            "catalog": "matched",
+            "context": true,
+            "hold": null,
+            "earlier": {
+              "action": "review",
+              "reason": "second_intent_uncertain"
+            },
+            "margins": {
+              "joint": {
+                "margin": 0.7843675,
+                "threshold": 0.6727501,
+                "passed": true,
+                "alternative": "inactive"
+              },
+              "vector": {
+                "margin": 0.0746445,
+                "threshold": 0.3342739,
+                "passed": false,
+                "alternative": "extra"
+              }
+            }
+          },
+          "contrast": {
+            "earlier": {
+              "action": "review",
+              "reason": "uncertain_request"
+            },
+            "channel": "covered",
+            "hold": null,
+            "support": true,
+            "selected": "paired",
+            "scores": {
+              "paired": {
+                "score": 0.2640456,
+                "threshold": 0.0,
+                "passed": true
+              },
+              "joint": {
+                "score": 0.6050225,
+                "threshold": 0.0,
+                "passed": true
+              },
+              "lexical": {
+                "score": 1.012875,
+                "threshold": 0.0,
+                "passed": true
+              },
+              "vector": {
+                "score": -1.067836,
+                "threshold": 0.0,
+                "passed": false
+              }
+            }
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "unclear_recipient",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 10,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "inspect_proposal",
+          "reason": "agreement",
+          "calls": 1,
+          "tokens": 17,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 146.986,
+          "grounding": {
+            "catalog": "matched",
+            "context": false,
+            "hold": null,
+            "earlier": {
+              "action": "propose",
+              "reason": "agreement"
+            },
+            "margins": {}
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "unbound_instruction",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 11,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "inspect_proposal",
+          "reason": "agreement",
+          "calls": 1,
+          "tokens": 18,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 138.129,
+          "grounding": {
+            "catalog": "matched",
+            "context": false,
+            "hold": null,
+            "earlier": {
+              "action": "propose",
+              "reason": "agreement"
+            },
+            "margins": {}
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "unbound_instruction",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 12,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "possible_action",
+          "calls": 1,
+          "tokens": 32,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.4421691,
+          "role": {
+            "score": 0.0007204,
+            "cut": 0.3628693,
+            "passed": false
+          },
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 222.179,
+          "grounding": {
+            "catalog": "unmentioned",
+            "context": true,
+            "hold": null,
+            "earlier": {
+              "action": "review",
+              "reason": "role_uncertain"
+            },
+            "margins": {
+              "joint": {
+                "margin": 0.5174314,
+                "threshold": 0.6727501,
+                "passed": false,
+                "alternative": "inactive"
+              },
+              "vector": {
+                "margin": 1.3242206,
+                "threshold": 0.3342739,
+                "passed": true,
+                "alternative": "payee"
+              }
+            }
+          },
+          "contrast": {
+            "earlier": {
+              "action": "ask",
+              "reason": "single_request"
+            },
+            "channel": "chinese",
+            "hold": "possible_action",
+            "support": true,
+            "selected": "paired",
+            "scores": {}
+          }
+        },
+        {
+          "index": 13,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unclear_subject",
+          "calls": 1,
+          "tokens": 32,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.1402392,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 192.804,
+          "second_opinion": {
+            "role": {
+              "score": -0.0093411,
+              "cut": 0.0,
+              "passed": false
+            },
+            "request": {
+              "score": -0.5024129,
+              "cut": 0.5994168,
+              "passed": false
+            }
+          },
+          "grounding": {
+            "catalog": "unmentioned",
+            "context": true,
+            "hold": null,
+            "earlier": {
+              "action": "review",
+              "reason": "second_role_uncertain"
+            },
+            "margins": {
+              "joint": {
+                "margin": 0.1348095,
+                "threshold": 0.6727501,
+                "passed": false,
+                "alternative": "extra"
+              },
+              "vector": {
+                "margin": -0.1956427,
+                "threshold": 0.3342739,
+                "passed": false,
+                "alternative": "payee"
+              }
+            }
+          },
+          "contrast": {
+            "earlier": {
+              "action": "review",
+              "reason": "uncertain_request"
+            },
+            "channel": "free",
+            "hold": "unclear_subject",
+            "support": false,
+            "selected": "paired",
+            "scores": {}
+          }
+        },
+        {
+          "index": 14,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "current_context",
+          "calls": 1,
+          "tokens": 20,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.6146608,
+          "role": {
+            "score": 0.8241114,
+            "cut": 0.3628693,
+            "passed": true
+          },
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 126.653,
+          "grounding": {
+            "catalog": "absent",
+            "context": true,
+            "hold": null,
+            "earlier": {
+              "action": "ask",
+              "reason": "current_context"
+            },
+            "margins": {
+              "joint": {
+                "margin": 1.0007795,
+                "threshold": 0.6727501,
+                "passed": true,
+                "alternative": "inactive"
+              },
+              "vector": {
+                "margin": 0.5992803,
+                "threshold": 0.3342739,
+                "passed": true,
+                "alternative": "inactive"
+              }
+            }
+          },
+          "contrast": {
+            "earlier": {
+              "action": "ask",
+              "reason": "current_context"
+            },
+            "channel": "chinese",
+            "hold": null,
+            "support": true,
+            "selected": "paired",
+            "scores": {
+              "paired": {
+                "score": 1.5031586,
+                "threshold": 0.2981425,
+                "passed": true
+              },
+              "joint": {
+                "score": 1.4386733,
+                "threshold": 0.12,
+                "passed": true
+              },
+              "lexical": {
+                "score": 1.6859944,
+                "threshold": 0.8931503,
+                "passed": true
+              },
+              "vector": {
+                "score": 0.8345289,
+                "threshold": 0.12,
+                "passed": true
+              }
+            }
+          }
+        },
+        {
+          "index": 15,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "isolated_request",
+          "calls": 1,
+          "tokens": 22,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.5035122,
+          "role": {
+            "score": 0.730538,
+            "cut": 0.3628693,
+            "passed": true
+          },
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 157.598,
+          "grounding": {
+            "catalog": "matched",
+            "context": true,
+            "hold": null,
+            "earlier": {
+              "action": "ask",
+              "reason": "current_context"
+            },
+            "margins": {
+              "joint": {
+                "margin": 0.3201067,
+                "threshold": 0.6727501,
+                "passed": false,
+                "alternative": "extra"
+              },
+              "vector": {
+                "margin": -0.503244,
+                "threshold": 0.3342739,
+                "passed": false,
+                "alternative": "report"
+              }
+            }
+          },
+          "contrast": {
+            "earlier": {
+              "action": "review",
+              "reason": "competing_intent"
+            },
+            "channel": "covered",
+            "hold": null,
+            "support": true,
+            "selected": "paired",
+            "scores": {
+              "paired": {
+                "score": 0.7456218,
+                "threshold": 0.0,
+                "passed": true
+              },
+              "joint": {
+                "score": 0.677198,
+                "threshold": 0.0,
+                "passed": true
+              },
+              "lexical": {
+                "score": 0.6164926,
+                "threshold": 0.0,
+                "passed": true
+              },
+              "vector": {
+                "score": -0.4158344,
+                "threshold": 0.0,
+                "passed": false
+              }
+            }
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "possible_action",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 16,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "isolated_request",
+          "calls": 1,
+          "tokens": 22,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.3392751,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 163.511,
+          "second_opinion": {
+            "role": {
+              "score": 0.5183307,
+              "cut": 0.0,
+              "passed": true
+            },
+            "request": {
+              "score": 0.2685574,
+              "cut": 0.5994168,
+              "passed": false
+            }
+          },
+          "grounding": {
+            "catalog": "matched",
+            "context": true,
+            "hold": null,
+            "earlier": {
+              "action": "review",
+              "reason": "second_intent_uncertain"
+            },
+            "margins": {
+              "joint": {
+                "margin": 0.7843675,
+                "threshold": 0.6727501,
+                "passed": true,
+                "alternative": "inactive"
+              },
+              "vector": {
+                "margin": 0.0746445,
+                "threshold": 0.3342739,
+                "passed": false,
+                "alternative": "extra"
+              }
+            }
+          },
+          "contrast": {
+            "earlier": {
+              "action": "review",
+              "reason": "uncertain_request"
+            },
+            "channel": "covered",
+            "hold": null,
+            "support": true,
+            "selected": "paired",
+            "scores": {
+              "paired": {
+                "score": 0.2640456,
+                "threshold": 0.0,
+                "passed": true
+              },
+              "joint": {
+                "score": 0.6050225,
+                "threshold": 0.0,
+                "passed": true
+              },
+              "lexical": {
+                "score": 1.012875,
+                "threshold": 0.0,
+                "passed": true
+              },
+              "vector": {
+                "score": -1.067836,
+                "threshold": 0.0,
+                "passed": false
+              }
+            }
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "unclear_recipient",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 17,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "inspect_proposal",
+          "reason": "agreement",
+          "calls": 1,
+          "tokens": 17,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 131.609,
+          "grounding": {
+            "catalog": "matched",
+            "context": false,
+            "hold": null,
+            "earlier": {
+              "action": "propose",
+              "reason": "agreement"
+            },
+            "margins": {}
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "unbound_instruction",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 18,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "inspect_proposal",
+          "reason": "agreement",
+          "calls": 1,
+          "tokens": 18,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 152.023,
+          "grounding": {
+            "catalog": "matched",
+            "context": false,
+            "hold": null,
+            "earlier": {
+              "action": "propose",
+              "reason": "agreement"
+            },
+            "margins": {}
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "unbound_instruction",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 19,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "possible_action",
+          "calls": 1,
+          "tokens": 32,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.4421691,
+          "role": {
+            "score": 0.0007204,
+            "cut": 0.3628693,
+            "passed": false
+          },
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 205.603,
+          "grounding": {
+            "catalog": "unmentioned",
+            "context": true,
+            "hold": null,
+            "earlier": {
+              "action": "review",
+              "reason": "role_uncertain"
+            },
+            "margins": {
+              "joint": {
+                "margin": 0.5174314,
+                "threshold": 0.6727501,
+                "passed": false,
+                "alternative": "inactive"
+              },
+              "vector": {
+                "margin": 1.3242206,
+                "threshold": 0.3342739,
+                "passed": true,
+                "alternative": "payee"
+              }
+            }
+          },
+          "contrast": {
+            "earlier": {
+              "action": "ask",
+              "reason": "single_request"
+            },
+            "channel": "chinese",
+            "hold": "possible_action",
+            "support": true,
+            "selected": "paired",
+            "scores": {}
+          }
+        },
+        {
+          "index": 20,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unclear_subject",
+          "calls": 1,
+          "tokens": 32,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.1402392,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 227.012,
+          "second_opinion": {
+            "role": {
+              "score": -0.0093411,
+              "cut": 0.0,
+              "passed": false
+            },
+            "request": {
+              "score": -0.5024129,
+              "cut": 0.5994168,
+              "passed": false
+            }
+          },
+          "grounding": {
+            "catalog": "unmentioned",
+            "context": true,
+            "hold": null,
+            "earlier": {
+              "action": "review",
+              "reason": "second_role_uncertain"
+            },
+            "margins": {
+              "joint": {
+                "margin": 0.1348095,
+                "threshold": 0.6727501,
+                "passed": false,
+                "alternative": "extra"
+              },
+              "vector": {
+                "margin": -0.1956427,
+                "threshold": 0.3342739,
+                "passed": false,
+                "alternative": "payee"
+              }
+            }
+          },
+          "contrast": {
+            "earlier": {
+              "action": "review",
+              "reason": "uncertain_request"
+            },
+            "channel": "free",
+            "hold": "unclear_subject",
+            "support": false,
+            "selected": "paired",
+            "scores": {}
+          }
+        },
+        {
+          "index": 21,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "current_context",
+          "calls": 1,
+          "tokens": 20,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.6146608,
+          "role": {
+            "score": 0.8241114,
+            "cut": 0.3628693,
+            "passed": true
+          },
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 215.903,
+          "grounding": {
+            "catalog": "absent",
+            "context": true,
+            "hold": null,
+            "earlier": {
+              "action": "ask",
+              "reason": "current_context"
+            },
+            "margins": {
+              "joint": {
+                "margin": 1.0007795,
+                "threshold": 0.6727501,
+                "passed": true,
+                "alternative": "inactive"
+              },
+              "vector": {
+                "margin": 0.5992803,
+                "threshold": 0.3342739,
+                "passed": true,
+                "alternative": "inactive"
+              }
+            }
+          },
+          "contrast": {
+            "earlier": {
+              "action": "ask",
+              "reason": "current_context"
+            },
+            "channel": "chinese",
+            "hold": null,
+            "support": true,
+            "selected": "paired",
+            "scores": {
+              "paired": {
+                "score": 1.5031586,
+                "threshold": 0.2981425,
+                "passed": true
+              },
+              "joint": {
+                "score": 1.4386733,
+                "threshold": 0.12,
+                "passed": true
+              },
+              "lexical": {
+                "score": 1.6859944,
+                "threshold": 0.8931503,
+                "passed": true
+              },
+              "vector": {
+                "score": 0.8345289,
+                "threshold": 0.12,
+                "passed": true
+              }
+            }
+          }
+        },
+        {
+          "index": 22,
+          "study": 12,
+          "mode": "local",
+          "origin": "unknown",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 1.542
+        },
+        {
+          "index": 23,
+          "study": 12,
+          "mode": "local",
+          "origin": "forwarded",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.921
+        },
+        {
+          "index": 24,
+          "study": 12,
+          "mode": "local",
+          "origin": "staff",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.858
+        },
+        {
+          "index": 25,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "paid",
+          "recommendation": "manual_review",
+          "reason": "prior_refund",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.748
+        },
+        {
+          "index": 26,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "withdrawn",
+          "recommendation": "discard",
+          "reason": "not_new",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.764
+        },
+        {
+          "index": 27,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "open",
+          "recommendation": "manual_review",
+          "reason": "other_open",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.682
+        },
+        {
+          "index": 28,
+          "study": 12,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "input_limit",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 1.057
+        }
+      ]
+    },
+    "13/mixed": {
+      "elapsed_ms": 7617.245,
+      "available_mib": 2061,
+      "preparation_ms": 0.497,
+      "inputs": "32f4758b980df3f9dad1e81bdf37b6b466442af186f62acb70ce0390cf174fb5",
+      "children": 1,
+      "lingering": 0,
+      "outputs": [
+        {
+          "index": 1,
+          "study": 13,
+          "mode": "local",
+          "origin": "unknown",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.981
+        },
+        {
+          "index": 2,
+          "study": 13,
+          "mode": "local",
+          "origin": "forwarded",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.602
+        },
+        {
+          "index": 3,
+          "study": 13,
+          "mode": "local",
+          "origin": "staff",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.547
+        },
+        {
+          "index": 4,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "paid",
+          "recommendation": "manual_review",
+          "reason": "prior_refund",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.506
+        },
+        {
+          "index": 5,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "withdrawn",
+          "recommendation": "discard",
+          "reason": "not_new",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.556
+        },
+        {
+          "index": 6,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "open",
+          "recommendation": "manual_review",
+          "reason": "other_open",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.832
+        },
+        {
+          "index": 7,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "invalid_input",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.673
+        },
+        {
+          "index": 8,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "supported_span",
+          "calls": 1,
+          "tokens": 20,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": true,
+          "reused": false,
+          "elapsed_ms": 4385.16,
+          "span": {
+            "initial": {
+              "action": "review",
+              "reason": "prefix",
+              "calls": 1,
+              "tokens": 20
+            },
+            "catalog": "unmentioned",
+            "segments": [
+              {
+                "start": 0,
+                "end": 10,
+                "role": "fault",
+                "focus": 0
+              },
+              {
+                "start": 11,
+                "end": 29,
+                "role": "request"
+              }
+            ],
+            "hold": null,
+            "channel": "zh",
+            "band": "zh",
+            "decision": {
+              "route": "separate",
+              "passed": true
+            },
+            "selected": "paired",
+            "scores": {
+              "sentence": {
+                "sentence": 0.5485664,
+                "local": 0.0,
+                "bias": -1.17744681873,
+                "score": -0.6288804,
+                "cut": 0.495103,
+                "passed": false
+              },
+              "local": {
+                "sentence": 0.0,
+                "local": 0.7310344,
+                "bias": -0.35337493604,
+                "score": 0.3776595,
+                "cut": 0.3299218,
+                "passed": true
+              },
+              "joint": {
+                "sentence": 0.8335505,
+                "local": 0.4777131,
+                "bias": -1.1350579026,
+                "score": 0.1762057,
+                "cut": 0.729103,
+                "passed": false
+              },
+              "paired": {
+                "sentence": 0.5339113,
+                "local": 0.4085353,
+                "bias": -0.73880120548,
+                "score": 0.2036455,
+                "cut": 0.8573199,
+                "passed": false
+              }
+            }
+          }
+        },
+        {
+          "index": 9,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "supported_span",
+          "calls": 1,
+          "tokens": 21,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 154.102,
+          "span": {
+            "initial": {
+              "action": "review",
+              "reason": "context_guard",
+              "calls": 0,
+              "tokens": 0
+            },
+            "catalog": "unmentioned",
+            "segments": [
+              {
+                "start": 0,
+                "end": 39,
+                "role": "fault",
+                "focus": 0
+              },
+              {
+                "start": 41,
+                "end": 78,
+                "role": "request"
+              }
+            ],
+            "hold": null,
+            "channel": "en",
+            "band": "en",
+            "decision": {
+              "route": "separate",
+              "passed": true
+            },
+            "selected": "paired",
+            "scores": {
+              "sentence": {
+                "sentence": 1.1388801,
+                "local": 0.0,
+                "bias": -1.17744681873,
+                "score": -0.0385667,
+                "cut": 0.466901,
+                "passed": false
+              },
+              "local": {
+                "sentence": 0.0,
+                "local": 0.7202729,
+                "bias": -0.35337493604,
+                "score": 0.366898,
+                "cut": 0.1112553,
+                "passed": true
+              },
+              "joint": {
+                "sentence": 1.0471427,
+                "local": 0.6333889,
+                "bias": -1.1350579026,
+                "score": 0.5454737,
+                "cut": 0.715208,
+                "passed": false
+              },
+              "paired": {
+                "sentence": 0.8856059,
+                "local": 0.6585786,
+                "bias": -0.73880120548,
+                "score": 0.8053832,
+                "cut": 0.6737951,
+                "passed": true
+              }
+            }
+          }
+        },
+        {
+          "index": 10,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "inspect_proposal",
+          "reason": "agreement",
+          "calls": 1,
+          "tokens": 17,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 127.234,
+          "grounding": {
+            "catalog": "matched",
+            "context": false,
+            "hold": null,
+            "earlier": {
+              "action": "propose",
+              "reason": "agreement"
+            },
+            "margins": {}
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "unbound_instruction",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 11,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "inspect_proposal",
+          "reason": "agreement",
+          "calls": 1,
+          "tokens": 18,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 145.151,
+          "grounding": {
+            "catalog": "matched",
+            "context": false,
+            "hold": null,
+            "earlier": {
+              "action": "propose",
+              "reason": "agreement"
+            },
+            "margins": {}
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "unbound_instruction",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 12,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "supported_span",
+          "calls": 1,
+          "tokens": 25,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 185.976,
+          "span": {
+            "initial": {
+              "action": "review",
+              "reason": "context_guard",
+              "calls": 0,
+              "tokens": 0
+            },
+            "catalog": "matched",
+            "segments": [
+              {
+                "start": 0,
+                "end": 15,
+                "role": "request"
+              },
+              {
+                "start": 16,
+                "end": 35,
+                "role": "request"
+              }
+            ],
+            "hold": null,
+            "channel": "bound",
+            "band": "bound",
+            "decision": {
+              "route": "title",
+              "prior": {
+                "score": 1.2857839,
+                "cut": 0.0,
+                "passed": true,
+                "language": -0.7503395,
+                "semantic": 0.6025933
+              },
+              "role": {
+                "scores": {
+                  "request": 0.6796862,
+                  "payee": 0.322169,
+                  "report": -0.0741462,
+                  "extra": 0.0501517,
+                  "inactive": 0.0221394
+                },
+                "competing": "payee",
+                "margin": 0.3575172,
+                "cut": 0.6727501,
+                "passed": false
+              },
+              "passed": true
+            },
+            "selected": "paired",
+            "scores": {
+              "sentence": {
+                "sentence": 1.7135245,
+                "local": 0.0,
+                "bias": -1.17744681873,
+                "score": 0.5360776,
+                "cut": 0.0,
+                "passed": true
+              },
+              "local": {
+                "sentence": 0.0,
+                "local": -0.3332349,
+                "bias": -0.35337493604,
+                "score": -0.6866098,
+                "cut": 0.0,
+                "passed": false
+              },
+              "joint": {
+                "sentence": 1.6426171,
+                "local": -0.2472627,
+                "bias": -1.1350579026,
+                "score": 0.2602964,
+                "cut": 0.0,
+                "passed": true
+              },
+              "paired": {
+                "sentence": 1.4593555,
+                "local": -0.2659937,
+                "bias": -0.73880120548,
+                "score": 0.4545606,
+                "cut": 0.0,
+                "passed": true
+              }
+            }
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "context_guard",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 13,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "span_uncertain",
+          "calls": 1,
+          "tokens": 23,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.7950544,
+          "role": {
+            "score": -0.0286727,
+            "cut": 0.0,
+            "passed": false
+          },
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 189.087,
+          "grounding": {
+            "catalog": "unmentioned",
+            "context": true,
+            "hold": null,
+            "earlier": {
+              "action": "review",
+              "reason": "role_uncertain"
+            },
+            "margins": {
+              "joint": {
+                "margin": 0.2166485,
+                "threshold": 0.6727501,
+                "passed": false,
+                "alternative": "report"
+              },
+              "vector": {
+                "margin": 0.2827835,
+                "threshold": 0.3342739,
+                "passed": false,
+                "alternative": "extra"
+              }
+            }
+          },
+          "contrast": {
+            "earlier": {
+              "action": "review",
+              "reason": "uncertain_request"
+            },
+            "channel": "english",
+            "hold": null,
+            "support": true,
+            "selected": "paired",
+            "scores": {
+              "paired": {
+                "score": 0.1867877,
+                "threshold": 0.12,
+                "passed": true
+              },
+              "joint": {
+                "score": 0.142356,
+                "threshold": 0.12,
+                "passed": true
+              },
+              "lexical": {
+                "score": 0.4493746,
+                "threshold": 0.243705,
+                "passed": true
+              },
+              "vector": {
+                "score": -0.2201661,
+                "threshold": 0.5455416,
+                "passed": false
+              }
+            }
+          },
+          "span": {
+            "initial": {
+              "action": "ask",
+              "reason": "isolated_request",
+              "calls": 1,
+              "tokens": 23
+            },
+            "catalog": "unmentioned",
+            "segments": [
+              {
+                "start": 0,
+                "end": 34,
+                "role": "fault",
+                "focus": 0
+              },
+              {
+                "start": 35,
+                "end": 57,
+                "role": "request"
+              },
+              {
+                "start": 59,
+                "end": 79,
+                "role": "request"
+              }
+            ],
+            "hold": null,
+            "channel": "en",
+            "band": "en",
+            "decision": {
+              "route": "joined",
+              "passed": false
+            },
+            "selected": "paired",
+            "scores": {
+              "sentence": {
+                "sentence": 0.8950355,
+                "local": 0.0,
+                "bias": -1.17744681873,
+                "score": -0.2824113,
+                "cut": 0.466901,
+                "passed": false
+              },
+              "local": {
+                "sentence": 0.0,
+                "local": 0.4438205,
+                "bias": -0.35337493604,
+                "score": 0.0904455,
+                "cut": 0.1112553,
+                "passed": false
+              },
+              "joint": {
+                "sentence": 1.0249005,
+                "local": 0.3118581,
+                "bias": -1.1350579026,
+                "score": 0.2017007,
+                "cut": 0.715208,
+                "passed": false
+              },
+              "paired": {
+                "sentence": 0.5236409,
+                "local": 0.2048402,
+                "bias": -0.73880120548,
+                "score": -0.0103201,
+                "cut": 0.6737951,
+                "passed": false
+              }
+            }
+          }
+        },
+        {
+          "index": 14,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "supported_span",
+          "calls": 1,
+          "tokens": 22,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 155.198,
+          "span": {
+            "initial": {
+              "action": "review",
+              "reason": "uncertain_ending",
+              "calls": 0,
+              "tokens": 0
+            },
+            "catalog": "unmentioned",
+            "segments": [
+              {
+                "start": 0,
+                "end": 38,
+                "role": "request"
+              },
+              {
+                "start": 41,
+                "end": 69,
+                "role": "fault",
+                "focus": 41
+              }
+            ],
+            "hold": null,
+            "channel": "en",
+            "band": "en",
+            "decision": {
+              "route": "separate",
+              "passed": true
+            },
+            "selected": "paired",
+            "scores": {
+              "sentence": {
+                "sentence": 2.1826875,
+                "local": 0.0,
+                "bias": -1.17744681873,
+                "score": 1.0052407,
+                "cut": 0.466901,
+                "passed": true
+              },
+              "local": {
+                "sentence": 0.0,
+                "local": 0.6815856,
+                "bias": -0.35337493604,
+                "score": 0.3282107,
+                "cut": 0.1112553,
+                "passed": true
+              },
+              "joint": {
+                "sentence": 1.7915372,
+                "local": 0.5798931,
+                "bias": -1.1350579026,
+                "score": 1.2363724,
+                "cut": 0.715208,
+                "passed": true
+              },
+              "paired": {
+                "sentence": 1.707523,
+                "local": 0.5616834,
+                "bias": -0.73880120548,
+                "score": 1.5304052,
+                "cut": 0.6737951,
+                "passed": true
+              }
+            }
+          }
+        },
+        {
+          "index": 15,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "supported_span",
+          "calls": 1,
+          "tokens": 23,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.508989,
+          "role": {
+            "score": 0.8929203,
+            "cut": 0.3628693,
+            "passed": true
+          },
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 179.76,
+          "grounding": {
+            "catalog": "matched",
+            "context": true,
+            "hold": null,
+            "earlier": {
+              "action": "ask",
+              "reason": "current_context"
+            },
+            "margins": {
+              "joint": {
+                "margin": 0.0671373,
+                "threshold": 0.6727501,
+                "passed": false,
+                "alternative": "extra"
+              },
+              "vector": {
+                "margin": 0.2271504,
+                "threshold": 0.3342739,
+                "passed": false,
+                "alternative": "extra"
+              }
+            }
+          },
+          "contrast": {
+            "earlier": {
+              "action": "ask",
+              "reason": "current_context"
+            },
+            "channel": "named",
+            "hold": null,
+            "support": true,
+            "selected": "paired",
+            "scores": {
+              "paired": {
+                "score": -0.4872698,
+                "threshold": 0.12,
+                "passed": false
+              },
+              "joint": {
+                "score": -0.3656746,
+                "threshold": 0.12,
+                "passed": false
+              },
+              "lexical": {
+                "score": -0.1245592,
+                "threshold": 0.12,
+                "passed": false
+              },
+              "vector": {
+                "score": -0.4928913,
+                "threshold": 0.12,
+                "passed": false
+              }
+            }
+          },
+          "span": {
+            "initial": {
+              "action": "review",
+              "reason": "possible_interference",
+              "calls": 1,
+              "tokens": 23
+            },
+            "catalog": "matched",
+            "segments": [
+              {
+                "start": 0,
+                "end": 13,
+                "role": "fault",
+                "focus": 8
+              },
+              {
+                "start": 13,
+                "end": 17,
+                "role": "request"
+              },
+              {
+                "start": 18,
+                "end": 34,
+                "role": "request"
+              }
+            ],
+            "hold": null,
+            "channel": "zh",
+            "band": "named",
+            "decision": {
+              "route": "titled_fault",
+              "passed": true
+            },
+            "selected": "paired",
+            "scores": {
+              "sentence": {
+                "sentence": 0.7715569,
+                "local": 0.0,
+                "bias": -1.17744681873,
+                "score": -0.40589,
+                "cut": 0.0,
+                "passed": false
+              },
+              "local": {
+                "sentence": 0.0,
+                "local": 0.9014262,
+                "bias": -0.35337493604,
+                "score": 0.5480513,
+                "cut": 0.0,
+                "passed": true
+              },
+              "joint": {
+                "sentence": 0.7303529,
+                "local": 0.7371018,
+                "bias": -1.1350579026,
+                "score": 0.3323967,
+                "cut": 0.0,
+                "passed": true
+              },
+              "paired": {
+                "sentence": 0.36662,
+                "local": 0.6409508,
+                "bias": -0.73880120548,
+                "score": 0.2687696,
+                "cut": 0.0,
+                "passed": true
+              }
+            }
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "possible_interference",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 16,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "supported_span",
+          "calls": 1,
+          "tokens": 20,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 143.74,
+          "span": {
+            "initial": {
+              "action": "review",
+              "reason": "prefix",
+              "calls": 1,
+              "tokens": 20
+            },
+            "catalog": "unmentioned",
+            "segments": [
+              {
+                "start": 0,
+                "end": 10,
+                "role": "fault",
+                "focus": 0
+              },
+              {
+                "start": 11,
+                "end": 29,
+                "role": "request"
+              }
+            ],
+            "hold": null,
+            "channel": "zh",
+            "band": "zh",
+            "decision": {
+              "route": "separate",
+              "passed": true
+            },
+            "selected": "paired",
+            "scores": {
+              "sentence": {
+                "sentence": 0.5485664,
+                "local": 0.0,
+                "bias": -1.17744681873,
+                "score": -0.6288804,
+                "cut": 0.495103,
+                "passed": false
+              },
+              "local": {
+                "sentence": 0.0,
+                "local": 0.7310344,
+                "bias": -0.35337493604,
+                "score": 0.3776595,
+                "cut": 0.3299218,
+                "passed": true
+              },
+              "joint": {
+                "sentence": 0.8335505,
+                "local": 0.4777131,
+                "bias": -1.1350579026,
+                "score": 0.1762057,
+                "cut": 0.729103,
+                "passed": false
+              },
+              "paired": {
+                "sentence": 0.5339113,
+                "local": 0.4085353,
+                "bias": -0.73880120548,
+                "score": 0.2036455,
+                "cut": 0.8573199,
+                "passed": false
+              }
+            }
+          }
+        },
+        {
+          "index": 17,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "supported_span",
+          "calls": 1,
+          "tokens": 21,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 161.439,
+          "span": {
+            "initial": {
+              "action": "review",
+              "reason": "context_guard",
+              "calls": 0,
+              "tokens": 0
+            },
+            "catalog": "unmentioned",
+            "segments": [
+              {
+                "start": 0,
+                "end": 39,
+                "role": "fault",
+                "focus": 0
+              },
+              {
+                "start": 41,
+                "end": 78,
+                "role": "request"
+              }
+            ],
+            "hold": null,
+            "channel": "en",
+            "band": "en",
+            "decision": {
+              "route": "separate",
+              "passed": true
+            },
+            "selected": "paired",
+            "scores": {
+              "sentence": {
+                "sentence": 1.1388801,
+                "local": 0.0,
+                "bias": -1.17744681873,
+                "score": -0.0385667,
+                "cut": 0.466901,
+                "passed": false
+              },
+              "local": {
+                "sentence": 0.0,
+                "local": 0.7202729,
+                "bias": -0.35337493604,
+                "score": 0.366898,
+                "cut": 0.1112553,
+                "passed": true
+              },
+              "joint": {
+                "sentence": 1.0471427,
+                "local": 0.6333889,
+                "bias": -1.1350579026,
+                "score": 0.5454737,
+                "cut": 0.715208,
+                "passed": false
+              },
+              "paired": {
+                "sentence": 0.8856059,
+                "local": 0.6585786,
+                "bias": -0.73880120548,
+                "score": 0.8053832,
+                "cut": 0.6737951,
+                "passed": true
+              }
+            }
+          }
+        },
+        {
+          "index": 18,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "inspect_proposal",
+          "reason": "agreement",
+          "calls": 1,
+          "tokens": 17,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 119.404,
+          "grounding": {
+            "catalog": "matched",
+            "context": false,
+            "hold": null,
+            "earlier": {
+              "action": "propose",
+              "reason": "agreement"
+            },
+            "margins": {}
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "unbound_instruction",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 19,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "inspect_proposal",
+          "reason": "agreement",
+          "calls": 1,
+          "tokens": 18,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 132.013,
+          "grounding": {
+            "catalog": "matched",
+            "context": false,
+            "hold": null,
+            "earlier": {
+              "action": "propose",
+              "reason": "agreement"
+            },
+            "margins": {}
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "unbound_instruction",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 20,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "supported_span",
+          "calls": 1,
+          "tokens": 25,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 161.763,
+          "span": {
+            "initial": {
+              "action": "review",
+              "reason": "context_guard",
+              "calls": 0,
+              "tokens": 0
+            },
+            "catalog": "matched",
+            "segments": [
+              {
+                "start": 0,
+                "end": 15,
+                "role": "request"
+              },
+              {
+                "start": 16,
+                "end": 35,
+                "role": "request"
+              }
+            ],
+            "hold": null,
+            "channel": "bound",
+            "band": "bound",
+            "decision": {
+              "route": "title",
+              "prior": {
+                "score": 1.2857839,
+                "cut": 0.0,
+                "passed": true,
+                "language": -0.7503395,
+                "semantic": 0.6025933
+              },
+              "role": {
+                "scores": {
+                  "request": 0.6796862,
+                  "payee": 0.322169,
+                  "report": -0.0741462,
+                  "extra": 0.0501517,
+                  "inactive": 0.0221394
+                },
+                "competing": "payee",
+                "margin": 0.3575172,
+                "cut": 0.6727501,
+                "passed": false
+              },
+              "passed": true
+            },
+            "selected": "paired",
+            "scores": {
+              "sentence": {
+                "sentence": 1.7135245,
+                "local": 0.0,
+                "bias": -1.17744681873,
+                "score": 0.5360776,
+                "cut": 0.0,
+                "passed": true
+              },
+              "local": {
+                "sentence": 0.0,
+                "local": -0.3332349,
+                "bias": -0.35337493604,
+                "score": -0.6866098,
+                "cut": 0.0,
+                "passed": false
+              },
+              "joint": {
+                "sentence": 1.6426171,
+                "local": -0.2472627,
+                "bias": -1.1350579026,
+                "score": 0.2602964,
+                "cut": 0.0,
+                "passed": true
+              },
+              "paired": {
+                "sentence": 1.4593555,
+                "local": -0.2659937,
+                "bias": -0.73880120548,
+                "score": 0.4545606,
+                "cut": 0.0,
+                "passed": true
+              }
+            }
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "context_guard",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 21,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "span_uncertain",
+          "calls": 1,
+          "tokens": 23,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.7950544,
+          "role": {
+            "score": -0.0286727,
+            "cut": 0.0,
+            "passed": false
+          },
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 162.898,
+          "grounding": {
+            "catalog": "unmentioned",
+            "context": true,
+            "hold": null,
+            "earlier": {
+              "action": "review",
+              "reason": "role_uncertain"
+            },
+            "margins": {
+              "joint": {
+                "margin": 0.2166485,
+                "threshold": 0.6727501,
+                "passed": false,
+                "alternative": "report"
+              },
+              "vector": {
+                "margin": 0.2827835,
+                "threshold": 0.3342739,
+                "passed": false,
+                "alternative": "extra"
+              }
+            }
+          },
+          "contrast": {
+            "earlier": {
+              "action": "review",
+              "reason": "uncertain_request"
+            },
+            "channel": "english",
+            "hold": null,
+            "support": true,
+            "selected": "paired",
+            "scores": {
+              "paired": {
+                "score": 0.1867877,
+                "threshold": 0.12,
+                "passed": true
+              },
+              "joint": {
+                "score": 0.142356,
+                "threshold": 0.12,
+                "passed": true
+              },
+              "lexical": {
+                "score": 0.4493746,
+                "threshold": 0.243705,
+                "passed": true
+              },
+              "vector": {
+                "score": -0.2201661,
+                "threshold": 0.5455416,
+                "passed": false
+              }
+            }
+          },
+          "span": {
+            "initial": {
+              "action": "ask",
+              "reason": "isolated_request",
+              "calls": 1,
+              "tokens": 23
+            },
+            "catalog": "unmentioned",
+            "segments": [
+              {
+                "start": 0,
+                "end": 34,
+                "role": "fault",
+                "focus": 0
+              },
+              {
+                "start": 35,
+                "end": 57,
+                "role": "request"
+              },
+              {
+                "start": 59,
+                "end": 79,
+                "role": "request"
+              }
+            ],
+            "hold": null,
+            "channel": "en",
+            "band": "en",
+            "decision": {
+              "route": "joined",
+              "passed": false
+            },
+            "selected": "paired",
+            "scores": {
+              "sentence": {
+                "sentence": 0.8950355,
+                "local": 0.0,
+                "bias": -1.17744681873,
+                "score": -0.2824113,
+                "cut": 0.466901,
+                "passed": false
+              },
+              "local": {
+                "sentence": 0.0,
+                "local": 0.4438205,
+                "bias": -0.35337493604,
+                "score": 0.0904455,
+                "cut": 0.1112553,
+                "passed": false
+              },
+              "joint": {
+                "sentence": 1.0249005,
+                "local": 0.3118581,
+                "bias": -1.1350579026,
+                "score": 0.2017007,
+                "cut": 0.715208,
+                "passed": false
+              },
+              "paired": {
+                "sentence": 0.5236409,
+                "local": 0.2048402,
+                "bias": -0.73880120548,
+                "score": -0.0103201,
+                "cut": 0.6737951,
+                "passed": false
+              }
+            }
+          }
+        },
+        {
+          "index": 22,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "supported_span",
+          "calls": 1,
+          "tokens": 22,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 144.607,
+          "span": {
+            "initial": {
+              "action": "review",
+              "reason": "uncertain_ending",
+              "calls": 0,
+              "tokens": 0
+            },
+            "catalog": "unmentioned",
+            "segments": [
+              {
+                "start": 0,
+                "end": 38,
+                "role": "request"
+              },
+              {
+                "start": 41,
+                "end": 69,
+                "role": "fault",
+                "focus": 41
+              }
+            ],
+            "hold": null,
+            "channel": "en",
+            "band": "en",
+            "decision": {
+              "route": "separate",
+              "passed": true
+            },
+            "selected": "paired",
+            "scores": {
+              "sentence": {
+                "sentence": 2.1826875,
+                "local": 0.0,
+                "bias": -1.17744681873,
+                "score": 1.0052407,
+                "cut": 0.466901,
+                "passed": true
+              },
+              "local": {
+                "sentence": 0.0,
+                "local": 0.6815856,
+                "bias": -0.35337493604,
+                "score": 0.3282107,
+                "cut": 0.1112553,
+                "passed": true
+              },
+              "joint": {
+                "sentence": 1.7915372,
+                "local": 0.5798931,
+                "bias": -1.1350579026,
+                "score": 1.2363724,
+                "cut": 0.715208,
+                "passed": true
+              },
+              "paired": {
+                "sentence": 1.707523,
+                "local": 0.5616834,
+                "bias": -0.73880120548,
+                "score": 1.5304052,
+                "cut": 0.6737951,
+                "passed": true
+              }
+            }
+          }
+        },
+        {
+          "index": 23,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "supported_span",
+          "calls": 1,
+          "tokens": 23,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "intent_margin": 0.508989,
+          "role": {
+            "score": 0.8929203,
+            "cut": 0.3628693,
+            "passed": true
+          },
+          "started": false,
+          "reused": true,
+          "elapsed_ms": 174.9,
+          "grounding": {
+            "catalog": "matched",
+            "context": true,
+            "hold": null,
+            "earlier": {
+              "action": "ask",
+              "reason": "current_context"
+            },
+            "margins": {
+              "joint": {
+                "margin": 0.0671373,
+                "threshold": 0.6727501,
+                "passed": false,
+                "alternative": "extra"
+              },
+              "vector": {
+                "margin": 0.2271504,
+                "threshold": 0.3342739,
+                "passed": false,
+                "alternative": "extra"
+              }
+            }
+          },
+          "contrast": {
+            "earlier": {
+              "action": "ask",
+              "reason": "current_context"
+            },
+            "channel": "named",
+            "hold": null,
+            "support": true,
+            "selected": "paired",
+            "scores": {
+              "paired": {
+                "score": -0.4872698,
+                "threshold": 0.12,
+                "passed": false
+              },
+              "joint": {
+                "score": -0.3656746,
+                "threshold": 0.12,
+                "passed": false
+              },
+              "lexical": {
+                "score": -0.1245592,
+                "threshold": 0.12,
+                "passed": false
+              },
+              "vector": {
+                "score": -0.4928913,
+                "threshold": 0.12,
+                "passed": false
+              }
+            }
+          },
+          "span": {
+            "initial": {
+              "action": "review",
+              "reason": "possible_interference",
+              "calls": 1,
+              "tokens": 23
+            },
+            "catalog": "matched",
+            "segments": [
+              {
+                "start": 0,
+                "end": 13,
+                "role": "fault",
+                "focus": 8
+              },
+              {
+                "start": 13,
+                "end": 17,
+                "role": "request"
+              },
+              {
+                "start": 18,
+                "end": 34,
+                "role": "request"
+              }
+            ],
+            "hold": null,
+            "channel": "zh",
+            "band": "named",
+            "decision": {
+              "route": "titled_fault",
+              "passed": true
+            },
+            "selected": "paired",
+            "scores": {
+              "sentence": {
+                "sentence": 0.7715569,
+                "local": 0.0,
+                "bias": -1.17744681873,
+                "score": -0.40589,
+                "cut": 0.0,
+                "passed": false
+              },
+              "local": {
+                "sentence": 0.0,
+                "local": 0.9014262,
+                "bias": -0.35337493604,
+                "score": 0.5480513,
+                "cut": 0.0,
+                "passed": true
+              },
+              "joint": {
+                "sentence": 0.7303529,
+                "local": 0.7371018,
+                "bias": -1.1350579026,
+                "score": 0.3323967,
+                "cut": 0.0,
+                "passed": true
+              },
+              "paired": {
+                "sentence": 0.36662,
+                "local": 0.6409508,
+                "bias": -0.73880120548,
+                "score": 0.2687696,
+                "cut": 0.0,
+                "passed": true
+              }
+            }
+          },
+          "without_catalog": {
+            "recommendation": "manual_review",
+            "reason": "possible_interference",
+            "extra_calls": 0
+          }
+        },
+        {
+          "index": 24,
+          "study": 13,
+          "mode": "local",
+          "origin": "unknown",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.632
+        },
+        {
+          "index": 25,
+          "study": 13,
+          "mode": "local",
+          "origin": "forwarded",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.519
+        },
+        {
+          "index": 26,
+          "study": 13,
+          "mode": "local",
+          "origin": "staff",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.543
+        },
+        {
+          "index": 27,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "paid",
+          "recommendation": "manual_review",
+          "reason": "prior_refund",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.5
+        },
+        {
+          "index": 28,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "withdrawn",
+          "recommendation": "discard",
+          "reason": "not_new",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.56
+        },
+        {
+          "index": 29,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "open",
+          "recommendation": "manual_review",
+          "reason": "other_open",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.56
+        },
+        {
+          "index": 30,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "invalid_input",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.602
+        }
+      ]
+    },
+    "13/cold": {
+      "elapsed_ms": 3155.029,
+      "available_mib": 2073,
+      "preparation_ms": 3005.374,
+      "inputs": "1c318bc022cac54049b9cae759d5c82436ea8f9fcc5e5393be7d3ed03c79e1e1",
+      "children": 1,
+      "lingering": 0,
+      "outputs": [
+        {
+          "index": 1,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "consider_clarification",
+          "reason": "supported_span",
+          "calls": 1,
+          "tokens": 20,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": true,
+          "reused": false,
+          "elapsed_ms": 2308.002,
+          "span": {
+            "initial": {
+              "action": "review",
+              "reason": "prefix",
+              "calls": 1,
+              "tokens": 20
+            },
+            "catalog": "unmentioned",
+            "segments": [
+              {
+                "start": 0,
+                "end": 10,
+                "role": "fault",
+                "focus": 0
+              },
+              {
+                "start": 11,
+                "end": 29,
+                "role": "request"
+              }
+            ],
+            "hold": null,
+            "channel": "zh",
+            "band": "zh",
+            "decision": {
+              "route": "separate",
+              "passed": true
+            },
+            "selected": "paired",
+            "scores": {
+              "sentence": {
+                "sentence": 0.5485664,
+                "local": 0.0,
+                "bias": -1.17744681873,
+                "score": -0.6288804,
+                "cut": 0.495103,
+                "passed": false
+              },
+              "local": {
+                "sentence": 0.0,
+                "local": 0.7310344,
+                "bias": -0.35337493604,
+                "score": 0.3776595,
+                "cut": 0.3299218,
+                "passed": true
+              },
+              "joint": {
+                "sentence": 0.8335505,
+                "local": 0.4777131,
+                "bias": -1.1350579026,
+                "score": 0.1762057,
+                "cut": 0.729103,
+                "passed": false
+              },
+              "paired": {
+                "sentence": 0.5339113,
+                "local": 0.4085353,
+                "bias": -0.73880120548,
+                "score": 0.2036455,
+                "cut": 0.8573199,
+                "passed": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "13/missing": {
+      "elapsed_ms": 1021.985,
+      "available_mib": 2162,
+      "preparation_ms": 0.285,
+      "inputs": "feb75355e54d5681965c78c70a304b0d1542bd896e5693eda9bacdbbd2c6b378",
+      "children": 0,
+      "lingering": 0,
+      "outputs": [
+        {
+          "index": 1,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "encoder_unavailable",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 262.692
+        },
+        {
+          "index": 2,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "encoder_unavailable",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 6.317
+        }
+      ]
+    },
+    "13/tokenizer": {
+      "elapsed_ms": 798.211,
+      "available_mib": 2150,
+      "preparation_ms": 0.565,
+      "inputs": "feb75355e54d5681965c78c70a304b0d1542bd896e5693eda9bacdbbd2c6b378",
+      "children": 0,
+      "lingering": 0,
+      "outputs": [
+        {
+          "index": 1,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "tokenizer_unavailable",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 10.462
+        },
+        {
+          "index": 2,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "tokenizer_unavailable",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 6.353
+        }
+      ]
+    },
+    "13/bypass": {
+      "elapsed_ms": 760.475,
+      "available_mib": 2152,
+      "preparation_ms": 0.309,
+      "inputs": "95bbca24758bf467fe18a54cd073b3223c28d7f3234309d46f234a2d4bc3feff",
+      "children": 0,
+      "lingering": 0,
+      "outputs": [
+        {
+          "index": 1,
+          "study": 13,
+          "mode": "local",
+          "origin": "unknown",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.959
+        },
+        {
+          "index": 2,
+          "study": 13,
+          "mode": "local",
+          "origin": "forwarded",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.801
+        },
+        {
+          "index": 3,
+          "study": 13,
+          "mode": "local",
+          "origin": "staff",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "unverified_channel",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.572
+        },
+        {
+          "index": 4,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "paid",
+          "recommendation": "manual_review",
+          "reason": "prior_refund",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.506
+        },
+        {
+          "index": 5,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "withdrawn",
+          "recommendation": "discard",
+          "reason": "not_new",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.584
+        },
+        {
+          "index": 6,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "open",
+          "recommendation": "manual_review",
+          "reason": "other_open",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.576
+        },
+        {
+          "index": 7,
+          "study": 13,
+          "mode": "local",
+          "origin": "customer",
+          "state": "fresh",
+          "recommendation": "manual_review",
+          "reason": "invalid_input",
+          "calls": 0,
+          "tokens": 0,
+          "read_only": true,
+          "questions_sent": 0,
+          "receipts_created": 0,
+          "started": false,
+          "reused": false,
+          "elapsed_ms": 0.578
+        }
+      ]
+    }
+  }
+}

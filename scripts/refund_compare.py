@@ -31,7 +31,7 @@ from scripts.refund_transfer_check import unpack
 
 STUDIES = {10: ten, 11: eleven, 12: twelve, 13: thirteen}
 EXAMPLES = {10: "RCZ005-1", 11: "RGE014-11", 12: "CTZ007-0", 13: "SPZ001-0"}
-MANIFEST = DATA / "compare" / "v2" / "binding.json"
+MANIFEST = DATA / "compare" / "v3" / "binding.json"
 FAILURES = (KeyError, TypeError, ValueError, ArithmeticError, OSError, sqlite3.Error)
 
 
@@ -45,14 +45,14 @@ def inventory():
     for e in STUDIES.values():
         paths.extend((e.LOCK, e.TRIAL, e.HOST, e.REPORT, e.RACE))
     return dict(
-        schema="llmguard.compare.v2", files={p.relative_to(ROOT).as_posix(): sha(p) for p in paths}
+        schema="llmguard.compare.v3", files={p.relative_to(ROOT).as_posix(): sha(p) for p in paths}
     )
 
 
 def verify_files(*, offline=False):
     verify_runtime(offline=offline)
     ref = read(MANIFEST)
-    require(ref["schema"] == "llmguard.compare.v2", "binding")
+    require(ref["schema"] == "llmguard.compare.v3", "binding")
     for e in STUDIES.values():
         k = e.LOCK.relative_to(ROOT).as_posix()
         require(ref["files"][k] == sha(e.LOCK), "locked trial")
@@ -138,13 +138,30 @@ def new_agent(study, origin, item):
     return {11: Grounded, 12: Scoped, 13: Spans}[study](origin, catalog=item)
 
 
+class BatchCPU(SharedCPU):
+    """Use the pinned tokenizer owned by the running encoder after the initial length check."""
+
+    def embed(self, ids):
+        if self.encoder is None:
+            # Drop the initial length-check tokenizer before the runtime loads the same file.
+            # The parent binds these ids and independently verifies the runtime tokenizer.
+            self.tokenizer = None
+        try:
+            return super().embed(ids)
+        finally:
+            if self.encoder is not None:
+                self.tokenizer = self.encoder.tokenizer
+
+
 class Reader:
     """Repeat only the host checks without metadata, on exactly the same masked embedding."""
 
     def __init__(self, study, origin, items):
         self.origin = origin
-        self.agent = new_agent(study, origin, items)
-        self.without = new_agent(study, origin, None) if items and items.lines else None
+        self.agent = new_agent(study, origin, items) if origin is Origin.CUSTOMER else None
+        self.without = (
+            new_agent(study, origin, None) if self.agent and items and items.lines else None
+        )
         self.details = {}
 
     def observe(self, db, tid, message, tokenize, infer):
@@ -152,6 +169,8 @@ class Reader:
         ids = None
         request = None
         self.details = {}
+        if self.agent is None:
+            return dict(action="review", reason="unverified_channel", calls=0, tokens=0)
 
         def encode(text):
             nonlocal ids, request
@@ -258,7 +277,7 @@ def synthetic(opts, study, records, items=None):
             for _ in records
         ]
     with ExitStack() as stack:
-        cpu = SharedCPU(opts, stack)
+        cpu = BatchCPU(opts, stack)
         results = []
         for record in records:
             agent = readers[Origin(record.get("origin", "unknown"))]
@@ -280,7 +299,7 @@ def service_map(path):
 def main():
     p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     arguments(p)
-    p.add_argument("--study", type=int, choices=tuple(STUDIES), default=12)
+    p.add_argument("--study", type=int, choices=tuple(STUDIES), default=13)
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--case")
     mode.add_argument("--message", help="One fictional request. Omit for replay.")

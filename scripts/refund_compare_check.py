@@ -167,6 +167,16 @@ def launch(a, path):
                 save(mapping, catalog)
                 command.extend(["--catalog", str(mapping)])
             raw = "".join(json.dumps(v, ensure_ascii=False) + "\n" for v in records)
+            # Avoid starting the next independent process while Windows releases model pages.
+            # Never relax the runtime's own preflight or per-call memory guards.
+            ready = time.perf_counter()
+            if mode in ("mixed", "cold"):
+                while (
+                    psutil.virtual_memory().available // 1024**2 < 2060
+                    and time.perf_counter() - ready < 100
+                ):
+                    time.sleep(0.5)
+            free = psutil.virtual_memory().available // 1024**2
             start = time.perf_counter()
             children = set()
             with subprocess.Popen(
@@ -218,13 +228,17 @@ def launch(a, path):
             elapsed = round(1000 * (time.perf_counter() - start), 3)
             runs[f"{study}/{mode}"] = dict(
                 elapsed_ms=elapsed,
+                available_mib=free,
+                preparation_ms=round(1000 * (start - ready), 3),
                 inputs=digest([records, catalog]),
                 children=len(children),
                 lingering=sum(c.is_running() for c in children),
                 outputs=[json.loads(line) for line in stdout.splitlines()],
             )
             print(
+                study,
                 mode,
+                free,
                 elapsed,
                 runs[f"{study}/{mode}"]["children"],
                 runs[f"{study}/{mode}"]["lingering"],
