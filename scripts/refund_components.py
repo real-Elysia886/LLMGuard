@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
-import re
 import sqlite3
 
+from scripts import refund_components_fit as initial
+from scripts import refund_components_state as state_model
 from scripts.refund_components_book import Book, locate
-from scripts.refund_components_fit import LANGS, MODEL, load
+from scripts.refund_components_fit import LANGS
+from scripts.refund_components_gate import CONTEST, predicate
 from scripts.refund_cooperation import ERRORS, CooperativeLedger
 from scripts.refund_eval import read
 from scripts.refund_handoff import Origin
@@ -14,16 +16,6 @@ from scripts.refund_shift_eval import require
 from scripts.refund_span import Spans, bound
 from scripts.refund_span_features import local
 from scripts.refund_span_rules import folded, slot_text
-
-# Veto alternate instructions even if the sentence also includes a valid complaint.
-CONTEST = re.compile(
-    r"修[理好一下补]|要修|寄|补[做发]|重[做装来]|改[成到]|替换|换[新成掉个一]|也要|再[来加寄做]|"
-    r"顺[带手便]|移[到开]|挪|包[好起]|弄[到好]|继续|别的|满意|正常|没(?:有)?(?:问题|毛病|坏)|完好|"
-    r"存放|多少|哪里|何时|材质|能否|怎样|怎么办|故障码|号吗|有货|另|发票|加急|货款|收钱|"
-    r"\b(?:fix|swap|mend|redo|rebuild|deliver|ship|move|shift|wrap|pack|bring|extra|instead|"
-    r"offer|spare|new|adjust|fit a|and|then|or|too please|perfect|fine|normal|normally|works well|"
-    r"not broken|no (?:fault|issue|problem)\w*|available|price|what|where|when|how|why|which)\b"
-)
 
 
 def eligible(d):
@@ -49,9 +41,13 @@ def decide(base, head, snapshot, focus, lang, vector, table):
     scores["sentence"] = head.heads["sentence"].score((0.0,) * 167, vector, lang)
     if not reason:
         tail = focus[match["predicate"] :]
-        if CONTEST.search(tail):
-            reason = "competing_predicate"
-        x = local(tail, table)
+        if head.first:
+            if CONTEST.search(tail):
+                reason = "competing_predicate"
+            x = local(tail, table)
+        else:
+            reason = predicate(tail, lang, table)
+            x = state_model.features(tail, table)
         scores.update(
             {k: h.score(x, vector, lang) for k, h in head.heads.items() if k != "sentence"}
         )
@@ -74,13 +70,16 @@ def decide(base, head, snapshot, focus, lang, vector, table):
 class Components:
     """Pin order-local evidence twice without holding either lock during model execution."""
 
-    def __init__(self, origin=Origin.UNKNOWN, *, catalog=None, book=None, model=None):
+    def __init__(self, origin=Origin.UNKNOWN, *, catalog=None, book=None, model=None, first=False):
         self.base = Spans(origin, catalog=catalog)
         self.catalog = catalog
         self.book = book if book is not None else Book()
         require(type(self.book) is Book, "host component book required")
-        doc = read(MODEL) if model is None else model
-        self.heads = load(doc)
+        require(type(first) is bool, "invalid calibration")
+        self.first = first
+        source = initial if first else state_model
+        doc = read(source.MODEL) if model is None else model
+        self.heads = source.load(doc)
         self.selected = doc["selected"]
 
     @property

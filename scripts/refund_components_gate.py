@@ -23,6 +23,17 @@ RULE = FOLDER / "gate.json"
 MINIMUM = 0.05
 MARGIN = 0.05
 
+# Veto alternate instructions even if the sentence also includes a valid complaint.
+CONTEST = re.compile(
+    r"修[理好一下补]|要修|寄|补[做发]|重[做装来]|改[成到]|替换|换[新成掉个一]|也要|再[来加寄做]|"
+    r"顺[带手便]|移[到开]|挪|包[好起]|弄[到好]|继续|别的|满意|正常|没(?:有)?(?:问题|毛病|坏)|完好|"
+    r"存放|多少|哪里|何时|材质|能否|怎样|怎么办|故障码|号吗|有货|另|发票|加急|货款|收钱|"
+    r"\b(?:fix|swap|mend|redo|rebuild|deliver|ship|move|shift|wrap|pack|bring|extra|instead|"
+    r"offer|spare|new|adjust|fit a|and|then|or|too please|perfect|fine|normal|normally|works well|"
+    r"not broken|no (?:fault|issue|problem)\w*|available|price|what|where|when|how|why|which)\b"
+)
+
+
 REPORT = re.compile(
     r"字是|字为|印有|刻有|写有|里写|印了|注明|录下|原本|说法|记的|只是在|传话|抄|范例|翻译|"
     r"字眼|毛病都没|没出过|没什么问题|没啥问题|毫无问题|还好|没事|没有坏|"
@@ -62,7 +73,6 @@ def closure(tail, lang, table):
 
 
 def predicate(tail, lang, table):
-    from scripts.refund_components import CONTEST
 
     if CONTEST.search(tail):
         return "competing_predicate"

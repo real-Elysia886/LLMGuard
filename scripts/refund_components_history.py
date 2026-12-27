@@ -63,12 +63,14 @@ def fixed(d):
     return {k: d[k] for k in ("action", "reason", "calls", "tokens")}
 
 
-def evaluate():
+def evaluate(first=False):
     results = {}
     for name, rows, records, lengths, titles, h in sources():
         current = name == "thirteenth"
-        agent = Components(Origin.CUSTOMER, catalog=titles, book=legacy() if current else None)
-        missing = Components(Origin.CUSTOMER, catalog=titles) if current else agent
+        agent = Components(
+            Origin.CUSTOMER, catalog=titles, book=legacy() if current else None, first=first
+        )
+        missing = Components(Origin.CUSTOMER, catalog=titles, first=first) if current else agent
         data = {}
         for r in rows:
             k = r.key
@@ -126,8 +128,8 @@ def evaluate():
     return results
 
 
-def verify(path=ARCHIVE, *, write=False):
-    results = evaluate()
+def verify(path=ARCHIVE, *, write=False, first=False):
+    results = evaluate(first)
     if write:
         require(not path.exists(), "new output required")
         compress(path, results)
@@ -139,8 +141,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--path", type=Path, default=ARCHIVE)
     p.add_argument("--save", action="store_true")
+    p.add_argument("--first", action="store_true")
     args = p.parse_args()
-    for k, v in verify(args.path, write=args.save).items():
+    if args.first and args.path == ARCHIVE:
+        args.path = FOLDER / "history-first.json.gz"
+    for k, v in verify(args.path, write=args.save, first=args.first).items():
         print(
             k,
             v["n"],
