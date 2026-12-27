@@ -1,0 +1,49 @@
+# 业务|service|主部件|primary|次部件|secondary|未录同义名|unlisted name
+古筝调校|zither tuning|琴码|bridge|琴弦|strings|筝柱|saddle
+小号保养|trumpet overhaul|活塞|valves|吹嘴|mouthpiece|按键|pistons
+显微镜清洁|microscope cleaning|目镜|eyepiece|载物台|stage|观察镜片|ocular
+航模组装|model plane assembly|尾翼|tail fin|舵机|servo|垂尾|stabilizer
+机械表洗油|watch oiling|秒针|second hand|表冠|crown|长针|sweep arm
+折叠车调校|folding bike tune up|变速器|shifter|脚踏板|pedal|拨链器|derailleur
+量角仪校准|angle gauge calibration|指针|pointer|刻度环|graduated ring|示针|indicator
+胶片放映机检修|film projector maintenance|片门|film gate|卷轴|reel|压片板|pressure plate
+魔术专场订票|magic show booking|开场|opening|返场|encore|序幕|intro
+露台晚宴预订|rooftop dining reservation|主菜|main course|餐具|cutlery|大菜|entree
+剧场包厢预订|private box hire|视野|view|靠背|backrest|视线|sightline
+脱口秀录制|comedy taping|笑声|laughter|画面|video|观众反应|crowd reaction
+展会签到服务|exhibition registration|名牌|name badge|入场码|entry code|胸卡|lanyard card
+婚宴灯光布置|wedding lighting|追光|spotlight|灯带|light strip|面光|front beam
+沉浸式讲解|immersive commentary|解说|voiceover|音效|effects|讲述|narration
+舞台服装套租|costume package hire|披风|cape|腰封|sash|斗篷|cloak
+家谱誊录|family tree transcription|姓氏|surnames|辈分|generations|姓字|family names
+旧报纸扫描|newspaper scanning|报头|masthead|分栏|columns|刊头|banner
+方言访谈整理|dialect interview indexing|说话人标签|speaker tags|时码|time stamps|发言标识|voice labels
+手稿校对|manuscript proofreading|脚注|footnotes|标点|punctuation|注脚|annotations
+比赛成绩汇编|race results compilation|排名|ranking|用时|times|名次|placing
+旧票据归档|receipt archiving|抬头|heading|日期|date|表头|header
+校史年表绘制|school timeline drawing|年份|years|事件名|event names|年代|year labels
+图书编目|library cataloguing|索引|index|分类号|class number|检索表|lookup table
+滑索体验预订|zipline session|护膝|knee pads|手套|gloves|护腿|leg guards
+露营天幕搭建|awning setup|风绳|guy line|地钉|pegs|拉索|tie cord
+果园采摘套票|orchard picking pass|篮子|basket|剪刀|shears|果筐|hamper
+越野定向体验|orienteering day|地图|map|打卡器|punch|路线图纸|course chart
+钓位日租|fishing spot rental|鱼护|keepnet|竿架|rod rest|网兜|fish bag
+观鸟装备租用|birdwatching kit rental|调焦轮|focus wheel|背带|strap|对焦钮|adjustment dial
+公园骑行年卡|park cycling membership|通行证|pass|储物柜|locker|门卡|access card
+花市摊位短租|flower stall lease|雨棚|canopy|台面|counter|顶篷|sunshade
+宠物美容套餐|pet grooming package|指甲|nails|耳毛|ear hair|爪尖|claws
+眼镜配制|spectacle fitting|鼻托|nose pads|镜腿|arms|鼻垫|supports
+运动鞋养护|trainer restoration|鞋面|upper|鞋底|sole|帮面|vamp
+旅行箱整修|suitcase overhaul|拉杆|handle|箱轮|wheels|伸缩把手|telescoping grip
+羽绒被翻新|duvet renewal|被芯|filling|面布|shell|绒芯|down insert
+鲜切花配送|cut flower delivery|花苞|buds|叶片|leaves|花蕾|blooms
+证件快照冲印|passport photo prints|背景|background|边距|margins|底色|backdrop
+自行车喷漆|bicycle respray|漆膜|paint|贴纸|decals|色层|coating
+香料礼盒定制|spice hamper packing|封口|seal|量勺|scoop|封条|closure
+咖啡豆分装|coffee portioning|排气阀|vent|袋口|zipper|气孔|valve
+搬家打包服务|household packing|气泡膜|bubble wrap|纸箱|cartons|缓冲垫|padding
+冰品同城送|local ice cream delivery|冰袋|ice packs|保温层|insulation|蓄冷包|coolant blocks
+野餐便当定制|picnic lunch preparation|米饭|rice|配菜|sides|主食|grain dish
+手工皂礼品包装|soap gift wrapping|丝带|ribbon|卡片|card|缎带|bow
+玻璃器皿寄送|glassware shipping|隔板|dividers|外箱|box|挡片|partitions
+儿童实验套装配货|science kit fulfilment|滴管|dropper|量杯|beaker|移液管|pipette
