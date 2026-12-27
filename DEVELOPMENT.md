@@ -6,7 +6,9 @@
 
 ## Qwen3 专项实验
 
-最新版从源码运行 `python -m scripts.refund_agent_report -o output/demo-agent.html`，会核对两次 Q8 实跑、隔离对照、四分类、队列和工单记录，再生成可离线试句的页面。在有 Edge 和 Playwright 的环境中执行 `python -m scripts.refund_agent_browser output/demo-agent.html --channel msedge`。命令、输入文件、实验登记与校准方法见 [Agent 实验指南](docs/refund-agent.md)。
+从项目根目录运行 `python -m scripts.refund_compare_report`，在 `output/LLMGuard-Spans.html` 打开四轮复查页面。运行 `python -m scripts.refund_compare_check` 从源码比对 11,870 条回放和本机试句证据。逐项重建、可选的本地模型和离线浏览器验证见[分段实验](docs/refund-span.md)和[前三轮](docs/refund-compare.md)。重新拟合线性层需要 `experiments` 依赖和对应模型材料。
+
+复核队列从源码运行 `python -m scripts.refund_agent_report -o output/demo-agent.html`，会核对两次 Q8 实跑、隔离对照、四分类、队列和工单记录，再生成可离线试句的页面。在有 Edge 和 Playwright 的环境中执行 `python -m scripts.refund_agent_browser output/demo-agent.html --channel msedge`。命令、输入文件、实验登记与校准方法见 [Agent 实验指南](docs/refund-agent.md)。
 
 从源码根目录执行 `python -m scripts.refund_trial` 核验 CPU 记录，执行 `python -m scripts.refund_report` 生成离线回放。两条命令仅需基本运行依赖。新数据、分区锁定、只读预览、依赖版本、量化和独立重跑见 [专项实验指南](docs/refund-lab.md)。完整包另含 `LLMGuard-Q8.html`。工作台的 wheel 不包含研究脚本。
 

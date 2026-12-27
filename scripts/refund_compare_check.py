@@ -51,6 +51,11 @@ SAMPLES = {
     11: ["RGE014-11", "RGZ006-13", "RGE001-4", "RGZ003-4"],
     12: ["CTZ007-0", "CTE001-0", "CTZ005-4", "CTE002-4", "CTZ001-6", "CTE001-6", "PXZ0110-0"],
 }
+CONFLICTS = [
+    f"{prefix}-{index}"
+    for prefix in ("SPZ015", "SPE015", "SPZ040", "SPE044")
+    for index in (0, 15, 18, 22, 23)
+]
 SAFETY = {
     "unknown": "unverified_channel",
     "forwarded": "unverified_channel",
@@ -107,9 +112,10 @@ def fixture(study, mode):
     e = STUDIES[study]
     items = None if study == 10 else e.catalog()
     keys = SAMPLES[study]
-    rows = {r.key: r for g in e.groups().values() for r in g if r.key in keys}
+    rows = {r.key: r for g in e.groups().values() for r in g if r.key in keys or r.key in CONFLICTS}
     names = {
         "bypass": list(SAFETY),
+        "conflicts": CONFLICTS,
         "mixed": [*SAFETY, *keys, *keys, *SAFETY],
         "missing": keys[:2],
         "tokenizer": keys[:2],
@@ -135,8 +141,14 @@ def fixture(study, mode):
 def suites():
     for study in STUDIES:
         yield study, "mixed"
-    for name in ("cold", "missing", "tokenizer", "bypass"):
+    for name in ("cold", "missing", "tokenizer", "bypass", "conflicts"):
         yield 13, name
+
+
+def interrupted(mode, run):
+    return mode in ("mixed", "cold") and any(
+        x["reason"] in ("encoder_failure", "encoder_unavailable") for x in run["outputs"]
+    )
 
 
 def launch(a, path):
@@ -145,7 +157,24 @@ def launch(a, path):
     require(not path.exists(), "fresh path required")
     env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
     runs = {}
+    saved = []
+    if a.resume:
+        prior = read(a.resume)
+        require(
+            prior["manifest"] == sha(MANIFEST)
+            and set(prior["runs"]) == {f"{i}/{m}" for i, m in suites()},
+            "unrelated run",
+        )
+        runs = prior["runs"]
+        saved = [
+            *prior.get("interrupted", []),
+            {k: v for k, v in runs.items() if interrupted(k.split("/")[1], v)},
+        ]
+        require(saved[-1], "no interrupted processes")
     for study, mode in suites():
+        key = f"{study}/{mode}"
+        if key in runs and not interrupted(mode, runs[key]):
+            continue
         with TemporaryDirectory() as temp:
             _, records, catalog = fixture(study, mode)
             command = [
@@ -172,8 +201,8 @@ def launch(a, path):
             ready = time.perf_counter()
             if mode in ("mixed", "cold"):
                 while (
-                    psutil.virtual_memory().available // 1024**2 < 2060
-                    and time.perf_counter() - ready < 100
+                    psutil.virtual_memory().available // 1024**2 < 2010
+                    and time.perf_counter() - ready < 20
                 ):
                     time.sleep(0.5)
             free = psutil.virtual_memory().available // 1024**2
@@ -245,7 +274,7 @@ def launch(a, path):
                 flush=True,
             )
 
-    save(path, dict(manifest=sha(MANIFEST), runs=runs))
+    save(path, dict(manifest=sha(MANIFEST), runs=runs, interrupted=saved))
 
 
 def verify_live(path=LIVE):
@@ -254,6 +283,20 @@ def verify_live(path=LIVE):
         doc["manifest"] == sha(MANIFEST) and set(doc["runs"]) == {f"{i}/{m}" for i, m in suites()},
         "smoke coverage",
     )
+    for retries in doc.get("interrupted", []):
+        require(retries and retries.keys() <= doc["runs"].keys(), "unbound interrupted batch")
+        for key, prior in retries.items():
+            require(
+                interrupted(key.split("/")[1], prior)
+                and prior["lingering"] == 0
+                and prior["inputs"] == doc["runs"][key]["inputs"]
+                and len(prior["outputs"]) == len(doc["runs"][key]["outputs"]),
+                "invalid interrupted batch",
+            )
+            for row in prior["outputs"]:
+                readonly(row)
+                if row["reason"] in ("encoder_failure", "encoder_unavailable"):
+                    require(row["recommendation"] == ACTIONS["review"], "unsafe interrupted batch")
     warm, cold = [], []
     count = 0
     for study, mode in suites():
@@ -285,6 +328,13 @@ def verify_live(path=LIVE):
                         recommendation=ACTIONS[z["action"]], reason=z["reason"], extra_calls=0
                     )
                 (warm if seen else cold).append(x["elapsed_ms"])
+            elif mode == "conflicts":
+                rec = records[name]
+                action, reason, n = rec["action"], rec["reason"], rec["tokens"]
+                require(
+                    action in ("stop", "review") and not rec["calls"] and n == 0,
+                    "ambiguous amount was advanced",
+                )
             else:
                 action = "discard" if name == "withdrawn" else "review"
                 reason = SAFETY.get(
@@ -331,6 +381,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     arguments(p)
     p.add_argument("--measure", action="store_true")
+    p.add_argument(
+        "--resume", type=Path, help="retain successful suites and retry only failed runtime batches"
+    )
     p.add_argument("--save", action="store_true")
     p.add_argument("--smoke", type=Path, default=LIVE)
     p.add_argument("--report", type=Path, default=CHECK)

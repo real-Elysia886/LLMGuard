@@ -18,11 +18,14 @@ from scripts.refund_eval import read
 from scripts.refund_handoff_check import slim
 from scripts.refund_intent_data import digest
 from scripts.refund_shift_eval import require
+from scripts.refund_span_external import BITEXT_GROUPS, POSITIONS
+from scripts.refund_span_rules import folded, slot_text
 from scripts.refund_transfer_check import unpack
 from scripts.refund_transfer_data import NOTICE as BITEXT
 
-DEFAULT = Path("output/LLMGuard-Compare.html")
+DEFAULT = Path("output/LLMGuard-Spans.html")
 EXTRA = {
+    13: POSITIONS + BITEXT_GROUPS,
     10: ("support", "embedded"),
     11: ("front", "middle", "back"),
     12: ("outside_first", "outside_inside", "outside_end"),
@@ -105,6 +108,9 @@ def study(number, e, previews):
                 arms=[observed(r, d, host[a]) for a, d in actual.items()],
                 checks=guard(r, host["safeguards"]),
             )
+            if actual[e.LIVE[1]].get("span"):
+                tagged, _ = slot_text(r.message, rows[key]["item"])
+                rows[key]["tagged"] = folded(tagged)
             if key in races["cases"]:
                 overlaps[key] = {}
                 for mode, rec in races["cases"][key].items():
@@ -137,6 +143,16 @@ def study(number, e, previews):
             "branch counts",
         )
     return dict(
+        span=dict(
+            natural={k: v["arms"] for k, v in doc["natural"].items()},
+            cost=doc["cost"],
+            short=doc["short"]["arms"],
+            pairs=doc["matched"]["controls"],
+            interval=doc["paired_natural"]["interval"],
+            interruptions=doc["interruptions"],
+        )
+        if number == 13
+        else None,
         rows=rows,
         overlaps=overlaps,
         live=e.LIVE,
@@ -165,6 +181,11 @@ def payload():
     return dict(
         studies=studies,
         smoke=smoke,
+        totals=dict(
+            messages=sum(len(d["rows"]) for d in studies.values()),
+            decisions=sum(len(d["rows"]) * len(d["live"]) for d in studies.values()),
+            flows=sum(s["flows"] for d in studies.values() for s in d["counts"]),
+        ),
         binding=sha(MANIFEST),
         model=read(FROZEN)["build"]["gguf"],
         notices=[BITEXT, MASSIVE, (DATA / "bitext-LICENSE.txt").read_text(encoding="utf8")],

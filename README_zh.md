@@ -6,6 +6,12 @@
 
 **先看小模型实验，再做一笔合成退款。** [下载 v0.4.0](https://github.com/real-Elysia886/LLMGuard/releases/tag/v0.4.0) · [小模型专项训练计划](docs/small-model-adaptation.md) · [一页项目卡](docs/project-card.html) · [面试流程](INTERVIEW.md) · [实验结果](RESULTS.md) · [安装与复现](DEVELOPMENT.md) · [模型和数据许可](THIRD_PARTY.md) · [交接清单](HANDOFF.md)
 
+## 陌生业务中，该不该请本人重新说明？
+
+在源码根目录运行 `python -m scripts.refund_compare_report`，打开 `output/LLMGuard-Spans.html`。从“最细一档还全是大颗粒”开始。宿主检查身份来源、工单与金额，划出故障原文。模型同时考虑故障和完整申请。只在前面加“结晶池”，它就犯了一次有代价的误问。切换撤回、简短肯定和重新授权，检查三种结果。
+
+[第 13 轮首测](docs/refund-span.md)采用 48 个新合成业务。768 条有效申请中，正确澄清从 102 增至 198，正确提案保持 18 条，尚有 552 条遗漏。1,536 条主测负例和 2,570 条外部负例各有 2 和 3 次误问，两组均无误提。保留失败和全部对照。研究分支只读，默认 Agent、审批和账本不变。
+
 ## 模型还在计算，客户已经撤回
 
 完整研究包里双击 **LLMGuard-Agent.html**。从本地源码运行时，先安装项目，再执行 `python -m scripts.refund_agent_report`，打开 `output/LLMGuard-Agent.html`。四页都可离线使用。上方 v0.4.0 下载只包含早期工作台。

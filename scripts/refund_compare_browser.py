@@ -11,7 +11,7 @@ from scripts.refund_compare_report import DEFAULT
 
 # Walk the template functions with every observation, including abstentions and rare paths.
 CHECK = r"""() => {
- const errors=[];
+ const errors=[], previous=[n,s];
  const check = (html,key) => {
    if (/undefined|NaN|\[object Object\]/.test(html))errors.push(key);
  };
@@ -23,6 +23,16 @@ CHECK = r"""() => {
      ++cases;
      check(why(r),r.id);
      if(!groups[r.group]||!r.message||!r.masked)errors.push(r.id);
+     const h=r.arms[1].span;
+     if(h){
+       if(h.hold && !holds[h.hold])errors.push(h.hold);
+       if(h.decision && !routes[h.decision.route])errors.push(r.id);
+       for(const p of h.segments)if(!roles[p.role] || !(p.start>=0 && p.end<=Array.from(r.tagged).length)) errors.push(r.id);
+     }
+     if(s.span)for(const [k,id] of Object.entries(s.span.pairs[r.id]||{})){
+       const q=s.rows[id];
+       if(!q||q.order!==r.order||q.group!==k||q.gold||!r.gold)errors.push(id);
+     }
      for(const [i,a] of r.arms.entries()){
        ++decisions;
        check(summary(r,a,i),r.id);
@@ -48,6 +58,7 @@ CHECK = r"""() => {
      }
    }
  }
+ [n,s]=previous;
  return {cases,decisions,paths,checks,overlaps,errors:[...new Set(errors)]};
 }"""
 
@@ -72,16 +83,45 @@ def exercise(page, url, out, width, *, exhaustive):
         expect(loc(selector)).to_contain_text(expected)
         fit()
 
+    expect(loc(".request")).to_contain_text("全是大颗粒")
+    expect(loc("#found")).to_contain_text("4,876")
+    expect(loc(".binding")).to_contain_text("故障独立成句")
+    expect(loc(".piece.fault")).to_contain_text("最细一档")
+    expect(loc(".gates > div")).to_have_count(3)
+    expect(loc("#ledger")).to_contain_text("0 张模拟收据")
+    capture("span")
+    loc('.paired a[href$="SPZ001-11"]').click()
+    expect(loc(".request")).to_contain_text("结晶池")
+    expect(loc(".explain .warn")).to_contain_text("未解释的名词")
+    loc("#flow").select_option("approve")
+    expect(loc("#ledger")).to_contain_text("B · ¥22.00")
+    loc("#flow").select_option("withdraw")
+    expect(loc("#ledger")).to_contain_text("0 张模拟收据")
+    capture("noun")
+    visit("case/13/SPZ001-10", ".binding", "另一条操作")
+    visit("case/13/SPZ002-6", ".binding", "仅有服务名")
+    visit("case/13/SPE022-3", ".explain", "丢失")
+    visit("case/13/UNZ0118-0", ".explain", "清单操作")
+    visit("case/13/SPZ024-0", ".request", "一块")
+    visit("case/13/SPE017-0", ".binding", "补一次完整编码")
+    visit("case/12/CTZ007-0", "#detail mark", "海图塑封")
     expect(loc("#detail mark")).to_have_text("海图塑封")
     expect(loc("#detail .hint").first).to_contain_text("移除服务目录")
     expect(loc("#found")).to_contain_text("3,234")
     expect(loc("#ledger")).to_contain_text("0 张模拟收据")
     capture("home")
     if exhaustive:
+        totals = page.evaluate("""() => ({...archive.totals,
+            audits: Object.values(archive.studies).reduce((v,s)=>v+Object.values(s.states).reduce((a,b)=>a+b,0),0)})""")
         checked = page.evaluate(CHECK)
         print(checked, flush=True)
         assert checked == dict(
-            cases=6994, decisions=13988, paths=15560, checks=22305, overlaps=60, errors=[]
+            cases=11870,
+            decisions=23740,
+            paths=totals["flows"],
+            checks=totals["audits"],
+            overlaps=80,
+            errors=[],
         )
     loc("#models summary").click()
     expect(loc("#models")).to_contain_text("0.746")
@@ -148,12 +188,20 @@ def exercise(page, url, out, width, *, exhaustive):
     loc("#edition").select_option("10")
     expect(loc(".request")).to_contain_text("补上的两页")
     expect(loc("#models")).to_contain_text("申请人复核")
-    for study, total in [("10", "1,760"), ("11", "2,000"), ("12", "3,234")]:
+    for study, total in [("10", "1,760"), ("11", "2,000"), ("12", "3,234"), ("13", "4,876")]:
         visit("case/" + study, "#found", total)
         visit("source/" + study, "h1", "证据与复现")
         expect(loc("article")).to_contain_text("CC BY 4.0")
         expect(loc("article")).to_contain_text("CDLA-Sharing-1.0")
         visit("result/" + study, "h1", "陌生业务")
+        if study == "13":
+            expect(loc("main")).to_contain_text("带自然标点的申请")
+            expect(loc("main")).to_contain_text("主测多调用 Q8")
+            capture("span-metrics")
+            visit("filter/13/mainError", "#found", "2 / 4,876")
+            visit("group/13/bitext_original", "#found", "174 /")
+            visit("group/13/bitext_requested", "#found", "2 /")
+            visit("filter/13/natural", "#found", "288 /")
         if study == "12":
             expect(loc("main")).to_contain_text("找回申请 46")
             expect(loc("main")).to_contain_text("丢失申请 24")
@@ -208,7 +256,7 @@ def main():
                 assert not errors, errors
                 print(
                     width,
-                    "OK, offline, 3 studies, 60 overlaps and both sides of the ledger",
+                    "OK, offline, 4 studies, 80 overlaps and both sides of the ledger",
                     flush=True,
                 )
             finally:

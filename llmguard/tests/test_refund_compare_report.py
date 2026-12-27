@@ -25,7 +25,8 @@ def test_local_archive_encoding():
 
 
 @pytest.mark.parametrize(
-    ("number", "asks", "wrong", "external"), [(10, 114, 18, 22), (11, 144, 3, 0), (12, 137, 0, 3)]
+    ("number", "asks", "wrong", "external"),
+    [(10, 114, 18, 22), (11, 144, 3, 0), (12, 137, 0, 3), (13, 198, 2, 3)],
 )
 def test_keeps_first_attempt_and_failed_checks(number, asks, wrong, external):
     study = STUDIES[number]
@@ -51,6 +52,9 @@ def test_keeps_first_attempt_and_failed_checks(number, asks, wrong, external):
     [
         (10, "casual", "RCZ005-1", "review", "ask"),
         (11, "account", "RGZ021-15", "propose", "review"),
+        (13, "natural", "SPZ001-0", "review", "ask"),
+        (13, "noun", "SPZ001-11", "review", "ask"),
+        (13, "outside_last", "UNZ0118-1", "review", "ask"),
         (12, "outside_first", "PXZ0110-0", "ask", "ask"),
     ],
 )

@@ -2,13 +2,14 @@
 
 Agent 工单与复核队列研究版 · 内含 0.4.0 工作台 · 适用于 Agent 工程面试与实验复现
 
-**演示时先打开 `LLMGuard-Agent.html`，看一次推理中撤回，再到“本地试句”改写客户原话。** [专项实验与逐条证据](docs/refund-agent.md) · [投递文案与 90 秒操作](INTERVIEW.md) · [历史实验](RESULTS.md) · [完整复现命令](DEVELOPMENT.md) · [模型和数据许可](THIRD_PARTY.md)
+**先打开 `LLMGuard-Spans.html`，看海盐研磨和只改一个名词的误问，再检查谁能发问、审批和入账。** [首测限制与复核](docs/refund-span.md) · [专项实验与逐条证据](docs/refund-agent.md) · [投递文案与 90 秒操作](INTERVIEW.md) · [历史实验](RESULTS.md) · [完整复现命令](DEVELOPMENT.md) · [模型和数据许可](THIRD_PARTY.md)
 
 ## 交付了什么
 
 | 位置 | 内容与使用方式 |
 | --- | --- |
-| `LLMGuard-Agent.zip` | 完整包。先整体解压，打开 `START_HERE.md`。下列路径相对解压后的交付目录。 |
+| `LLMGuard-Spans.zip` | 完整包。先整体解压，打开 `START_HERE.md`。下列路径相对解压后的交付目录。 |
+| `LLMGuard-Spans.html` | 第 10 至 13 轮共 11,870 条消息，23,740 次实测决定，20,088 个模拟分支，80 条双连接并发记录。只读回放入口。 |
 | `LLMGuard-Agent.html` | 回放 26 段工单对话、1,904 条路由决定和 480 张工单。复核页可逐条追溯到 1,332 个脚本场景的状态和账本。可实时运行内置四分类学生，回放的 Q8 分数不用于新输入。 |
 | `LLMGuard-Q8.html` | 双语只读回放，切换 352 条合成消息和五种策略。无网络、无权重、无工具调用。 |
 | `LLMGuard.pdf` 和 `LLMGuard.html` | 一页中文项目卡和单文件离线实验室。后者支持预算、同题比较、并发退款、审批和故障演练。输入新消息和中途撤回请用工作台。 |
@@ -17,7 +18,7 @@ Agent 工单与复核队列研究版 · 内含 0.4.0 工作台 · 适用于 Agen
 | `source/` | 完整的交付源码、测试、脚本、文档和精选证据。本手册在此处。可编辑的项目卡在 [docs/project-card.html](docs/project-card.html)。 |
 | `SHA256SUMS.txt` | 包内各文件的相对路径和 SHA-256，清单自身除外。 |
 
-开发机的 `output/` 还保留同名展开目录、单独的 `LLMGuard-Agent-source.zip` 和两个 ZIP 共用的 `LLMGuard-Agent.sha256`。纯源码包与完整包内的 `source/` 等价。检查副本时，请先从可信来源取得摘要。文件校验只能说明内容一致，不能证明操作者身份或实验发生时间。
+开发机的 `output/` 还保留同名展开目录、单独的 `LLMGuard-Spans-source.zip` 和两个 ZIP 共用的 `LLMGuard-Spans.sha256`。纯源码包与完整包内的 `source/` 等价。检查副本时，请先从可信来源取得摘要。文件校验只能说明内容一致，不能证明操作者身份或实验发生时间。
 
 ## 五分钟接手
 
@@ -80,6 +81,8 @@ python -m scripts.clarifications
 - `hybrid` 真实推理需要对应散列的 Qwen2.5-0.5B Q4_K_M 和 llama.cpp。不要用同名不同量化文件代替。安装失败或没有模型时可用 `student` 走通执行流程，用离线报告查看已有模型轨迹。分类头训练不改动底模权重。
 
 ## 哪些数字可复核
+
+- [分段实验](docs/refund-span.md)单独说明两处未达标的首测门槛。按 `de70f2d → dad9d8b → 9e20816 → f8fa090` 追踪立项、方法、试题和实测。只读命令行 `python -m scripts.refund_compare --study 13 --case SPZ001-11` 重现误问，在末尾添加 `--state withdrawn` 复查旧结果失效。模型读出及完整对照都在 `evidence/span/` 与 `evidence/compare/v4/`。
 
 - [v3 与复核队列](docs/refund-agent.md) 将新分区、回归和事后诊断分开保存。v3 新增测试识别 40/96，仍漏 56 笔。补样版队列另测 128 条，16 个名额覆盖 14 笔漏提，比原分数少 1 笔。优先用新标注验证这一差异。没有真实人工复核结果，入队不能计为退款成功。
 - Qwen3 两轮的原始实验和 CPU 对照在 `source/evidence/refund-*`。第二轮验收结果应为 False，原 Q8 也保留一次旧误提。五路主比较通过。当时的常规测试与压力合计 82/176 笔正确提议，176 条负例未观察到误提。学生拦截的 51 笔推动了后来的 v3 实验。

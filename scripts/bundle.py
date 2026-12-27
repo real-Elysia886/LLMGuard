@@ -27,6 +27,15 @@ README.md README_zh.md CHANGELOG.md CONTRIBUTING.md DEVELOPMENT.md HANDOFF.md
 INTERVIEW.md PROJECT_PLAN.md RESULTS.md SECURITY.md THIRD_PARTY.md
 .github/workflows/tests.yml .github/ISSUE_TEMPLATE/bug_report.md
 .github/ISSUE_TEMPLATE/feature_request.md .github/ISSUE_TEMPLATE/good_first_issue.md
+docs/refund-alignment-goal.md docs/refund-compare.md docs/refund-compare.png
+docs/refund-contrast-goal.md docs/refund-contrast-revision.md docs/refund-cooperation-goal.md
+docs/refund-dialogue-goal.md docs/refund-grounding-goal.md docs/refund-handoff-goal.md
+docs/refund-history-goal.md docs/refund-reconsider-goal.md docs/refund-resolver-goal.md
+docs/refund-shift-freeze.md docs/refund-shift-goal.md docs/refund-span-goal.md
+docs/refund-span-intake.md docs/refund-span.md docs/refund-span.png docs/refund-speaker-goal.md
+docs/refund-transfer-goal.md scripts/viewer/assist.css scripts/viewer/assist.html
+scripts/viewer/assist.js scripts/viewer/compare.css scripts/viewer/compare.html
+scripts/viewer/compare.js
 """.split()
 EVIDENCE = """
 audit180-freeze.json release-freeze.json unseen-freeze.json holdout.json
@@ -44,6 +53,52 @@ refund-intent-repeat.json refund-intent-report.json refund-intent-test.txt refun
 refund-inquiry-lock.json refund-inquiry-model.json refund-inquiry-repeat.json
 refund-inquiry-report.json refund-inquiry-test.txt refund-inquiry-trial.json refund-inbox.json
 refund-host-replay.json.gz
+banking77-context.json banking77-cooperation.json banking77-history.json banking77-refund.json
+bitext-LICENSE.txt bitext-handoff.json bitext-refund.json clinc-LICENSE.txt clinc-oos.json
+compare/binding.json compare/replay.json.gz compare/smoke.json compare/v2/binding.json
+compare/v2/initial.json compare/v2/retry.json compare/v3/attempt3.json compare/v3/binding.json
+compare/v3/first.json compare/v3/low-memory.json compare/v3/smoke.json compare/v4/first.json compare/v4/binding.json
+compare/v4/replay.json.gz compare/v4/smoke.json contrast/README.md contrast/balanced.json
+contrast/calibration.json contrast/head.json contrast/host.json.gz contrast/lengths.json.gz
+contrast/lengths.txt contrast/live.json.gz contrast/lock.json contrast/parallel.json
+contrast/race.json contrast/report.json.gz contrast/roles.json.gz contrast/roles.txt
+contrast/topics.txt contrast/vectors.json.gz grounding/development-omissions.json
+grounding/development-visible.json grounding/head.json grounding/host.json.gz
+grounding/live.json.gz grounding/lock.json grounding/omissions.txt grounding/omitted.json.gz
+grounding/race.json grounding/report.json.gz grounding/support.json grounding/topics.txt
+grounding/vectors.json.gz massive-dialogue.json reconsider/development-01-head.json
+reconsider/development-01.json reconsider/head.json reconsider/host.json.gz
+reconsider/live.json.gz reconsider/lock.json reconsider/race.json reconsider/report.json.gz
+reconsider/support.json reconsider/topics.txt refund-advisor-lock.json
+refund-advisor-report.json refund-advisor-smoke.json refund-alignment-host.json.gz
+refund-alignment-live.json.gz refund-alignment-lock.json refund-alignment-race.json
+refund-alignment-report.json refund-alignment-test.txt refund-assist-amount.json
+refund-assist-lock.json refund-assist-report.json refund-assist-smoke.json refund-audit.json
+refund-cooperation-head.json refund-cooperation-live.json.gz refund-cooperation-lock.json
+refund-cooperation-report.json refund-cooperation-test.txt refund-cooperation-train.json.gz
+refund-cooperation-train.txt refund-dialogue-complement.json.gz refund-dialogue-head.json
+refund-dialogue-host.json.gz refund-dialogue-live.json.gz refund-dialogue-lock.json
+refund-dialogue-race.json refund-dialogue-report.json refund-dialogue-test.txt
+refund-handoff-host.json.gz refund-handoff-live.json.gz refund-handoff-lock.json
+refund-handoff-race.json refund-handoff-report.json refund-handoff-test.txt
+refund-history-head.json refund-history-host.json.gz refund-history-live.json.gz
+refund-history-lock.json refund-history-race.json refund-history-report.json
+refund-history-test.txt refund-resolver-extra.json.gz refund-resolver-head.json
+refund-resolver-host.json.gz refund-resolver-live.json.gz refund-resolver-lock.json
+refund-resolver-pilot.json refund-resolver-race.json refund-resolver-report.json
+refund-resolver-test.txt refund-resolver-train.txt refund-resolver-vectors.json.gz
+refund-shift-heads.json refund-shift-host.json.gz refund-shift-live.json.gz
+refund-shift-lock.json refund-shift-report.json refund-shift-test.txt refund-shift-train.bin.gz
+refund-shift-vectors.json refund-speaker-head.json refund-speaker-host.json.gz
+refund-speaker-live.json.gz refund-speaker-lock.json refund-speaker-race.json
+refund-speaker-report.json refund-speaker-test.txt refund-speaker-train.txt
+refund-speaker-vectors.json.gz refund-topic.json refund-transfer-binary.json
+refund-transfer-heads.json refund-transfer-host.json.gz refund-transfer-live.json.gz
+refund-transfer-lock.json refund-transfer-report.json refund-transfer-test.txt
+refund-transfer-topics.txt refund-transfer-vectors.bin.gz refund-transfer-vectors.json
+span/README.md span/development.json.gz span/host.json.gz span/initial.json.gz span/live.json.gz
+span/lock.json span/parallel.json span/probes.json span/race.json span/report.json.gz
+span/support-initial.json span/support.json span/topics.txt span/vectors.json.gz
 """.split()
 ASSETS = """
 audit180.json bge-small-en-v1.5-q8_0-router.json blind.json cases.jsonl challenge.json
@@ -68,6 +123,19 @@ def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def delivery_paths(names: list[str]) -> list[str]:
+    seen = set()
+    for name in names:
+        if (
+            any(ch in name for ch in "\\:\r\n")
+            or any(part in ("", ".", "..") for part in name.split("/"))
+            or name.casefold() in seen
+        ):
+            raise ValueError(f"ambiguous delivery path: {name!r}")
+        seen.add(name.casefold())
+    return sorted(names)
+
+
 def snapshot(target: Path) -> None:
     names = [
         *DOCUMENTS,
@@ -76,7 +144,7 @@ def snapshot(target: Path) -> None:
     ]
     for folder in PYTHON_DIRS:
         names.extend(p.relative_to(ROOT).as_posix() for p in (ROOT / folder).glob("*.py"))
-    for name in sorted(names):
+    for name in delivery_paths(names):
         src = ROOT / name
         if not src.is_file() or src.resolve() != src:
             raise ValueError(f"missing or linked source file: {name}")
@@ -181,6 +249,12 @@ def build(output: Path, pdf: Path | None) -> None:
             "-o",
             str((release / "LLMGuard-Agent.html").resolve()),
         )
+        run(
+            work,
+            "scripts.refund_compare_report",
+            "-o",
+            str((release / "LLMGuard-Spans.html").resolve()),
+        )
         run(work, "scripts.refund_recheck")
         run(work, "scripts.acceptance", "--stress", "-o", str(release / "acceptance"))
         if pdf:
@@ -188,7 +262,7 @@ def build(output: Path, pdf: Path | None) -> None:
         card = "[一页项目卡](LLMGuard.pdf)" if pdf else "[项目卡](source/docs/project-card.html)"
         guide = f"""# LLMGuard · 小模型退款 Agent
 
-1. 先完整解压。看 {card}，再打开 [退款 Agent](LLMGuard-Agent.html)。用“工单回放”查看撤回，在“本地试句”改写一条虚构消息。无需安装依赖。
+1. 先完整解压。打开 [陌生业务中的退款申请](LLMGuard-Spans.html)。从海盐研磨案例开始，点击“结晶池”改写，比较只回答“是”、撤回和重新授权的结果。在[分段实验](source/docs/refund-span.md)核对证据和限制。
 2. [投递文案和 90 秒演示](source/INTERVIEW.md) · [实验和失败样本](source/RESULTS.md)
 3. [维护交接](source/HANDOFF.md) · [开发与复现](source/DEVELOPMENT.md) · [许可](source/THIRD_PARTY.md)
 4. [验收摘要](acceptance/acceptance.json) · [合成账本](acceptance/audit.json) · [文件摘要](SHA256SUMS.txt)
@@ -197,7 +271,7 @@ def build(output: Path, pdf: Path | None) -> None:
 
 在“复核队列”点击“保留提案”，任选一条打开工单。比较同一申请在“审批与重试”和“批准后撤回”两种流程中的收据。也可以从“全部”查看没有进入审批的消息。
 
-另有 [Qwen3 五路对照](LLMGuard-Q8.html) 和 [工作台历史实验](LLMGuard.html)。三个网页都能离线双击打开。
+另有 [退款 Agent](LLMGuard-Agent.html)、[Qwen3 五路对照](LLMGuard-Q8.html)、[工作台历史实验](LLMGuard.html) 和 {card}。四个演示网页都能离线双击打开。
 
 源码和实验材料在 `source/`。在独立 Python 环境中，从本目录执行以下命令可体验本机工作台。
 

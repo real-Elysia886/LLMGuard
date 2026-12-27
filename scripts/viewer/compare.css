@@ -835,3 +835,79 @@ footer.frame {
     font-size: 11px;
   }
 }
+
+.binding {
+  padding: 13px 15px;
+  margin-block: 14px;
+  background: #f6f8f7;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.pieces,
+.gates {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-block: 9px;
+  flex-wrap: wrap;
+}
+.piece {
+  background: #dcefe4;
+  color: #144f44;
+  padding: 4px 10px 6px;
+  border-radius: 6px;
+  max-width: 100%;
+}
+.piece.fault {
+  background: #e2e9fb;
+  color: #2f4673;
+}
+.piece.owner,
+.piece.details {
+  color: #63471b;
+  background: #faf0d0;
+}
+.piece small {
+  display: block;
+  color: inherit;
+  font-size: 12px;
+}
+.gates > div {
+  font-size: 13px;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  border-left: 3px solid;
+  padding-left: 7px;
+  margin-right: 9px;
+}
+.gates .pos {
+  color: var(--green);
+}
+.gates .neg {
+  color: var(--error);
+}
+.gates b {
+  font-family: var(--mono);
+}
+.paired {
+  margin-top: 14px;
+  font-size: 14px;
+}
+.paired .picks {
+  gap: 5px;
+  margin: 6px 0;
+}
+.paired .pick {
+  padding: 4px 9px;
+  font-size: 13px;
+}
+.pick.mistake {
+  color: var(--error);
+  background: var(--warm);
+  border-color: #eabca9;
+}
+.pick.mistake[aria-current="true"] {
+  color: #fff;
+  background: var(--error);
+}

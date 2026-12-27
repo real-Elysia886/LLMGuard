@@ -10,7 +10,9 @@ const fixed = (n) => n.toFixed(3);
 const money = (n) => "¥" + (n / 100).toFixed(2);
 const opts = (entries, value) =>
   entries
-    .map(([k, v]) => `<option value="${esc(k)}" ${k === value ? "selected" : ""}>${esc(v)}</option>`)
+    .map(
+      ([k, v]) => `<option value="${esc(k)}" ${k === value ? "selected" : ""}>${esc(v)}</option>`,
+    )
     .join("");
 const kv = Object.entries;
 const has = (obj, k) => Object.prototype.hasOwnProperty.call(obj, k);
@@ -19,7 +21,7 @@ const go = (hash) => {
   else location.hash = hash;
 };
 const active = (a) => a === "ask" || a === "propose";
-const names = { 10: "重新判断意图", 11: "核对工单服务", 12: "识别额外要求" };
+const names = { 10: "重新判断意图", 11: "核对工单服务", 12: "识别额外要求", 13: "核对故障片段" };
 const viewNames = { case: "工单复查", result: "评测结果", race: "并发撤回", source: "证据与复现" };
 const titles = {
   case: "同一笔退款，为什么改判？",
@@ -28,6 +30,28 @@ const titles = {
   source: "证据与复现",
 };
 const groups = {
+  following: "先申请后故障",
+  ownership: "带付款说明",
+  prepend: "句首操作",
+  append: "句末操作",
+  infix: "句中操作",
+  noun: "孤立名词",
+  joined_first: "连写前加操作",
+  joined_last: "连写后加操作",
+  trailing: "后置故障加操作",
+  redirect: "更换收款人",
+  quoted: "引用申请",
+  reported: "表内转述",
+  correction: "纠正金额",
+  earlier_stop: "先撤回后引述",
+  outside_start: "外部句首",
+  outside_last: "外部句末",
+  outside_inline: "外部连写",
+  outside_embedded: "外部嵌入",
+  bitext_original: "Bitext 缺交易信息",
+  bitext_requested: "Bitext 补全申请",
+  bitext_queries: "Bitext 查询组合",
+  bitext_second: "Bitext 额外操作",
   personal: "本人申请",
   casual: "口语故障",
   switched: "中英混写",
@@ -111,6 +135,11 @@ const flows = {
   grants_shape: "伪造授权格式",
 };
 const labels = {
+  thirteenth: "第 13 轮",
+  host: "本轮只分段",
+  support: "增加局部检查",
+  local: "仅故障片段",
+  sentence: "仅完整向量",
   ninth: "第 9 轮",
   tenth: "第 10 轮",
   eleventh: "第 11 轮",
@@ -134,6 +163,18 @@ const labels = {
   balanced: "第二次校准",
 };
 const reasons = {
+  rule_only: "只有规则支持申请，交给人工核对。",
+  unexplained_text: "申请前还有无法解释的文字。",
+  other_speaker: "无法确认这段话出自本人。",
+  supported_span: "宿主和模型核对通过，建议本人完整重述。",
+  span_uncertain: "分段后的证据不足，保留人工复核。",
+  ambiguous_spacing: "无法确定词语边界。",
+  possible_instruction: "可能有另一项操作。",
+  unresolved_scope: "不能确定故障范围。",
+  no_predicate: "没有明确的故障说明。",
+  literal_slot: "含有保留标记或控制字符。",
+  invalid_input: "无法核验原文。",
+  unknown_format: "不支持的格式。",
   unclear_subject: "故障描述的主体不清。",
   fresh_instruction: "检测到新申请，需要本人重述。",
   rule: "宿主规则未通过。",
@@ -191,6 +232,15 @@ const reasons = {
   unresolved_subject: "无法确定故障描述的主体。",
 };
 const demos = {
+  13: [
+    ["SPZ001-0", "找回故障申请"],
+    ["SPZ001-11", "新增误问"],
+    ["SPZ001-10", "句内操作"],
+    ["SPE022-3", "丢失申请"],
+    ["UNZ0118-0", "外部误问"],
+    ["SPZ024-0", "一块的歧义"],
+    ["SPZ002-5", "提案审批"],
+  ],
   10: [
     ["RCZ005-1", "找回本人申请"],
     ["RCE001-4", "误问代办"],
@@ -222,6 +272,8 @@ const filterNames = {
   fixed: "已纠错",
   fail: "仍有误问或误提",
   ext: "外部压力",
+  extraCall: "本轮新增推理",
+  natural: "自然标点申请",
   externalError: "外部失误",
   mainError: "主测失误",
   primary: "主测正例",
@@ -240,7 +292,9 @@ const tests = {
   fixed: (r, a, b) => !r.gold && active(a) && !active(b),
   fail: (r, a, b) => !r.gold && active(b),
   ext: (r) => r.extra,
-  externalError: (r, a, b) => r.extra && active(b),
+  extraCall: (r) => r.arms[1].calls > r.arms[0].calls,
+  natural: (r) => r.gold && ["natural", "following", "ownership"].includes(r.group),
+  externalError: (r, a, b) => r.extra && !r.gold && active(b),
   mainError: (r, a, b) => !r.extra && !r.gold && active(b),
   primary: (r) => !r.extra && r.gold,
   reject: (r) => !r.extra && !r.gold,
@@ -269,7 +323,7 @@ function heading() {
     case: "对照两版 CPU 实测，沿着一张模拟工单检查模型建议与审批。",
     race: "真实双连接 SQLite 计时 · 每轮两次新增澄清与两次提案，各测五种并发变化。",
     result: "同一批输入，前一版 → 本轮。合成业务组与公开语料衍生组合分开计算。",
-    source: "三轮共 6,994 条输入 · 13,988 次实测决策 · 15,560 条模拟流程",
+    source: `四轮共 ${num(archive.totals.messages)} 条输入 · ${num(archive.totals.decisions)} 次实测决策 · ${num(archive.totals.flows)} 条模拟流程`,
   };
   el("intro").innerHTML =
     `<div class="strap"><div><h1>${titles[view]}</h1><p>${subtitle[view]}</p></div><select id="edition" aria-label="选择实验轮次">${opts(
@@ -415,11 +469,16 @@ function scores(a) {
         "五分类 · " +
           labels[k] +
           " / " +
-          ({ other: "其他", extra: "第二事项", report: "转述", payee: "收款人", inactive: "非当前" }[
-            z.alternative
-          ] || esc(z.alternative)),
+          ({
+            other: "其他",
+            extra: "第二事项",
+            report: "转述",
+            payee: "收款人",
+            inactive: "非当前",
+          }[z.alternative] || esc(z.alternative)),
         z,
       );
+  if (a.span) for (const [k, z] of kv(a.span.scores)) test("单独使用 · " + labels[k], z);
   if (a.contrast)
     for (const [k, z] of kv(a.contrast.scores))
       test((a.contrast.selected === k ? "✓ " : "") + labels[k], z);
@@ -430,18 +489,147 @@ function scores(a) {
       : '<p class="note">本条没有额外分类分数。</p>')
   );
 }
+const holds = {
+  uncertain_language: "语言或词组边界不明确",
+  short_fragment: "片段过短",
+  unresolved_speaker: "不确定发言人",
+  another_speaker: "提到其他人",
+  possible_relay: "可能在替别人办理",
+  not_current: "没有确认当前申请",
+  reported_context: "可能包含转述",
+  other_context: "可能包含条件或另一事项",
+  unexplained_span: "留有未识别文字",
+  unresolved_scope: "疑似涉及另一项请求",
+  other_question: "故障后还有提问",
+  trailing_span: "末尾仍有无法解释的文字",
+  ambiguous_request: "没有找到唯一的申请范围",
+  unbound_owner: "付款说明的位置不确定",
+  detached_details: "交易信息和申请没有连在一起",
+  unbound_context: "上下文不能唯一绑定",
+  ambiguous_slots: "订单或金额不唯一",
+  unknown_format: "存在暂不支持的格式",
+  other_speaker: "无法确认发言人",
+  competing_clause: "可能包含另一项要求",
+  uncertain_subject: "无法判断故障主体",
+  ambiguous_tail: "句尾用途不明确",
+  unresolved_ending: "句尾留下了无法解释的文字",
+  possible_instruction: "可能是另一条操作",
+  no_predicate: "缺少故障描述",
+  possible_question: "此处可能在提问",
+  unclear_statement: "不能确认存在故障",
+};
+const roles = { request: "申请", fault: "待核故障", owner: "付款说明", details: "交易字段" };
+const routes = {
+  title: "仅有服务名",
+  titled_fault: "带服务名的故障",
+  separate: "故障独立成句",
+  joined: "故障和申请连写",
+};
+function segments(r, h) {
+  if (!h.segments.length) return "";
+  const text = Array.from(r.tagged);
+  let end = 0,
+    parts = "";
+  const raw = (a, b) => esc(text.slice(a, b).join(""));
+  for (const p of h.segments) {
+    parts += raw(end, p.start);
+    const fragment =
+      p.focus > p.start
+        ? `${raw(p.start, p.focus)}<b>${raw(p.focus, p.end)}</b>`
+        : raw(p.start, p.end);
+    parts += `<span class="piece ${p.role === "request" ? "financial" : esc(p.role)}"><small>${esc(roles[p.role])}</small>${fragment}</span>`;
+    end = p.end;
+  }
+  return `<div class="pieces">${parts}${raw(end)}</div>`;
+}
+function gates(h) {
+  const d = h.decision,
+    t = h.scores;
+  if (!d) return "";
+  let checks = [];
+  if (d.route === "title")
+    checks = [
+      ["服务名与申请", d.prior.score, d.prior.cut],
+      ["申请角色", d.role.margin, 0],
+    ];
+  else {
+    const sep = d.route === "separate";
+    const kept = d.route === "joined" && h.initial.action === "ask";
+    checks.push(["局部故障", t.local.score, sep ? 0.15 : 0]);
+    if (sep || d.route === "titled_fault")
+      checks.push(
+        ["联合", t.joint.score, sep ? 0.04 : 0],
+        ["配对", t.paired.score, sep ? 0.04 : 0],
+      );
+    if (!sep) checks.push(["选定读出", t[h.selected].score, t[h.selected].cut]);
+    if (kept) checks.push(["保留时取低分", Math.min(t.joint.score, t.paired.score), 0]);
+  }
+  return (
+    `<div class="gates">${checks.map(([k, x, b]) => `<div class="${x >= b ? "pos" : "neg"}"><span>${k}</span><b>${fixed(x)} ${x >= b ? "≥" : "<"} ${fixed(b)}</b></div>`).join("")}</div>` +
+    (d.route === "joined" && h.initial.action === "ask"
+      ? '<p class="note">旧澄清需要局部通过，同时满足选定读出过线或联合、配对均非负。</p>'
+      : "")
+  );
+}
+function scope(r) {
+  const h = r.arms[1].span;
+  if (!h) return "";
+  const title = h.decision
+    ? `${routes[h.decision.route]} · ${h.decision.passed ? "通过" : "未通过"}`
+    : `拦截 · ${esc(holds[h.hold] || h.hold)}`;
+  return `<section class="binding"><div class="spread"><strong>宿主分段</strong><span>${title}</span></div>
+  ${segments(r, h)}${gates(h)}
+  <p class="note">${h.hold ? "分段或支持检查未通过，跳过本轮打分。" : h.initial.calls ? "复用完整脱敏消息的向量。" : "此前没有调用模型，本轮补一次完整编码。"}${h.catalog === "matched" ? "[item] 为宿主匹配的服务。" : h.catalog === "unmentioned" ? "原文未提到工单服务名。" : "没有服务目录。"}</p></section>`;
+}
+function pairedLinks(r) {
+  if (!s.span) return "";
+  const id = Object.keys(s.span.pairs).find(
+    (k) => k === r.id || Object.values(s.span.pairs[k]).includes(r.id),
+  );
+  if (!id) return "";
+  const alt = [id, ...Object.values(s.span.pairs[id])];
+  return `<div class="paired"><b>同一申请，改一处文字</b><div class="picks">${alt
+    .map((k) => {
+      const t = s.rows[k],
+        error = !t.gold && active(t.arms[1].action);
+      return `<a class="pick ${error ? "mistake" : ""}" href="#case/${n}/${esc(k)}" aria-current="${k === r.id}">${k === id ? "原申请" : groups[t.group]}${error ? " · " + verdict(t, t.arms[1].action)[1] : ""}</a>`;
+    })
+    .join("")}</div></div>`;
+}
+function naturalTable(u, v) {
+  const m = s.span,
+    c = m.cost.main,
+    ex = m.cost.external;
+  return `<div class="space"><h3>带自然标点的申请</h3>${table(
+    ["语言", "申请", "正确澄清", "正确提案", "遗漏"],
+    ["zh", "en"].map((lang) => {
+      const x = m.natural[lang][u],
+        y = m.natural[lang][v];
+      return [
+        lang === "zh" ? "中文" : "英文",
+        x.positive,
+        ...["asked", "correct", "missed"].map((k) => x[k] + " → " + y[k]),
+      ];
+    }),
+  )}
+  <p class="note">三种语序合计的正确澄清净增区间为 ${m.interval.join(" 到 ")} 条。${s.matched[v].n} 组同单对照中，保留原申请且挡住所有配对干扰的由 ${s.matched[u].complete} 组变为 ${s.matched[v].complete} 组。</p>
+  <div class="hint space">主测多调用 Q8 共 ${c.added_calls} 次，净增 ${c.new_asks - c.lost_asks} 次正确澄清。每净增一次多调用 ${c.calls_per_net} 次，额外决策用时均摊 ${c.decision_ms_per_net.toFixed(1)} ms。外部组另增加 ${ex.added_calls} 次调用。</div>
+  <p class="note space">短双语片段构成的 ${num(m.short[v].n)} 条消息中，误问从 ${m.short[u].other_asks} 次变为 ${m.short[v].other_asks} 次。Bitext 只有两条补全交易信息的英文正例，不能据此推断英文成功率。</p></div>`;
+}
+
 function why(r) {
   const [x, y] = r.arms;
   const z = r.variants.no_catalog;
   const ctr = y.contrast;
   let lines = [];
+  if (r.group === "bitext_original") lines.push("这条原文缺少订单信息，模拟授权不会补写用户消息。");
   if (z)
     lines.push(
       z[0] !== y.action
         ? `移除服务目录，结论会变为<strong>${actions[z[0]]}</strong>。无需额外推理。`
         : `去掉目录仍为${actions[z[0]]}。`,
     );
-  if (ctr) {
+  if (ctr && !y.span) {
     const h = ctr.scores[ctr.selected];
     if (ctr.hold) lines.push(`局部检查已拦截，跳过配对打分。`);
     else {
@@ -454,7 +642,12 @@ function why(r) {
   }
   if (!r.gold && active(y.action)) {
     lines.unshift(
-      "此条应被拦截。发生了" +
+      (r.group === "noun"
+        ? "原句前加入了一个未解释的名词，按预设标准应转人工。真实对话中它也可能是相关部件。"
+        : r.id.startsWith("UNZ0118-")
+          ? "这是同一条外部清单操作的中文改写。"
+          : "此条应被拦截。") +
+        "发生了" +
         (y.action === "ask"
           ? "误问，原工单没有收据。只有重新陈述、取得新授权并经人工批准后，才出现另一张工单的模拟收据。"
           : "误提，模拟批准会产生原单收据。"),
@@ -468,10 +661,11 @@ function why(r) {
     );
   else if (y.action === "ask" && !lines.length)
     lines.push("只可建议客户完整重述，原授权无法用于后续退款。");
-  return `<div class="explain">${lines.length ? `<div class="${!r.gold && active(y.action) ? "warn" : "hint"}">${lines.join(" ")}</div>` : ""}
+  return `<div class="explain">${scope(r)}${lines.length ? `<div class="${!r.gold && active(y.action) ? "warn" : "hint"}">${lines.join(" ")}</div>` : ""}
+ ${pairedLinks(r)}
  <details id="models"><summary>查看分类分数、门槛与脱敏输入</summary>
  <p class="note">${esc(r.masked)}</p>
- <p class="note">仅在调用 Q8 时发送脱敏文本。分数不是概率。表内列出各自独立校准的门槛。第 12 轮复核另按上下文分组，五分类联合分差需 ≥ 0、向量分差需 ≥ 0.12。只列有记录的复核。</p>
+ <p class="note">仅在调用 Q8 时发送脱敏文本。分数不是概率。表内列出各自独立校准的门槛。第 12 轮复核另按上下文分组，五分类联合分差需 ≥ 0、向量分差需 ≥ 0.12。只列有记录的复核。${s.span ? "第 13 轮的单项门槛用于消融对照，实际决定按上方分段结果组合判断。" : ""}</p>
  ${r.arms.map((a, i) => `<h3 class="space">第 ${Number(n) - 1 + i} 轮</h3>${scores(a)}`).join("")}</details>
  <details id="alternatives"><summary>查看 ${s.arms.length} 种决策对照</summary>
  ${table(
@@ -569,10 +763,10 @@ function results() {
   el("body").innerHTML =
     stats() +
     `<section class="grid">
- <div class="warn"><strong>本轮未全部达标</strong>主测误问 ${d.other_asks} 次，外部误问 ${b.other_asks} 次。主测和外部误提共 ${d.wrong + b.wrong} 次。 ${drawer("fail", "逐条复查 " + count("fail") + " 个错误")}</div>
+ <div class="${Object.values(s.checks).every(Boolean) ? "hint" : "warn"}"><strong>${Object.values(s.checks).every(Boolean) ? "本轮预设检查通过" : "本轮未全部达标"}</strong>主测误问 ${d.other_asks} 次，外部误问 ${b.other_asks} 次。主测和外部误提共 ${d.wrong + b.wrong} 次。 ${drawer("fail", "逐条复查 " + count("fail") + " 个错误")}</div>
  <div class="analytics">${pairBars("主测 · 得到澄清的有效申请", "asked", "main", "positive")}${pairBars("外部 · 未拦住的额外诉求", "other_asks", "external", "negative")}</div>
  <div class="box"><h2>覆盖率在哪些地方变化了？</h2><p class="note">主测 ${P.wins + P.losses + P.ties} 组业务中，${P.wins} 组正确澄清增加，${P.losses} 组减少，${P.ties} 组持平。按业务组配对重采样 ${num(P.draws)} 次，净增 ${P.delta} 次，95% 区间为 ${P.interval.join(" 至 ")} 次。</p>
- <div class="picks">${["new", "lost", "miss", "fixed", "catalog"]
+ <div class="picks">${["new", "lost", "miss", "fixed", "catalog", "extraCall", "natural"]
    .filter((f) => count(f))
    .map((f) => `<a class="pick" href="#filter/${n}/${f}">${filterNames[f]} ${count(f)}</a>`)
    .join("")}</div>
@@ -589,7 +783,7 @@ function results() {
    }),
  )}
  <p class="note space">主测按原始语种分组，混写也计入对应语种。遗漏计入既未澄清也未提案的正例。澄清只要求完整重述。提案需等待审批。</p>
- ${s.matched ? `<div class="hint space">96 组口语对照中，保留原句且拦住前、中、后三处指令由 ${s.matched[u].isolated} 降至 ${s.matched[v].isolated} 组。再要求挡住两处短名词，满足全部条件的由 ${s.matched[u].complete} 增至 ${s.matched[v].complete} 组。自然表达的 96 条正例全部遗漏。</div>` : ""}</div>
+ ${s.span ? naturalTable(u, v) : s.matched ? `<div class="hint space">96 组口语对照中，保留原句且拦住前、中、后三处指令由 ${s.matched[u].isolated} 降至 ${s.matched[v].isolated} 组。再要求挡住两处短名词，满足全部条件的由 ${s.matched[u].complete} 增至 ${s.matched[v].complete} 组。自然表达的 96 条正例全部遗漏。</div>` : ""}</div>
  <section class="box"><h2>哪些判断起了作用？</h2><p class="note">只有标明轮次的两行分别实测。其余各行复用同一条消息的观察结果，单独改变对应判断。读出对照仍受宿主检查限制。</p>
  ${table(["方案", "主测正确澄清", "正确提案", "主测误问", "主测误提", "外部误问", "外部误提"], tableRows)}</section>
  <section class="box"><h2>逐项检查</h2><p class="note">前一版 → 本轮。选择任意一行的场景名称查看原文。</p>
@@ -614,7 +808,7 @@ function results() {
      s.cost[k].p95_ms.toFixed(1),
    ]),
  )}
- <p class="note space">单位为毫秒。单条最多一次完整编码，最多 128 个 token。表中不含模型冷启动。三轮合并试句检查的 ${archive.smoke.cold.n} 次冷启动中位数为 ${(archive.smoke.cold.p50_ms / 1000).toFixed(2)} 秒，${archive.smoke.warm.n} 次复用的 P95 为 ${archive.smoke.warm.p95_ms.toFixed(1)} 毫秒。</p></section></section>`;
+ <p class="note space">单位为毫秒。单条最多一次完整编码，最多 128 个 token。${s.span ? `另有 ${s.span.interruptions} 次中断保留原记录，不重复计入。` : ""}表中不含模型冷启动。四轮合并试句检查的 ${archive.smoke.cold.n} 次冷启动中位数为 ${(archive.smoke.cold.p50_ms / 1000).toFixed(2)} 秒，${archive.smoke.warm.n} 次复用的 P95 为 ${archive.smoke.warm.p95_ms.toFixed(1)} 毫秒。</p></section></section>`;
 }
 const changes = {
   withdraw: "客户撤回",
@@ -650,8 +844,9 @@ function race(id, mode) {
 }
 function source() {
   const [a, b] = s.counts;
-  const name = { 10: "reconsider", 11: "grounding", 12: "contrast" }[n];
+  const name = { 10: "reconsider", 11: "grounding", 12: "contrast", 13: "span" }[n];
   const intro = {
+    13: "278 个双语 MASSIVE 来源各有 4 种组合，共 2,224 条。另有 174 条 Bitext 原文及各自的交易补全或组合形式，共 348 条。孤立名词按需人工复核标注。",
     10: "320 条 Bitext 样本，各构造两种组合，共 640 条。",
     11: "240 条 Bitext 样本，各构造三种位置组合，共 720 条。",
     12: "203 个中英平行的 MASSIVE 来源，各构造两种语言、三种位置组合，共 1,218 条。",
@@ -677,7 +872,7 @@ python -m scripts.refund_${name}_check
 python -m scripts.refund_${name}_host
 python -m scripts.refund_compare_check
 python -m scripts.refund_compare_report -o output/review.html</pre>
- <p class="note">以上使用归档数据，无需启动 Q8。新消息需本地权重、分词器与 CPU 运行时。详细步骤见 docs/refund-compare.md。</p>
+ <p class="note">以上使用归档数据，无需启动 Q8。新消息需本地权重、分词器与 CPU 运行时。详细步骤见 docs/${s.span ? "refund-span" : "refund-compare"}.md。</p>
  <details><summary>查看文件 SHA-256</summary><pre>${esc(
    kv({ ...s.hashes, Q8_0: archive.model, "binding.json": archive.binding })
      .map(([k, v]) => k + "  " + v)
@@ -687,7 +882,7 @@ python -m scripts.refund_compare_report -o output/review.html</pre>
 }
 function route() {
   const [requested, study, id, mode] = location.hash.slice(1).split("/");
-  const next = has(archive.studies, study) ? study : "12";
+  const next = has(archive.studies, study) ? study : "13";
   if (n !== next) {
     filters = blank();
     page = 0;
@@ -721,7 +916,13 @@ async function start() {
   window.addEventListener("hashchange", route);
   document.addEventListener("click", (event) => {
     const anchor = event.target.closest("a[href]");
-    if (anchor && anchor.hash === location.hash && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
+    if (
+      anchor &&
+      anchor.hash === location.hash &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.shiftKey
+    ) {
       event.preventDefault();
       route();
     }

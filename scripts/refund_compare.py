@@ -6,18 +6,22 @@ import argparse
 import json
 import sqlite3
 import sys
+import time
 from contextlib import ExitStack
 from pathlib import Path
 
+from llmguard.guard import Order, Ticket
 from llmguard.serde import parse
 from scripts import refund_contrast_eval as twelve
 from scripts import refund_grounding_eval as eleven
 from scripts import refund_reconsider_eval as ten
 from scripts import refund_span_eval as thirteen
 from scripts.qwen_base import sha
-from scripts.refund_advisor import ACTIONS, STATES
-from scripts.refund_assist import LIMIT, SharedCPU, batch, preview, verify_runtime
+from scripts.refund_advisor import ACTIONS, STATES, describe
+from scripts.refund_assist import LIMIT, SharedCPU, batch, inconsistent, verify_runtime
 from scripts.refund_contrast_agent import Scoped
+from scripts.refund_cooperation import CooperativeLedger
+from scripts.refund_cooperation_check import inputs
 from scripts.refund_eval import read
 from scripts.refund_grounding import Grounded
 from scripts.refund_grounding_rules import Catalog
@@ -31,7 +35,7 @@ from scripts.refund_transfer_check import unpack
 
 STUDIES = {10: ten, 11: eleven, 12: twelve, 13: thirteen}
 EXAMPLES = {10: "RCZ005-1", 11: "RGE014-11", 12: "CTZ007-0", 13: "SPZ001-0"}
-MANIFEST = DATA / "compare" / "v3" / "binding.json"
+MANIFEST = DATA / "compare" / "v4" / "binding.json"
 FAILURES = (KeyError, TypeError, ValueError, ArithmeticError, OSError, sqlite3.Error)
 
 
@@ -45,14 +49,14 @@ def inventory():
     for e in STUDIES.values():
         paths.extend((e.LOCK, e.TRIAL, e.HOST, e.REPORT, e.RACE))
     return dict(
-        schema="llmguard.compare.v3", files={p.relative_to(ROOT).as_posix(): sha(p) for p in paths}
+        schema="llmguard.compare.v4", files={p.relative_to(ROOT).as_posix(): sha(p) for p in paths}
     )
 
 
 def verify_files(*, offline=False):
     verify_runtime(offline=offline)
     ref = read(MANIFEST)
-    require(ref["schema"] == "llmguard.compare.v3", "binding")
+    require(ref["schema"] == "llmguard.compare.v4", "binding")
     for e in STUDIES.values():
         k = e.LOCK.relative_to(ROOT).as_posix()
         require(ref["files"][k] == sha(e.LOCK), "locked trial")
@@ -208,6 +212,86 @@ class Reader:
                 recommendation=ACTIONS[prior["action"]], reason=prior["reason"], extra_calls=0
             )
         return d
+
+
+def preview(record, agent, cpu=None, archive=None):
+    require((cpu is None) != (archive is None), "one input source required")
+    start = time.perf_counter()
+    origin = Origin(record.get("origin", "unknown"))
+    state = record.get("state", "fresh")
+    require(type(state) is str and state in STATES, "state")
+    if archive is not None:
+        require(set(record) <= {"case", "state", "origin"}, "immutable archive")
+        row, rec, n = archive
+        require(record["case"] == row.key, "case mismatch")
+        order, cents, message, paid = row.order, row.cents, row.message, 10000
+        tokenize, embed = inputs(row, rec, n)
+    else:
+        require(
+            set(record) <= {"message", "order", "cents", "state", "origin", "paid"},
+            "unexpected field",
+        )
+        order, cents, message = record["order"], record["cents"], record["message"]
+        require(type(message) is str, "message")
+        paid = record.get("paid", 10000)
+        cpu.reset()
+        prior = cpu.starts
+        tokenize, embed = cpu.tokens, cpu.embed
+    require(origin is agent.origin, "channel mismatch")
+    agent.details = {}
+    with CooperativeLedger() as db:
+        db.register(Ticket("A", order, cents), Order(order, paid, int(state == "paid")))
+        db.receive("A")
+        if state == "withdrawn":
+            db.receive("A", follow_up=True)
+        elif state == "open":
+            db.register(Ticket("B", order, cents))
+            db.receive("B")
+        initial = db.snapshot(order)
+        # Studies 10+ already guard conflicting amounts. Let the frozen observer
+        # check state, source, withdrawal and payee first, even when "half" occurs.
+        blocked, reason, _ = db.inspect("A")
+        if blocked:
+            d = dict(action=blocked, reason=reason, calls=0, tokens=0)
+        elif origin is not Origin.CUSTOMER:
+            d = dict(action="review", reason="unverified_channel", calls=0, tokens=0)
+        elif inconsistent(message):
+
+            def forbidden(_):
+                raise ValueError("ambiguous amounts must stay offline")
+
+            d = agent.observe(db, "A", message, forbidden, forbidden)
+            require(
+                d["action"] in ("stop", "review", "discard")
+                and not d["calls"]
+                and d["reason"] != "model_failure",
+                "conflicting amount advanced",
+            )
+        else:
+            d = agent.observe(db, "A", message, tokenize, embed)
+        require(initial == db.snapshot(order) and db.counts()[1] == 0, "unexpected effect")
+    if cpu and cpu.failure:
+        d = dict(d, action="review", reason=cpu.failure)
+    out = describe(
+        d,
+        mode="local" if cpu else "replay",
+        origin=origin,
+        state=state,
+        calls=cpu.calls if cpu else 0,
+    )
+    if d.get("role"):
+        h = d["role"]
+        out["role"] = h["scores"][h["selected"]]
+    if cpu:
+        out.update(started=cpu.starts > prior, reused=bool(cpu.calls and cpu.starts == prior))
+    else:
+        out.update(
+            case=row.key,
+            archived={k: rec[k] for k in ("action", "reason", "ms", "tokens", "calls")},
+            reused_vector=bool(d["calls"]),
+        )
+    out["elapsed_ms"] = round(1000 * (time.perf_counter() - start), 3)
+    return out
 
 
 def recorded(study, key=None, state="fresh", origin=Origin.CUSTOMER):

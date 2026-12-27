@@ -10,7 +10,10 @@ from scripts import bundle
 def test_snapshot_uses_the_delivery_list(tmp_path):
     target = tmp_path / "src"
     bundle.snapshot(target)
-    assert sorted(p.name for p in (target / "evidence").iterdir()) == sorted(bundle.EVIDENCE)
+    data = target / "evidence"
+    assert sorted(p.relative_to(data).as_posix() for p in bundle.files(data)) == sorted(
+        bundle.EVIDENCE
+    )
     assert sorted(p.name for p in (target / "llmguard/assets").iterdir()) == sorted(bundle.ASSETS)
     assert (target / "scripts/bundle.py").is_file()
     assert (target / "llmguard/tests/test_handoff.py").is_file()
@@ -24,11 +27,26 @@ def test_snapshot_uses_the_delivery_list(tmp_path):
         "docs/refund-replay-goal.md",
         "scripts/refund_host_replay.py",
         "evidence/refund-host-replay.json.gz",
+        "scripts/viewer/compare.html",
+        "scripts/viewer/assist.js",
+        "docs/refund-span.md",
+        "evidence/compare/v4/replay.json.gz",
+        "evidence/span/live.json.gz",
+        "evidence/span/host.json.gz",
+        "evidence/span/report.json.gz",
+        "evidence/contrast/roles.json.gz",
+        "evidence/bitext-LICENSE.txt",
     ):
         assert (target / path).is_file()
     assert not any(p.is_dir() for p in (target / "reports", target / "output", target / ".venv"))
     for file in bundle.files(target):
         assert file.suffix not in {".pyc", ".gguf", ".db", ".sqlite", ".log", ".exe"}
+
+
+@pytest.mark.parametrize("entry", ["../note.md", "/tmp/demo", "test/../case", "C:\\temp", "a//b"])
+def test_reject_nonportable_inventory_names(entry):
+    with pytest.raises(ValueError):
+        bundle.delivery_paths([entry])
 
 
 @pytest.mark.parametrize("change", ["none", "modified", "extra", "missing"])

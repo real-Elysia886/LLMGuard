@@ -25,6 +25,8 @@ The [CLINC150 dataset](https://github.com/clinc/oos-eval) by Stefan Larson and c
 
 ## Independent support transfer
 
+The same Bitext terms cover the later instruction subsets, the saved initial selection and the composite examples in the offline viewers. [Study 13 intake](docs/refund-span-intake.md) records how two template requests received fictional order and amount fields. The [parallel test selection](evidence/span/parallel.json) carries the original MASSIVE IDs and text. Later trials also combine those fragments with fictional tickets in multiple positions. Those variants share their source and are dependent observations.
+
 The transfer ablation uses a balanced subset of the [Bitext customer support dataset](https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset), revision `430d1a89bd93bd1fa23c16f29dd53e73f0087443`, released under [CDLA-Sharing-1.0](https://cdla.dev/sharing-1-0/). `evidence/bitext-refund.json` retains only selected instructions, intents and deterministic fictional carrier fields. The source file digest and split are recorded in that manifest. The complete license text is in `evidence/bitext-LICENSE.txt`. The corpus fits a read-only semantic head and does not grant the model order, approval or ledger access.
 
 ## Bilingual context evaluation
