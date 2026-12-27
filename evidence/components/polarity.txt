@@ -1,0 +1,37 @@
+# 故障|defect|否认故障|denial|功能失效|failure|状态正常|intact
+明显发黄|is noticeably yellow|并没有发黄|is not yellow|没有调成白色|is not white|现在是白色的|is now white
+闻起来太酸了|smells too sour|闻起来一点不酸|is not at all sour|完全没有味道|has no flavour|味道一直很好|tastes just right
+出现了大气泡|has large bubbles|一个气泡都没有|has no bubbles|没有贴紧|is not attached properly|贴得很紧|is securely attached
+都压坏了|are badly crushed|没有压坏|are not crushed|看起来不新鲜|are not fresh|看起来还很新鲜|still look fresh
+太短了|are much too short|其实不算短|are not too short|长度不一致|are not the same length|长度完全一样|are exactly the same length
+一推就松动|comes loose easily|一点都不松动|is not loose|完全关不上|does not shut|现在关得严了|now shuts tightly
+声音断了好多次|cuts out all the time|并没有中断|does not cut out|一直没有响|is not playing|已经有声音了|is playing normally
+满是划痕|is badly scratched|没有一条划痕|is not scratched|根本看不清|is not clear|一直都很清晰|is very clear
+还是脏的|is still dirty|并不脏|is not dirty|没有洗干净|is not clean|已经很干净了|is completely clean
+边上破了|is broken near the edge|没有破损|has no damage|一点也不平|is not flat|现在很平了|is flat now
+太硬了|are too hard|其实并不硬|are not too hard|根本戴不住|do not stay in|一直很舒服|fit comfortably
+卷起来了|are badly curled|一点也没卷|are not curled|并不整齐|are not even|都很整齐|are perfectly even
+已经变钝了|is already blunt|没有变钝|is not blunt|根本不锋利|is not sharp|一直很锋利|is still sharp
+一下雨就漏水|leaks in the rain|下雨也不漏水|does not leak|没能挡住雨|does not keep rain out|现在可以挡雨了|keeps the rain out now
+已经断裂了|has cracked apart|并没有断裂|has not cracked|没装牢|is not secure|装得很牢|is quite secure
+一直在漏水|keeps leaking|完全不漏水|is not leaking|拧不紧|does not seal|已经拧紧了|seals properly now
+总是卡住|keeps getting stuck|并没有卡住|is not stuck|一点反应都没有|does not work|现在起作用了|is working again
+每次都卡住|gets jammed every time|没有卡住|is not jammed|拉不动|does not move|一拉就开了|slides easily
+一放东西就弯了|is badly bent|完全没弯|is not bent|并没有安装好|is not installed|已经装到位了|is securely in place
+有一圈霉斑|is covered in mould|没有发霉|has no mould|完全没有封好|is not sealed|密封得很好|is tightly sealed
+有点干枯|are dried out|一点也不干|are not dry|没有成活|are not alive|现在很健康|are healthy now
+踩着很松|feels very loose|根本不松|does not feel loose|弹不起来|does not spring back|现在能弹回去了|springs back now
+总在闪烁|flickers all the time|根本不闪|does not flicker|一直不亮|does not light up|已经亮起来了|lights up again
+太紧了|are too tight|并不紧|are not tight|左右不对称|are not symmetrical|两边一样长|are the same length
+总是脱落|keeps falling off|到现在也没脱落|has not fallen off|没办法扣上|will not lock|现在可以扣紧了|locks properly now
+太弱了|is far too weak|实际上不弱|is not weak|点不着|will not light|一直很稳定|is steady now
+翘起来了|has curled up|一点也没有翘|has not curled up|没有粘牢|is not firmly attached|粘得很牢固|is firmly attached
+特别硬|is far too hard|并没有变硬|has not hardened|捏不成形|will not hold its shape|现在很柔软|is soft again
+有点歪|are crooked|一点都没歪|are not crooked|怎么都转不动|will not turn|现在转得很顺|turn smoothly now
+都散开了|has come undone|并没有散开|has not come undone|没有缝牢|is not sewn properly|一直很结实|is perfectly strong
+碎成一截一截的|has crumbled|没有碎掉|has not crumbled|密封不严|does not fit tightly|保持完整|is still intact
+太长了|is much too long|长度并不过长|is not too long|完全撑不住|will not stay up|目前稳稳的|is stable now
+看上去很模糊|looks blurry|并没有模糊|is not blurry|机器读不出来|is not readable|现在已经清晰了|is clear again
+忽高忽低的|is erratic|一点都没跳动|is not erratic|就是不准确|is not accurate|一直都很准|is quite accurate
+都干透了|has dried up|根本没干|has not dried up|粘不住|will not stick|现在粘得住了|sticks well now
+噪声特别大|is extremely noisy|一点也不吵|is not noisy|一直转不起来|will not run|运转很平稳|runs smoothly now
