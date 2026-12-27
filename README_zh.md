@@ -6,6 +6,10 @@
 
 **先看小模型实验，再做一笔合成退款。** [下载 v0.4.0](https://github.com/real-Elysia886/LLMGuard/releases/tag/v0.4.0) · [小模型专项训练计划](docs/small-model-adaptation.md) · [一页项目卡](docs/project-card.html) · [面试流程](INTERVIEW.md) · [实验结果](RESULTS.md) · [安装与复现](DEVELOPMENT.md) · [模型和数据许可](THIRD_PARTY.md) · [交接清单](HANDOFF.md)
 
+## 杯壁一敲就碎，应该追问吗？
+
+运行 `python -m scripts.refund_spec_report` 并打开 `output/LLMGuard-Spec.html`，对比展览用耐摔杯和魔术道具。相同脱敏句对应同一份模型判断，宿主按独立的部件规格决定是否转人工。切换到到货损坏，再模拟缺少规格，观察两张工单的变化。[商品规格实验](docs/refund-spec.md)列出了原始失败、独立复测和遗漏的中文样本。
+
 ## 客户是在申请退款，还是感谢已退款？
 
 在源码根目录运行 `python -m scripts.refund_repair_report`，打开 `output/LLMGuard-Review.html`。在“已退款复核”搜索 AUZ002，然后去“新业务留出”查看拦下的误问和丢失的正例。新筛查消除了留出集的 12 次误问，也漏掉 4 条有效中文申请。保留只读研究，默认 Agent 和审批入账流程不变。[修复与复验](docs/refund-repair.md)中列出了每轮的失败、分支覆盖和复现命令。

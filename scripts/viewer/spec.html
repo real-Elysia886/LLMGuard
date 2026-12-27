@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>LLMGuard · 商品规格对照</title>
+<style>
+:root{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:16px;line-height:1.6;color:#163243;background:#f5f7f4;--teal:#09644f;--mint:#cdf1e4;--rule:#cfdbd7;--gray:#4d6571;--warm:#913c16}
+*{box-sizing:border-box}body,h1,h2,p,blockquote{margin:0}.wrap{max-width:1100px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
+header{background:#113444;color:white}header .wrap,.line,.controls,.brand,.choices,.count,.jump{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header .wrap{padding-block:16px}.brand{font:bold 21px/1 system-ui}.brand small{font:500 14px/1.4 "Microsoft YaHei",sans-serif;border-left:1px solid #6d8c93;padding-left:13px;margin-left:6px;color:#b6e6da}header .note{font-size:13px;color:#c7dbde}
+.intro{display:grid;align-items:center;grid-template-columns:1.2fr 1fr;gap:24px;padding-block:34px 28px}
+h1{font-size:clamp(24px,3.12vw,34px);letter-spacing:-.04em;line-height:1.4;margin-bottom:8px}
+.intro p,.quiet{font-size:14px;color:var(--gray)}
+.count{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-left:1px solid var(--rule)}
+.count p{padding-inline:14px;border-right:1px solid var(--rule);font-size:13px}
+.count strong{display:block;font:700 clamp(19px,2vw,26px)/1.4 Consolas,monospace;white-space:nowrap;color:#173846}
+.count p:first-child strong{color:var(--teal)}
+.controls,.overview{padding-block:16px;border-top:1px solid var(--rule)}
+button,select{cursor:pointer;font:inherit;font-size:14px;line-height:1.4;padding:9px 13px;color:inherit;border:1px solid #b4c7c4;border-radius:6px;background:#fff;max-width:100%}
+button:hover,select:hover{border-color:var(--teal);background:#edf7f3}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c77726;outline-offset:3px}
+label{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--gray)}
+select{color:#102f3c;font-weight:600;min-width:152px}.choices{gap:6px;justify-content:flex-start}
+.common{padding:20px 24px;border:1px solid #bacfce;background:#e5f0ee;border-radius:11px}
+.cap{font-weight:600;font-size:14px;color:var(--teal)}.common blockquote{font-size:clamp(18px,2vw,22px);margin-block:10px 8px;font-weight:600;overflow-wrap:anywhere}
+code{font-family:Consolas,monospace;font-size:14px;word-break:break-word}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;position:relative;padding-block:20px 18px}
+article{position:relative;border:1px solid var(--rule);border-top:4px solid #315b75;padding:20px 23px;background:white;border-radius:10px;min-width:0}
+article:last-child{border-top-color:var(--teal)}article:before{content:"";position:absolute;top:-25px;left:50%;width:1px;height:21px;background:#a2bab8}
+h2{font-size:21px;overflow-wrap:anywhere;margin-top:6px}.part{font-size:14px;color:#345467;font-weight:bold}article:last-child .part{color:var(--teal)}
+article p{font-size:14px;color:#526572;line-height:1.55}.rule{min-height:48px;padding-block:5px 10px}
+.flag{padding:3px 9px;border-radius:4px;font-size:13px;font-weight:600;background:#eaf1f4;color:#435769}
+.ok{color:var(--teal);background:#e1f4eb}.warn{color:var(--warm);background:#ffebdc}
+.steps{padding-block:10px;border-block:1px solid #e3e9e6;display:grid;gap:7px;font-size:14px;margin-bottom:12px}
+.steps .line:last-child{font-weight:600;color:#0f3f3c}
+.reason{min-height:46px;color:#264956}.jump{padding-bottom:18px}.jump button{background:transparent}
+.controls.secondary{border-top:none;padding-top:0}
+.extra{color:#5c6872;font-size:14px}.extra b{color:#203f4b}.extra p{margin-top:10px}
+summary{cursor:pointer;font-weight:bold;color:var(--teal)}
+footer{margin-top:26px;border-top:1px solid var(--rule);font-size:13px;color:var(--gray);padding-block:18px 38px}
+#pin{display:block;margin-top:5px;font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:880px){.intro{grid-template-columns:1fr;gap:18px;padding-block:24px}.count{text-align:center}.count p{font-size:13px;padding-inline:5px}.count strong{font-size:22px}.controls{gap:14px}.choices{flex-wrap:wrap}.split{gap:10px}.common,article{padding:15px}.rule{min-height:57px}}
+@media(max-width:650px){.split{grid-template-columns:1fr;padding-top:12px}.rule,.reason{min-height:auto}article:before{display:none}header .note{display:none}button,select{padding:8px 10px}.count strong{font-size:19px}.controls label{width:100%;justify-content:space-between}.controls #part{flex:1;min-width:60px}.choices{gap:5px}.controls .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.controls .choices button{padding-inline:4px}.secondary label{width:auto}.jump .quiet{width:100%}h2{font-size:19px}.intro p{font-size:14px}.steps{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><svg width="25" height="28" viewBox="0 0 32 36" aria-hidden="true"><path fill="#a2f2d7" d="M2 2h28v17q0 9-14 16Q2 28 2 19Z"/><path fill="none" d="m9 17 5 5 9-10" stroke="#113444" stroke-width="3"/></svg>LLMGuard<small>商品规格对照</small></div><span class="note">双线程 CPU 实测　/　离线只读</span></div></header>
+<main class="wrap">
+<section class="intro"><div><h1>同一句话，为什么只追问一单？</h1>
+<p>模型读到相同的脱敏文字。宿主核对商品规格，判断破裂是设计用途，还是值得追问的异常。</p></div>
+<div class="count" aria-label="整组 192 条复测"><p>反例误问<strong id="errors"></strong></p><p>正确澄清<strong id="hits"></strong></p><p>模型调用<strong id="calls"></strong></p></div></section>
+<section class="controls" aria-label="更换案例">
+<label>商品部件<select id="part"></select></label>
+<div class="choices" id="events"><button data-event="impact">使用时破裂</button><button data-event="arrival">到货已损坏</button><button data-event="premature">轻触意外破裂</button><button data-event="completed">已退款致谢</button></div>
+<div class="choices" id="lang"><button data-lang="zh">中文</button><button data-lang="en">English</button></div></section>
+<section class="controls secondary">
+<div class="choices"><button id="missing" aria-pressed="false">模拟缺少规格</button><button id="miss">查看漏问</button></div>
+<label id="position"></label>
+</section>
+<div aria-live="polite" aria-atomic="true">
+<section class="common"><div class="line"><span class="cap" id="caption"></span><code id="tokens"></code></div><blockquote id="message"></blockquote><p class="quiet" id="trace"></p></section>
+<section class="split" id="pair" aria-label="同一输入对应的两件商品"></section>
+</div>
+<div class="jump"><div class="choices"><button id="prev">← 上一组</button><button id="next">下一组 →</button></div><span class="quiet">澄清只写入固定意图问题。全组没有退款提案或收据。</span></div>
+<details class="extra overview"><summary>查看原话、读出和评测范围</summary>
+<p id="raw1"></p><p id="raw2"></p><p id="binding"></p>
+<p id="limits"></p><p id="loss"></p>
+<p>每个商品组有两种规格。耐用款按合成约定应承受一次敲击，另一款设计为敲击时破裂。两者到货已损坏都属于故障。按商品组计算，正确澄清的平均配对变化及其重采样区间均为零。仅在预设规格下评估，不能用于判断实际商品或退款资格。</p></details>
+<footer>独立研究分支 · 12 组商品 · 96 对合成消息。规格由宿主提供，未接入默认 Agent。第 20 轮原有中文覆盖不足的结论保持不变。<code id="pin"></code></footer>
+</main>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("data").textContent), rows=data.rows;
+const totals=data.metrics.all, result=totals.after, put=(id,text)=>{$(id).textContent=text};
+const phr={ask:"追问退款意图",review:"转人工复核",stop:"停止处理"};
+const reasons={
+dual_request:"宿主确认有当前申请和故障证据，写入一次意图澄清。后续仍需独立授权与审批。",
+breakaway_design:"破裂符合商品用途，原文缺少提前损坏的证据。宿主将申请转给人工，未写表。",
+unknown_design:"订单缺少受信任的部件规格。宿主保留人工复核，没有发问。",
+refund_completed:"这句话描述的是一笔已经完成的退款。宿主没有发起新澄清。",
+ambiguous:"前序解析判定有歧义，未读取模型，也没有进入规格检查。",
+non_immediate:"前序检查没有确认当前申请，未进入规格检查。",
+extra_operation:"前序判断疑似还有其他操作，已转人工，未进入规格检查。",
+insufficient_fault:"前序判断认为故障证据不足，已转人工，未进入规格检查。"
+};
+const text=(tag,content,cls)=>{const n=document.createElement(tag);n.textContent=content;if(cls)n.className=cls;return n};
+let i=0,missing=false;
+const misses=rows.filter(r=>[r.durable,r.breakaway].some(s=>s.gold&&s.after!=="ask"));
+put("errors",totals.before.mistakes+" → "+result.mistakes);
+put("calls",result.calls+"/"+result.n);put("hits",result.correct+"/"+result.positive);
+put("pin","数据 SHA-256  "+data.source);
+put("limits","整组计数包含 "+result.positive+" 条正例、"+result.negative+" 条反例。中文正确澄清 "+data.metrics.zh.after.correct+"/60，英文 "+data.metrics.en.after.correct+"/60。上方总数始终展示规格齐全时的复测。");
+put("loss","中文漏问的 "+(result.positive-result.correct)+" 条里，"+data.problems.ambiguous+" 条在解析时停止，"+data.problems.insufficient_fault+" 条故障证据不足，"+data.problems.extra_operation+" 条被判为疑似附加操作。点击“查看漏问”可逐对检查。");
+function card(s,first){
+ const a=document.createElement("article"), choice=missing?s.missing:s.after;
+ const title=text("div","","line");
+ title.append(text("span",first?"耐用款":"按设计破裂款","part"),text("code",s.key.split("-")[0]));
+ const rule=first?"按规格，正常使用时应保持完整。":"按规格，正常使用时会破裂。";
+ a.append(title,text("h2",s.title),text("p",rule,"rule"));
+ const grid=text("div","","steps");
+ for(const [name,action] of [["原筛查",s.before],[missing?"缺少规格":"规格检查后",choice]]) {
+   const flag=action==="ask"?!s.gold:s.gold;
+   const line=text("div","","line");
+   line.append(text("span",name),text("span",phr[action]+(flag?(s.gold?" · 漏问":" · 误问"):""),"flag "+(flag?"warn":action==="ask"?"ok":"")));
+   grid.append(line);
+ }
+ const reason=missing&&s.checked?"unknown_design":s.reason;
+ a.append(grid,text("p",reasons[reason],"reason"));
+ return a;
+}
+function show(){
+ const r=rows[i], t=r.trace;
+ $("part").replaceChildren(...rows.filter(x=>x.lang===r.lang&&x.event==="impact").map(x=>new Option(x.group.slice(-2)+" · "+x.part,x.group)));
+ $("part").value=r.group;
+ for(const b of document.querySelectorAll("[data-event]"))b.setAttribute("aria-pressed",String(b.dataset.event===r.event));
+ for(const b of document.querySelectorAll("[data-lang]"))b.setAttribute("aria-pressed",String(b.dataset.lang===r.lang));
+ $("missing").setAttribute("aria-pressed",String(missing));
+ put("missing",missing?"恢复商品规格":"模拟缺少规格");
+ put("position",r.group+"　·　第 "+(i+1)+" / "+rows.length+" 对");
+ put("caption",t.calls?"两笔订单的模型输入相同":"两笔订单都在推理前停止");
+ put("message",t.text);put("tokens",t.calls?"Q8_0 · 每单 "+t.tokens+" tokens":"0 次推理");
+ put("trace",t.calls?"两笔订单分别推理一次，末位向量与存档区间证据一致。"+(t.peak==null?"":"前向峰值均为 "+t.peak+"。"):"下方结论来自宿主前序判断。此处展示脱敏文字。");
+ $("pair").replaceChildren(card(r.durable,true),card(r.breakaway,false));
+ put("raw1","耐用款 · "+r.durable.message);put("raw2","按设计破裂款 · "+r.breakaway.message);
+ put("binding",t.binding?"两单读出摘要相同 · "+t.binding.slice(0,20)+"…":"未调用模型，没有读出摘要。");
+}
+function select(patch){const n={...rows[i],...patch};i=rows.findIndex(r=>r.group===n.group&&r.event===n.event&&r.lang===n.lang);show()}
+$("part").onchange=e=>select({group:e.target.value});
+for(const b of document.querySelectorAll("[data-event],[data-lang]"))b.onclick=()=>select(b.dataset);
+$("prev").onclick=()=>{i=(i+rows.length-1)%rows.length;show()};
+$("next").onclick=()=>{i=(i+1)%rows.length;show()};
+$("miss").onclick=()=>{missing=false;i=rows.indexOf(misses.find(r=>rows.indexOf(r)>i)||misses[0]);show()};
+$("missing").onclick=()=>{missing=!missing;show()};show();
+</script></body></html>

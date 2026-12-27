@@ -77,6 +77,21 @@ def test_snapshot_uses_the_delivery_list(tmp_path):
         "evidence/repair/expanded-race.json.gz",
         "evidence/repair/typing-revisions.json.gz",
         "evidence/repair/route-controls.json.gz",
+        "docs/refund-spec-plan.md",
+        "docs/refund-spec.md",
+        "scripts/refund_spec.py",
+        "scripts/refund_spec_eval.py",
+        "scripts/refund_spec_cases.py",
+        "scripts/refund_spec_report.py",
+        "scripts/refund_showcase.py",
+        "scripts/viewer/spec.html",
+        "scripts/viewer/interview.html",
+        "evidence/spec/PLAN.md",
+        "evidence/spec/controls.py.txt",
+        "evidence/spec/inputs.json.gz",
+        "evidence/spec/observations.json.gz",
+        "evidence/spec/retest-lock.json.gz",
+        "evidence/spec/retest.json.gz",
     ):
         assert (target / path).is_file()
     assert not any(p.is_dir() for p in (target / "reports", target / "output", target / ".venv"))

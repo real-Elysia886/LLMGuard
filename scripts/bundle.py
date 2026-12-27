@@ -42,10 +42,13 @@ docs/refund-token-method.md docs/refund-token-intake.md docs/refund-sequence.md 
 docs/refund-sequence-intake.md docs/refund-sequence-method.md docs/refund-sequence-goal.md
 docs/refund-focus-plan.md
 docs/refund-focus.md docs/refund-field-plan.md docs/refund-repair.md
+docs/refund-spec-plan.md docs/refund-spec.md scripts/viewer/spec.html scripts/viewer/interview.html
 scripts/viewer/review.html scripts/viewer/review.css scripts/viewer/review.js
 scripts/viewer/sequence.html scripts/viewer/sequence.css scripts/viewer/sequence.js
 """.split()
 EVIDENCE = """
+spec/PLAN.md spec/controls.py.txt spec/inputs.json.gz spec/observations.json.gz
+spec/retest-lock.json.gz spec/retest.json.gz
 repair/lineage.json repair/originals.json.gz repair/alignment.json.gz
 repair/bridge-encodings.json.gz
 repair/audit.json.gz repair/audit-report.json.gz repair/expanded-race.json.gz
@@ -330,13 +333,19 @@ def build(output: Path, pdf: Path | None) -> None:
         )
         run(work, "scripts.refund_dual_check")
         run(work, "scripts.refund_dual_host")
+        run(
+            work,
+            "scripts.refund_spec_report",
+            "-o",
+            str((release / "LLMGuard-Spec.html").resolve()),
+        )
         run(work, "scripts.acceptance", "--stress", "-o", str(release / "acceptance"))
         if pdf:
             shutil.copyfile(pdf, release / "LLMGuard.pdf")
         card = "[一页项目卡](LLMGuard.pdf)" if pdf else "[项目卡](source/docs/project-card.html)"
         guide = f"""# LLMGuard · 小模型退款 Agent
 
-1. 先完整解压，打开[修复前后对照](LLMGuard-Review.html)。选择“已退款复核”，搜索 AUZ002。回到“新业务留出”，依次查看“拦下误问”和“丢失正例”。[第 20 轮研究路由未达标](source/docs/refund-repair.md)，未接入默认 Agent。
+1. 先完整解压，打开[商品规格对照](LLMGuard-Spec.html)，切换同一部件的使用时机。再打开[修复前后对照](LLMGuard-Review.html)。选择“已退款复核”，搜索 AUZ002。回到“新业务留出”，依次查看“拦下误问”和“丢失正例”。[第 20 轮研究路由未达标](source/docs/refund-repair.md)，未接入默认 Agent。
 2. 在[第 16 轮工单复核台](LLMGuard-Sequence.html)切换竹篱订单的不同表述，然后查看“并发撤回”的迟到结果和审批记录。
 3. [投递文案和 90 秒演示](source/INTERVIEW.md) · [实验和失败样本](source/RESULTS.md)
 4. [维护交接](source/HANDOFF.md) · [开发与复现](source/DEVELOPMENT.md) · [许可](source/THIRD_PARTY.md)
@@ -346,7 +355,7 @@ def build(output: Path, pdf: Path | None) -> None:
 
 在“复核队列”点击“保留提案”，任选一条打开工单。比较同一申请在“审批与重试”和“批准后撤回”两种流程中的收据。也可以从“全部”查看没有进入审批的消息。
 
-另有 [分段实验](LLMGuard-Spans.html)、[退款 Agent](LLMGuard-Agent.html)、[Qwen3 五路对照](LLMGuard-Q8.html)、[工作台历史实验](LLMGuard.html) 和 {card}。六个演示网页都能离线双击打开。
+另有 [分段实验](LLMGuard-Spans.html)、[退款 Agent](LLMGuard-Agent.html)、[Qwen3 五路对照](LLMGuard-Q8.html)、[工作台历史实验](LLMGuard.html) 和 {card}。七个演示网页都能离线双击打开。
 
 源码和实验材料在 `source/`。在独立 Python 环境中，从本目录执行以下命令可体验本机工作台。
 

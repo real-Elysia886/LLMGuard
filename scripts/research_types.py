@@ -11,7 +11,7 @@ FAMILIES = ("components", "token", "sequence", "bridge", "focus", "dual", "field
 MODULES = """
 audit_replay exclusive expanded_host form_guard lineage perforation reach_probe
 read_check repair_report research_host retrospective route_review route_controls separation
-supervised trial_verify verify
+supervised trial_verify verify spec spec_eval spec_cases spec_report showcase
 """.split()
 
 

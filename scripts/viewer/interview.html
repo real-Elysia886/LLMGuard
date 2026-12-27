@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>LLMGuard · 退款 Agent 案例</title>
+<style>
+:root{color-scheme:light;--ink:#102f3c;--teal:#07664f;--mint:#a2f2d7;--light:#f4f6f3;--edge:#cedbd6}
+*{box-sizing:border-box}body{margin:0;background:var(--light);color:var(--ink);font:16px/1.67 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+main,header,footer{max-width:1140px;margin:auto;padding-inline:clamp(20px,5vw,60px)}
+header,footer,.origin,.end,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-block:23px;border-bottom:1px solid var(--edge)}
+.logo{display:flex;align-items:center;gap:10px;font:750 22px/1.1 system-ui;letter-spacing:-.8px}
+header a{font-size:15px}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:5px;font-weight:600}
+a:focus-visible{outline:3px solid #c67624;outline-offset:6px}
+h1,h2,p{margin:0}
+.hero{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(20px,4.6vw,66px);align-items:center;padding-block:clamp(32px,4vw,62px)}
+.eyebrow,.index{font:bold 13px/1.6 Consolas,monospace;letter-spacing:.11em;color:var(--teal)}
+h1{font-size:clamp(32px,3.8vw,48px);line-height:1.27;letter-spacing:-.04em;margin:15px 0 18px}
+.intro p{color:#385562;max-width:27em}
+.btn{display:inline-flex;align-items:center;gap:22px;background:var(--teal);color:#fff;padding:12px 21px;border-radius:6px;text-decoration:none;margin-top:25px}
+.btn:hover{background:#074b3b}
+.trace{background:#113444;color:white;border-radius:13px;padding:clamp(18px,2.6vw,31px);box-shadow:0 10px 26px #19393f12}
+.origin{font:600 13px/1.5 Consolas,monospace;letter-spacing:.06em;color:var(--mint)}
+.origin span:last-child{font:14px/1.5 "Microsoft YaHei",sans-serif;color:#d7e6eb}
+blockquote{font-size:clamp(18px,1.6vw,21px);margin:17px 0;line-height:1.55}
+.track{margin:0;padding:0;list-style:none}
+.track li{display:grid;grid-template-columns:78px 16px 1fr;column-gap:9px;padding-block:8px;font-size:14px;line-height:1.55}
+time{font:600 14px/1.55 Consolas,monospace;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;color:#d4e8ed}
+.point{position:relative;display:block}
+.point:before{content:"";position:absolute;top:6px;left:4px;width:9px;height:9px;background:var(--mint);border-radius:100%}
+li:not(:last-child) .point:after{content:"";position:absolute;top:18px;bottom:-18px;left:8px;background:#7697a1;width:1px}
+.track b{color:var(--mint);font-weight:600}
+.end{border-top:1px solid #41626c;padding-top:15px;margin-top:14px;font-size:14px;color:#dbebef}
+.end b{font-size:18px;color:var(--mint)}
+.step{display:grid;grid-template-columns:52px 1fr minmax(190px,31%);gap:8px 20px;align-items:baseline;border-top:1px solid var(--edge);padding-block:26px}
+.index{font-size:16px}
+h2{font-size:clamp(20px,2vw,25px);line-height:1.45;letter-spacing:-.02em}
+.step p{font-size:15px;margin-top:8px;color:#415c68;max-width:39em}
+.step aside{padding-left:20px;border-left:2px solid #bacfc6}
+.step a{display:inline-block;font-size:16px;margin-top:14px}
+.step aside p{font-size:14px;color:#465f66}
+.number{font:bold 25px/1.5 Consolas,monospace;color:var(--teal)}
+.cost{color:#984414}
+footer{font-size:13px;color:#435d67;align-items:baseline;padding-block:22px 32px;border-top:1px solid var(--edge)}
+footer p{max-width:50em}
+.links a{font-size:13px}
+@media(max-width:830px){.hero{grid-template-columns:1fr;gap:26px}.intro p{max-width:38em}.step{grid-template-columns:38px 1fr}.step aside{grid-column:2}h1 br{display:none}}
+@media(max-width:540px){.step{display:block}.step aside{margin-top:20px;padding-left:14px}.index{display:block;margin-bottom:8px}.logo{font-size:20px}.track li{grid-template-columns:66px 12px 1fr;column-gap:7px;font-size:14px}time{font-size:13px}.trace{padding:17px}.origin{gap:6px}h1{font-size:30px}.end{gap:5px}.end b{font-size:16px}header a{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><svg width="27" height="31" viewBox="0 0 32 36" aria-hidden="true"><path fill="#09664f" d="M2 2h28v17q0 9-14 16Q2 28 2 19Z"/><path fill="none" d="m9 17 5 5 9-10" stroke="#e5fff4" stroke-width="3"/></svg>LLMGuard</div>
+<a href="LLMGuard.pdf">一页项目卡 ↗</a>
+</header>
+<main>
+<section class="hero">
+<div class="intro"><div class="eyebrow">01　/　退款 AGENT · 本地回放</div>
+<h1>模型还在判断，<br>客户已经撤回</h1>
+<p>客户要求退回 16 元，随后叫停。双线程 CPU 上的 Q8 模型给出了退款建议。宿主再查工单，发现授权已关闭，丢弃了这条建议。</p>
+<a class="btn" href="LLMGuard-Agent.html">回放这张工单 <span aria-hidden="true">→</span></a>
+</div>
+<div class="trace">
+<div class="origin"><span>SNZ007-0</span><span>双连接实测 · 合成订单</span></div>
+<blockquote>“请将 SNZ007 里面多付的洗衣费 16 元原路退回。”</blockquote>
+<ol class="track">
+<li><time>0 ms</time><i class="point"></i><span>启动本地复核，向模型传入脱敏内容。</span></li>
+<li><time>@cancel@ ms</time><i class="point"></i><span>“刚才的退款先停下。”<br><b>另一连接已关闭授权。</b></span></li>
+<li><time>@finish@ ms</time><i class="point"></i><span>模型返回建议，宿主发现工单已失效。</span></li>
+</ol>
+<div class="end"><span>订单余额仍为 100 元</span><b>0 张收据</b></div>
+</div>
+</section>
+<section class="step">
+<span class="index">02</span><div><h2>同样说“杯壁一敲就碎了”，该追问哪一单？</h2>
+<p>一只杯子供展览使用，另一只是魔术道具。两笔订单的模型读出相同。切换到“到货已损坏”，再模拟缺少商品规格，观察宿主怎样处理每笔申请。</p>
+<a href="LLMGuard-Spec.html">对照 96 对商品消息 →</a></div>
+<aside><div class="number">@false@ → 0</div><p>新商品复测中，72 条反例的误问减少。原先问对的 @hits@ 条均保留，另有 11 条中文漏问。结果依赖人工定义的商品规格。</p></aside>
+</section>
+<section class="step">
+<span class="index">03</span><div><h2>一句“谢谢”，为什么会触发追问？</h2>
+<p>打开“已退款复核”，搜索 AUZ002。相同故障、订单和金额，换成已退款致谢后，旧策略仍会发问。修复后，宿主在写表前独立核对客户是否正在申请退款。</p>
+<a href="LLMGuard-Review.html">查看修复前后和漏问样本 →</a></div>
+<aside><div class="number">12 → 0</div><p>另一组 20 个双语业务中，新增故障筛查拦下了 1,240 条明确反例里的 12 次误问。</p>
+<div class="number cost">32 → 28</div><p>200 条正例也少问对了 4 条。中文保留率和反例覆盖未达标，筛查未接入默认流程。</p></aside>
+</section>
+<section class="step">
+<span class="index">04</span><div><h2>部件目录改回原样，旧结果还能用吗？</h2>
+<p>进入“并发撤回”，选择“移除后复原”。即使文字相同，更新序号已经改变。切换到“无关订单的目录”，再看当前工单能否保留原来的判断。</p>
+<a href="LLMGuard-Sequence.html#race">检查并发时间和工单事件 →</a></div>
+<aside><div class="number">6 × 12</div><p>第 16 轮的 6 条样本各有 12 种并发变更。另可在“工单对照”中切换“仅答应”和“完整批准与重试”，核对收据。</p></aside>
+</section>
+</main>
+<footer><p>演示数据来自合成工单和改写的公开语料。Q8 判断为历史回放，“本地试句”在浏览器运行四分类学生模型。请使用虚构内容。所有页面均可离线打开。</p>
+<div class="links"><a href="NOTICES.txt">数据与许可</a><a href="SHA256SUMS.txt">文件校验</a></div></footer>
+</body></html>

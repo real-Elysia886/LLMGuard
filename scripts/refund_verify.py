@@ -38,6 +38,7 @@ FULL = (
     "reach_probe",
     "separation",
     "perforation",
+    "spec_eval",
     "retrospective",
 )
 

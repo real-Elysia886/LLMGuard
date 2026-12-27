@@ -2,7 +2,13 @@
 
 Agent 工单与复核队列研究版 · 内含 0.4.0 工作台 · 适用于 Agent 工程面试与实验复现
 
-**修复版从这里开始**　解压 `LLMGuard-Repair.zip`，双击 `LLMGuard-Review.html`。在源码根目录也可执行 `python -m scripts.refund_repair_report` 生成同名离线页。此前的 Dual v6 包只供历史对照，请使用新包投递。
+**修复版从这里开始**　完整解压 `LLMGuard-Verified.zip`，打开 `LLMGuard-Spec.html`。先对比相同脱敏句和不同商品，再点“查看漏问”。[复测与复现](docs/refund-spec.md)说明了哪些结论依赖人工定义的规格。投递可使用独立的 `LLMGuard-Showcase.zip`，解压后打开 `index.html`。此前的 Dual v6 仅留作历史对照。
+
+<!-- begin: product-controls -->
+在 192 条双语合成消息中，宿主按订单和部件核对商品规格，72 条反例中的误问从 21 次降至 0 次，正确澄清保持 109/120，Q8 调用保持 160 次。两款商品共享脱敏句，判据依赖人工提供的商品规格。该实验仅覆盖特定破裂场景，未接入默认 Agent。
+<!-- end: product-controls -->
+
+打开 `LLMGuard-Review.html` 可复核已退款致谢和新业务留出。源码生成命令为 `python -m scripts.refund_repair_report`。
 
 <!-- begin: refund-review -->
 在 512 条复核消息上，把明确误问从 2 次降到 0 次，正确澄清维持在 12/128。另取 1,480 条合成消息验证故障筛查，1,240 条明确反例中的误问从 12 次降至 0 次，200 条正例中的正确澄清从 32 次降至 28 次。留出集实际读取 480 次，提案 0 次。中文保留率及反例覆盖未达标，研究路由未接入默认 Agent。
@@ -20,7 +26,8 @@ Agent 工单与复核队列研究版 · 内含 0.4.0 工作台 · 适用于 Agen
 
 | 位置 | 内容与使用方式 |
 | --- | --- |
-| `LLMGuard-Repair.zip` | 完整包。先整体解压，打开 `START_HERE.md`。下列路径相对解压后的交付目录。 |
+| `LLMGuard-Verified.zip` | 完整包。先整体解压，打开 `START_HERE.md`。下列路径相对解压后的交付目录。 |
+| `LLMGuard-Spec.html` | 相同文字在 12 组中英双语商品上的 96 对实测，含缺失规格和 11 条中文漏问。 |
 | `LLMGuard-Review.html` | 修复前后对照、历史 Focus 与 Dual、独立业务和分支实到数量。支持查原文和工单编号。 |
 | `LLMGuard-Sequence.html` | 第 16 轮的 8,424 条历史建议、四个误问、审批和并发撤回。 |
 | `LLMGuard-Spans.html` | 第 10 至 13 轮共 11,870 条消息，23,740 次实测决定，20,088 个模拟分支，80 条双连接并发记录。只读回放入口。 |
@@ -32,11 +39,13 @@ Agent 工单与复核队列研究版 · 内含 0.4.0 工作台 · 适用于 Agen
 | `source/` | 完整的交付源码、测试、脚本、文档和精选证据。本手册在此处。可编辑的项目卡在 [docs/project-card.html](docs/project-card.html)。 |
 | `SHA256SUMS.txt` | 包内各文件的相对路径和 SHA-256，清单自身除外。 |
 
-开发机的 `output/` 还保留同名展开目录、单独的 `LLMGuard-Repair-source.zip` 和两个 ZIP 共用的 `LLMGuard-Repair.sha256`。纯源码包与完整包内的 `source/` 等价。检查副本时，请先从可信来源取得摘要。文件校验只能说明内容一致，不能证明操作者身份或实验发生时间。
+开发机的 `output/` 还保留同名展开目录、单独的 `LLMGuard-Verified-source.zip` 和两个 ZIP 共用的 `LLMGuard-Verified.sha256`。纯源码包与完整包内的 `source/` 等价。检查副本时，请先从可信来源取得摘要。文件校验只能说明内容一致，不能证明操作者身份或实验发生时间。
 
-两个 ZIP 放在同一目录时，可以在源码根目录运行 `python -m scripts.bundle --verify 路径/LLMGuard-Repair.zip --source 路径/LLMGuard-Repair-source.zip`，校验完整包内的摘要清单，再比较两包源码的相对路径和每个文件的内容。
+两个 ZIP 放在同一目录时，可以在源码根目录运行 `python -m scripts.bundle --verify 路径/LLMGuard-Verified.zip --source 路径/LLMGuard-Verified-source.zip`，校验完整包内的摘要清单，再比较两包源码的相对路径和每个文件的内容。
 
 ## 五分钟接手
+
+只需现场演示时可用轻量包。生成方式为在源码根目录运行 `python -m scripts.refund_showcase --release 完整包解压根目录 --output output/LLMGuard-Showcase`，输入目录需含一页 PDF。输出包含首页、四个离线网页、项目卡、许可文本和校验清单。若文件已存在，请改用新名称。
 
 ### 先用安装包核账
 

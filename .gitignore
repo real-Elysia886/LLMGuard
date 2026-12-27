@@ -51,6 +51,8 @@ output/
 !scripts/viewer/compare.html
 !scripts/viewer/sequence.html
 !scripts/viewer/review.html
+!scripts/viewer/spec.html
+!scripts/viewer/interview.html
 *.gguf
 *.npz
 *.parquet

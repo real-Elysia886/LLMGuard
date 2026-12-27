@@ -36,6 +36,7 @@ jobs:
           node --check scripts/viewer/sequence.js
           node --check scripts/viewer/review.js
           python -m scripts.refund_verify
+          python -m scripts.refund_spec_report --check
           python -m scripts.refund_sequence_report
           python -m scripts.refund_agent_report
           python -m scripts.refund_report
