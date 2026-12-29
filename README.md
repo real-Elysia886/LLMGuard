@@ -1,5 +1,9 @@
 # LLMGuard · Small-model agents on CPU
 
+**Can a specialized 0.6B encoder handle two decisions in a refund conversation?** We test when to ask for an amount and whether the reply justifies a separate confirmation. [Ten studies](docs/research-summary.md) separate training data, linear heads, LoRA and the host. The [live comparison](docs/refund-v10-results.md) uses 12 new synthetic businesses. The shared encoder handled 231/252 tickets correctly, versus 237/252 for a general 7B model. All seven branches passed in 25/36 and 24/36 groups respectively. The shared model missed its research targets. [Reading all 144 replies separately](docs/refund-v10-direct.md) shows a large gain from changing the training examples and classifier, with uncertain extra benefit from LoRA.
+
+After installing the base package from the source tree, run `python -m scripts.refund_v10_cases` and open `output/amount-v10/v10.html`. For one offline trace, run `python -m scripts.refund_v10_demo --example P00-zh`. [Reproduction instructions](docs/refund-clarify-replay.md) cover the other experiments. The published workbench below retains its separate planner.
+
 [Download v0.4.0](https://github.com/real-Elysia886/LLMGuard/releases/tag/v0.4.0) · [中文快速开始](README_zh.md) · [小模型适配路线](docs/small-model-adaptation.md) · [实验与失败样本](RESULTS.md) · [90 秒演示](INTERVIEW.md) · [Reproduction](DEVELOPMENT.md) · [Licenses](THIRD_PARTY.md) · [交接清单](HANDOFF.md)
 
 **LLMGuard is a CPU-only refund agent with a bilingual intent model and a replayable SQLite ledger.** The model can keep or veto one candidate and suggest which rejected requests deserve a human review. The host controls the order, amount, approval and transaction.

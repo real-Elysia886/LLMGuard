@@ -41,7 +41,7 @@
     return r.after.action==="propose" ? "offer" : "miss";
   }
   const rank = ["caught","lost","wrong","kept","unclear","miss","offer","blocked"];
-  let tab, rows, visible, current, page;
+  let tab, rows, visible, current, page, exactGroup = null;
   const perPage=6;
   function overview() {
     const count = (label,arm) => rows.filter(r=>r.label===label && (!arm || ask(r[arm]))).length;
@@ -134,7 +134,7 @@
       const related=rows.filter(predicate);
       if (!related.length || (related.length===1 && related[0]===r)) continue;
       const btn=create("button",name+" · "+related.length);
-      btn.onclick=()=>{clear();el("query").value=r.group;if(name!=="同业务"){el("lang").value=r.lang;el("result").value=name==="同语言正例"?"positive":"negative";}filter();};
+      btn.onclick=()=>{clear();exactGroup=r.group;if(name!=="同业务"){el("lang").value=r.lang;el("result").value=name==="同语言正例"?"positive":"negative";}filter();};
       el("related").append(btn);
     }
   }
@@ -161,10 +161,11 @@
       el("list").append(button);
     }
   }
-  function clear() { for(const id of ["query","lang","result"]) el(id).value=""; }
+  function clear() { exactGroup=null;for(const id of ["query","lang","result"]) el(id).value=""; }
   function filter() {
     const q=el("query").value.trim().toLowerCase(), lang=el("lang").value, result=el("result").value;
-    visible=rows.filter(r=>(!lang||r.lang===lang)&&(!result||category(r)===result||r.label===result)&&[r.key,r.message,r.group,r.kind].some(s=>s.toLowerCase().includes(q)));
+    visible=rows.filter(r=>(!lang||r.lang===lang)&&(!result||category(r)===result||r.label===result)&&
+      (exactGroup===null ? [r.key,r.message,r.group,r.kind].some(s=>s.toLowerCase().includes(q)) : r.group===exactGroup));
     page=0;detail(visible[0]);draw();
   }
   function select(name) {

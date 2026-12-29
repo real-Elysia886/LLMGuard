@@ -14,7 +14,7 @@ from scripts.refund_field_eval import LIMIT, paths, run
 from scripts.refund_field_score import paired
 from scripts.refund_handoff import Origin
 from scripts.refund_intent_data import digest
-from scripts.refund_lineage import FIELD_CRLF, ROOT
+from scripts.refund_lineage import FIELD_CRLF, ROOT, prior_sha
 from scripts.refund_q8 import arguments
 from scripts.refund_shift_data import Case
 from scripts.refund_shift_eval import compress, require
@@ -40,10 +40,10 @@ def exported(path):
             lf = data.replace(b"\r\n", b"\n")
             require(b"\r" not in lf and lf.replace(b"\n", b"\r\n") == data, "mixed EOL")
             return hashlib.sha256(lf).hexdigest()
-    return sha(path)
+    return prior_sha(path)
 
 
-def dependencies():
+def dependencies(*, checkout=False):
     old = unpack(OLD)
     found = dict(
         release=paths(exported),
@@ -56,7 +56,7 @@ def dependencies():
         baseline=sha(OLD),
         observations=sha(OBSERVED),
         inputs={
-            name: sha(ROOT / name)
+            name: (sha if checkout else prior_sha)(ROOT / name)
             for name in (
                 "scripts/refund_spec.py",
                 "scripts/refund_spec_cases.py",
@@ -86,7 +86,12 @@ def freeze(base):
         e = tokenizer.encode(r.text)
         item.update(encoded=[e.ids, e.offsets], binding=digest([r.text, e.ids, e.offsets]))
         encoding(r, item)
-    plan = dict(files=dependencies(), specifications=describe(specs), items=items)
+    plan = dict(
+        checkout=True,
+        files=dependencies(checkout=True),
+        specifications=describe(specs),
+        items=items,
+    )
     compress(LOCK, plan)
     require(digest(plan) == digest(unpack(LOCK)), "serialization drift")
     print("Frozen", len(items), sha(LOCK))
@@ -96,7 +101,7 @@ def verified():
     doc = unpack(LOCK)
     inv, specs, rows = cases()
     require(
-        doc["files"] == dependencies()
+        doc["files"] == dependencies(checkout=doc.get("checkout") is True)
         and digest(doc["specifications"]) == digest(describe(specs))
         and list(rows) == list(doc["items"]),
         "retest inputs changed",

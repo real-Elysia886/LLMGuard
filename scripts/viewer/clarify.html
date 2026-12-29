@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>小模型如何决定下一问？ | LLMGuard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f5;color:#172e29;font:15px/1.65 "Microsoft YaHei",system-ui,sans-serif}
+main,header div{max-width:1136px;margin:auto;padding:0 32px}
+header{border-bottom:1px solid #d5dfda;background:#fff}header div,nav,.bar,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header div{justify-content:space-between;min-height:60px}header b{letter-spacing:.5px;color:#135b4b;font-size:18px}
+h1{font:650 clamp(26px,4vw,38px)/1.3 "Microsoft YaHei",sans-serif;margin:34px 0 12px;letter-spacing:-.02em}
+p{margin:6px 0 16px;color:#49605b}small,label,footer{color:#50645f;font-size:13px}
+button,select,input{font:inherit;color:inherit;border:1px solid #c8d4ce;background:white;padding:8px 13px;border-radius:7px;max-width:100%}
+button{cursor:pointer}button:hover,button[aria-pressed=true]{background:#185e4e;color:#fff;border-color:#185e4e}
+button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #3c8a77;outline-offset:2px}
+nav{margin:20px 0 16px}nav button{font-weight:600}
+.panel{border:1px solid #d7e0db;background:white;border-radius:12px;padding:21px 24px}
+.bar{justify-content:space-between}.bar b{font-variant-numeric:tabular-nums;font-size:19px}#summary{margin-bottom:18px}
+#split{background:#e3f2ed;border-radius:5px;font-size:14px;padding:4px 10px;color:#145748}
+.filters{align-items:end;margin-bottom:18px}label{flex:1;min-width:120px}label:first-child{flex:1.5}
+select,input{display:block;font-size:14px;width:100%;margin-top:4px}
+#case{font:13px/1.5 Consolas,monospace;color:#526b63;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:20px}.grid>*{min-width:0}
+blockquote{white-space:pre-wrap;font-size:18px;margin:13px 0 16px;padding:0 0 0 14px;border-left:3px solid #6da99a;overflow-wrap:anywhere}
+#variants{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+#variants button{font-size:14px;padding:6px 9px}
+#variants button[aria-pressed="false"]{background:#eef4f2;color:#235045}
+#flip{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}#flip button{color:#125947;background:#f1f8f6;font-size:14px}#flip button:hover{background:#d0eae2}
+#answer{display:inline-block;padding:4px 10px;background:#ecf1ee;border-radius:6px;font-weight:600}
+#trace,#visible{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;color:#36514b}#trace{margin-bottom:0}
+summary{cursor:pointer;color:#14604d}details{margin:13px 0}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:9px 6px;border-bottom:1px solid #e4ebe7;text-align:right}th{font-weight:500;color:#547069}
+td:first-child,th:first-child{text-align:left}td:last-child{color:#126656}td.bad,.bad{color:#aa4017;font-weight:600}tr.pick{background:#e9f4ef;font-weight:600}
+#position{font-size:14px}#empty{padding:32px;text-align:center}#path{margin-top:11px;font-size:14px}
+[hidden]{display:none!important}footer{margin:24px 0 36px}#navcase{margin-bottom:15px}
+@media(max-width:800px){main,header div{padding:0 15px}.grid{grid-template-columns:1fr;gap:12px}.panel{padding:15px}nav{gap:5px}
+nav button{padding:7px 9px;font-size:14px}.bar b{font-size:16px}.filters{display:grid;grid-template-columns:1fr 1fr}
+label{min-width:0}td,th{font-size:13px;padding:8px 3px}#case{width:100%}header small{font-size:12px}h1{margin-top:25px}}
+</style></head><body>
+<header><div><b>LLMGuard</b><small>退款研究　/　离线回放</small></div></header>
+<main>
+<h1>小模型如何决定下一问？</h1>
+<p>切换实验，查看相同消息上的模型读出和工单事件。所有案例均为合成数据，页面不会调用模型或支付接口。</p>
+<nav aria-label="实验"><button>首轮追问</button><button>请求来源</button><button>金额短答</button><button>指代与顺序</button><button>完整对话</button></nav>
+<section class="panel" id="summary"><div class="bar"><b id="score"></b><span id="split"></span></div>
+<p id="note"></p><small id="limit"></small></section>
+<div class="filters">
+<label>查看模型<select id="model"></select></label>
+<label>判定结果<select id="filter"></select></label>
+<label>语言<select id="lang"><option value="">全部语言</option><option value="zh">中文</option><option value="en">英文</option><option value="mix">中英混合</option></select></label>
+<label>搜索消息或编号<input type="search" id="query" placeholder="输入关键词"></label></div>
+<section class="bar" id="navcase"><span id="case"></span><div><button id="prev">上一题</button>　<span id="position" aria-live="polite"></span>　<button id="next">下一题</button></div></section>
+<p id="empty" hidden>没有匹配的消息。请更换条件或清空搜索框。</p>
+<div class="grid" id="content">
+<section class="panel"><small id="messageType">客户原文</small><blockquote id="text"></blockquote>
+<div id="flip" hidden><button id="order">交换提问顺序</button> <button id="alternative">改选另一项</button></div>
+<div id="variants" hidden></div><span id="answer"></span><p id="path"></p>
+<details><summary>查看脱敏输入</summary><p id="visible"></p></details>
+<small id="traceTitle">所选方案的工单记录</small><p id="trace"></p></section>
+<section class="panel"><table><thead><tr><th>方案</th><th id="choiceTitle">初步选择</th><th>最终动作</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="ablation"></p><small>红色表示偏离参考动作。停止包括转人工。各组使用不同的训练与提示，分数只描述当前方案。</small></section>
+</div>
+<footer>同一模板会用于多个业务。每个实验的总数独立计算，筛选只影响下方逐题列表。记录取自首遍留出，审批与撤回都是模拟分支。</footer>
+</main>
+<script type="application/json" id="data">__DATA__</script><script>__APP__</script></body></html>

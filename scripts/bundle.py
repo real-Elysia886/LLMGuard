@@ -14,6 +14,18 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCUMENTS = """
+docs/refund-clarify-plan.md docs/refund-clarify-v2-plan.md docs/research-summary.md
+docs/refund-repair-status.md docs/refund-next-plan.md docs/refund-clarify-replay.md
+docs/refund-clarify-7b-plan.md docs/refund-clarify-roles-plan.md docs/refund-clarify-reply-plan.md
+docs/refund-next-status.md docs/refund-clarify-context-plan.md docs/refund-clarify-reference-plan.md
+docs/refund-clarify-chain-plan.md docs/refund-v7-plan.md docs/refund-v7-context-plan.md
+docs/refund-next-v1-implementation.md docs/refund-v7-results.md
+docs/refund-v8-plan.md docs/refund-v8-results.md
+docs/refund-v9-plan.md docs/refund-v9-results.md scripts/viewer/v9.html scripts/viewer/v9.js
+docs/refund-v10-direct-plan.md docs/refund-v10-direct.md
+docs/refund-v10-cross-plan.md docs/refund-v10-cross.md
+docs/refund-v10-opening-plan.md docs/refund-v10-opening.md
+docs/refund-v10-plan.md docs/refund-v10-results.md scripts/viewer/v10.html scripts/viewer/v10.js
 .gitattributes .gitignore LICENSE pyproject.toml demo.py docs/project-card.html
 docs/small-model-adaptation.md docs/small-model-lab.png
 docs/training-goal.md docs/refund-routing-goal.md docs/refund-cpu-goal.md
@@ -45,8 +57,11 @@ docs/refund-focus.md docs/refund-field-plan.md docs/refund-repair.md
 docs/refund-spec-plan.md docs/refund-spec.md scripts/viewer/spec.html scripts/viewer/interview.html
 scripts/viewer/review.html scripts/viewer/review.css scripts/viewer/review.js
 scripts/viewer/sequence.html scripts/viewer/sequence.css scripts/viewer/sequence.js
+scripts/viewer/clarify.html scripts/viewer/clarify.js scripts/viewer/v7.html scripts/viewer/v7.js scripts/viewer/v8.html scripts/viewer/v8.js
 """.split()
 EVIDENCE = """
+clarify-speaker/inputs.json.gz clarify-speaker/base.json.gz clarify-speaker/task.json.gz
+clarify-speaker/adapted.json.gz clarify-speaker/general.json.gz clarify-speaker/report.json.gz
 spec/PLAN.md spec/controls.py.txt spec/inputs.json.gz spec/observations.json.gz
 spec/retest-lock.json.gz spec/retest.json.gz
 repair/lineage.json repair/originals.json.gz repair/alignment.json.gz
@@ -54,7 +69,7 @@ repair/bridge-encodings.json.gz
 repair/audit.json.gz repair/audit-report.json.gz repair/expanded-race.json.gz
 repair/typing-revisions.json.gz repair/route-controls.json.gz
 repair/field-inputs.txt repair/field.txt repair/field-lock.json.gz repair/field-maintenance.json.gz
-repair/field-dev.json.gz repair/field-hold.json.gz repair/past-reads.json.gz repair/past-results.json.gz
+repair/screen-revisions.json.gz repair/field-dev.json.gz repair/field-hold.json.gz repair/past-reads.json.gz repair/past-results.json.gz
 repair/probe-lock.json.gz repair/probe.json.gz repair/separation-lock.json.gz repair/separation.json.gz
 repair/perforation-lock.json.gz repair/perforation-paired-lock.json.gz repair/perforation.json.gz
 audit180-freeze.json release-freeze.json unseen-freeze.json holdout.json
@@ -145,6 +160,61 @@ sequence/focus-fresh-dual.json.gz sequence/focus-fresh-dual-v1.json.gz
 sequence/focus-fresh-dual-report.json.gz sequence/focus-dual-host.json.gz
 sequence/focus-dual-host-v1.json.gz
 """.split()
+for study in ("clarify", "clarify-v2"):
+    EVIDENCE.extend(f"{study}/{name}.json.gz" for name in ("lock", "heads", "report"))
+    for reader in ("base", "adapted", "general", "task"):
+        if reader == "task" and study == "clarify":
+            continue
+        stages = ("first", "repeat") if reader == "general" else ("fit", "first", "repeat")
+        EVIDENCE.extend(f"{study}/{reader}-{stage}.json.gz" for stage in stages)
+for study, entries in {
+    "clarify-7b": "lock first repeat speaker report",
+    "clarify-context": "fit report",
+    "clarify-audit": "cases",
+    "amount-v7": (
+        "lock heads compact-fit full-fit s411-fit s587-fit s941-fit "
+        "task-first base-first compact-first reply-first s411-first s587-first s941-first "
+        "general7-first general7-repeat s941-repeat s587-repeat s411-repeat reply-repeat "
+        "compact-repeat base-repeat task-repeat report"
+    ),
+    "amount-v7-context": "lock first repeat report",
+    "amount-v10-cross": "report",
+    "amount-v10-opening": "lock base-first task-first task-repeat base-repeat report",
+    "amount-v10-direct": (
+        "base-first task-first s411-first s587-first s941-first general7-first "
+        "general7-repeat s941-repeat s587-repeat s411-repeat task-repeat base-repeat report"
+    ),
+    "amount-v10": (
+        "lock shared-fit head base-first two-first shared-first two411-first general7-first "
+        "general7-repeat two411-repeat shared-repeat two-repeat base-repeat report"
+    ),
+    "amount-v9": (
+        "lock heads base-fit s411-fit s587-fit s941-fit task-first base-first old411-first "
+        "s411-first s587-first s941-first general7-first general7-repeat s941-repeat "
+        "s587-repeat s411-repeat old411-repeat base-repeat task-repeat report analysis"
+    ),
+    "amount-v8": (
+        "lock compact-first s411-first s587-first s941-first general7-first "
+        "general7-repeat s941-repeat s587-repeat s411-repeat compact-repeat report"
+    ),
+    "clarify-chain": (
+        "lock base-first task-first reply-first general7-first general7-repeat reply-repeat "
+        "task-repeat base-repeat report"
+    ),
+    "clarify-reference": (
+        "lock heads base-fit action-fit slot-fit base-first action-first slot-first "
+        "general_action-first general_slot-first general_slot-repeat general_action-repeat "
+        "slot-repeat action-repeat base-repeat report"
+    ),
+    "clarify-roles": (
+        "lock heads base-fit task-fit role-fit base-hold task-hold role-hold general7-hold report"
+    ),
+    "clarify-reply": (
+        "lock heads base-fit reply-fit task-open base-first reply-first general7-first "
+        "general7-repeat reply-repeat base-repeat report"
+    ),
+}.items():
+    EVIDENCE.extend(f"{study}/{name}.json.gz" for name in entries.split())
 ASSETS = """
 audit180.json bge-small-en-v1.5-q8_0-router.json blind.json cases.jsonl challenge.json
 contexts.json contrast.json features.json.gz field.json final.json holdout.json lab.css
@@ -181,7 +251,7 @@ def delivery_paths(names: list[str]) -> list[str]:
     return sorted(names)
 
 
-def snapshot(target: Path) -> None:
+def source_names() -> list[str]:
     names = [
         *DOCUMENTS,
         *("evidence/" + s for s in EVIDENCE),
@@ -189,7 +259,24 @@ def snapshot(target: Path) -> None:
     ]
     for folder in PYTHON_DIRS:
         names.extend(p.relative_to(ROOT).as_posix() for p in (ROOT / folder).glob("*.py"))
-    for name in delivery_paths(names):
+    return delivery_paths(names)
+
+
+def check_tracked() -> None:
+    """Run in the release checkout, independently of the delivery allow-list."""
+    raw = subprocess.check_output(["git", "ls-files", "--cached", "-z"], cwd=ROOT)
+    expected = set(raw.decode("utf8").rstrip("\0").split("\0"))
+    actual = set(source_names())
+    if expected != actual:
+        raise ValueError(
+            f"release inventory differs: omitted {sorted(expected - actual)}, "
+            f"outside index {sorted(actual - expected)}"
+        )
+    print(f"Matched {len(actual)} release paths against the Git index")
+
+
+def snapshot(target: Path) -> None:
+    for name in source_names():
         src = ROOT / name
         if not src.is_file() or src.resolve() != src:
             raise ValueError(f"missing or linked source file: {name}")
@@ -283,7 +370,7 @@ def build(output: Path, pdf: Path | None) -> None:
         if dest.exists() or dest.is_symlink():
             raise FileExistsError(f"choose a fresh output name: {dest}")
     if pdf and (pdf.suffix.lower() != ".pdf" or not pdf.read_bytes().startswith(b"%PDF-")):
-        raise ValueError("expected a PDF project card")
+        raise ValueError("expected a PDF report")
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as tmp:
         stage = Path(tmp) / "artifacts"
@@ -339,11 +426,36 @@ def build(output: Path, pdf: Path | None) -> None:
             "-o",
             str((release / "LLMGuard-Spec.html").resolve()),
         )
+        run(
+            work,
+            "scripts.refund_clarify_cases",
+            "-o",
+            str((release / "LLMGuard-Research.html").resolve()),
+        )
+        for round_id in ("v7", "v8", "v9", "v10"):
+            run(
+                work,
+                f"scripts.refund_{round_id}_cases",
+                "--output",
+                str((release / ("amount-" + round_id)).resolve()),
+            )
+        run(work, "scripts.refund_v10_cross", "export", "--output", str(release / "amount-v10"))
+        run(
+            work,
+            "scripts.refund_v10_opening",
+            "export",
+            "--output",
+            str(release / "amount-v10/v10-openings.csv"),
+        )
         run(work, "scripts.acceptance", "--stress", "-o", str(release / "acceptance"))
         if pdf:
             shutil.copyfile(pdf, release / "LLMGuard.pdf")
-        card = "[一页项目卡](LLMGuard.pdf)" if pdf else "[项目卡](source/docs/project-card.html)"
+        card = "[研究报告](LLMGuard.pdf)" if pdf else "[项目卡](source/docs/project-card.html)"
         guide = f"""# LLMGuard · 小模型退款 Agent
+
+第十轮另有[业务名替换实验](source/docs/refund-v10-opening.md)和[首问逐句记录](amount-v10/v10-openings.csv)。这些句式和业务都来自原题。
+
+先看[第十轮现场计时与实际工单](amount-v10/v10.html)，再读[独立判断全部短答](source/docs/refund-v10-direct.md)与[固定首问的交叉回放](source/docs/refund-v10-cross.md)。[组合汇总](amount-v10/v10-cross.csv)和[逐笔差异](amount-v10/v10-cross-cases.csv)单列事后诊断。此前还有[第九轮难例与完整工单](amount-v9/v9.html)、[第八轮的金额与犹豫对照](amount-v8/v8.html)和[第七轮的完整任务](amount-v7/v7.html)。打开[前六轮回放](LLMGuard-Research.html)，对照[小模型追问、指代与完整对话实验](source/docs/research-summary.md)。阅读[复算与新消息演示](source/docs/refund-clarify-replay.md)，可在无模型的环境中复核。研究报告中的本机链接在其他电脑上请改用源码中的 Markdown 版。下面保留历史实验入口。
 
 1. 先完整解压，打开[商品规格对照](LLMGuard-Spec.html)，切换同一部件的使用时机。再打开[修复前后对照](LLMGuard-Review.html)。选择“已退款复核”，搜索 AUZ002。回到“新业务留出”，依次查看“拦下误问”和“丢失正例”。[第 20 轮研究路由未达标](source/docs/refund-repair.md)，未接入默认 Agent。
 2. 在[第 16 轮工单复核台](LLMGuard-Sequence.html)切换竹篱订单的不同表述，然后查看“并发撤回”的迟到结果和审批记录。
@@ -355,7 +467,7 @@ def build(output: Path, pdf: Path | None) -> None:
 
 在“复核队列”点击“保留提案”，任选一条打开工单。比较同一申请在“审批与重试”和“批准后撤回”两种流程中的收据。也可以从“全部”查看没有进入审批的消息。
 
-另有 [分段实验](LLMGuard-Spans.html)、[退款 Agent](LLMGuard-Agent.html)、[Qwen3 五路对照](LLMGuard-Q8.html)、[工作台历史实验](LLMGuard.html) 和 {card}。七个演示网页都能离线双击打开。
+另有 [分段实验](LLMGuard-Spans.html)、[退款 Agent](LLMGuard-Agent.html)、[Qwen3 五路对照](LLMGuard-Q8.html)、[工作台历史实验](LLMGuard.html) 和 {card}。研究页和历史演示均可离线双击打开。
 
 源码和实验材料在 `source/`。在独立 Python 环境中，从本目录执行以下命令可体验本机工作台。
 
@@ -385,13 +497,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--output", type=Path, help="fresh release directory")
+    mode.add_argument("--check-tracked", action="store_true", help="compare source list with Git")
     mode.add_argument("--verify", type=Path, help="verify an existing full release ZIP")
-    parser.add_argument("--pdf", type=Path, help="include a print-checked project card")
+    parser.add_argument("--pdf", type=Path, help="include a PDF research report")
     parser.add_argument(
         "--source", type=Path, help="compare a second source-only ZIP with --verify"
     )
     args = parser.parse_args()
-    if args.verify:
+    if args.check_tracked:
+        if args.pdf or args.source:
+            parser.error("--check-tracked takes no other arguments")
+        check_tracked()
+    elif args.verify:
         if args.pdf:
             parser.error("--pdf requires --output")
         print(f"Verified {verify_archive(args.verify)} files in {args.verify.name}")

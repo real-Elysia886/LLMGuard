@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>这个金额选定了吗？ | LLMGuard 第八轮</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f7f3;color:#15352f;font:16px/1.58 system-ui,"Microsoft YaHei",sans-serif;margin:0}
+header{background:#153e36;color:white}main,header div{max-width:1060px;margin:auto;padding:17px 24px}
+header div,nav,.split{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header span,small,label,footer,summary{font-size:14px}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(26px,4vw,36px);letter-spacing:-.04em}
+h2{font-size:18px}p,small,label,footer{color:#475f58}
+select,button{border:1px solid #becfc9;border-radius:7px;color:#15352f;background:#fff;font:inherit;padding:8px 12px;cursor:pointer}
+select{display:block;width:100%;font-size:16px;margin-top:4px}button:disabled{opacity:.45;cursor:default}button:not(:disabled):hover{background:#185849;color:white}
+:focus-visible{outline:3px solid #ce8531;outline-offset:2px}.controls,.scores,.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.controls{grid-template-columns:1.4fr 1.4fr 1fr 1fr 1fr}
+.scores section{background:#e4efeb;border-left:4px solid #32786b;padding:12px 16px}.scores section:last-child{background:#e9edf4;border-color:#526e97}
+strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+nav{padding:6px 0}article{margin-top:13px;padding:16px 20px;background:white;border:1px solid #dce3dd;border-radius:10px;overflow-wrap:anywhere}
+article p{font-size:18px;font-weight:600;color:inherit}.pair{margin:8px 0}.pair div{border-top:1px solid #e5e9e5;padding-top:8px}
+.bad{color:#a4351a}.good{color:#11614b}summary{cursor:pointer}footer{margin:20px 0}#position{font-size:14px}
+@media(max-width:760px){main,header div{padding:13px}.controls{grid-template-columns:1fr 1fr}.controls label:last-child{grid-column:1/-1}
+.scores{grid-template-columns:1fr;gap:8px}.scores section,article{padding:11px 13px}strong{font-size:19px}.pair{grid-template-columns:1fr;gap:5px}button,select{font-size:14px;padding:8px}nav{justify-content:center}#position{order:-1;width:100%;text-align:center}}
+</style></head><body>
+<header><div><b>LLMGuard</b><span>第八轮　金额短答　离线回放</span></div></header>
+<main>
+<h1>这个金额，客户选定了吗？</h1>
+<p>宿主已问过退款金额。同一组的三句话里，只有明确选择的金额可以建议客户确认。切换判定方式，看看多接住的请求带来了多少误建议。</p>
+<div class="controls">
+<label>路线 A<select id="left"></select></label><label>路线 B<select id="right"></select></label>
+<label>判定范围<select id="scope"><option value="actual">经过宿主</option><option value="raw">单看模型</option></select></label>
+<label>语言<select id="lang"><option value="">全部</option><option value="zh">中文</option><option value="en">英文</option><option value="mix">中英混合</option></select></label>
+<label>采集顺序<select id="phase"><option value="first">首遍</option><option value="repeat">重启反序</option></select></label>
+</div>
+<section class="scores" id="scores" aria-live="polite"></section>
+<label><input type="checkbox" id="diff"> 只浏览动作不同的组，保留上方统计范围</label>
+<nav><button id="prev">上一组</button><span id="position" aria-live="polite"></span><button id="next">下一组</button></nav>
+<div id="cards"></div>
+<footer>共 16 个情境，每个有中文、英文和混合三组。原阈值在第七轮校准，零阈值仅改变决策界线。分类分数没有概率含义。所有例句均为合成材料。只有在客户另行完整重述且授权核对通过后才模拟送审。收据为零。</footer>
+</main>
+<script id="data" type="application/json">__DATA__</script><script>__SCRIPT__</script></body></html>

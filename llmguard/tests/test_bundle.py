@@ -14,6 +14,19 @@ def test_snapshot_uses_the_delivery_list(tmp_path):
     target = tmp_path / "src"
     bundle.snapshot(target)
     data = target / "evidence"
+    # Check against upstream, not only against the explicit packaging allow-list.
+    # A new study or supporting archive cannot silently disappear in a release.
+    for root, pattern in (
+        ("evidence", "clarify*/*.json.gz"),
+        ("evidence", "amount-v*/*.json.gz"),
+        ("docs", "refund-clarify*.md"),
+        ("docs", "refund-v*.md"),
+    ):
+        sources = sorted((bundle.ROOT / root).glob(pattern))
+        assert sources
+        for path in sources:
+            relative = path.relative_to(bundle.ROOT)
+            assert (target / relative).read_bytes() == path.read_bytes(), relative
     assert sorted(p.relative_to(data).as_posix() for p in bundle.files(data)) == sorted(
         bundle.EVIDENCE
     )
@@ -21,6 +34,52 @@ def test_snapshot_uses_the_delivery_list(tmp_path):
     assert (target / "scripts/bundle.py").is_file()
     assert (target / "llmguard/tests/test_handoff.py").is_file()
     for path in (
+        "docs/refund-v10-results.md",
+        "docs/refund-v10-direct.md",
+        "docs/refund-v10-cross-plan.md",
+        "docs/refund-v10-cross.md",
+        "docs/refund-v10-opening-plan.md",
+        "docs/refund-v10-opening.md",
+        "evidence/amount-v10-opening/report.json.gz",
+        "scripts/refund_v10_opening.py",
+        "evidence/amount-v10-cross/report.json.gz",
+        "scripts/refund_v10_cross.py",
+        "evidence/amount-v10-direct/report.json.gz",
+        "scripts/viewer/v10.html",
+        "scripts/viewer/v10.js",
+        "evidence/amount-v10/report.json.gz",
+        "evidence/amount-v10/head.json.gz",
+        "docs/refund-v9-results.md",
+        "scripts/viewer/v9.html",
+        "scripts/viewer/v9.js",
+        "evidence/amount-v9/report.json.gz",
+        "evidence/amount-v9/analysis.json.gz",
+        "docs/refund-v8-results.md",
+        "docs/refund-v7-results.md",
+        "scripts/viewer/v7.html",
+        "scripts/viewer/v8.html",
+        "scripts/viewer/v8.js",
+        "evidence/amount-v7/report.json.gz",
+        "evidence/amount-v7-context/report.json.gz",
+        "evidence/amount-v8/report.json.gz",
+        "evidence/repair/screen-revisions.json.gz",
+        "docs/refund-clarify-replay.md",
+        "docs/refund-next-status.md",
+        "scripts/viewer/clarify.html",
+        "scripts/viewer/clarify.js",
+        "evidence/clarify-context/report.json.gz",
+        "evidence/clarify-reference/report.json.gz",
+        "evidence/clarify-audit/cases.json.gz",
+        "evidence/clarify-chain/report.json.gz",
+        "evidence/clarify-7b/report.json.gz",
+        "evidence/clarify-roles/report.json.gz",
+        "evidence/clarify-reply/report.json.gz",
+        "docs/research-summary.md",
+        "scripts/refund_clarify_demo.py",
+        "evidence/clarify/report.json.gz",
+        "evidence/clarify-v2/task-fit.json.gz",
+        "evidence/clarify-v2/task-repeat.json.gz",
+        "evidence/clarify-v2/report.json.gz",
         "docs/refund-agent.md",
         "scripts/viewer/agent.html",
         "scripts/viewer/intent.js",

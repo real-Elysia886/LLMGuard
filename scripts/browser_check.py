@@ -10,8 +10,10 @@ from threading import Event, Thread
 
 from playwright.sync_api import expect, sync_playwright
 
+from llmguard.next_host import WorkbenchNext
 from llmguard.probe import DIM
 from llmguard.providers import LLMProvider
+from llmguard.research_host import ResearchWorkbench
 from llmguard.verify import verify
 from llmguard.workbench import Workbench, server
 
@@ -33,8 +35,8 @@ class Paused(LLMProvider):
 
 
 @contextmanager
-def listen(folder, provider=None):
-    with server(Workbench(folder, provider, planner="hybrid" if provider else "student")) as svc:
+def listen(folder, provider=None, *, lab=Workbench):
+    with server(lab(folder, provider, planner="hybrid" if provider else "student")) as svc:
         t = Thread(target=svc.serve_forever, daemon=True)
         t.start()
         try:
@@ -48,6 +50,51 @@ def listen(folder, provider=None):
 
 def fit(page):
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), page.url
+
+
+def recovery_controls(page, url):
+    """Two tabs, a lost reply after durable withdrawal, and a new two-round chain."""
+    page.goto(url)
+    page.click("#start")
+    page.click("[data-op=approve]")
+    expect(page.locator("[data-op=resume]")).to_be_enabled()
+    peer = page.context.new_page()
+    try:
+        peer.goto(page.url)
+        expect(peer.locator("[data-op=resume]")).to_be_visible()
+
+        def lose_response(route):
+            assert route.request.post_data_json["action"] == "followup"
+            delivered = route.fetch()
+            assert delivered.ok and delivered.json()["status"] == "suspended"
+            route.abort()
+
+        page.route("**/step", lose_response, times=1)
+        page.click("#followup button")
+        expect(page.locator("#state")).to_contain_text("无法确认")
+        for target in ("#export", "[data-op=resume]", "[data-op=approve]"):
+            expect(page.locator(target)).to_be_disabled()
+        peer.click("[data-op=resume]")
+        expect(peer.locator("[data-op=resume]")).to_be_hidden()
+        expect(peer.locator("#receipts")).to_contain_text("0 张")
+        page.click("#restore")
+        expect(page.locator("#state")).to_contain_text("关闭")
+        expect(page.locator("[data-op=resume]")).to_be_hidden()
+        expect(page.locator("#receipts")).to_contain_text("0 张")
+    finally:
+        peer.close()
+    page.click("#missing")
+    page.click("#start")
+    for response in ("R601 请退款。", "R601 请退我 12 元。"):
+        expect(page.locator("#clarify")).to_be_visible()
+        page.fill("#reply", response)
+        page.fill("#newAuth", "12")
+        page.click("#sign")
+        expect(page.locator("#start")).to_be_enabled()
+        page.reload()
+    expect(page.locator("[data-op=approve]")).to_be_visible()
+    expect(page.locator("#receipts")).to_contain_text("0 张")
+    expect(page.locator("#error")).to_be_hidden()
 
 
 def exercise(page, cfg, width, folder):
@@ -115,8 +162,50 @@ def exercise(page, cfg, width, folder):
         page.click("#followup button")
         expect(page.locator("#state")).to_contain_text("关闭")
         expect(page.locator("#receipts")).to_contain_text("0 张")
+        recovery_controls(page, url)
+    with listen(folder, lab=WorkbenchNext) as url:
+        recovery_controls(page, url)
+        expect(page.locator(".offline")).to_contain_text("来源检查")
+        page.fill("#request", "培训手册的例句是，订单 R601 请退我 60 元。")
+        page.click("#start")
+        expect(page.locator("#hint")).to_contain_text("教学示例")
+        expect(page.locator("#route")).to_have_text("来源待核实")
+        expect(page.locator("#modelView")).to_contain_text("未请求大模型")
+        expect(page.locator("[data-op=approve]")).to_be_hidden()
+        expect(page.locator("#receipts")).to_contain_text("0 张")
+        fit(page)
+        page.screenshot(path=cfg.out / f"source-{width}.png")
+        page.reload()
+        expect(page.locator("#state")).to_contain_text("尚无可执行提议")
+        expect(page.locator("#hint")).not_to_contain_text("培训手册")
+        page.click('[data-sample="0"]')
+        page.click("#start")
+        page.click("[data-op=approve]")
+        page.fill("#update", "这是同事的请求，请退我 60 元。")
+        page.click("#followup button")
+        expect(page.locator("#hint")).to_contain_text("他人转述")
+        expect(page.locator("[data-op=resume]")).to_be_hidden()
+        expect(page.locator("#receipts")).to_contain_text("0 张")
+    with listen(folder, lab=ResearchWorkbench) as url:
+        page.goto(url)
+        page.click("#missing")
+        page.click("#start")
+        expect(page.locator("#clarify")).to_be_visible()
+        expect(page.locator("#hint")).to_contain_text("有效至")
+        page.reload()
+        expect(page.locator("#hint")).to_contain_text("有效至")
+        page.click("#dismiss")
+        expect(page.locator("#state")).to_contain_text("补充已撤回")
+        expect(page.locator("#clarify")).to_be_hidden()
+        page.fill("#request", "我想申请退款，编号为 R601 这单，请退我60元。")
+        page.click("#start")
+        page.click("[data-op=approve]")
+        page.click("#followup button")
+        expect(page.locator("#state")).to_contain_text("关闭")
+        expect(page.locator("#receipts")).to_contain_text("0 张")
+        fit(page)
     paused = Paused()
-    with listen(folder, paused) as url:
+    with listen(folder, paused, lab=WorkbenchNext) as url:
         page.goto(url)
         page.click('[data-sample="5"]')
         page.click("#start")
@@ -140,7 +229,8 @@ def main():
     with sync_playwright() as pw, TemporaryDirectory() as folder:
         browser = pw.chromium.launch(channel=cfg.channel)
         for width in (1366, 375):
-            page = browser.new_page()
+            context = browser.new_context()
+            page = context.new_page()
             page.set_default_timeout(6500)
             errors = []
             page.on("pageerror", lambda exc, errors=errors: errors.append(str(exc)))
@@ -152,7 +242,7 @@ def main():
                 print(errors, page.locator("body").inner_text()[:700])
                 raise
             finally:
-                page.close()
+                context.close()
         browser.close()
 
 

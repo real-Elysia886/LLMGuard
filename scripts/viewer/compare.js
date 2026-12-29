@@ -715,6 +715,11 @@ function showFlow(r, which = "1", name) {
     .forEach((b) => (b.onclick = () => showFlow(r, b.dataset.arm, name)));
 }
 function showCase(r) {
+  if (!r) {
+    el("body").innerHTML = stats() + `<div class="cols"><section class="grid">${listPanel()}<div class="box empty">没有匹配的消息</div></section></div>`;
+    bindList();
+    return;
+  }
   const kin = Object.values(s.rows).filter((q) => q.order === r.order);
   el("body").innerHTML =
     stats() +
@@ -894,7 +899,7 @@ function route() {
     filters = blank();
     if (requested === "filter" && has(filterNames, id)) filters.type = id;
     if (requested === "group" && has(s.groups, id)) filters.group = id;
-    selected = filtered()[0]?.id || demos[n][0][0];
+    selected = filtered()[0]?.id || null;
   } else if (view === "case") {
     selected = has(s.rows, id) ? id : demos[n][0][0];
     if (!filtered().some((r) => r.id === selected)) filters = blank();

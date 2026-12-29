@@ -1,8 +1,16 @@
 # LLMGuard 交接手册
 
+从源码目录执行 `python -m scripts.refund_verify --full` 可离线复算工单。另装研究依赖后，执行 `python -m scripts.refund_verify --refit` 可从归档特征重新拟合八组分类头。第七轮的系数对线性代数线程数敏感，统一入口固定子进程线程数，详见[复算说明](docs/refund-clarify-replay.md)。
+
+[首问和短答的交叉回放](docs/refund-v10-cross.md)解释同一批题上为何现场工单和短答单测排序不同。用 `python -m scripts.refund_v10_cross export` 导出逐笔证据。这些组合没有新增现场计时。
+
+先打开第十轮的 `amount-v10/v10.html`。源码检出可运行 `python -m scripts.refund_v10_cases`，页面位于 `output/amount-v10/`。切换到通用 7B，勾选共同读到的短答与动作差异，对照英文选定、中文上限和犹豫。再从[完整结果](docs/refund-v10-results.md)查看没有进入短答判定的工单。第九轮的 [同样本预算对照](docs/refund-v9-results.md)单列训练数据和微调的作用。只读档案、实际推理和模拟支付的范围见[复现指南](docs/refund-clarify-replay.md)。
+
 Agent 工单与复核队列研究版 · 内含 0.4.0 工作台 · 适用于 Agent 工程面试与实验复现
 
-**修复版从这里开始**　完整解压 `LLMGuard-Verified.zip`，打开 `LLMGuard-Spec.html`。先对比相同脱敏句和不同商品，再点“查看漏问”。[复测与复现](docs/refund-spec.md)说明了哪些结论依赖人工定义的规格。投递可使用独立的 `LLMGuard-Showcase.zip`，解压后打开 `index.html`。此前的 Dual v6 仅留作历史对照。
+**限定领域小模型实验**　先看[研究总结](docs/research-summary.md)与[复算说明](docs/refund-clarify-replay.md)。在源码根目录运行 `python -m scripts.refund_clarify_cases`，打开 `output/LLMGuard-Research.html`，可切换首轮追问、请求来源、金额短答、指代与完整对话。所有任务使用合成案例。模型不具备直接支付权限。见[修复与限制](docs/refund-next-status.md)。
+
+**历史修复版**　完整解压 `LLMGuard-Verified.zip`，打开 `LLMGuard-Spec.html`。先对比相同脱敏句和不同商品，再点“查看漏问”。[复测与复现](docs/refund-spec.md)说明了哪些结论依赖人工定义的规格。投递可使用独立的 `LLMGuard-Showcase.zip`，解压后打开 `index.html`。此前的 Dual v6 仅留作历史对照。
 
 <!-- begin: product-controls -->
 在 192 条双语合成消息中，宿主按订单和部件核对商品规格，72 条反例中的误问从 21 次降至 0 次，正确澄清保持 109/120，Q8 调用保持 160 次。两款商品共享脱敏句，判据依赖人工提供的商品规格。该实验仅覆盖特定破裂场景，未接入默认 Agent。
@@ -15,6 +23,8 @@ Agent 工单与复核队列研究版 · 内含 0.4.0 工作台 · 适用于 Agen
 <!-- end: refund-review -->
 
 [修复清单、模型环境和逐轮复验](docs/refund-repair.md) · [第 18 轮失败](docs/refund-focus.md) · [第 19 轮重算](docs/refund-dual.md) · [新业务验收约定](docs/refund-field-plan.md)
+
+[限定小领域研究成果总结](docs/research-summary.md) · [当前修复状态](docs/refund-repair-status.md) · [下一版开发计划](docs/refund-next-plan.md)
 
 **第十六轮入口**　从源码运行 `python -m scripts.refund_sequence_report`，打开 `output/LLMGuard-Sequence.html`，或直接打开完整交接包中的同名页面。对比 SQZ019-0、SQZ019-14 和 SQZ019-28。按[复核说明](docs/refund-sequence.md)分别重算模型、工单和并发结果。两个验收条件未过，保留研究分支，禁止将澄清建议计为退款。以下为此前的分段实验。
 

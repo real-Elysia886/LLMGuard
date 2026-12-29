@@ -32,9 +32,9 @@ class TestOpenAIProvider(unittest.TestCase):
         """Test that missing API key raises error."""
         import os
 
-        os.environ.pop("OPENAI_API_KEY", None)
-
-        provider = OpenAIProvider()
+        with patch.dict(os.environ):
+            os.environ.pop("OPENAI_API_KEY", None)
+            provider = OpenAIProvider()
         with self.assertRaises(ValueError):
             provider.generate("Test prompt")
 
@@ -60,9 +60,9 @@ class TestAnthropicProvider(unittest.TestCase):
         """Test that missing API key raises error."""
         import os
 
-        os.environ.pop("ANTHROPIC_API_KEY", None)
-
-        provider = AnthropicProvider()
+        with patch.dict(os.environ):
+            os.environ.pop("ANTHROPIC_API_KEY", None)
+            provider = AnthropicProvider()
         with self.assertRaises(ValueError):
             provider.generate("Test prompt")
 

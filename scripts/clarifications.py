@@ -6,7 +6,8 @@ from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from llmguard.dialogue import question_code
+from llmguard.agent import handle_request
+from llmguard.dialogue import live_text, question_code, request_details
 from llmguard.probe import decode
 from llmguard.providers import LLMProvider
 from llmguard.samples import samples
@@ -36,13 +37,25 @@ class Cached(LLMProvider):
         return list(decode(item)), n
 
 
+class HistoricalWorkbench(Workbench):
+    """Replay the original intake, leaving the maintained command on the new policy."""
+
+    @staticmethod
+    def intake(db, tid, request, provider=None, *, readout=None, message_id=None):
+        text = live_text(request, "hybrid")
+        result = handle_request(db, tid, text, provider, readout=readout)
+        if tid == "MAIN":
+            request_details(db, result, text, readout.score)
+        return result
+
+
 def measure(root: Path):
     (report,) = [
         r for r in samples() if r.get("split") == "unseen" and r["mode"] == "intent-hybrid"
     ]
     rows = report["rows"]
     source = Cached(rows)
-    lab = Workbench(root, source, planner="hybrid")
+    lab = HistoricalWorkbench(root, source, planner="hybrid")
     before: Counter[str] = Counter()
     after: Counter[str] = Counter()
     records = []

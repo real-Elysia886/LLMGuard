@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>是哪一步改变了结果？ | LLMGuard 第七轮</title>
+<style>
+*{box-sizing:border-box}
+body{font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:#f7f9f6;color:#142f2a;margin:0}
+header{background:#143e35;color:#f3fffc}main,.mast{max-width:1120px;margin:auto;padding:0 26px}
+.mast,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{padding-block:15px;font-size:14px}.mast b{font-size:18px}
+h1{font-size:clamp(25px,4vw,36px);margin:24px 0 0;letter-spacing:-.03em}
+h2{font-size:19px;margin:0 0 10px}p{margin:5px 0 14px;color:#42645c}
+label,small,footer{font-size:13px;color:#42645c}
+button,select{color:inherit;font:inherit;background:#fff;border:1px solid #becfc9;max-width:100%;border-radius:7px;padding:7px 11px;cursor:pointer}
+select{display:block;margin-top:3px;width:100%;font-size:15px;font-weight:500}
+button:hover,button[aria-pressed=true]{background:#196653;color:#fff;border-color:#196653}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #cf8322;outline-offset:2px}
+.filters,.two{display:grid;gap:16px}.filters{grid-template-columns:1.8fr 1.8fr 1fr 1fr}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.metrics{padding:11px 0 15px}.metrics div{padding:10px 15px;border-left:3px solid #41947b;background:#ecf3ee}
+.metrics strong{font-size:24px;margin-right:10px;font-variant-numeric:tabular-nums}
+nav{justify-content:flex-start;gap:6px;margin:18px 0 13px}nav button{padding:7px 15px}
+.card{padding:16px 20px;border:1px solid #d5e0d9;background:white;border-radius:12px;overflow-wrap:anywhere}
+.case{margin:15px 0}.case .row{margin-bottom:12px}.case h2{margin:0}
+#key{font-family:monospace;font-size:13px;color:#506a64}
+#message,#reply{font-size:18px;font-weight:520;margin:3px 0 10px;white-space:pre-wrap}
+#reply{color:#17604e}#expected{margin-bottom:0}
+.good,.bad{font-weight:650}.good{color:#17604e}.bad{color:#a03e1c}
+ol{margin:6px 0 0;padding-left:21px}li{padding:2px 0}
+details{padding:14px 0;color:#45645d;font-size:14px}summary{cursor:pointer}footer{padding:15px 0 32px}
+#filter{width:auto;margin:0}#empty{text-align:center;margin:18px 0}
+@media(max-width:720px){main,.mast{padding-inline:15px}.filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.filters label:nth-child(-n+2){grid-column:span 2}
+.two:not(.metrics){grid-template-columns:1fr}.metrics{gap:8px}.metrics div{padding:8px}.metrics strong{display:block;font-size:21px}.metrics small{display:block}
+.card{padding:14px}.mast{gap:3px}.row{gap:6px}nav button{padding:6px 8px}.case h2{font-size:17px}select{font-size:14px}}
+</style></head><body>
+<header><div class="mast"><b>LLMGuard</b><span>第七轮　退款金额追问　离线记录</span></div></header>
+<main>
+<h1>是哪一步改变了结果？</h1>
+<p>20 个新业务，每个业务有中文、英文和混合表达。五条分支全部判断正确才算完成一组。演练止于待审和撤回。</p>
+<div class="filters">
+<label>方案 A<select id="left"></select></label><label>方案 B<select id="right"></select></label>
+<label>语种<select id="lang"><option value="">全部</option><option value="zh">中文</option><option value="en">英文</option><option value="mix">混合</option></select></label>
+<label>采集顺序<select id="phase"><option value="first">首遍</option><option value="repeat">重启反序</option></select></label>
+</div>
+<div class="two metrics" id="summary" aria-live="polite"></div>
+<div class="row"><select id="filter" aria-label="按结果筛选"><option value="all">所有对话</option><option value="difference">两组表现不同</option><option value="a">仅 A 全对</option><option value="b">仅 B 全对</option><option value="error">任一组出错</option></select>
+<div class="row"><button id="prev">上一组</button><span id="position" aria-live="polite"></span><button id="next">下一组</button></div></div>
+<div id="empty" class="card" hidden>没有匹配的对话。请选择“所有对话”或切换比较方案。</div>
+<div id="detail">
+<section class="card case">
+<div class="row"><h2 id="service"></h2><span id="key"></span></div>
+<nav id="tabs" aria-label="分支"></nav>
+<small>客户首句</small><div id="message"></div>
+<div id="after"><small>假设已追问金额，客户回复</small><div id="reply"></div></div>
+<p id="expected"></p>
+</section>
+<div class="two" id="trace" aria-live="polite"></div>
+<details><summary>查看相似表达和计分规则</summary><p id="near"></p>
+<p>每组有两个独立首句。对本人申请应追问，对背景句应停止。申请下的四种回复各自从相同状态开始。漏问意味着无法到达后续分支，四条都记错。误建议只指把费用当成客户选定的金额。确认后由模拟客户另行完整重述，宿主签新授权，进入待审。模型不能签发授权或提交退款。</p>
+<p>顶部成绩按语种和采集顺序统计。筛选只影响下方逐题浏览。首问专项为 0.6B 追问 LoRA，末句基座仅训练分类头。7B 末句是看到首遍结果后的补充对照。所有用例均为合成场景。</p></details>
+</div>
+<footer>数据来自 amount-v7 和 amount-v7-context。页面在本地展示已保存的工单轨迹，不会调用模型或外部服务。</footer>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>__SCRIPT__</script></body></html>

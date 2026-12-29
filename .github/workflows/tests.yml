@@ -28,14 +28,51 @@ jobs:
           ruff check llmguard scripts
           mypy llmguard
           python -m scripts.research_types
+          python -m scripts.bundle --check-tracked
           node --check llmguard/assets/lab.js
           node --check llmguard/assets/workbench.js
           node --check scripts/viewer/lab.js
           node --check scripts/viewer/agent.js
+          node --check scripts/viewer/assist.js
+          node --check scripts/viewer/compare.js
           node --check scripts/viewer/intent.js
           node --check scripts/viewer/sequence.js
           node --check scripts/viewer/review.js
+          node --check scripts/viewer/clarify.js
+          node --check scripts/viewer/v7.js
+          node --check scripts/viewer/v8.js
+          node --check scripts/viewer/v9.js
+          node --check scripts/viewer/v10.js
           python -m scripts.refund_verify
+          python -m scripts.refund_clarify_archive
+          python -m scripts.refund_clarify_eval verify
+          python -m scripts.refund_clarify_stress verify
+          python -m scripts.refund_clarify_7b verify
+          python -m scripts.refund_clarify_roles_eval verify
+          python -m scripts.refund_clarify_reply_eval verify
+          python -m scripts.refund_clarify_context verify
+          python -m scripts.refund_clarify_reference_eval verify
+          python -m scripts.refund_clarify_audit
+          python -m scripts.refund_clarify_chain_eval verify
+          python -m scripts.refund_v7_eval verify
+          python -m scripts.refund_v7_context verify
+          python -m scripts.refund_v8_eval verify
+          python -m scripts.refund_v9_eval verify
+          python -m scripts.refund_v9_analysis verify
+          python -m scripts.refund_v10_eval verify
+          python -m scripts.refund_v10_direct verify
+          python -m scripts.refund_v10_cross export
+          python -m scripts.refund_v10_opening export
+          python -m scripts.refund_v9_demo --example N06-en --modal
+          python -m scripts.refund_v10_demo --example P00-zh
+          python -m scripts.refund_research_regression
+          python -m scripts.refund_v7_demo --example hold00r0-zh
+          python -m scripts.refund_clarify_cases
+          python -m scripts.refund_v7_cases
+          python -m scripts.refund_v8_cases
+          python -m scripts.refund_v9_cases
+          python -m scripts.refund_v10_cases
+          python -m scripts.refund_clarify_demo
           python -m scripts.refund_spec_report --check
           python -m scripts.refund_sequence_report
           python -m scripts.refund_agent_report

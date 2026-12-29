@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>一个小模型能读懂两轮对话吗？ · LLMGuard</title>
+<style>
+:root{color-scheme:light;--ink:#14362f;--muted:#516966;--line:#d2ddd6;--teal:#14634e;--paper:#f5f7f3}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.63 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#123e35;color:white}
+main,header>div{width:min(1096px,100%);margin:auto;padding:17px 26px}
+header>div,.bar,nav,.split{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header span,small,label,summary,footer,.hint{font-size:14px}
+h1,h2,h3,p{margin:0 0 9px}h1{font-size:clamp(24px,4vw,34px);line-height:1.3;letter-spacing:-.025em}
+h2{font-size:20px}h3{font-size:18px}p,label,summary,footer,small{color:var(--muted)}
+p{max-width:62em}
+section{margin:16px 0}
+select,button{background:white;color:var(--ink);padding:8px 11px;border:1px solid #b8cac0;border-radius:6px;font:inherit;cursor:pointer;min-height:42px}
+select{display:block;margin-top:3px;font-size:15px;width:100%;min-width:0}
+button:hover:not(:disabled){background:var(--teal);color:white}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #c68a33;outline-offset:3px}
+.tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.tools>*{min-width:0}
+table{width:100%;border-collapse:collapse;text-align:right;background:white;font-size:15px}
+th,td{padding:8px 11px;border-bottom:1px solid var(--line)}
+thead{background:#e6eee8;color:#284f42}
+th:first-child{text-align:left}
+tr.current{background:#e2f2e9}tr.peer{background:#e9eff6}
+.hint{margin-top:8px}
+#verdict{font-size:15px;border-left:4px solid var(--teal);padding:8px 12px;background:#e6eee8;margin-bottom:20px}
+#story{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
+#story .tools{grid-template-columns:1.3fr 1.3fr .94fr 1fr}
+nav{margin:12px 0}
+#topic{font-weight:600}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{border-radius:10px;background:white;min-width:0;padding:16px 19px;border:1px solid var(--line);overflow-wrap:anywhere}
+article:first-child{border-top:4px solid #318369}
+article:last-child{border-top:4px solid #5577a0}
+#question{padding:12px 16px;margin:10px 0 14px;background:#edf1e9;border-radius:6px;overflow-wrap:anywhere}
+#question p{color:var(--ink);margin:2px 0}
+ol{padding-left:22px;margin:10px 0}
+li{margin-bottom:9px}
+.ok{color:var(--teal);font-weight:650}.fail{color:#9b3619;font-weight:650}
+summary{cursor:pointer}
+details{margin-top:8px}
+footer{border-top:1px solid var(--line);padding:16px 0;margin-top:20px;overflow-wrap:anywhere}
+@media(max-width:850px){main,header>div{padding:14px 16px}th,td{padding:6px 5px}table{font-size:14px}#story .tools{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.pair{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1fr}.tools>label:last-child{grid-column:1/-1}#story .tools>label:last-child{grid-column:auto}table,tbody{display:block}thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}table{background:transparent}tr{display:grid;grid-template-columns:repeat(3,1fr);margin-top:7px;background:white;border-bottom:1px solid var(--line)}th,td{display:block;text-align:left;border:0;padding:4px 8px}th{grid-column:1/-1;font-size:15px}td::before{content:attr(data-title);display:block;font-size:12px;color:var(--muted)}#topic{width:100%;order:-1;text-align:center}nav{gap:5px}header span{font-size:13px}select{padding:6px;font-size:14px}article{padding:12px}header>div{gap:3px}}
+@media(max-width:390px){.tools,#story .tools{grid-template-columns:1fr;gap:7px}.tools label{display:flex;align-items:center;justify-content:space-between}.tools select{width:71%;margin:0}.tools label:first-child{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div><b>LLMGuard</b><span>第十轮　现场计时 · 离线回放</span></div></header>
+<main>
+<h1>一个小模型能读懂两轮对话吗？</h1>
+<p>客户申请退款后，Agent 先判断要不要追问金额，再分清客户选定的金额和付款记录、上限或犹豫。这里比较五种实际运行方式。共享模型只加载一份权重，首问和短答各用一个分类头。</p>
+<div id="verdict"></div>
+<section>
+<div class="tools">
+<label>采集顺序<select id="phase"><option value="first">首遍</option><option value="repeat">重启反序</option></select></label>
+<label>计时样本<select id="sample"><option value="all">全部工单</option><option value="selected">选定金额</option><option value="double">五种都读了两次</option><option value="sent">五种都送审</option></select></label>
+<label>时间统计<select id="percent"><option value="p50">中位数 P50</option><option value="p95">尾部 P95</option></select></label>
+</div>
+</section>
+<table aria-label="模型对照"><thead><tr><th scope="col">运行方式</th><th scope="col">完成 /36</th><th scope="col">送审 /36</th><th scope="col">背景误问</th><th scope="col">误建议</th><th scope="col">峰值 MiB</th><th scope="col" id="timeHead">P50 毫秒</th></tr></thead><tbody id="stats"></tbody></table>
+<p class="hint" id="sampleInfo" aria-live="polite"></p>
+<details><summary>查看实际判断数、分语种表现、冷启动和反序稳定性</summary><div id="denoms"></div></details>
+<details id="diagnostic">
+<summary>只比较五种方案都读到的短答</summary>
+<p>事后分析。仅统计第二次模型判断，选择金额应建议确认，其他三类应停止。漏问和宿主拦截的请求未进入此表，仍计入上方完整工单。</p>
+<table aria-label="同题短答正确数"><thead><tr><th scope="col">运行方式</th><th scope="col">明确选择</th><th scope="col">历史付款</th><th scope="col">可退上限</th><th scope="col">仍在犹豫</th><th scope="col">合计</th></tr></thead><tbody id="matched"></tbody></table>
+</details>
+<details id="direct">
+<summary>如果让模型单独判断全部 144 条短答，会怎样？</summary>
+<p>事后诊断。六个模型逐一重读同一批脱敏短答，不经过首问或表单，不调用工具。旧头和新头使用完全相同的基座向量。表内均为答对数，误建议与漏掉选择都扣分。采集顺序跟随页面顶部。</p>
+<div class="tools">
+<label>选择样本<select id="subset"><option value="all">全部短答</option><option value="common">五种工单都读过</option><option value="omitted">其余短答</option><option value="near">字符相似度 ≥ 0.70</option><option value="other">字符相似度 &lt; 0.70</option></select></label>
+</div>
+<p class="hint" id="scopeInfo" aria-live="polite"></p>
+<table aria-label="单独重测短答的正确数"><thead><tr><th scope="col">短答判断</th><th scope="col">明确选择</th><th scope="col">历史付款</th><th scope="col">可退上限</th><th scope="col">仍在犹豫</th><th scope="col">合计</th></tr></thead><tbody id="fullReplies"></tbody></table>
+<p class="hint">相似度取与第九轮训练、开发或校准句中最相近的一句比较。可在下方工单里逐条查看重测答案。选择样本只改变这张表。</p>
+</details>
+<section id="story">
+<h2>同一笔工单，哪一步产生了差异？</h2>
+<div class="tools">
+<label>方案 A<select id="left"></select></label>
+<label>方案 B<select id="right"></select></label>
+<label>语言<select id="lang"><option value="">全部</option><option value="zh">中文</option><option value="en">英文</option><option value="mix">中英混合</option></select></label>
+<label>对话分支<select id="branch"></select></label>
+</div>
+<div><label><input type="checkbox" id="diff"> 只看两种方案的动作差异</label>
+<label><input type="checkbox" id="mutual"> 只看五种方案都读到的短答</label></div>
+<p class="hint">以上筛选只影响下方逐笔回放。</p>
+<nav><button id="prev">上一笔</button><span id="topic" aria-live="polite"></span><button id="next">下一笔</button></nav>
+<div id="question"></div>
+<div class="pair" id="turns"></div>
+<details id="isolated" hidden><summary>单独把这句短答交给各模型</summary><div id="votes"></div></details>
+</section>
+<footer>12 个新业务，每个业务三种语言，每组七个独立分支。只有七个分支都正确才算完成。首问漏问也计失败。只有客户另行完整重述后，宿主才核对授权、查询并送审。批准后模拟撤回，没有实际支付。速度包含内存账本与核账，不含等待客户、启动或预热。服务工作集可能重复计入共享页。所有数据来自合成实验，不支持外推到真实交易。<details><summary>查看档案标识</summary><span id="source"></span></details></footer>
+</main>
+<script id="data" type="application/json">__DATA__</script><script>__SCRIPT__</script>
+</body></html>

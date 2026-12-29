@@ -24,6 +24,29 @@ TYPING = FOLDER / "typing-revisions.json.gz"
 FIELD_CRLF = frozenset({"grounding.py", "planner.py", "replay.py"})
 
 
+# These files were maintained after the field and product studies. Their
+# historical text is inert. Current runs always hash the live checkout.
+SCREEN_REVISIONS = FOLDER / "screen-revisions.json.gz"
+SCREEN_PATHS = (
+    "llmguard/reporters.py",
+    "scripts/refund_lineage.py",
+    "scripts/refund_spec_eval.py",
+)
+
+
+def prior_sha(path: Path) -> str:
+    """Bridge the e079d48 source bytes only for previously frozen studies."""
+    if path not in (ROOT / name for name in SCREEN_PATHS):
+        return sha(path)
+    name = path.relative_to(ROOT).as_posix()
+    with gzip.open(SCREEN_REVISIONS, "rt", encoding="utf8") as stream:
+        entries = json.load(stream)
+    if sorted(entries) != list(SCREEN_PATHS):
+        raise ValueError("screen revision inventory drift")
+    entry = entries[name]
+    return verify_source(name, path, entry, entry["text"])
+
+
 def typing_revisions() -> dict[str, dict[str, str]]:
     with gzip.open(TYPING, "rt", encoding="utf8") as stream:
         data = json.load(stream)
@@ -40,11 +63,11 @@ def field_sha(path: Path) -> str:
             return hashlib.sha256(raw.replace(b"\n", b"\r\n")).hexdigest()
         return hashlib.sha256(raw).hexdigest()
     if path.suffix != ".py" or path.resolve().parent != ROOT / "scripts":
-        return sha(path)
+        return prior_sha(path)
     entry = typing_revisions().get(path.name)
     if entry is None:
-        return sha(path)
-    return verify_source(path.name, path, entry, entry["text"])
+        return prior_sha(path)
+    return verify_source(path.name, path, entry, entry["text"], fingerprint=prior_sha)
 
 
 def revisions() -> dict[str, dict[str, str]]:
@@ -76,10 +99,12 @@ def study_sha(path: Path) -> str:
 
 
 def verify() -> None:
+    for name in SCREEN_PATHS:
+        prior_sha(ROOT / name)
     for name, entry in typing_revisions().items():
         if Path(name).name != name or not name.startswith("refund_") or not name.endswith(".py"):
             raise ValueError("invalid typed source")
-        verify_source(name, ROOT / "scripts" / name, entry, entry["text"])
+        verify_source(name, ROOT / "scripts" / name, entry, entry["text"], fingerprint=prior_sha)
     entries = revisions()
     with gzip.open(ORIGINAL, "rt", encoding="utf8") as stream:
         originals = json.load(stream)

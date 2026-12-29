@@ -52,6 +52,11 @@ output/
 !scripts/viewer/sequence.html
 !scripts/viewer/review.html
 !scripts/viewer/spec.html
+!scripts/viewer/clarify.html
+!scripts/viewer/v7.html
+!scripts/viewer/v8.html
+!scripts/viewer/v9.html
+!scripts/viewer/v10.html
 !scripts/viewer/interview.html
 *.gguf
 *.npz

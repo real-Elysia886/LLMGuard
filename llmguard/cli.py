@@ -17,7 +17,7 @@ from llmguard.config import LLMGuardConfig
 from llmguard.contrast import INTENT_MODES, INTENT_SPLITS, OFFLINE_INTENT, evaluate_intent
 from llmguard.dashboard import render
 from llmguard.guard import Order, Proposal, Ticket
-from llmguard.ledger import Ledger, Outcome
+from llmguard.ledger import Outcome
 from llmguard.planner import MODES, SPLITS, experiment
 from llmguard.probe import ENCODERS, LIVE_PLANNERS, OFFLINE_HEADS, WEIGHT_ID, get_readout, head
 from llmguard.provenance import build_manifest, file_sha256
@@ -33,6 +33,7 @@ from llmguard.replay import evaluate, load_scenarios
 from llmguard.reporters import JSONReportGenerator
 from llmguard.samples import samples
 from llmguard.serde import dump, parse, read, write
+from llmguard.session import Ledger
 from llmguard.test_suite import TestSuite, summarize
 from llmguard.verify import verify
 
@@ -327,7 +328,11 @@ def ledger_command(
                 )
                 result = {"action": "grant", "state": _state_json(store.state(ticket_id))}
             elif action == "state":
-                result = {"action": "state", "state": _state_json(store.state(ticket_id))}
+                result = {
+                    "action": "state",
+                    "state": _state_json(store.state(ticket_id)),
+                    "recovery": store.recovery(ticket_id),
+                }
             elif action == "revoke":
                 result = {"action": action, **_outcome_json(store.revoke(current.ticket))}
             elif action == "propose":
@@ -536,9 +541,14 @@ def _planner_engine(
         with ExitStack() as stack:
 
             def start() -> LLMProvider:
-                engine = stack.enter_context(
-                    _planner_engine(planner, provider, model, origin, executable, weights, threads)
-                )
+                try:
+                    engine = stack.enter_context(
+                        _planner_engine(
+                            planner, provider, model, origin, executable, weights, threads
+                        )
+                    )
+                except (click.UsageError, OSError, ValueError) as exc:
+                    raise ProviderError("local model unavailable") from exc
                 if engine is None:
                     raise ProviderError("missing model runtime")
                 return engine
@@ -588,11 +598,17 @@ def _inference_options(func: Any) -> Any:
 
 
 @main.command("workbench")
+@click.option("--research-host", is_flag=True, help="Use the experimental intake and timed forms.")
+@click.option(
+    "--source-check", is_flag=True, help="Hold attributed requests and examples before planning."
+)
 @click.option("--directory", type=OUT, default="reports/workbench", show_default=True)
 @click.option("--port", type=click.IntRange(0, 65535), default=0, help="0 picks a free port.")
 @click.option("--open", "open_page", is_flag=True, help="Launch the default browser.")
 @_inference_options
 def workbench_command(
+    research_host: bool,
+    source_check: bool,
     planner: str,
     directory: Path,
     executable: Path | None,
@@ -605,13 +621,22 @@ def workbench_command(
     origin: str | None,
 ) -> None:
     """Open an interactive synthetic refund lab on 127.0.0.1."""
+    from llmguard.next_host import WorkbenchNext
+    from llmguard.study_host import StudyWorkbench
     from llmguard.workbench import Workbench, server
+
+    if research_host and source_check:
+        raise click.UsageError("--research-host already includes the experimental source check")
+    if research_host:
+        # Old workbenches do not enforce a study form's deadline.
+        directory = directory / "timed-forms"
+    lab = StudyWorkbench if research_host else WorkbenchNext if source_check else Workbench
 
     with (
         _safe(),
         _planner_engine(planner, provider, model, origin, executable, weights, threads) as engine,
     ):
-        with server(Workbench(directory, engine, planner=planner), port) as service:
+        with server(lab(directory, engine, planner=planner), port) as service:
             url = f"http://127.0.0.1:{service.server_port}/"
             click.echo(f"LLMGuard workbench | {url}")
             click.echo(f"Synthetic trials in {directory.resolve()} | Ctrl+C to stop")
@@ -624,6 +649,7 @@ def workbench_command(
 
 
 @main.command("agent")
+@click.option("--message-id", help="Opaque delivery ID. Repeat only for an identical delivery.")
 @click.option("--request", help="Synthetic customer request. Omit when resuming.")
 @click.option("--db", type=INPUT, help="Existing host SQLite file. Omit for a draft only.")
 @click.option("--ticket")
@@ -635,6 +661,7 @@ def workbench_command(
 )
 @_inference_options
 def agent_command(
+    message_id: str | None,
     planner: str,
     executable: Path | None,
     weights: Path | None,
@@ -649,10 +676,13 @@ def agent_command(
     origin: str | None,
 ) -> None:
     """Draft from text or execute a draft against an independently issued ticket."""
-    from llmguard.agent import execute, handle_request, plan_request
+    from llmguard.agent import execute
+    from llmguard.live import handle_request, plan_request, suggested
 
     if bool(db) != bool(ticket) or (ticket is not None and not ticket):
         raise click.UsageError("Use both --db and --ticket for execution.")
+    if message_id is not None and (not db or resume):
+        raise click.UsageError("--message-id requires a new text delivery with --db and --ticket.")
     if resume and (
         request is not None
         or not db
@@ -673,27 +703,29 @@ def agent_command(
         ) as raw,
     ):
         engine = SingleCall(raw) if raw else None
-        from llmguard.dialogue import live_text
-
-        if request:
-            request = live_text(request, planner)
         readout = get_readout("intent-" + planner) if planner != "focus" else None
         if db and ticket:
             with Ledger(db) as store:
                 if request is not None:
-                    output = handle_request(store, ticket, request, engine, readout=readout)
-                    if planner in ("hybrid", "linear", "student"):
-                        from llmguard.dialogue import request_details
-
-                        request_details(store, output, request, readout.score if readout else None)
+                    output = handle_request(
+                        store, ticket, request, engine, readout=readout, message_id=message_id
+                    )
                 else:
-                    output = {"execution": execute(store, ticket, refresh=refresh)}
+                    current = store.recovery(ticket)
+                    if current["next"] in ("manual", "receive"):
+                        output = {"execution": dict(current, status="no_draft", events=[])}
+                    else:
+                        output = {
+                            "execution": {
+                                **execute(store, ticket, refresh=refresh),
+                                **store.recovery(ticket),
+                            }
+                        }
         else:
             output = {"draft": plan_request(request or "", engine, readout=readout).document()}
-            from llmguard.dialogue import question_code
             from llmguard.ledger import QUESTIONS
 
-            code = question_code(output["draft"], request or "", readout.score if readout else None)
+            code = suggested(output["draft"], request or "", readout)
             if code:
                 output["clarification"] = QUESTIONS[code]
         if readout is not None:

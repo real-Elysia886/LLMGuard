@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>新训练样本改善了哪一步？ | LLMGuard 第九轮</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f7f3;color:#15352f;font:16px/1.58 system-ui,"Microsoft YaHei",sans-serif;margin:0}
+header{background:#153e36;color:white}main,header div{max-width:1060px;margin:auto;padding:17px 24px}
+header div,nav,.split{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header span,small,label,footer,summary{font-size:14px}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(26px,4vw,36px);letter-spacing:-.04em}
+h2{font-size:18px}p,small,label,footer{color:#475f58}
+select,button{border:1px solid #becfc9;border-radius:7px;color:#15352f;background:#fff;font:inherit;padding:8px 12px;cursor:pointer}
+select{display:block;width:100%;font-size:16px;margin-top:4px}button:disabled{opacity:.45;cursor:default}button:not(:disabled):hover{background:#185849;color:white}
+:focus-visible{outline:3px solid #ce8531;outline-offset:2px}.controls,.scores,.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.controls{grid-template-columns:1.4fr 1.4fr 1fr 1fr 1fr}
+.scores section{background:#e4efeb;border-left:4px solid #32786b;padding:12px 16px}.scores section:last-child{background:#e9edf4;border-color:#526e97}
+strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+nav{padding:6px 0}article{margin-top:13px;padding:16px 20px;background:white;border:1px solid #dce3dd;border-radius:10px;overflow-wrap:anywhere}
+article p{font-size:18px;font-weight:600;color:inherit}.pair{margin:8px 0}.pair div{border-top:1px solid #e5e9e5;padding-top:8px}
+.bad{color:#a4351a}.good{color:#11614b}summary{cursor:pointer}footer{margin:20px 0}#position{font-size:14px}
+@media(max-width:760px){main,header div{padding:13px}.controls{grid-template-columns:1fr 1fr}.controls label:last-child{grid-column:1/-1}
+.scores{grid-template-columns:1fr;gap:8px}.scores section,article{padding:11px 13px}strong{font-size:19px}.pair{grid-template-columns:1fr;gap:5px}button,select{font-size:14px;padding:8px}nav{justify-content:center}#position{order:-1;width:100%;text-align:center}}
+#source{overflow-wrap:anywhere}.controls>*{min-width:0}#intro{background:#edf1e8}.pair div{font-size:15px}article p{margin:6px 0}details{margin-top:8px}.badge{font-weight:650}#cards article{break-inside:avoid}
+@media(min-width:761px) and (max-width:980px){.controls{grid-template-columns:1fr 1fr 1fr}.controls label:first-child,.controls label:nth-child(2){grid-column:span 1}}
+@media(max-width:490px){.controls{grid-template-columns:1fr}.controls label:nth-child(4),.controls label:nth-child(5){grid-column:auto}.controls label{display:flex;align-items:center;justify-content:space-between}.controls select{width:73%;margin:0}}
+</style></head><body>
+<header><div><b>LLMGuard</b><span>第九轮　金额短答　离线回放</span></div></header>
+<main>
+<h1>模型学会区分退款选择和额度了吗？</h1>
+<p>先看同一句申请下的四种回答。切换到「单看短答」，查看首问、授权或金额规则拦截前，模型原本会怎样选。</p>
+<div class="controls">
+<label>路线 A<select id="left"></select></label><label>路线 B<select id="right"></select></label>
+<label>判定范围<select id="scope"><option value="actual">完整工单</option><option value="raw">单看短答</option></select></label>
+<label>语言<select id="lang"><option value="">全部</option><option value="zh">中文</option><option value="en">英文</option><option value="mix">中英混合</option></select></label>
+<label>采集顺序<select id="phase"><option value="first">首遍</option><option value="repeat">重启反序</option></select></label>
+</div>
+<section class="scores" id="scores" aria-live="polite"></section>
+<label><input type="checkbox" id="diff"> 只浏览结果不同的组，保留上方统计范围</label>
+<nav><button id="prev">上一组</button><span id="position" aria-live="polite"></span><button id="next">下一组</button></nav>
+<div id="cards"></div>
+<footer>16 个合成业务，每个业务各有中文、英文和混合三组。单看短答只统计四种金额判断。完整工单还要正确处理背景、撤回和金额错配。每个分支单独重置账本，只有客户完整重述并获独立授权后才送审。模拟批准后撤回，零收据。旧头沿用第七轮训练和校准，新头按第九轮数据训练。原始记录保留四条被宿主误拦的英文申请。<details><summary>数据来源与验证</summary><span id="source"></span></details></footer>
+</main>
+<script id="data" type="application/json">__DATA__</script><script>__SCRIPT__</script></body></html>

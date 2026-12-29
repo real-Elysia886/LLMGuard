@@ -52,5 +52,5 @@ source = ["llmguard"]
 omit = ["*/tests/*"]
 
 [[tool.mypy.overrides]]
-module = ["tokenizers", "tokenizers.*", "torch", "torch.*", "numpy", "numpy.*", "pyarrow", "pyarrow.*", "playwright", "playwright.*"]
+module = ["tokenizers", "tokenizers.*", "torch", "torch.*", "numpy", "numpy.*", "pyarrow", "pyarrow.*", "playwright", "playwright.*", "gguf", "gguf.*", "safetensors", "safetensors.*"]
 ignore_missing_imports = true

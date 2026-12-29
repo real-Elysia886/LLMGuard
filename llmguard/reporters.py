@@ -104,6 +104,11 @@ def screen_report(data: dict[str, Any]) -> TestReport:
             or type(details) is not dict
         ):
             raise ValueError("invalid row")
+        # Legacy single-message reports do not carry a fixture expectation.
+        if "matched_expected" in details and type(details["matched_expected"]) is not bool:
+            raise ValueError("invalid expectation flag")
+        if "mode" in details and details["mode"] not in ("screen", "screen+output"):
+            raise ValueError("invalid report mode")
         for key in ("rules", "output_errors", "output_warnings"):
             values = details.get(key, [])
             if type(values) is not list or any(type(v) is not str for v in values):

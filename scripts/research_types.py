@@ -7,11 +7,24 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FAMILIES = ("components", "token", "sequence", "bridge", "focus", "dual", "field")
+FAMILIES = (
+    "components",
+    "token",
+    "sequence",
+    "bridge",
+    "focus",
+    "dual",
+    "field",
+    "clarify",
+    "v7",
+    "v8",
+    "v9",
+    "v10",
+)
 MODULES = """
 audit_replay exclusive expanded_host form_guard lineage perforation reach_probe
 read_check repair_report research_host retrospective route_review route_controls separation
-supervised trial_verify verify spec spec_eval spec_cases spec_report showcase
+research_regression supervised trial_verify verify spec spec_eval spec_cases spec_report showcase
 """.split()
 
 
